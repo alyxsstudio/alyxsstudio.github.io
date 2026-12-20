@@ -355,7 +355,8 @@
     A.ctx = ctx;
     if (A.ready) return paint();
     if (ctx.notesEl) ctx.notesEl.innerHTML = notesHTML();
-    load().then(paint).catch(function () { A.ready = true; paint(); });
+    // once your notes are loaded, the calendar is drawn again so their little pictures show on it
+    load().then(function () { paint(); redrawCalendar(); }).catch(function () { A.ready = true; paint(); });
   }
   window.AlyxAgent = { mount: mount };
 })();
