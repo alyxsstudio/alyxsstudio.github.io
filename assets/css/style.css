@@ -1366,3 +1366,8 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 /* the bar sits in a row built exactly like the calendar's month row, so it lines up with the arrows */
 .ag-row .ag-ghost { width: 0; overflow: hidden; visibility: hidden; padding: 0; }
 .ag-row #agent-ask { flex: 1; margin: 0; }
+
+/* the day's map: a light map, your lines in ink, the calendar's hairline round it */
+.pl-map { height: 260px; margin: 6px 0 4px; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); overflow: hidden; background: var(--paper); }
+.pl-map .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.7); }
+.pl-day:empty { display: none; }

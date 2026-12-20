@@ -185,8 +185,7 @@
   }
   function dayHTML(d) {
     var x = J().day(d) || {}, log = x.log || [], h = x.hollow || [];
-    if (!log.length && !h.length) return "";
-    return (log.length ? '<h4>Your notes</h4><ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, false); }).join("") + "</ul>" : "") +
+    return '<div class="pl-day"></div>' + (log.length ? '<h4>Your notes</h4><ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, false); }).join("") + "</ul>" : "") +
       (h.length ? "<h4>What you asked · " + h.length + (h.length === 1 ? " question" : " questions") + "</h4>" + sumHTML(x.asksum) +
         '<details class="j-more"><summary>Open the questions and answers</summary><ul class="j-list ag-thread">' + h.map(qaLine).join("") + "</ul></details>" : "");
   }
@@ -201,8 +200,19 @@
       wire(el);
       if (focus) { var n = el.querySelector(".ag-text"); if (n) { n.focus(); n.selectionStart = n.selectionEnd = n.value.length; } }
     });
-    if (c.dayEl && c.dayEl.isConnected && A.ready) c.dayEl.innerHTML = dayHTML(c.day);
+    if (c.dayEl && c.dayEl.isConnected && A.ready) {
+      var dh = dayHTML(c.day);
+      if (c.dayEl.getAttribute("data-shown") !== c.day + "|" + dh.length) {   // draw the day (and its map) only when it changed
+        c.dayEl.innerHTML = dh; c.dayEl.setAttribute("data-shown", c.day + "|" + dh.length);
+        var pl = c.dayEl.querySelector(".pl-day");
+        if (pl && c.day) placesJS().then(function () { window.AlyxPlaces.dayInto(pl, c.day, c.root); }).catch(function () {});
+      }
+    }
     paintChat();
+  }
+  function placesJS() {
+    if (window.AlyxPlaces) return Promise.resolve();
+    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = A.ctx.root + "assets/js/places.js?v=1"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
   function status(box, t) { A[box].status = t; var s = document.querySelector('[data-st="' + box + '"]'); if (s) s.textContent = t; }
   function redrawCalendar() { if (A.ctx && A.ctx.redraw) A.ctx.redraw(); }

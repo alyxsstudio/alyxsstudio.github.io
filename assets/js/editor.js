@@ -1253,6 +1253,7 @@
         '<button type="button" class="pill" data-go="look">Fonts, colours, sizes</button>' +
         '<button type="button" class="pill" data-go="export">Download everything</button>' +
         '<button type="button" class="pill" data-go="backup">Back up</button>' +
+        '<button type="button" class="pill" data-go="places">Places (Google Maps Timeline)</button>' +
         '<a class="pill" href="' + esc(location.pathname) + '?me=0">Leave owner mode</a></div>');
     wrap.addEventListener("click", function (e) {
       var l = e.target.closest("[data-lang]"); if (l) { CTX.setLang(l.getAttribute("data-lang")); return; }
@@ -1264,8 +1265,18 @@
       if (k === "site") siteSheet();
       if (k === "look") lookSheet();
       if (k === "backup") backupSheet();
+      if (k === "places") placesSheet();
       if (k === "export") { close(); var b = document.querySelector('[data-act="export-all"]'); if (b) b.click(); else { var x = document.createElement("button"); x.setAttribute("data-act", "export-all"); x.hidden = true; document.getElementById("app").appendChild(x); x.click(); x.remove(); } }
     });
+    actions(wrap, [{ label: "Close", run: close }]);
+  }
+
+  /* ---------- Places: bring in the Timeline from Google Maps on your iPhone (see places.js) ---------- */
+  function placesSheet() {
+    var wrap = sheet("Places", '<div class="pl-import"><p class="ed-text">Opening…</p></div>');
+    var go = function () { window.AlyxPlaces.importInto(wrap.querySelector(".pl-import"), function () { if (CTX.redraw) CTX.redraw(); }); };
+    if (window.AlyxPlaces) go();
+    else { var s = document.createElement("script"); s.src = CTX.root + "assets/js/places.js?v=1"; s.onload = go; document.head.appendChild(s); }
     actions(wrap, [{ label: "Close", run: close }]);
   }
 
