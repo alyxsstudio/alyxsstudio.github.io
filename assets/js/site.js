@@ -1458,25 +1458,25 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=14").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=15").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
       if (window.AlyxJournal) return fn();
-      loadScript(ROOT + "assets/js/journal.js?v=2").then(function () { if (window.AlyxJournal) fn(); });
+      loadScript(ROOT + "assets/js/journal.js?v=3").then(function () { if (window.AlyxJournal) fn(); });
     });
   }
   // the AI notebook at the top of your home page (only for you)
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=1").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=2").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=25")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=26")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {

@@ -105,6 +105,7 @@
     var ids = unsynced(), bad = W.cloudErr || W.failed;
     var ok = $(".wr-cloud");
     if (ok) { var n = (W.list || []).length; ok.hidden = !!(ids.length || bad || !n); ok.textContent = "✓ 全部 " + n + " 篇都已存到云端，换电脑登录也能打开"; }
+    if (window.AlyxCloud) window.AlyxCloud.set("thesis", ids.length || bad ? "error" : "ok", ids.length || bad ? "Thesis：有文章还没传到云端" : "");
     var bar = $(".wr-sync");
     if (!ids.length && !bad) { if (bar) bar.remove(); return; }
     if (!bar) { bar = document.createElement("div"); bar.className = "wr-sync"; bar.setAttribute("role", "alert"); document.body.appendChild(bar); }
@@ -200,11 +201,12 @@
       render();
     });
   }
+  function statusLabel(t) { return { "✓ Saved": "✓ 已存到云端", "Saved on this device": "⚠ 只存在这台电脑上", "Saving…": "保存中…", "Typing…": "输入中…" }[t] || t; }
   function setStatus(t) {
     W.status = t;
     var ws = W.writer && $(".ew-status", W.writer); if (ws) ws.textContent = t;
     var el = $(".wr-status"); if (!el) return;
-    el.textContent = t;
+    el.textContent = statusLabel(t);
     el.title = W.cloudErr ? "Not yet in your private repository: " + W.cloudErr + ". It is kept safely in this browser meanwhile." : "";
     el.classList.toggle("warn", !!W.cloudErr && /device/.test(t));
   }
@@ -218,6 +220,7 @@
     clearTimeout(W.timers["local:" + id]);
     W.timers["local:" + id] = setTimeout(function () { lput("paper:" + id, p).then(function (ok) { if (W.paper === p && W.status !== "✓ Saved") setStatus(ok ? "Saved on this device" : "Not saved — this browser blocks storage"); }); }, now ? 0 : 250);
     setStatus("Saving…");
+    if (window.AlyxCloud && !(W.cloudErr || W.failed)) window.AlyxCloud.set("thesis", "saving");
     var entry = (W.list || []).filter(function (x) { return x.id === id; })[0];
     if (!entry) { entry = { id: id }; (W.list = W.list || []).unshift(entry); }
     var words = A().count(text(p.blocks.filter(function (b) { return !isRef(b); }))).total;
@@ -518,7 +521,7 @@
       '<div class="wr-top"><a class="wr-back" href="#">← All</a>' +
         '<input class="wr-title" value="' + esc(p.title) + '" aria-label="Title">' +
         '<span class="wr-count">' + fmtN(c.total) + " 字 / words</span>" +
-        '<span class="wr-status">' + esc(W.status) + "</span>" +
+        '<span class="wr-status">' + esc(statusLabel(W.status)) + "</span>" +
         '<button type="button" class="mini-btn" data-w="settings" title="Thesis, readers, style, Gemini">Thesis & style</button></div>' +
       '<nav class="wr-steps">' + steps.map(function (s) {
         return '<button type="button" class="wr-step' + (W.step === s[0] ? " on" : "") + '" data-w="step" data-v="' + s[0] + '"><b>' + s[0] + "</b> " + s[1] + "</button>";

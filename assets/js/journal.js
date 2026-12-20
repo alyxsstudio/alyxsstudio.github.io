@@ -105,13 +105,13 @@
   function dayW(d) { var m = S.months[monthOf(d)]; m.days[d] = m.days[d] || {}; return m.days[d]; }
   function saveMonth(m) {
     clearTimeout(S.timers[m]);
-    setStatus("Saving…");
+    setStatus("Saving…"); cloud("saving");
     S.timers[m] = setTimeout(function () {
       // tidy: drop empty days
       var data = S.months[m];
       Object.keys(data.days).forEach(function (k) { if (empty(data.days[k])) delete data.days[k]; });
-      E().priv.write("journal/" + m + ".json", data, S.sha[m]).then(function (sha) { S.sha[m] = sha; setStatus("✓ Saved privately"); })
-        .catch(function (e) { console.error(e); setStatus("Not saved — check your sign-in"); });
+      E().priv.write("journal/" + m + ".json", data, S.sha[m]).then(function (sha) { S.sha[m] = sha; setStatus("✓ Saved privately"); cloud("ok"); })
+        .catch(function (e) { console.error(e); setStatus("Not saved — check your sign-in"); cloud("error", "日记/AI 记录没存到云端：检查登录和网络后再记一条，会一起补存"); });
     }, 1200);
   }
   function saveSettings() {
@@ -120,8 +120,9 @@
   function empty(x) {
     if (!x) return true;
     return !(x.food && x.food.length) && !(x.drinks && x.drinks.length) && !x.water && !x.bathroom && !x.bowel && !x.period && !x.mood && !(x.spend && x.spend.length) && !(x.notes && x.notes.trim()) &&
-      !(x.log && x.log.length) && !(x.chat && x.chat.length) && !x.pain;
+      !(x.log && x.log.length) && !(x.chat && x.chat.length) && !x.pain && !(x.hollow && x.hollow.length);
   }
+  function cloud(state, note) { if (window.AlyxCloud) window.AlyxCloud.set("journal", state, note); }
   function setStatus(t) { S.status = t; var el = document.querySelector(".j-status"); if (el) el.textContent = t; }
 
   /* ---------- sums ---------- */
@@ -159,6 +160,7 @@
     if (x.food && x.food.length) out += '<span class="j-m" title="Food">🍽</span>';
     if (x.spend && x.spend.length) out += '<span class="j-m" title="Spent">💰</span>';
     if (x.notes && x.notes.trim()) out += '<span class="j-m" title="Note">✎</span>';
+    if (x.hollow && x.hollow.length) out += '<span class="j-m" title="树洞">🌳</span>';
     // what the AI notebook kept: its own little pictures, up to three
     var seen = {};
     (x.log || []).forEach(function (l) { if (l.emoji && !seen[l.emoji] && Object.keys(seen).length < 3 && l.emoji !== "🩸") { seen[l.emoji] = 1; out += '<span class="j-m" title="' + esc(l.text || "") + '">' + esc(l.emoji) + "</span>"; } });
@@ -228,6 +230,9 @@
       (log ? '<h4>AI 记录</h4><ul class="j-list">' + log + "</ul>" : "") +
       (x.pain ? '<p class="j-hint">肚子疼：' + esc({ none: "不疼", mild: "有点疼", moderate: "比较疼", severe: "很疼" }[x.pain] || x.pain) + "</p>" : "") +
       (chat ? '<details class="j-more"><summary>和 AI 说过的话（' + (x.chat || []).length + "）</summary><ul class=\"j-list\">" + chat + "</ul></details>" : "") +
+      ((x.hollow || []).length ? '<details class="j-more j-hollow"><summary>🌳 树洞 · 这一天问过的（' + x.hollow.length + "）</summary>" + x.hollow.map(function (m) {
+        return '<div class="j-hq"><span class="j-time">' + esc(m.t || "") + "</span> " + esc(m.q || "") + '</div><div class="j-ha">' + esc(m.a || "").replace(/\n/g, "<br>") + "</div>";
+      }).join("") + "</details>" : "") +
       '<div class="j-row">' + counter("water", "💧 Water (cups)", x.water) + counter("bathroom", "🚽 Bathroom", x.bathroom) + counter("bowel", "💩", x.bowel) + "</div>" +
       '<div class="j-row j-moods"><span class="j-c-l">Mood</span>' + MOODS.map(function (m) { return '<button type="button" class="j-mood' + (x.mood === m ? " on" : "") + '" data-j="mood" data-v="' + m + '">' + m + "</button>"; }).join("") + "</div>" +
       '<div class="j-row"><span class="j-c-l">🩸 Period</span>' + FLOW.map(function (f) { return '<button type="button" class="chip' + ((x.period || "") === f[0] ? " on" : "") + '" data-j="period" data-v="' + f[0] + '">' + f[1] + "</button>"; }).join("") +

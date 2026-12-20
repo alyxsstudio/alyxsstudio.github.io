@@ -431,7 +431,10 @@ button.tile-link { display: block; width: 100%; padding: 0; border: 0; backgroun
 /* follow */
 .follow-group { padding-bottom: 32px; max-width: 44rem; }
 .follow-list { border-bottom: 1px solid var(--line); }
-.follow-list a { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); font-size: calc(var(--size-body) * 1.1); }
+.follow-list { list-style: none; margin: 0; padding: 0; }
+/* every row the same: name on the left, address on the right, same size and weight (with or without a link) */
+.follow-list a, .follow-list .f-off { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); font-size: calc(var(--size-body) * 1.1); font-weight: 400; }
+.f-name { font-weight: 400; }
 .follow-list a:hover { text-decoration: none; }
 .follow-list a:hover .f-name { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .f-host { font-family: var(--mono); font-size: calc(var(--u) * 12); color: var(--mute); align-self: center; }
@@ -709,8 +712,9 @@ html.has-mbar .fab { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 .blk-hint { margin: 0; padding: 28px; border: 1px dashed var(--line); border-radius: 10px; color: var(--mute); text-align: center; cursor: pointer; }
 .blk-hint:hover { border-color: var(--ink); color: var(--ink); }
 .hero.no-logo { padding-block: 24px; }
-.f-off { opacity: .5; }
+.f-off { color: var(--mute); }
 .f-off .f-host { font-size: calc(var(--u) * 12); }
+.follow-mail { font-size: calc(var(--size-body) * 1.1); }
 .row-end .mini-btn { margin-left: 0; }
 
 /* home blocks */
@@ -1329,3 +1333,23 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-row { display: flex; gap: 10px; }
 .ag-row .ed-input { flex: 1; }
 @media (max-width: 600px) { .ag-input { grid-template-columns: 1fr auto; } .ag-text { grid-column: 1 / -1; grid-row: 1; } }
+
+/* next to Owner: is everything saved in the cloud? */
+.own-cloud { padding: 8px 12px; border-radius: 999px; font-size: calc(var(--u) * 12); white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.12); border: 1px solid var(--line); background: var(--paper); color: #1f6f43; cursor: help; }
+.own-cloud:empty { display: none; }
+.own-cloud.busy { color: var(--mute); }
+.own-cloud.bad { background: #b3261e; border-color: #b3261e; color: #fff; }
+@media (max-width: 560px) { .own-cloud { font-size: calc(var(--u) * 11); padding: 7px 10px; } }
+
+/* the AI notebook: notes and the tree hollow */
+.ag-tabs { display: flex; gap: 6px; }
+.ag-tab { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: calc(var(--u) * 13); cursor: pointer; }
+.ag-tab.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ag-thread { display: grid; gap: 10px; }
+.ag-q { justify-self: end; max-width: 85%; display: flex; gap: 8px; align-items: baseline; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: var(--ink); color: var(--paper); font-size: calc(var(--u) * 14); }
+.ag-q .ag-t { color: inherit; opacity: .6; }
+.ag-q .j-x { color: inherit; opacity: .6; }
+.ag-a { max-width: 92%; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--paper); border: 1px solid var(--line); font-size: calc(var(--u) * 14); line-height: 1.7; }
+.ag-a p { margin: 0 0 8px; } .ag-a p:last-child { margin: 0; } .ag-a ul { margin: 0 0 8px; padding-left: 20px; }
+.j-hollow .j-hq { margin-top: 10px; font-weight: 600; font-size: calc(var(--u) * 14); }
+.j-hollow .j-ha { margin: 4px 0 0; color: var(--ink); font-size: calc(var(--u) * 14); line-height: 1.7; }

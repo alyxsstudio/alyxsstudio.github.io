@@ -12,8 +12,28 @@
   function cn(day) { var p = String(day).split("-"); return (+p[1]) + "月" + (+p[2]) + "日"; }
   var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   var FLOWS = ["", "spotting", "light", "medium", "heavy"], PAINS = ["none", "mild", "moderate", "severe"];
-  var MODEL = "gemini-flash-latest";
-  var A = { ctx: null, ready: false, busy: false, rec: null, media: null, chunks: [], listening: false, text: "", reply: "", status: "", keyOpen: false };
+  // tried in order: when one is busy or doesn't answer within 25 seconds, the next is asked
+  var MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
+  function gemini(k, body, i) {
+    i = i || 0;
+    var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODELS[i] + ":generateContent", {
+      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": k }, body: JSON.stringify(body), signal: ctl && ctl.signal
+    }).then(function (r) {
+      clearTimeout(timer);
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok) return j;
+        var e = new Error((j.error && j.error.message) || String(r.status)); e.status = r.status; throw e;
+      });
+    }, function (e) { clearTimeout(timer); e.status = e.status || 0; throw e; })
+      .catch(function (e) {
+        var busy = !e.status || e.status === 429 || e.status >= 500 || e.status === 404;
+        if (busy && i + 1 < MODELS.length) return gemini(k, body, i + 1);
+        throw e;
+      });
+  }
+  var A = { ctx: null, ready: false, busy: false, rec: null, media: null, chunks: [], listening: false, text: "", reply: "", status: "", keyOpen: false, mode: "log" };
+  try { A.mode = localStorage.getItem("alyx-agent-mode") === "hollow" ? "hollow" : "log"; } catch (e) {}
 
   /* ---------- the Gemini key: kept with the journal settings, in your private repository ---------- */
   function key() { return ((J().settings() || {}).gemini_key) || ""; }
@@ -80,17 +100,20 @@
     if (!A.ready) return '<section class="ag"><p class="ag-empty">正在打开你的私人记录本…</p></section>';
     if (J().failed()) return '<section class="ag"><p class="ag-empty">私人记录本打不开：请确认这台电脑已经登录（打开 /admin 用钥匙登录一次）。</p></section>';
     var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-    return '<section class="ag" aria-label="AI 记录本">' +
+    var hollow = A.mode === "hollow";
+    return '<section class="ag' + (hollow ? " ag-hollow" : "") + '" aria-label="AI 记录本">' +
       '<div class="ag-head"><h2>今天 · ' + cn(t) + " 星期" + WEEK[d.getDay()] + '</h2><span class="ag-status">' + esc(A.status) + "</span></div>" +
-      cycleHTML() +
+      '<div class="ag-tabs" role="tablist"><button type="button" role="tab" class="ag-tab' + (hollow ? "" : " on") + '" data-a="mode" data-v="log">📝 记录</button>' +
+        '<button type="button" role="tab" class="ag-tab' + (hollow ? " on" : "") + '" data-a="mode" data-v="hollow">🌳 树洞</button></div>' +
+      (hollow ? '<p class="ag-note">想问什么、心里有什么疑惑，都可以在这里问。它会认真回答；所有对话只存在你的私有仓库里，和每天的记录分开放，在日历上点那一天就能看到。</p>' + hollowHTML() : cycleHTML()) +
       (key() && !A.keyOpen ? '<div class="ag-input">' +
         '<button type="button" class="ag-mic' + (A.listening ? " on" : "") + '" data-a="mic" aria-label="' + (A.listening ? "说完了" : "开始说话") + '">' + (A.listening ? "■ 说完了" : "🎙 说话") + "</button>" +
-        '<textarea class="ed-input ag-text" rows="2" data-a-f="text" placeholder="说或者写：中午吃了巴西烤肉，三块牛排、西兰花和米饭，很好吃……">' + esc(A.text) + "</textarea>" +
-        '<button type="button" class="pill solid" data-a="send"' + (A.busy ? " disabled" : "") + ">" + (A.busy ? "整理中…" : "记下来") + "</button></div>" +
+        '<textarea class="ed-input ag-text" rows="2" data-a-f="text" placeholder="' + (hollow ? "想问什么就问吧……" : "说或者写：中午吃了巴西烤肉，三块牛排、西兰花和米饭，很好吃……") + '">' + esc(A.text) + "</textarea>" +
+        '<button type="button" class="pill solid" data-a="send"' + (A.busy ? " disabled" : "") + ">" + (A.busy ? (hollow ? "在想…" : "整理中…") : (hollow ? "问" : "记下来")) + "</button></div>" +
         (Speech || window.MediaRecorder ? "" : '<p class="ag-note">这个浏览器不能录音，可以打字。</p>')
         : keyHTML()) +
-      (A.reply ? '<p class="ag-reply">' + esc(A.reply) + "</p>" : "") +
-      todayHTML() +
+      (!hollow && A.reply ? '<p class="ag-reply">' + esc(A.reply) + "</p>" : "") +
+      (hollow ? "" : todayHTML()) +
       '<p class="ag-links"><a href="' + esc(A.ctx.root) + "daily/#" + t + '">在日历里看全部 →</a>' + (key() ? '<button type="button" class="ag-linkbtn" data-a="keyopen">换钥匙</button>' : "") + "</p></section>";
   }
   function paint() {
@@ -112,12 +135,16 @@
       var b = e.target.closest("[data-a]"); if (!b) return;
       var k = b.getAttribute("data-a");
       if (k === "mic") toggleMic();
+      if (k === "mode") { A.mode = b.getAttribute("data-v"); try { localStorage.setItem("alyx-agent-mode", A.mode); } catch (x) {} A.status = ""; paint(); }
       if (k === "send") send();
       if (k === "keyopen") { A.keyOpen = true; paint(); }
       if (k === "savekey") {
         var v = (el.querySelector('[data-a-f="key"]') || {}).value || "";
         if (!v.trim()) return;
         J().settings().gemini_key = v.trim(); J().saveSettings(); A.keyOpen = false; status("✓ 钥匙已保存"); paint();
+      }
+      if (k === "delq") {
+        var hx = J().dayW(J().today()); (hx.hollow || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar();
       }
       if (k === "del") {
         var x = J().dayW(J().today()); (x.log || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar();
@@ -181,16 +208,61 @@
       'Answer with JSON only: {"heard": "what she said, written out", "reply": "...", "items": [{"day": "YYYY-MM-DD", "time": "HH:MM or empty", "kind": "...", "emoji": "...", "text": "..."}], "period": null or {"day": "YYYY-MM-DD", "flow": "...", "pain": "..."}, "mood": null or {"day": "YYYY-MM-DD", "emoji": "..."}, "spend": [{"day": "YYYY-MM-DD", "amount": 0, "cat": "...", "note": "..."}], "water": null or {"day": "YYYY-MM-DD", "cups": 0}}'
     ].join("\n");
   }
+  /* ---------- the tree hollow: ask anything; the conversation is kept with the day, apart from the notes ---------- */
+  function fmt(t) {   // the answer as simple paragraphs, lists and bold (escaped first)
+    return esc(t).split(/\n{2,}/).map(function (p) {
+      p = p.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+      if (/^\s*([-*•]|\d+[.、])\s/m.test(p) && p.split("\n").length > 1) return "<ul>" + p.split("\n").map(function (l) { return "<li>" + l.replace(/^\s*([-*•]|\d+[.、])\s*/, "") + "</li>"; }).join("") + "</ul>";
+      return "<p>" + p.replace(/\n/g, "<br>") + "</p>";
+    }).join("");
+  }
+  function hollowHTML() {
+    var x = J().day(J().today()) || {}, h = x.hollow || [];
+    if (!h.length) return '<p class="ag-empty">今天还没问过什么。</p>';
+    return '<div class="ag-thread">' + h.map(function (m, i) {
+      return '<div class="ag-q"><span class="ag-t">' + esc(m.t || "") + "</span>" + esc(m.q || "") + '<button type="button" class="j-x" data-a="delq" data-i="' + i + '" aria-label="删掉这一问">×</button></div>' +
+        (m.a ? '<div class="ag-a">' + fmt(m.a) + "</div>" : "");
+    }).join("") + "</div>";
+  }
+  // what was asked before (today first, then the last days), so it can follow the thread
+  function history() {
+    var out = [], t = J().today();
+    for (var i = 7; i >= 0; i--) { var d = J().addDays(t, -i), x = J().day(d); ((x && x.hollow) || []).forEach(function (m) { out.push({ d: d, q: m.q, a: m.a }); }); }
+    return out.slice(-12);
+  }
+  function ask(said, audio) {
+    var k = key();
+    A.busy = true; status("在想…"); paint();
+    var past = history().map(function (m) { return [{ role: "user", parts: [{ text: "(" + m.d + ") " + m.q }] }, { role: "model", parts: [{ text: m.a || "" }] }]; }).reduce(function (a, b) { return a.concat(b); }, []);
+    var sys = "You are Alyx's private, thoughtful companion — a tree hollow (树洞) she can ask anything. She is a literary scholar who writes fiction and lives a full, travelling life. " +
+      "Answer in the language she uses (usually Chinese), honestly and warmly, like a wise friend who knows a lot: give real substance, say plainly when you are unsure, and don't flatter. " +
+      "Keep it readable: short paragraphs, a short list when it helps. If what she says suggests she may be in danger or in crisis, gently encourage her to reach someone she trusts or local emergency help. Today is " + J().today() + ".";
+    var mine = audio ? { role: "user", parts: [{ text: "(Spoken; first write out what she asked on the first line as 'Q: …', then answer.)" }, { inline_data: { mime_type: audio.mime, data: audio.data } }] } : { role: "user", parts: [{ text: said }] };
+    gemini(k, { systemInstruction: { parts: [{ text: sys }] }, contents: past.concat([mine]), generationConfig: { temperature: 0.7 } })
+      .then(function (j) {
+        var ans = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(function (p) { return p.text || ""; }).join("").trim();
+        var q = said;
+        if (audio) { var m = /^Q:\s*(.+)\n/.exec(ans); if (m) { q = m[1].trim(); ans = ans.slice(m[0].length).trim(); } else q = "（语音）"; }
+        return J().loadMonth(J().today().slice(0, 7)).then(function () {
+          var x = J().dayW(J().today()); (x.hollow = x.hollow || []).push({ t: nowTime(), q: q.slice(0, 4000), a: ans.slice(0, 20000) });
+          J().save(J().today());
+        });
+      })
+      .then(function () { A.text = ""; A.busy = false; status("✓ 已存进树洞，只有你看得到"); paint(); redrawCalendar(); })
+      .catch(function (e) {
+        console.error(e); A.busy = false;
+        status(e.status === 400 || e.status === 403 ? "Gemini 钥匙不对，点「换钥匙」重新粘贴" : "Gemini 现在太忙，没回答成功。问题还在，等一下再点「问」");
+        paint();
+      });
+  }
   function send(audio) {
     var said = (A.text || "").trim();
     if (A.busy || (!said && !audio)) return;
     var k = key(); if (!k) { A.keyOpen = true; paint(); return; }
+    if (A.mode === "hollow") return ask(said, audio);
     A.busy = true; status("整理中…"); paint();
     var parts = [{ text: prompt() }, audio ? { inline_data: { mime_type: audio.mime, data: audio.data } } : { text: "She said: " + said }];
-    fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODEL + ":generateContent", {
-      method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": k },
-      body: JSON.stringify({ contents: [{ role: "user", parts: parts }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } })
-    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((j.error && j.error.message) || r.status); return j; }); })
+    gemini(k, { contents: [{ role: "user", parts: parts }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } })
       .then(function (j) {
         var txt = ((j.candidates || [])[0] || {}).content.parts.map(function (p) { return p.text || ""; }).join("");
         var res = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);
@@ -199,7 +271,7 @@
       .then(function (n) { A.text = ""; A.busy = false; status(n ? "✓ 记下了 " + n + " 条，只有你看得到" : "✓ 已保存"); paint(); redrawCalendar(); })
       .catch(function (e) {
         console.error(e); A.busy = false;
-        status(/API key|PERMISSION|403|400/.test(String(e.message)) ? "Gemini 钥匙不对，点「换钥匙」重新粘贴" : "没整理成功，文字还在，等一下再点「记下来」");
+        status(e.status === 400 || e.status === 403 || /API key/.test(String(e.message)) ? "Gemini 钥匙不对，点「换钥匙」重新粘贴" : "Gemini 现在太忙，没整理成功。文字还在，等一下再点「记下来」");
         paint();
       });
   }
