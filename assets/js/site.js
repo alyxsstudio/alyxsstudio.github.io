@@ -850,7 +850,7 @@
     home: function () {
       var s = D.settings || {};
       var blocks = s.home_blocks && s.home_blocks.length ? s.home_blocks : [{ type: "hero" }, { type: "daily" }, { type: "ongoing" }, { type: "visual" }, { type: "store" }, { type: "follow" }];
-      return blocks.map(function (b, i) {
+      return (EDIT ? '<div id="agent"></div>' : "") + blocks.map(function (b, i) {
         var fn = b && BLOCK[b.type], html = fn ? fn(b, s, i) : "";
         if (!EDIT) return html;
         return '<div class="blk" data-blk="' + i + '" data-type="' + esc(b.type) + '">' +
@@ -1463,7 +1463,14 @@
   function withJournal(fn) {
     withEditor(function () {
       if (window.AlyxJournal) return fn();
-      loadScript(ROOT + "assets/js/journal.js?v=1").then(function () { if (window.AlyxJournal) fn(); });
+      loadScript(ROOT + "assets/js/journal.js?v=2").then(function () { if (window.AlyxJournal) fn(); });
+    });
+  }
+  // the AI notebook at the top of your home page (only for you)
+  function withAgent(fn) {
+    withJournal(function () {
+      if (window.AlyxAgent) return fn();
+      loadScript(ROOT + "assets/js/agent.js?v=1").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
@@ -1516,6 +1523,9 @@
     });
     if (EDIT && page === "visual" && app.querySelector("#inspo")) withInspo(function () {
       window.AlyxInspo.mount({ el: app.querySelector("#inspo"), root: ROOT });
+    });
+    if (EDIT && page === "home" && app.querySelector("#agent")) withAgent(function () {
+      window.AlyxAgent.mount({ el: app.querySelector("#agent"), root: ROOT, redraw: function () {} });
     });
     if (EDIT && page === "daily" && app.querySelector("#journal-day")) withJournal(function () {
       window.AlyxJournal.mount({ app: app, day: STATE.selDay, month: STATE.month, redraw: function () { draw(true); } });

@@ -119,7 +119,8 @@
   }
   function empty(x) {
     if (!x) return true;
-    return !(x.food && x.food.length) && !(x.drinks && x.drinks.length) && !x.water && !x.bathroom && !x.bowel && !x.period && !x.mood && !(x.spend && x.spend.length) && !(x.notes && x.notes.trim());
+    return !(x.food && x.food.length) && !(x.drinks && x.drinks.length) && !x.water && !x.bathroom && !x.bowel && !x.period && !x.mood && !(x.spend && x.spend.length) && !(x.notes && x.notes.trim()) &&
+      !(x.log && x.log.length) && !(x.chat && x.chat.length) && !x.pain;
   }
   function setStatus(t) { S.status = t; var el = document.querySelector(".j-status"); if (el) el.textContent = t; }
 
@@ -158,6 +159,9 @@
     if (x.food && x.food.length) out += '<span class="j-m" title="Food">🍽</span>';
     if (x.spend && x.spend.length) out += '<span class="j-m" title="Spent">💰</span>';
     if (x.notes && x.notes.trim()) out += '<span class="j-m" title="Note">✎</span>';
+    // what the AI notebook kept: its own little pictures, up to three
+    var seen = {};
+    (x.log || []).forEach(function (l) { if (l.emoji && !seen[l.emoji] && Object.keys(seen).length < 3 && l.emoji !== "🩸") { seen[l.emoji] = 1; out += '<span class="j-m" title="' + esc(l.text || "") + '">' + esc(l.emoji) + "</span>"; } });
     return '<span class="j-marks">' + out + "</span>";
   }
 
@@ -216,7 +220,14 @@
     }).join("");
     var periodLine = p.inPeriod ? "Day " + p.dayN + " of your period" :
       p.next ? (p.late > 0 ? p.late + (p.late === 1 ? " day" : " days") + " later than expected (" + nice(p.next) + ")" : "Next period expected around " + nice(p.next) + " (in " + (-p.late) + " days)") : "Mark the first day of your period to see the next one";
+    var log = (x.log || []).map(function (l, i) {
+      return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) + '</span><span class="j-num"></span><button type="button" class="j-x" data-j="del" data-list="log" data-i="' + i + '" aria-label="Remove">×</button></li>';
+    }).join("");
+    var chat = (x.chat || []).map(function (c) { return '<li class="j-chat"><span class="j-time">' + esc(c.t || "") + '</span><span><b>我：</b>' + esc(c.q || "") + (c.a ? "<br><b>AI：</b>" + esc(c.a) : "") + "</span></li>"; }).join("");
     return '<section class="j-day"><div class="j-head"><h3>My day · only you</h3><span class="j-status">' + esc(S.status) + "</span></div>" +
+      (log ? '<h4>AI 记录</h4><ul class="j-list">' + log + "</ul>" : "") +
+      (x.pain ? '<p class="j-hint">肚子疼：' + esc({ none: "不疼", mild: "有点疼", moderate: "比较疼", severe: "很疼" }[x.pain] || x.pain) + "</p>" : "") +
+      (chat ? '<details class="j-more"><summary>和 AI 说过的话（' + (x.chat || []).length + "）</summary><ul class=\"j-list\">" + chat + "</ul></details>" : "") +
       '<div class="j-row">' + counter("water", "💧 Water (cups)", x.water) + counter("bathroom", "🚽 Bathroom", x.bathroom) + counter("bowel", "💩", x.bowel) + "</div>" +
       '<div class="j-row j-moods"><span class="j-c-l">Mood</span>' + MOODS.map(function (m) { return '<button type="button" class="j-mood' + (x.mood === m ? " on" : "") + '" data-j="mood" data-v="' + m + '">' + m + "</button>"; }).join("") + "</div>" +
       '<div class="j-row"><span class="j-c-l">🩸 Period</span>' + FLOW.map(function (f) { return '<button type="button" class="chip' + ((x.period || "") === f[0] ? " on" : "") + '" data-j="period" data-v="' + f[0] + '">' + f[1] + "</button>"; }).join("") +
@@ -374,5 +385,11 @@
     });
   }
 
-  window.AlyxJournal = { mount: mount, marks: marks, _test: { totals: totals, periodInfo: periodInfo, S: S, FOODS: FOODS } };
+  // for the AI notebook on the home page (agent.js): the same private storage
+  var api = {
+    loadSettings: loadSettings, loadMonth: loadMonth, day: day, dayW: dayW, save: function (d) { saveMonth(monthOf(d)); },
+    saveSettings: saveSettings, settings: function () { return S.settings; }, periodInfo: periodInfo, status: setStatus,
+    MOODS: MOODS, failed: function () { return S.failed; }, today: today, addDays: addDays, diffDays: diffDays, nice: nice
+  };
+  window.AlyxJournal = { mount: mount, marks: marks, api: api, _test: { totals: totals, periodInfo: periodInfo, S: S, FOODS: FOODS } };
 })();

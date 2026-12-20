@@ -1304,3 +1304,28 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .private-page { min-height: 80vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 40px 20px; }
 .private-page h1 { margin: 6px 0 0; font-size: calc(var(--u) * 30); }
 .private-page p { margin: 0; color: var(--mute); }
+
+/* the AI notebook at the top of the home page (only for you) */
+.ag { margin: 0 0 32px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--tile); display: grid; gap: 12px; }
+.ag-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.ag-head h2 { margin: 0; font-size: calc(var(--u) * 20); }
+.ag-status { font-size: calc(var(--u) * 12); color: var(--mute); }
+.ag-cycle { margin: 0; font-size: calc(var(--u) * 14); line-height: 1.6; }
+.ag-note { display: block; color: var(--mute); font-size: calc(var(--u) * 12); }
+.ag-input { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.ag-mic { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--ink); color: var(--paper); font: inherit; font-size: calc(var(--u) * 14); cursor: pointer; white-space: nowrap; }
+.ag-mic.on { background: #b3261e; color: #fff; animation: ag-pulse 1.2s ease-in-out infinite; }
+@keyframes ag-pulse { 50% { opacity: .7; } }
+.ag-text { min-height: 44px; resize: vertical; font-size: calc(var(--u) * 14); }
+.ag-input .pill { cursor: pointer; font: inherit; font-size: calc(var(--u) * 13); }
+.ag-reply { margin: 0; padding: 10px 14px; border-left: 3px solid var(--ink); background: var(--paper); font-size: calc(var(--u) * 14); }
+.ag-log { list-style: none; margin: 0; padding: 0; display: grid; }
+.ag-log li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: calc(var(--u) * 14); }
+.ag-t { color: var(--mute); font-size: calc(var(--u) * 12); }
+.ag-empty { margin: 0; color: var(--mute); font-size: calc(var(--u) * 13); }
+.ag-links { margin: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: calc(var(--u) * 13); }
+.ag-linkbtn { border: 0; background: none; padding: 0; color: var(--mute); font: inherit; text-decoration: underline; cursor: pointer; }
+.ag-key p { margin: 0 0 8px; font-size: calc(var(--u) * 13); line-height: 1.6; }
+.ag-row { display: flex; gap: 10px; }
+.ag-row .ed-input { flex: 1; }
+@media (max-width: 600px) { .ag-input { grid-template-columns: 1fr auto; } .ag-text { grid-column: 1 / -1; grid-row: 1; } }
