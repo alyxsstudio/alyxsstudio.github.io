@@ -105,7 +105,11 @@
   }
   function micBtn(box) {
     var on = A.mic && A.mic.box === box;
-    return '<button type="button" class="pill' + (on ? " rec" : "") + '" data-a="mic" data-box="' + box + '">' + (on ? "■ Done" : "🎙 Speak") + "</button>";
+    return '<button type="button" class="pill ag-mic' + (on ? " rec" : "") + '" data-a="mic" data-box="' + box + '">' + (on ? "■ Done" : "🎙 Speak") + "</button>";
+  }
+  // the writing box, with Speak in its bottom-right corner
+  function field(box, rows, ph) {
+    return '<div class="ag-field"><textarea class="ed-input ag-text" rows="' + rows + '" data-box="' + box + '" placeholder="' + ph + '">' + esc(A[box].text) + "</textarea>" + micBtn(box) + "</div>";
   }
   function keyHTML() {
     return "<h4>Gemini key</h4>" +
@@ -120,8 +124,7 @@
     return '<section class="ag-part" aria-label="Notes">' +
       '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + '</h3><span class="j-status" data-st="notes">' + esc(N.status) + "</span></div>" +
       cycleHTML() + bodyHTML() +
-      '<div class="j-add">' + micBtn("notes") +
-        '<textarea class="ed-input ag-text" rows="2" data-box="notes" placeholder="Note…">' + esc(N.text) + "</textarea>" +
+      '<div class="ag-write">' + field("notes", 3, "Note…") +
         '<button type="button" class="pill solid" data-a="send" data-box="notes"' + (N.busy ? " disabled" : "") + ">Save</button></div>" +
       (log.length ? '<ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, true); }).join("") + "</ul>" : "") +
       (A.keyOpen || !key() ? keyHTML() : "") + "</section>";
@@ -156,8 +159,7 @@
           (m.a ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub">' + fmt(m.a) + "</div></div>" : "");
       }).join("") + (Q.busy ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub ag-dots">…</div></div>' : "") + "</div>" +
       (A.keyOpen || !key() ? '<div class="ag-chat-key">' + keyHTML() + "</div>" : "") +
-      '<div class="ag-chat-bar">' + micBtn("ask") +
-        '<textarea class="ed-input ag-text" rows="1" data-box="ask" placeholder="Ask…">' + esc(Q.text) + "</textarea>" +
+      '<div class="ag-chat-bar">' + field("ask", 2, "Ask…") +
         '<button type="button" class="pill solid" data-a="send" data-box="ask"' + (Q.busy ? " disabled" : "") + ">Send</button></div></div>";
   }
   function openChat() {

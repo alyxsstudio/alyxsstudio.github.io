@@ -1495,7 +1495,7 @@
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=10").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=11").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
