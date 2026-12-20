@@ -714,7 +714,6 @@ html.has-mbar .fab { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); }
 .hero.no-logo { padding-block: 24px; }
 .f-off { color: var(--mute); }
 .f-off .f-host { font-size: calc(var(--u) * 12); }
-.follow-mail { font-size: calc(var(--size-body) * 1.1); }
 .row-end .mini-btn { margin-left: 0; }
 
 /* home blocks */
@@ -1294,66 +1293,22 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .wc-write .ew-hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
 @media (max-width: 900px) { .wc-side { flex: 0 0 40vh; height: 40vh; max-height: none; } }
 
-/* Thesis: something is not in the cloud yet */
-.wr-sync { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); z-index: 9999; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  width: max-content; max-width: min(660px, calc(100vw - 24px)); padding: 12px 16px; border-radius: 12px; background: #b3261e; color: #fff;
-  box-shadow: 0 8px 28px rgba(0,0,0,.28); font-size: calc(var(--u) * 14); line-height: 1.55; }
-.wr-sync span { flex: 1 1 260px; }
-.wr-sync small { display: block; margin-top: 2px; opacity: .88; font-size: calc(var(--u) * 12.5); }
-.wr-sync button { flex: none; padding: 7px 16px; border: 0; border-radius: 999px; background: #fff; color: #b3261e; font: inherit; font-weight: 700; cursor: pointer; }
-.wr-sync button[disabled] { opacity: .7; cursor: default; }
-.wr-cloud { margin: 0 0 14px; color: #2e7d32; font-size: calc(var(--u) * 13); }
-
-/* the AI notebook at the top of the home page (only for you) */
-.ag { margin: 0 0 32px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--tile); display: grid; gap: 12px; }
-.ag-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.ag-head h2 { margin: 0; font-size: calc(var(--u) * 20); }
-.ag-status { font-size: calc(var(--u) * 12); color: var(--mute); }
-.ag-cycle { margin: 0; font-size: calc(var(--u) * 14); line-height: 1.6; }
-.ag-note { display: block; color: var(--mute); font-size: calc(var(--u) * 12); }
-.ag-input { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: start; }
-.ag-mic { border: 0; border-radius: 999px; padding: 10px 16px; background: var(--ink); color: var(--paper); font: inherit; font-size: calc(var(--u) * 14); cursor: pointer; white-space: nowrap; }
-.ag-mic.on { background: #b3261e; color: #fff; animation: ag-pulse 1.2s ease-in-out infinite; }
-@keyframes ag-pulse { 50% { opacity: .7; } }
-.ag-text { min-height: 44px; resize: vertical; font-size: calc(var(--u) * 14); }
-.ag-input .pill { cursor: pointer; font: inherit; font-size: calc(var(--u) * 13); }
-.ag-reply { margin: 0; padding: 10px 14px; border-left: 3px solid var(--ink); background: var(--paper); font-size: calc(var(--u) * 14); }
-.ag-log { list-style: none; margin: 0; padding: 0; display: grid; }
-.ag-log li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: calc(var(--u) * 14); }
-.ag-t { color: var(--mute); font-size: calc(var(--u) * 12); }
-.ag-empty { margin: 0; color: var(--mute); font-size: calc(var(--u) * 13); }
-.ag-links { margin: 0; display: flex; gap: 16px; flex-wrap: wrap; font-size: calc(var(--u) * 13); }
-.ag-linkbtn { border: 0; background: none; padding: 0; color: var(--mute); font: inherit; text-decoration: underline; cursor: pointer; }
-.ag-key p { margin: 0 0 8px; font-size: calc(var(--u) * 13); line-height: 1.6; }
-.ag-row { display: flex; gap: 10px; }
-.ag-row .ed-input { flex: 1; }
-@media (max-width: 600px) { .ag-input { grid-template-columns: 1fr auto; } .ag-text { grid-column: 1 / -1; grid-row: 1; } }
-
-/* next to Owner: is everything saved in the cloud? */
-.own-cloud { padding: 8px 12px; border-radius: 999px; font-size: calc(var(--u) * 12); white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.12); border: 1px solid var(--line); background: var(--paper); color: #1f6f43; cursor: help; }
+/* Thesis: an article not yet in the cloud (same look as the owner bar's "Not saved yet") */
+.wr-sync { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 66; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: min(640px, calc(100vw - 24px)); padding: 8px 8px 8px 16px; border-radius: 22px; background: #b3261e; color: #fff; font-size: calc(var(--u) * 13); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.wr-sync span { flex: 1 1 240px; }
+.wr-sync small { display: block; opacity: .85; font-size: calc(var(--u) * 12); }
+.wr-sync button { flex: none; font: inherit; font-size: calc(var(--u) * 12); padding: 6px 12px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #b3261e; cursor: pointer; }
+.wr-cloud { margin: 0 0 14px; }
+/* next to Owner: saved in the cloud? (same look as the Owner button) */
+.own-cloud { font-size: calc(var(--u) * 13); padding: 9px 14px; border-radius: 999px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 0 6px 20px rgba(0,0,0,.12); white-space: nowrap; cursor: help; }
 .own-cloud:empty { display: none; }
 .own-cloud.busy { color: var(--mute); }
 .own-cloud.bad { background: #b3261e; border-color: #b3261e; color: #fff; }
-@media (max-width: 560px) { .own-cloud { font-size: calc(var(--u) * 11); padding: 7px 10px; } }
-
-/* the AI notebook: notes and the tree hollow */
-.ag-tabs { display: flex; gap: 6px; }
-.ag-tab { border: 1px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: inherit; font-size: calc(var(--u) * 13); cursor: pointer; }
-.ag-tab.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.ag-thread { display: grid; gap: 10px; }
-.ag-q { justify-self: end; max-width: 85%; display: flex; gap: 8px; align-items: baseline; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: var(--ink); color: var(--paper); font-size: calc(var(--u) * 14); }
-.ag-q .ag-t { color: inherit; opacity: .6; }
-.ag-q .j-x { color: inherit; opacity: .6; }
-.ag-a { max-width: 92%; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--paper); border: 1px solid var(--line); font-size: calc(var(--u) * 14); line-height: 1.7; }
-.ag-a p { margin: 0 0 8px; } .ag-a p:last-child { margin: 0; } .ag-a ul { margin: 0 0 8px; padding-left: 20px; }
-.j-hollow .j-hq { margin-top: 10px; font-weight: 600; font-size: calc(var(--u) * 14); }
-.j-hollow .j-ha { margin: 4px 0 0; color: var(--ink); font-size: calc(var(--u) * 14); line-height: 1.7; }
-
-/* home: the calendar on the left, your notebook on the right */
+@media (max-width: 560px) { .own-cloud { font-size: calc(var(--u) * 12); padding: 8px 11px; } }
+/* home: the calendar on the left, your notebook on the right (the notebook uses the journal's look) */
 .u-side { min-width: 0; }
-.u-side .ag { margin: 0; }
-.u-day-below { margin-top: 20px; }
-.ag-body { margin: 0; font-size: calc(var(--u) * 14); line-height: 1.7; }
-.u-side .ag-input { grid-template-columns: 1fr auto; }
-.u-side .ag-text { grid-column: 1 / -1; grid-row: 1; min-height: 64px; }
-.u-side .ag-mic { justify-self: start; }
+.u-side .j-day { margin: 0; }
+.ag .ag-text { flex: 1 1 100%; min-height: 64px; resize: vertical; }
+.ag-reply { margin: 0; }
+.ag-qa { display: grid; gap: 4px; }
+.ag-a p { margin: 0 0 6px; } .ag-a p:last-child { margin: 0; } .ag-a ul { margin: 0 0 6px; padding-left: 18px; }

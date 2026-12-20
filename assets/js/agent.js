@@ -9,8 +9,6 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function nowTime() { var d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
-  function cn(day) { var p = String(day).split("-"); return (+p[1]) + "月" + (+p[2]) + "日"; }
-  var WEEK = ["日", "一", "二", "三", "四", "五", "六"];
   var FLOWS = ["", "spotting", "light", "medium", "heavy"], PAINS = ["none", "mild", "moderate", "severe"];
   // tried in order: when one is busy or doesn't answer within 25 seconds, the next is asked
   var MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
@@ -67,20 +65,22 @@
   }
 
   /* ---------- the card ---------- */
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function en(day) { var p = String(day).split("-"); return MON[+p[1] - 1] + " " + (+p[2]); }
   function cycleHTML() {
     var t = J().today(), p = J().periodInfo(t), add = J().addDays;
-    if (!p.last) return bodyHTML() + '<p class="ag-note">提到月经、生病、哪里不舒服，我都会自动记下来；记过一次月经，这里就会显示周期。</p>';
+    if (!p.last) return bodyHTML() + '<p class="j-hint">Mention your period, a cold or anything about how you feel, and it is noted by itself; once a period is noted, your cycle shows here.</p>';
     var ov = add(p.next, -14), from = add(ov, -5), to = add(ov, 1), parts = [];
-    if (p.inPeriod) parts.push("月经第 " + p.dayN + " 天");
-    else parts.push("距离上次月经（" + cn(p.last) + "）已经 " + (p.dayN - 1) + " 天");
+    if (p.inPeriod) parts.push("Period day " + p.dayN);
+    else parts.push((p.dayN - 1) + " days since your last period (" + en(p.last) + ")");
     if (p.late <= 0) {
-      if (t === ov) parts.push("今天可能是排卵日");
-      else if (t >= from && t <= to) parts.push("现在可能在排卵期（" + cn(from) + "–" + cn(to) + "）");
-      else if (t < from) parts.push("排卵期大约 " + cn(from) + "–" + cn(to));
-      parts.push("下次大约 " + cn(p.next) + "，还有 " + (-p.late) + " 天");
-    } else parts.push("比预计（" + cn(p.next) + "）晚了 " + p.late + " 天");
-    return bodyHTML() + '<p class="ag-cycle">🩸 ' + esc(parts.join(" · ")) + '<span class="ag-note">' +
-      (p.cycles ? "按你记录的平均周期 " + p.avg + " 天推算" : "先按 28 天推算，记录多了会更准") + "，只是估计，不能用来避孕。</span></p>";
+      if (t === ov) parts.push("ovulation may be today");
+      else if (t >= from && t <= to) parts.push("likely fertile now (" + en(from) + "–" + en(to) + ")");
+      else if (t < from) parts.push("fertile window around " + en(from) + "–" + en(to));
+      parts.push("next period around " + en(p.next) + ", in " + (-p.late) + " days");
+    } else parts.push(p.late + " days later than expected (" + en(p.next) + ")");
+    return bodyHTML() + '<div class="j-row"><span class="j-c-l">🩸 Cycle</span><span class="j-hint j-period">' + esc(parts.join(" · ")) +
+      " · " + (p.cycles ? "based on your average of " + p.avg + " days" : "counted as 28 days until more are noted") + "; an estimate only</span></div>";
   }
   // the body over the last week: being sick, pain, sleep… (whatever you mentioned)
   function bodyHTML() {
@@ -90,44 +90,44 @@
       (x.log || []).forEach(function (l) {
         if (l.kind !== "body") return;
         var k = (l.emoji || "") + (l.text || "").slice(0, 6); if (seen.indexOf(k) > -1) return; seen.push(k);
-        out.push(esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) + '<span class="ag-t"> ' + (i === 0 ? "今天" : i === 1 ? "昨天" : cn(d)) + "</span>");
+        out.push(esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) + " (" + (i === 0 ? "today" : i === 1 ? "yesterday" : en(d)) + ")");
       });
     }
-    return out.length ? '<p class="ag-body">最近身体：' + out.slice(0, 4).join("　") + "</p>" : "";
+    return out.length ? '<div class="j-row"><span class="j-c-l">Body</span><span class="j-hint">' + out.slice(0, 4).join(" · ") + "</span></div>" : "";
   }
   function todayHTML() {
     var x = J().day(J().today()) || {};
     var items = (x.log || []).map(function (l, i) {
-      return '<li><span class="ag-t">' + esc(l.t || "") + "</span><span>" + esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) +
-        '</span><button type="button" class="j-x" data-a="del" data-i="' + i + '" aria-label="删掉">×</button></li>';
+      return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) +
+        '</span><span class="j-num"></span><button type="button" class="j-x" data-a="del" data-i="' + i + '" aria-label="Remove">×</button></li>';
     }).join("");
-    return items ? '<ul class="ag-log">' + items + "</ul>" : '<p class="ag-empty">今天还没记什么。想到什么说一句就行，不用每样都记。</p>';
+    return "<h4>Noted today</h4>" + (items ? '<ul class="j-list">' + items + "</ul>" : '<p class="j-hint">Nothing yet. Say whatever you feel like keeping; there is no need to note everything.</p>');
   }
   function keyHTML() {
-    return '<div class="ag-key"><p>要用 AI 整理，需要一把 Gemini 钥匙：在 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> 免费生成，复制后粘贴到这里。它和你的日记一起存在私有仓库里。</p>' +
-      '<p class="ag-note">注意：免费钥匙发给 Google 的内容，可能会被拿去改进他们的模型；在同一页面给项目绑定付费（Billing）后就不会。</p>' +
-      '<div class="ag-row"><input class="ed-input" type="password" data-a-f="key" placeholder="粘贴 Gemini 钥匙" autocomplete="off"><button type="button" class="pill solid" data-a="savekey">保存</button></div></div>';
+    return "<h4>Gemini key</h4>" +
+      '<p class="j-hint">To sort your notes, the notebook needs a Gemini key: make one for free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and paste it here. It is kept with your journal, in your private repository. With a free key, Google may use what you send to improve its models; with billing turned on for the key, it does not.</p>' +
+      '<div class="j-add"><input class="ed-input" type="password" data-a-f="key" placeholder="Paste your Gemini key" autocomplete="off"><button type="button" class="pill solid" data-a="savekey">Save</button></div>';
   }
   function html() {
     var t = J().today(), d = new Date();
-    if (!A.ready) return '<section class="ag"><p class="ag-empty">正在打开你的私人记录本…</p></section>';
-    if (J().failed()) return '<section class="ag"><p class="ag-empty">私人记录本打不开：请确认这台电脑已经登录（打开 /admin 用钥匙登录一次）。</p></section>';
+    if (!A.ready) return '<section class="j-day"><p class="j-hint">Opening your private notebook…</p></section>';
+    if (J().failed()) return '<section class="j-day"><p class="j-hint">Your private notebook couldn\'t open. Check that you are signed in (open /admin once in this browser).</p></section>';
     var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
     var hollow = A.mode === "hollow";
-    return '<section class="ag' + (hollow ? " ag-hollow" : "") + '" aria-label="AI 记录本">' +
-      '<div class="ag-head"><h2>今天 · ' + cn(t) + " 星期" + WEEK[d.getDay()] + '</h2><span class="ag-status">' + esc(A.status) + "</span></div>" +
-      '<div class="ag-tabs" role="tablist"><button type="button" role="tab" class="ag-tab' + (hollow ? "" : " on") + '" data-a="mode" data-v="log">📝 记录</button>' +
-        '<button type="button" role="tab" class="ag-tab' + (hollow ? " on" : "") + '" data-a="mode" data-v="hollow">🌳 树洞</button></div>' +
-      (hollow ? '<p class="ag-note">想问什么、心里有什么疑惑，都可以在这里问。它会认真回答；所有对话只存在你的私有仓库里，和每天的记录分开放，在日历上点那一天就能看到。</p>' + hollowHTML() : cycleHTML()) +
-      (key() && !A.keyOpen ? '<div class="ag-input">' +
-        '<button type="button" class="ag-mic' + (A.listening ? " on" : "") + '" data-a="mic" aria-label="' + (A.listening ? "说完了" : "开始说话") + '">' + (A.listening ? "■ 说完了" : "🎙 说话") + "</button>" +
-        '<textarea class="ed-input ag-text" rows="2" data-a-f="text" placeholder="' + (hollow ? "想问什么就问吧……" : "说或者写：中午吃了巴西烤肉，三块牛排、西兰花和米饭，很好吃……") + '">' + esc(A.text) + "</textarea>" +
-        '<button type="button" class="pill solid" data-a="send"' + (A.busy ? " disabled" : "") + ">" + (A.busy ? (hollow ? "在想…" : "整理中…") : (hollow ? "问" : "记下来")) + "</button></div>" +
-        (Speech || window.MediaRecorder ? "" : '<p class="ag-note">这个浏览器不能录音，可以打字。</p>')
+    return '<section class="j-day ag" aria-label="Notebook">' +
+      '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + ' · only you</h3><span class="j-status ag-status">' + esc(A.status) + "</span></div>" +
+      '<div class="j-row"><button type="button" class="chip' + (hollow ? "" : " on") + '" data-a="mode" data-v="log">Notes</button>' +
+        '<button type="button" class="chip' + (hollow ? " on" : "") + '" data-a="mode" data-v="hollow">Ask</button></div>' +
+      (hollow ? '<p class="j-hint">Ask anything on your mind. Every question and answer is kept only in your private repository, apart from your notes; pick the day on the calendar to read them again.</p>' + hollowHTML() : cycleHTML()) +
+      (key() && !A.keyOpen ? '<div class="j-add">' +
+        '<button type="button" class="pill' + (A.listening ? " rec" : "") + '" data-a="mic">' + (A.listening ? "■ Done" : "🎙 Speak") + "</button>" +
+        '<textarea class="ed-input ag-text" rows="2" data-a-f="text" placeholder="' + (hollow ? "Ask anything…" : "Say or type: lunch was Brazilian barbecue, three steaks, broccoli and rice, so good…") + '">' + esc(A.text) + "</textarea>" +
+        '<button type="button" class="pill solid" data-a="send"' + (A.busy ? " disabled" : "") + ">" + (A.busy ? (hollow ? "Thinking…" : "Sorting…") : (hollow ? "Ask" : "Note it")) + "</button></div>" +
+        (Speech || window.MediaRecorder ? "" : '<p class="j-hint">This browser can\'t record; you can type.</p>')
         : keyHTML()) +
       (!hollow && A.reply ? '<p class="ag-reply">' + esc(A.reply) + "</p>" : "") +
       (hollow ? "" : todayHTML()) +
-      '<p class="ag-links"><a href="' + esc(A.ctx.root) + "daily/#" + t + '">在日历里看全部 →</a>' + (key() ? '<button type="button" class="ag-linkbtn" data-a="keyopen">换钥匙</button>' : "") + "</p></section>";
+      '<p class="j-hint"><a href="' + esc(A.ctx.root) + "daily/#" + t + '">See it on the calendar →</a>' + (key() ? ' · <button type="button" class="chip-ed" data-a="keyopen">Change key</button>' : "") + "</p></section>";
   }
   function paint() {
     var el = A.ctx && A.ctx.el; if (!el || !el.isConnected) return;
@@ -154,7 +154,7 @@
       if (k === "savekey") {
         var v = (el.querySelector('[data-a-f="key"]') || {}).value || "";
         if (!v.trim()) return;
-        J().settings().gemini_key = v.trim(); J().saveSettings(); A.keyOpen = false; status("✓ 钥匙已保存"); paint();
+        J().settings().gemini_key = v.trim(); J().saveSettings(); A.keyOpen = false; status("✓ Key saved"); paint();
       }
       if (k === "delq") {
         var hx = J().dayW(J().today()); (hx.hollow || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar();
@@ -179,12 +179,12 @@
         A.text = base + done + now;
         var ta = A.ctx.el.querySelector(".ag-text"); if (ta) ta.value = A.text;
       };
-      r.onerror = function (e) { if (e.error === "not-allowed") status("请允许这个网站使用麦克风"); };
+      r.onerror = function (e) { if (e.error === "not-allowed") status("Please allow the microphone for this site"); };
       r.onend = function () { var was = A.listening; A.listening = false; A.rec = null; paint(); if (was && A.text.trim()) send(); };
-      try { r.start(); A.rec = r; A.listening = true; status("在听……说完点「说完了」"); paint(); } catch (e) { status("麦克风打不开"); }
+      try { r.start(); A.rec = r; A.listening = true; status("Listening… tap Done when you finish"); paint(); } catch (e) { status("The microphone didn't open"); }
       return;
     }
-    if (!window.MediaRecorder || !navigator.mediaDevices) { status("这个浏览器不能录音，请打字"); return; }
+    if (!window.MediaRecorder || !navigator.mediaDevices) { status("This browser can't record; please type"); return; }
     navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
       var m = new MediaRecorder(stream); A.chunks = [];
       m.ondataavailable = function (e) { if (e.data.size) A.chunks.push(e.data); };
@@ -196,8 +196,8 @@
         fr.onload = function () { send({ mime: (m.mimeType || "audio/webm").split(";")[0], data: String(fr.result).split(",")[1] }); };
         fr.readAsDataURL(blob);
       };
-      m.start(); A.media = m; A.listening = true; status("在录音……说完点「说完了」"); paint();
-    }).catch(function () { status("请允许这个网站使用麦克风"); });
+      m.start(); A.media = m; A.listening = true; status("Recording… tap Done when you finish"); paint();
+    }).catch(function () { status("Please allow the microphone for this site"); });
   }
   function stopMic() {
     if (A.rec) { try { A.rec.stop(); } catch (e) {} return; }   // onend sends it
@@ -232,11 +232,11 @@
   }
   function hollowHTML() {
     var x = J().day(J().today()) || {}, h = x.hollow || [];
-    if (!h.length) return '<p class="ag-empty">今天还没问过什么。</p>';
-    return '<div class="ag-thread">' + h.map(function (m, i) {
-      return '<div class="ag-q"><span class="ag-t">' + esc(m.t || "") + "</span>" + esc(m.q || "") + '<button type="button" class="j-x" data-a="delq" data-i="' + i + '" aria-label="删掉这一问">×</button></div>' +
-        (m.a ? '<div class="ag-a">' + fmt(m.a) + "</div>" : "");
-    }).join("") + "</div>";
+    if (!h.length) return '<p class="j-hint">Nothing asked today yet.</p>';
+    return '<ul class="j-list ag-thread">' + h.map(function (m, i) {
+      return '<li><span class="j-time">' + esc(m.t || "") + '</span><span class="ag-qa"><b>' + esc(m.q || "") + "</b>" + (m.a ? '<span class="ag-a">' + fmt(m.a) + "</span>" : "") +
+        '</span><span class="j-num"></span><button type="button" class="j-x" data-a="delq" data-i="' + i + '" aria-label="Remove">×</button></li>';
+    }).join("") + "</ul>";
   }
   // what was asked before (today first, then the last days), so it can follow the thread
   function history() {
@@ -246,7 +246,7 @@
   }
   function ask(said, audio) {
     var k = key();
-    A.busy = true; status("在想…"); paint();
+    A.busy = true; status("Thinking…"); paint();
     var past = history().map(function (m) { return [{ role: "user", parts: [{ text: "(" + m.d + ") " + m.q }] }, { role: "model", parts: [{ text: m.a || "" }] }]; }).reduce(function (a, b) { return a.concat(b); }, []);
     var sys = "You are Alyx's private, thoughtful companion — a tree hollow (树洞) she can ask anything. She is a literary scholar who writes fiction and lives a full, travelling life. " +
       "Answer in the language she uses (usually Chinese), honestly and warmly, like a wise friend who knows a lot: give real substance, say plainly when you are unsure, and don't flatter. " +
@@ -256,16 +256,16 @@
       .then(function (j) {
         var ans = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(function (p) { return p.text || ""; }).join("").trim();
         var q = said;
-        if (audio) { var m = /^Q:\s*(.+)\n/.exec(ans); if (m) { q = m[1].trim(); ans = ans.slice(m[0].length).trim(); } else q = "（语音）"; }
+        if (audio) { var m = /^Q:\s*(.+)\n/.exec(ans); if (m) { q = m[1].trim(); ans = ans.slice(m[0].length).trim(); } else q = "(spoken)"; }
         return J().loadMonth(J().today().slice(0, 7)).then(function () {
           var x = J().dayW(J().today()); (x.hollow = x.hollow || []).push({ t: nowTime(), q: q.slice(0, 4000), a: ans.slice(0, 20000) });
           J().save(J().today());
         });
       })
-      .then(function () { A.text = ""; A.busy = false; status("✓ 已存进树洞，只有你看得到"); paint(); redrawCalendar(); })
+      .then(function () { A.text = ""; A.busy = false; status("✓ Kept privately"); paint(); redrawCalendar(); })
       .catch(function (e) {
         console.error(e); A.busy = false;
-        status(e.status === 400 || e.status === 403 ? "Gemini 钥匙不对，点「换钥匙」重新粘贴" : "Gemini 现在太忙，没回答成功。问题还在，等一下再点「问」");
+        status(e.status === 400 || e.status === 403 ? "The Gemini key didn't work: tap Change key" : "Gemini is busy right now. Your question is still here; try Ask again in a moment");
         paint();
       });
   }
@@ -274,7 +274,7 @@
     if (A.busy || (!said && !audio)) return;
     var k = key(); if (!k) { A.keyOpen = true; paint(); return; }
     if (A.mode === "hollow") return ask(said, audio);
-    A.busy = true; status("整理中…"); paint();
+    A.busy = true; status("Sorting…"); paint();
     var parts = [{ text: prompt() }, audio ? { inline_data: { mime_type: audio.mime, data: audio.data } } : { text: "She said: " + said }];
     gemini(k, { contents: [{ role: "user", parts: parts }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } })
       .then(function (j) {
@@ -282,10 +282,10 @@
         var res = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);
         return keep(res, said || res.heard || "");
       })
-      .then(function (n) { A.text = ""; A.busy = false; status(n ? "✓ 记下了 " + n + " 条，只有你看得到" : "✓ 已保存"); paint(); redrawCalendar(); })
+      .then(function (n) { A.text = ""; A.busy = false; status(n ? "✓ " + n + (n === 1 ? " note" : " notes") + " kept privately" : "✓ Saved"); paint(); redrawCalendar(); })
       .catch(function (e) {
         console.error(e); A.busy = false;
-        status(e.status === 400 || e.status === 403 || /API key/.test(String(e.message)) ? "Gemini 钥匙不对，点「换钥匙」重新粘贴" : "Gemini 现在太忙，没整理成功。文字还在，等一下再点「记下来」");
+        status(e.status === 400 || e.status === 403 || /API key/.test(String(e.message)) ? "The Gemini key didn't work: tap Change key" : "Gemini is busy right now. Your words are still here; try Note it again in a moment");
         paint();
       });
   }

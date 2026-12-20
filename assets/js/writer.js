@@ -92,8 +92,8 @@
   function clean(id, t) { syncLoad().then(function (s) { if (s[id] && s[id] <= t) { delete s[id]; lput("sync", s); } syncBar(); }); }
   function zhErr(m) {
     m = String(m || "");
-    if (/sign in|sign-in|unavailable|reachable/.test(m)) return "这台电脑上还没登录，或者登录已过期：打开 /admin，用访问令牌登录一次";
-    if (/Failed to fetch|NetworkError|network/i.test(m)) return "连不上 GitHub（没网，或者所在地区要开 VPN）";
+    if (/sign in|sign-in|unavailable|reachable/.test(m)) return "this browser isn't signed in, or the sign-in has expired: open /admin and sign in once";
+    if (/Failed to fetch|NetworkError|network/i.test(m)) return "GitHub can't be reached (no internet, or a VPN is needed where you are)";
     return m;
   }
   function unsynced() {
@@ -104,19 +104,19 @@
     if (!W.ctx) return;
     var ids = unsynced(), bad = W.cloudErr || W.failed;
     var ok = $(".wr-cloud");
-    if (ok) { var n = (W.list || []).length; ok.hidden = !!(ids.length || bad || !n); ok.textContent = "✓ 全部 " + n + " 篇都已存到云端，换电脑登录也能打开"; }
-    if (window.AlyxCloud) window.AlyxCloud.set("thesis", ids.length || bad ? "error" : "ok", ids.length || bad ? "Thesis：有文章还没传到云端" : "");
+    if (ok) { var n = (W.list || []).length; ok.hidden = !!(ids.length || bad || !n); ok.textContent = "✓ All " + n + (n === 1 ? " article is" : " articles are") + " saved to the cloud; they open on any computer you sign in on."; }
+    if (window.AlyxCloud) window.AlyxCloud.set("thesis", ids.length || bad ? "error" : "ok", ids.length || bad ? "Thesis: an article isn't in the cloud yet" : "");
     var bar = $(".wr-sync");
     if (!ids.length && !bad) { if (bar) bar.remove(); return; }
     if (!bar) { bar = document.createElement("div"); bar.className = "wr-sync"; bar.setAttribute("role", "alert"); document.body.appendChild(bar); }
     var names = ids.filter(function (id) { return id !== "__list"; }).map(function (id) {
       var x = (W.list || []).filter(function (y) { return y.id === id; })[0];
-      return "《" + ((x && x.title) || (W.paper && W.paper.id === id && W.paper.title) || "Untitled").trim() + "》";
+      return "“" + ((x && x.title) || (W.paper && W.paper.id === id && W.paper.title) || "Untitled").trim() + "”";
     });
-    var what = names.length ? "还有 " + names.length + " 篇没有全部传到云端：" + names.join("") + "。最新的修改现在只在这台电脑上，别清浏览器数据。"
-      : ids.length ? "文章目录还没传到云端。" : "云端现在连不上。接下来的修改会先存在这台电脑上，连上后自动补传。";
-    bar.innerHTML = '<span>⚠ ' + esc(what) + (W.cloudErr ? "<small>原因：" + esc(zhErr(W.cloudErr)) + "</small>" : W.failed ? "<small>原因：" + esc(zhErr("unavailable")) + "</small>" : "") +
-      '</span><button type="button"' + (W.pushing ? " disabled" : "") + ">" + (W.pushing ? "正在上传…" : ids.length ? "现在上传" : "重试") + "</button>";
+    var what = names.length ? names.length + (names.length === 1 ? " article isn't" : " articles aren't") + " fully in the cloud yet: " + names.join(", ") + ". The newest changes are only on this computer — don't clear this browser's data."
+      : ids.length ? "The list of articles isn't in the cloud yet." : "The cloud can't be reached right now. Changes are kept on this computer and sent up when it's back.";
+    bar.innerHTML = '<span>⚠ ' + esc(what) + (W.cloudErr ? "<small>Why: " + esc(zhErr(W.cloudErr)) + "</small>" : W.failed ? "<small>Why: " + esc(zhErr("unavailable")) + "</small>" : "") +
+      '</span><button type="button"' + (W.pushing ? " disabled" : "") + ">" + (W.pushing ? "Uploading…" : ids.length ? "Upload now" : "Try again") + "</button>";
     $("button", bar).onclick = function () { pushAll(); };
   }
   // send every article still marked as only-on-this-device (never over a newer copy in the cloud)
@@ -201,7 +201,7 @@
       render();
     });
   }
-  function statusLabel(t) { return { "✓ Saved": "✓ 已存到云端", "Saved on this device": "⚠ 只存在这台电脑上", "Saving…": "保存中…", "Typing…": "输入中…" }[t] || t; }
+  function statusLabel(t) { return { "✓ Saved": "✓ Saved to the cloud", "Saved on this device": "⚠ Only on this device" }[t] || t; }
   function setStatus(t) {
     W.status = t;
     var ws = W.writer && $(".ew-status", W.writer); if (ws) ws.textContent = t;
@@ -549,7 +549,7 @@
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
     el.innerHTML = '<div class="page-head"><h1>' + esc(W.ctx.title || "Thesis") + '</h1><p class="intro">Your articles. Only you can see this page; everything is saved privately as you work.</p></div>' +
-      '<p class="wr-cloud" hidden></p>' +
+      '<p class="j-hint wr-cloud" hidden></p>' +
       (W.movedNote ? '<p class="wr-moved">' + esc(W.movedNote) + "</p>" : "") +
       missingMoved().map(function (m) { return '<p class="wr-moved">“' + esc(m.title) + '” from Novel isn\'t here yet' + (W.moveErr ? " (" + esc(W.moveErr) + ")" : "") + '. <button type="button" class="pill solid" data-l="move">Bring “' + esc(m.title) + '” here</button></p>'; }).join("") +
       '<p class="owner-tools"><button type="button" class="pill solid" data-l="new">+ New article</button></p>' +

@@ -165,12 +165,12 @@
     window.AlyxCloud.set("draft", "saving");
     cloud.timers[key] = setTimeout(function () {
       cloudReady().then(function (ok) {
-        if (!ok) { window.AlyxCloud.set("draft", "error", "草稿没存到云端：这台电脑没登录或私有仓库连不上"); return; }
+        if (!ok) { window.AlyxCloud.set("draft", "error", "A draft isn't in the cloud: this browser isn't signed in, or the private repository can't be reached"); return; }
         var send = function (retry) {
           return gh(draftPath(key), { method: "PUT", body: { message: "Draft", content: b64FromText(JSON.stringify(data)), sha: cloud.sha[key] || undefined } })
             .then(function (r) { cloud.sha[key] = r && r.content && r.content.sha; window.AlyxCloud.set("draft", "ok"); })
             .catch(function (e) {
-              if (retry || (e.status !== 409 && e.status !== 422)) { window.AlyxCloud.set("draft", "error", "草稿没存到云端（这台电脑上还有）"); return; }
+              if (retry || (e.status !== 409 && e.status !== 422)) { window.AlyxCloud.set("draft", "error", "A draft isn't in the cloud yet (it is still on this computer)"); return; }
               return gh(draftPath(key), { allow404: true }).then(function (j) { cloud.sha[key] = j && j.sha; return send(true); });
             });
         };
@@ -1123,8 +1123,8 @@
     var bad = all.filter(function (c) { return c.state === "error"; }), busy = all.filter(function (c) { return c.state === "saving"; });
     var off = navigator.onLine === false;
     b.className = "own-cloud " + (bad.length ? "bad" : busy.length || off ? "busy" : "ok");
-    b.textContent = bad.length ? "⚠ 有内容没存到云端" : off ? "☁ 没网，连上后自动存" : busy.length ? "☁ 正在存…" : "☁ ✓ 已存到云端";
-    b.title = bad.length ? bad.map(function (c) { return c.note; }).filter(Boolean).join("\n") : "你所有的修改都已经存进只有你能看的私有仓库";
+    b.textContent = bad.length ? "⚠ Not all saved" : off ? "Offline · saves when back" : busy.length ? "Saving…" : "✓ Saved to the cloud";
+    b.title = bad.length ? bad.map(function (c) { return c.note; }).filter(Boolean).join("\n") : "Everything you changed is saved in your private repository.";
   }
   // the Thesis keeps a list of articles not yet sent up; check it on every page (never creates that store)
   function thesisCheck() {
@@ -1137,7 +1137,7 @@
           var q = r.result.transaction("kv").objectStore("kv").get("sync");
           q.onsuccess = function () {
             var s = q.result || {}, old = Object.keys(s).filter(function (k) { return Date.now() - s[k] > 6e4; });
-            if (old.length && !CLOUDS.thesis) window.AlyxCloud.set("thesis", "error", "Thesis：有 " + old.filter(function (k) { return k !== "__list"; }).length + " 篇文章还没传到云端，打开 Thesis 会自动补传");
+            if (old.length && !CLOUDS.thesis) window.AlyxCloud.set("thesis", "error", "Thesis: " + old.filter(function (k) { return k !== "__list"; }).length + " article(s) not in the cloud yet; opening Thesis sends them up");
           };
         } catch (e) {}
       };
@@ -1170,7 +1170,7 @@
       });
     }
     pendingBar(); lockLabel();
-    if (pending().length && !CLOUDS.site) window.AlyxCloud.set("site", "error", "页面上的修改还没存：网络恢复后会自动存");
+    if (pending().length && !CLOUDS.site) window.AlyxCloud.set("site", "error", "Page edits not saved yet; they go up when the internet is back");
     cloudLabel(); thesisCheck();
   }
   function lockLabel() {
@@ -1181,7 +1181,7 @@
     b.title = locked ? "Only you can see the site. Click to open it to everyone." : "Everyone can see the site. Click to make it private for now.";
   }
   function setBar(msg, kind) {
-    window.AlyxCloud.set("site", kind === "ok" ? "ok" : kind === "err" ? "error" : "saving", kind === "err" ? "页面上的修改：" + msg : "");
+    window.AlyxCloud.set("site", kind === "ok" ? "ok" : kind === "err" ? "error" : "saving", kind === "err" ? "Page edits: " + msg : "");
     var p = $(".own-pending"); if (!p) return;
     p.hidden = false; p.className = "own-pending" + (kind ? " " + kind : "");
     p.innerHTML = '<span class="own-msg">' + esc(msg) + "</span>" + (kind === "err" ? '<button type="button" class="own-pub" data-own="publish">Try again</button>' : "");
