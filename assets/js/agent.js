@@ -212,7 +212,7 @@
   }
   function placesJS() {
     if (window.AlyxPlaces) return Promise.resolve();
-    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = A.ctx.root + "assets/js/places.js?v=1"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = A.ctx.root + "assets/js/places.js?v=2"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
   function status(box, t) { A[box].status = t; var s = document.querySelector('[data-st="' + box + '"]'); if (s) s.textContent = t; }
   function redrawCalendar() { if (A.ctx && A.ctx.redraw) A.ctx.redraw(); }

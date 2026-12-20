@@ -1370,4 +1370,5 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 /* the day's map: a light map, your lines in ink, the calendar's hairline round it */
 .pl-map { height: 260px; margin: 6px 0 4px; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); overflow: hidden; background: var(--paper); }
 .pl-map .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.7); }
+.pl-map .leaflet-tile-pane { filter: grayscale(1) contrast(.9) brightness(1.06); opacity: .7; }
 .pl-day:empty { display: none; }

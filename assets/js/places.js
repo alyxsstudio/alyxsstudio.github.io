@@ -110,8 +110,9 @@
       return loadLeaflet(root).then(function () {
         var box = el.querySelector(".pl-map"); if (!box) return;
         var map = window.L.map(box, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });
-        window.L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 18, subdomains: "abcd",
-          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+        // OpenStreetMap, made pale and grey by the page's style so it sits quietly like the calendar
+        window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+          attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
         var ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#111";
         var layers = [];
         x.paths.forEach(function (p) { layers.push(window.L.polyline(p, { color: ink, weight: 3, opacity: .7 })); });
