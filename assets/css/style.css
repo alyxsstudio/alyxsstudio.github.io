@@ -1353,3 +1353,12 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-a p { margin: 0 0 8px; } .ag-a p:last-child { margin: 0; } .ag-a ul { margin: 0 0 8px; padding-left: 20px; }
 .j-hollow .j-hq { margin-top: 10px; font-weight: 600; font-size: calc(var(--u) * 14); }
 .j-hollow .j-ha { margin: 4px 0 0; color: var(--ink); font-size: calc(var(--u) * 14); line-height: 1.7; }
+
+/* home: the calendar on the left, your notebook on the right */
+.u-side { min-width: 0; }
+.u-side .ag { margin: 0; }
+.u-day-below { margin-top: 20px; }
+.ag-body { margin: 0; font-size: calc(var(--u) * 14); line-height: 1.7; }
+.u-side .ag-input { grid-template-columns: 1fr auto; }
+.u-side .ag-text { grid-column: 1 / -1; grid-row: 1; min-height: 64px; }
+.u-side .ag-mic { justify-self: start; }

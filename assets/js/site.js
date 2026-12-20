@@ -678,7 +678,7 @@
       var month = STATE.uMonth && months.indexOf(STATE.uMonth) > -1 ? STATE.uMonth : months[months.length - 1];
       var mi = months.indexOf(month);
       var inMonth = days.filter(function (d) { return d.slice(0, 7) === month; });
-      var sel = STATE.uDay && STATE.uDay.slice(0, 7) === month ? STATE.uDay : inMonth[inMonth.length - 1] || "";
+      var sel = STATE.uDay && STATE.uDay.slice(0, 7) === month ? STATE.uDay : "";   // nothing opens until you pick a day
       var parts = month.split("-"), y = +parts[0], m = +parts[1];
       var lead = (new Date(y, m - 1, 1).getDay() + 6) % 7, n = new Date(y, m, 0).getDate(), cells = "";
       for (var k = 0; k < lead; k++) cells += '<span class="u-cell empty" aria-hidden="true"></span>';
@@ -702,8 +702,11 @@
           '<h3 class="cal-title">' + esc(fmtMonth(month)) + "</h3>" +
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month"' + (mi >= months.length - 1 ? " disabled" : "") + ">›</button></div>" +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
-          (legend ? '<p class="u-legend">' + legend + "</p>" : "") + "</div>" +
-          '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>" : '<p class="empty">Nothing new this month yet.</p>') + "</div>" +
+          (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
+          (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul></div>" : "") + "</div>" +
+          (EDIT ? '<div class="u-side"><div id="agent"></div></div>'
+            : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
+              : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
         "</div></section>";
     },
     hero: function (b, s, i) {
@@ -850,7 +853,8 @@
     home: function () {
       var s = D.settings || {};
       var blocks = s.home_blocks && s.home_blocks.length ? s.home_blocks : [{ type: "hero" }, { type: "daily" }, { type: "ongoing" }, { type: "visual" }, { type: "store" }, { type: "follow" }];
-      return (EDIT ? '<div id="agent"></div>' : "") + blocks.map(function (b, i) {
+      var hasCal = blocks.some(function (b) { return b && b.type === "updates"; });
+      return (EDIT && !hasCal ? '<div id="agent"></div>' : "") + blocks.map(function (b, i) {
         var fn = b && BLOCK[b.type], html = fn ? fn(b, s, i) : "";
         if (!EDIT) return html;
         return '<div class="blk" data-blk="' + i + '" data-type="' + esc(b.type) + '">' +
@@ -1470,7 +1474,7 @@
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=2").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=3").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
@@ -1626,10 +1630,11 @@
   vault().then(function () { return getJSON("data/settings.json"); }).then(function (probe) {
   if (!probe && !PREVIEW) {
     // nothing came: the studio is private and this browser isn't signed in (or the worker isn't ready yet)
-    if (ghToken() && navigator.serviceWorker && !sessionStorage.getItem("alyx-sw-reload")) { sessionStorage.setItem("alyx-sw-reload", "1"); location.reload(); return; }
+    // (a hard refresh skips the worker that fetches your content: load the page again normally)
+    var last = +sessionStorage.getItem("alyx-sw-reload") || 0;
+    if (ghToken() && navigator.serviceWorker && Date.now() - last > 15000) { sessionStorage.setItem("alyx-sw-reload", String(Date.now())); location.reload(); return; }
     return privatePage();
   }
-  try { sessionStorage.removeItem("alyx-sw-reload"); } catch (e) {}
   Promise.all(
     FILES.map(function (f) { return getJSON("data/" + f + ".json").then(function (j) { D[f] = j || {}; }); })
       .concat(GEN.map(function (f) { return getJSON("data/gen/" + f + ".json").then(function (j) { D[f] = j || {}; }); }))

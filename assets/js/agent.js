@@ -69,7 +69,7 @@
   /* ---------- the card ---------- */
   function cycleHTML() {
     var t = J().today(), p = J().periodInfo(t), add = J().addDays;
-    if (!p.last) return '<p class="ag-cycle">🩸 说一句"今天来月经了"，我就开始帮你算周期。</p>';
+    if (!p.last) return bodyHTML() + '<p class="ag-note">提到月经、生病、哪里不舒服，我都会自动记下来；记过一次月经，这里就会显示周期。</p>';
     var ov = add(p.next, -14), from = add(ov, -5), to = add(ov, 1), parts = [];
     if (p.inPeriod) parts.push("月经第 " + p.dayN + " 天");
     else parts.push("距离上次月经（" + cn(p.last) + "）已经 " + (p.dayN - 1) + " 天");
@@ -79,8 +79,21 @@
       else if (t < from) parts.push("排卵期大约 " + cn(from) + "–" + cn(to));
       parts.push("下次大约 " + cn(p.next) + "，还有 " + (-p.late) + " 天");
     } else parts.push("比预计（" + cn(p.next) + "）晚了 " + p.late + " 天");
-    return '<p class="ag-cycle">🩸 ' + esc(parts.join(" · ")) + '<span class="ag-note">' +
+    return bodyHTML() + '<p class="ag-cycle">🩸 ' + esc(parts.join(" · ")) + '<span class="ag-note">' +
       (p.cycles ? "按你记录的平均周期 " + p.avg + " 天推算" : "先按 28 天推算，记录多了会更准") + "，只是估计，不能用来避孕。</span></p>";
+  }
+  // the body over the last week: being sick, pain, sleep… (whatever you mentioned)
+  function bodyHTML() {
+    var t = J().today(), seen = [], out = [];
+    for (var i = 0; i < 7; i++) {
+      var d = J().addDays(t, -i), x = J().day(d) || {};
+      (x.log || []).forEach(function (l) {
+        if (l.kind !== "body") return;
+        var k = (l.emoji || "") + (l.text || "").slice(0, 6); if (seen.indexOf(k) > -1) return; seen.push(k);
+        out.push(esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) + '<span class="ag-t"> ' + (i === 0 ? "今天" : i === 1 ? "昨天" : cn(d)) + "</span>");
+      });
+    }
+    return out.length ? '<p class="ag-body">最近身体：' + out.slice(0, 4).join("　") + "</p>" : "";
   }
   function todayHTML() {
     var x = J().day(J().today()) || {};
@@ -197,7 +210,8 @@
     return [
       "You keep Alyx's private daily notebook. She mostly speaks Chinese, sometimes English. Today is " + t + " (weekday " + new Date().getDay() + ", 0 = Sunday); the time now is " + nowTime() + ".",
       "Turn what she said into notebook entries. Keep her own words and details (what, how many, where, how it tasted or felt), written briefly in the language she used. Do not count calories, judge, or add advice she didn't ask for. Record only what she said.",
-      "Each entry gets one fitting emoji (for food, the food itself, e.g. 🥩 for steak). kind is one of: food, drink, period, body (pain, bathroom, sleep, being sick), mood, plan, spend, note.",
+      "Each entry gets one fitting emoji (for food, the food itself, e.g. 🥩 for steak). kind is one of: food, drink, period, body, mood, plan, spend, note.",
+      "Anything about her body or health — a cold, fever, cough, headache, stomach ache, cramps, allergies, feeling unwell or better again, sleep, bathroom — always becomes its own body entry, even when she mentions it in passing, with an emoji such as 🤧 🤒 🤕 😴 🚽. Say how it is (e.g. 感冒第二天，好多了).",
       "Dates such as 昨天 or 前天 are counted from today. If she says no time, leave time empty.",
       "Period: if she says it came or is on, set period with flow (spotting, light, medium or heavy; medium if she doesn't say) and pain (none, mild, moderate or severe) if she says. If she says it has ended, set flow to an empty string for that day.",
       "Mood: only if she expresses one, as one of 😄 🙂 😐 😔 😢 😠 😴 🤒.",
