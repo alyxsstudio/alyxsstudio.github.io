@@ -10,11 +10,11 @@
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function nowTime() { var d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
   var FLOWS = ["", "spotting", "light", "medium", "heavy"], PAINS = ["none", "mild", "moderate", "severe"];
-  // tried in order: when one is busy or doesn't answer within 25 seconds, the next is asked
+  // tried in order: when one is busy or doesn't answer within 12 seconds, the next is asked
   var MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
   function gemini(k, body, i) {
     i = i || 0;
-    var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 25000);
+    var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 12000);
     return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + MODELS[i] + ":generateContent", {
       method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": k }, body: JSON.stringify(body), signal: ctl && ctl.signal
     }).then(function (r) {
