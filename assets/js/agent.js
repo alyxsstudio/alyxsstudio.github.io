@@ -114,10 +114,10 @@
   }
   function notesHTML() {
     var t = J().today(), d = new Date(), N = A.notes;
-    if (!A.ready) return '<section class="j-day"><p class="j-hint">Opening your notes…</p></section>';
-    if (J().failed()) return '<section class="j-day"><p class="j-hint">Your notes couldn\'t open. Check that you are signed in (open /admin once in this browser).</p></section>';
+    if (!A.ready) return '<p class="j-hint">Opening your notes…</p>';
+    if (J().failed()) return '<p class="j-hint">Your notes couldn\'t open. Check that you are signed in (open /admin once in this browser).</p>';
     var x = J().day(t) || {}, log = x.log || [];
-    return '<section class="j-day ag" aria-label="Notes">' +
+    return '<section class="ag-part" aria-label="Notes">' +
       '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + ' · only you</h3><span class="j-status" data-st="notes">' + esc(N.status) + "</span></div>" +
       cycleHTML() + bodyHTML() +
       '<div class="j-add">' + micBtn("notes") +
@@ -144,7 +144,7 @@
   function askHTML() {
     if (!A.ready || J().failed()) return "";
     var Q = A.ask;
-    return '<section class="j-day ag" aria-label="Ask">' +
+    return '<section class="ag-part" aria-label="Ask">' +
       '<div class="j-head"><h3>Ask · only you</h3><span class="j-status" data-st="ask">' + esc(Q.status) + "</span></div>" +
       '<p class="j-hint">Ask anything. Your questions stay out of sight: pick a day on the calendar to see what you asked and worked on, and open it to read the answers.</p>' +
       (A.last ? '<ul class="j-list ag-thread">' + qaLine(A.last) + "</ul>" : "") +

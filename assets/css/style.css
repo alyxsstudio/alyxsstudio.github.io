@@ -1307,15 +1307,18 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 @media (max-width: 560px) { .own-cloud { font-size: calc(var(--u) * 12); padding: 8px 11px; } }
 /* home: the calendar on the left, your notebook on the right (the notebook uses the journal's look) */
 .u-side { min-width: 0; }
-.u-side .j-day { margin: 0; }
-.ag .ag-text { flex: 1 1 100%; min-height: 64px; resize: vertical; }
 .ag-reply { margin: 0; }
 .ag-qa { display: grid; gap: 4px; }
 .ag-a p { margin: 0 0 6px; } .ag-a p:last-child { margin: 0; } .ag-a ul { margin: 0 0 6px; padding-left: 18px; }
 .ag-a li { display: list-item; padding: 0; border: 0; }
-.u-ask { margin-top: 28px; }
-.u-ask .j-day { margin: 0; }
 .saved-line { margin: 0 0 10px; font-family: var(--mono); font-size: calc(var(--u) * 12); color: var(--mute); }
 .saved-line:empty { display: none; }
 .saved-line.bad { color: #b3261e; }
 .own-cloud[hidden] { display: none; }
+.ed-text .bad { color: #b3261e; }
+
+/* home: notes on top and Ask below, in one box beside the calendar; no fill, like the rest of the site */
+.ag-box { margin: 0; background: none; gap: 0; }
+.ag-part { display: grid; gap: 12px; }
+#agent-ask:not(:empty) { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.ag-part .ag-text { flex: 1 1 100%; min-height: 64px; resize: vertical; }

@@ -6,6 +6,8 @@
   if (!app) return;
 
   var ROOT = app.getAttribute("data-root") || "";
+  // a backup opened straight from a folder (no internet, no server): everything comes from data/offline.js
+  var OFFLINE = window.ALYX_OFFLINE || null;
   var PAGE = app.getAttribute("data-page") || "home";
   var SECTIONS = ["daily", "ongoing", "write", "watch", "listen", "books", "visual", "design", "store", "traces", "follow"];
   var PRIVATE_SECTIONS = { write: 1 };   // only the owner sees these in the menu
@@ -85,7 +87,8 @@
     if (!p) return "";
     // just uploaded from this page: show it from this device until the site has it
     if (window.AlyxUploads && window.AlyxUploads[p]) return window.AlyxUploads[p];
-    if (/^(https?:|blob:|data:)/.test(p) || p.charAt(0) === "/") return p;
+    if (/^(https?:|blob:|data:)/.test(p)) return p;
+    if (p.charAt(0) === "/") return OFFLINE ? ROOT + p.slice(1) : p;
     return ROOT + p;
   }
   function absUrl(p) { try { return new URL(asset(p), location.href).href; } catch (e) { return p; } }
@@ -123,6 +126,7 @@
   function title(key) { return sec(key).title || key; }
   function href(key, frag) {
     var base = key === "home" ? (ROOT || "./") : ROOT + key + "/";
+    if (OFFLINE) base += "index.html";   // a folder on disk doesn't open its index.html by itself
     return base + Q + (frag ? "#" + frag : "");
   }
 
@@ -151,8 +155,14 @@
     return '@font-face{font-family:"AlyxCJK";src:' + names.map(function (n) { return 'local("' + n + '")'; }).join(",") +
       ";size-adjust:" + scale + "%;unicode-range:U+2E80-2FDF,U+3000-303F,U+3100-312F,U+31A0-31EF,U+3200-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FA1F;}";
   }
+  // fonts kept with the site itself (same look, no Google needed); any other font still comes from Google Fonts
+  var LOCAL_FONTS = { "Gaegu": "assets/fonts/gaegu.css" };
   function loadFont(name) {
     if (!name || document.querySelector('link[data-font="' + name + '"]')) return;
+    if (LOCAL_FONTS[name]) {
+      var own = document.createElement("link"); own.rel = "stylesheet"; own.setAttribute("data-font", name); own.href = ROOT + LOCAL_FONTS[name];
+      document.head.appendChild(own); return;
+    }
     var base = "https://fonts.googleapis.com/css2?family=" + encodeURIComponent(name).replace(/%20/g, "+");
     var link = document.createElement("link");
     link.rel = "stylesheet";
@@ -500,7 +510,7 @@
       (info.title && info.type !== "card" ? '<p class="m-title">' + esc(info.title) + "</p>" : "") +
       (it.note ? '<p class="m-note">' + esc(it.note) + "</p>" : "") +
       '<p class="m-meta">' + esc(bits) + (info.link && info.type !== "card" ? (bits ? " · " : "") + '<a href="' + esc(info.link) + '" target="_blank" rel="noopener">' + esc(info.platform || "Open") + " ↗</a>" : "") +
-      (withEdit && OWNER && !PREVIEW && it.id ? ' <button type="button" class="mini-btn" data-act="edit" data-kind="media" data-id="' + esc(it.id) + '">Edit</button>' + deskBtn("content/media/" + it.id + ".json", it) + hiddenBtn("content/media/" + it.id + ".json", it) : "") + "</p></div>";
+      (withEdit && OWNER && !PREVIEW && it.id ? ' <button type="button" class="mini-btn" data-act="edit" data-kind="media" data-id="' + esc(it.id) + '">Edit</button>' + deskBtn("content/media/" + it.id + ".json", it) + hiddenBtn("content/media/" + it.id + ".json", it) + " " + savedLine("content/media/" + it.id + ".json", it.file || "", true) : "") + "</p></div>";
   }
   function mediaFigure(info, cls, opts) {
     return '<figure class="m-item ' + (cls || "") + '" id="m-' + esc(info.id || "") + '">' + player(info, opts) + mediaCaption(info, true) + "</figure>";
@@ -522,7 +532,7 @@
     if (files.length) {
       html += '<div class="tracks">' + (files.length > 1 ? '<p class="t-all"><button type="button" class="pill solid" data-act="track" data-q="' + esc(q) + '" data-i="0">▶ Play all</button></p>' : "") +
         files.map(function (i, k) {
-          var it = i.item || {}, edit = OWNER && !PREVIEW && it.id ? ' <button type="button" class="mini-btn" data-act="edit" data-kind="media" data-id="' + esc(it.id) + '">Edit</button>' : "";
+          var it = i.item || {}, edit = OWNER && !PREVIEW && it.id ? ' <button type="button" class="mini-btn" data-act="edit" data-kind="media" data-id="' + esc(it.id) + '">Edit</button> ' + savedLine("content/media/" + it.id + ".json", it.file || "", true) : "";
           return '<div class="t-wrap">' + trackRow(i, q, k) + (it.note || edit ? '<p class="m-note t-note">' + esc(it.note || "") + edit + "</p>" : "") + "</div>";
         }).join("") + "</div>";
     }
@@ -665,13 +675,20 @@
           (LB.items.length > 1 ? '<span class="lb-count">' + (LB.i + 1) + " / " + LB.items.length + "</span>" : "") +
           (dls ? '<span class="lb-dl">' + dls + "</span>" : "") +
           (it.link ? '<span class="lb-dl">' + a(it.link, "Open ↗", "pill light") + "</span>" : "") +
+          (it.src && !/^(https?:|blob:|data:)/.test(it.src) ? savedLine("", it.src, true) : "") +
         "</figcaption></figure>";
+    savedNow();
   }
 
   /* ---------- pages ---------- */
   var TILE_LIMIT = 4;
   // on each item's own page, for you: is this one saved in the cloud, and when? (filled in by editor.js)
-  function savedLine(file) { return EDIT ? '<p class="saved-line" data-saved-file="' + esc(file) + '"></p>' : ""; }
+  function savedLine(file, pic, inline) {
+    if (!EDIT) return "";
+    var tag = inline ? "span" : "p";
+    return "<" + tag + ' class="saved-line" data-saved-file="' + esc(file || "") + '" data-saved-asset="' + esc(pic || "") + '"></' + tag + ">";
+  }
+  function savedNow() { if (window.AlyxEditor && window.AlyxEditor.savedLines) window.AlyxEditor.savedLines(); }
   var BLOCK = {
     updates: function (b, s, i) {
       var by = activity(), days = Object.keys(by).sort();
@@ -708,10 +725,10 @@
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
           (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
           (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") + "</div>" +
-          (EDIT ? '<div class="u-side"><div id="agent-notes"></div></div>'
+          (EDIT ? '<div class="u-side"><div class="j-day ag-box"><div id="agent-notes"></div><div id="agent-ask"></div></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
-        "</div>" + (EDIT ? '<div class="u-ask" id="agent-ask"></div>' : "") + "</section>";
+        "</div></section>";
     },
     hero: function (b, s, i) {
       var line = b.show_tagline !== false && (s.tagline || EDIT) ? '<p class="hero-line"' + ed("data/settings.json#tagline", s, "tagline", "A line under the logo (optional)") + ">" + esc(s.tagline || "") + "</p>" : "";
@@ -858,7 +875,7 @@
       var s = D.settings || {};
       var blocks = s.home_blocks && s.home_blocks.length ? s.home_blocks : [{ type: "hero" }, { type: "daily" }, { type: "ongoing" }, { type: "visual" }, { type: "store" }, { type: "follow" }];
       var hasCal = blocks.some(function (b) { return b && b.type === "updates"; });
-      return (EDIT && !hasCal ? '<section class="block updates"><div class="u-wrap"><div class="u-cal-col"><div id="agent-day"></div></div><div class="u-side"><div id="agent-notes"></div></div></div><div class="u-ask" id="agent-ask"></div></section>' : "") + blocks.map(function (b, i) {
+      return (EDIT && !hasCal ? '<section class="block updates"><div class="u-wrap"><div class="u-cal-col"><div id="agent-day"></div></div><div class="u-side"><div class="j-day ag-box"><div id="agent-notes"></div><div id="agent-ask"></div></div></div></div></section>' : "") + blocks.map(function (b, i) {
         var fn = b && BLOCK[b.type], html = fn ? fn(b, s, i) : "";
         if (!EDIT) return html;
         return '<div class="blk" data-blk="' + i + '" data-type="' + esc(b.type) + '">' +
@@ -1466,7 +1483,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=17").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=19").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -1478,7 +1495,7 @@
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=6").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=7").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
@@ -1501,7 +1518,7 @@
     var page = render[PAGE] ? PAGE : "notfound";
     var s = D.settings || {}, bar = "";
     // the lock: while the studio is private, visitors only see a closed page
-    if (s.locked && !OWNER) {
+    if (s.locked && !OWNER && !OFFLINE) {
       QUEUES = {};
       app.innerHTML = '<main id="main" class="page page-locked">' + render.locked() + "</main>";
       document.title = s.name || "Alyx's Studio";
@@ -1525,6 +1542,9 @@
       nav.classList.toggle("open", !open);
     });
     wireMedia(); markTracks();
+    if (OFFLINE) Array.prototype.forEach.call(app.querySelectorAll('[src^="/"],[href^="/"]'), function (el) {
+      ["src", "href"].forEach(function (k) { var v = el.getAttribute(k); if (v && v.charAt(0) === "/" && v.charAt(1) !== "/") el.setAttribute(k, ROOT + v.slice(1)); });
+    });
     if (EDIT) withEditor(function () { window.AlyxEditor.decorate(editorCtx()); });
     if (EDIT && page === "write") withWriter(function () {
       window.AlyxWriter.mount({ el: app.querySelector("#writer"), hash: hash(), title: title("write"), root: ROOT, setHash: function (h) { location.hash = h; } });
@@ -1548,6 +1568,7 @@
 
   /* ---------- loading ---------- */
   function getJSON(path) {
+    if (OFFLINE) return Promise.resolve(OFFLINE[path] ? JSON.parse(JSON.stringify(OFFLINE[path])) : null);
     return fetch(ROOT + path, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(path); return r.json(); }).catch(function () { return null; });
   }
   function loadScript(src) {
@@ -1611,6 +1632,7 @@
      private. When the repository is public again and published as before, the website has the content
      itself and everything shows to everyone as it used to — nothing here needs to change. */
   function vault() {
+    if (OFFLINE) return Promise.resolve();
     var tk = ghToken(), sw = "serviceWorker" in navigator ? navigator.serviceWorker : null;
     if (!sw) return Promise.resolve();
     if (!tk) { if (sw.controller) sw.controller.postMessage({ type: "alyx-token", token: "" }); return Promise.resolve(); }
@@ -1651,7 +1673,7 @@
       .concat([loadScript(ROOT + "assets/js/vendor/marked.min.js"), loadScript(ROOT + "assets/js/media.js?v=5")])
   ).then(function () {
     mergeDraftsInto("all");
-    if (!OWNER) dropHidden();
+    if (!OWNER && !OFFLINE) dropHidden();
     if (EDIT) { try { RAW = JSON.parse(JSON.stringify(D)); } catch (e) { RAW = {}; } }
     localize(D);
     applyTheme(D.theme);

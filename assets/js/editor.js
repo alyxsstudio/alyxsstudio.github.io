@@ -1151,29 +1151,44 @@
   /* ---------- on each item's page: this item, saved in the cloud? ----------
      Waiting changes for its file mean "Saving…" (or "Not saved yet" if they failed); otherwise the time of the
      last save of that very file in your private repository. */
+  /* Each line is checked against the repository itself: the file must really be there now (asked of GitHub
+     each time the page opens), and its time is that of the last save of that file. A picture is checked as a
+     picture: the image file itself, not only the text that mentions it. */
   var savedAt = {};
+  function encPath(p) { return p.split("/").map(function (x) { try { x = decodeURIComponent(x); } catch (e) {} return encodeURIComponent(x); }).join("/"); }
+  function checkFile(p) {   // { here: true/false, at: ISO time of its last save }
+    if (savedAt[p]) return savedAt[p];
+    var full = BASE + p.replace(/^\/+/, "");
+    savedAt[p] = Promise.all([
+      fetch(API + "/repos/" + REPO + "/contents/" + encPath(full) + "?ref=" + BRANCH, { method: "HEAD", headers: { Authorization: "Bearer " + token() }, cache: "no-store" }).then(function (r) { return r.ok; }),
+      gh("/repos/" + REPO + "/commits?path=" + encodeURIComponent(full) + "&per_page=1&sha=" + BRANCH, { allow404: true }).then(function (j) { return j && j[0] && j[0].commit ? j[0].commit.committer.date : ""; })
+    ]).then(function (r) { return { here: r[0], at: r[1] }; });
+    savedAt[p].catch(function () { delete savedAt[p]; });
+    return savedAt[p];
+  }
   function savedLines() {
-    var els = Array.prototype.slice.call(document.querySelectorAll("[data-saved-file]"));
+    var els = Array.prototype.slice.call(document.querySelectorAll(".saved-line[data-saved-file], .saved-line[data-saved-asset]"));
     if (!els.length) return;
     var waiting = pending().map(function (op) { return splitPath(op.path).file; });
     els.forEach(function (el) {
-      var f = el.getAttribute("data-saved-file");
-      if (waiting.indexOf(f) > -1) {
+      var f = el.getAttribute("data-saved-file") || "", pic = (el.getAttribute("data-saved-asset") || "").replace(/^\/+/, "");
+      if (f && waiting.indexOf(f) > -1 || pic && window.AlyxUploads && (window.AlyxUploads[pic] || window.AlyxUploads["/" + pic])) {
         var err = CLOUDS.site && CLOUDS.site.state === "error";
         el.className = "saved-line" + (err ? " bad" : ""); el.textContent = err ? "⚠ Not saved yet" : "Saving…"; return;
       }
-      var show = function (iso) {
+      var paths = [f, pic].filter(Boolean);
+      if (!paths.length) return;
+      if (!el.textContent) el.textContent = "Checking the cloud…";
+      Promise.all(paths.map(checkFile)).then(function (res) {
+        if (!el.isConnected) return;
+        var missing = res.some(function (r) { return !r.here; });
+        if (missing) { el.className = "saved-line bad"; el.textContent = pic && !res[res.length - 1].here ? "⚠ This picture is not in the cloud" : "⚠ Not in the cloud"; return; }
+        var at = res.map(function (r) { return r.at; }).filter(Boolean).sort().pop();
         el.className = "saved-line";
-        if (!iso) { el.textContent = "✓ Saved to the cloud"; return; }
-        var d = new Date(iso);
+        if (!at) { el.textContent = "✓ Saved to the cloud"; return; }
+        var d = new Date(at);
         el.textContent = "✓ Saved to the cloud · " + d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
-      };
-      if (f in savedAt) return show(savedAt[f]);
-      el.textContent = "";
-      gh("/repos/" + REPO + "/commits?path=" + encodeURIComponent(BASE + f) + "&per_page=1&sha=" + BRANCH, { allow404: true }).then(function (j) {
-        savedAt[f] = j && j[0] && j[0].commit && j[0].commit.committer ? j[0].commit.committer.date : "";
-        show(savedAt[f]);
-      }).catch(function () { el.textContent = ""; });
+      }).catch(function () { if (el.isConnected) { el.className = "saved-line"; el.textContent = ""; } });
     });
   }
 
@@ -1237,6 +1252,7 @@
         '<button type="button" class="pill" data-go="site">Name, logo, email</button>' +
         '<button type="button" class="pill" data-go="look">Fonts, colours, sizes</button>' +
         '<button type="button" class="pill" data-go="export">Download everything</button>' +
+        '<button type="button" class="pill" data-go="backup">Back up</button>' +
         '<a class="pill" href="' + esc(location.pathname) + '?me=0">Leave owner mode</a></div>');
     wrap.addEventListener("click", function (e) {
       var l = e.target.closest("[data-lang]"); if (l) { CTX.setLang(l.getAttribute("data-lang")); return; }
@@ -1247,7 +1263,120 @@
       if (k === "menu") menuSheet();
       if (k === "site") siteSheet();
       if (k === "look") lookSheet();
+      if (k === "backup") backupSheet();
       if (k === "export") { close(); var b = document.querySelector('[data-act="export-all"]'); if (b) b.click(); else { var x = document.createElement("button"); x.setAttribute("data-act", "export-all"); x.hidden = true; document.getElementById("app").appendChild(x); x.click(); x.remove(); } }
+    });
+    actions(wrap, [{ label: "Close", run: close }]);
+  }
+
+  /* ---------- Back up: one complete backup, made on GitHub, saved to your iCloud Drive and Google Drive ----------
+     "Back up now" asks GitHub to make it (.github/workflows/backup.yml); it is kept there as one file in the
+     private branch "backup", each new one replacing the last. Then it is saved into the folders you chose once
+     (iCloud Drive, Google Drive), replacing the file there too, or simply downloaded. */
+  var BKNAME = "Alyx's Studio backup.zip";
+  function bkdb() {
+    return new Promise(function (res) {
+      try { var r = indexedDB.open("alyx-backup", 1); r.onupgradeneeded = function () { r.result.createObjectStore("kv"); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { res(null); }; }
+      catch (e) { res(null); }
+    });
+  }
+  function bkget(k) { return bkdb().then(function (d) { return d ? new Promise(function (res) { var q = d.transaction("kv").objectStore("kv").get(k); q.onsuccess = function () { res(q.result || null); }; q.onerror = function () { res(null); }; }) : null; }); }
+  function bkput(k, v) { return bkdb().then(function (d) { if (d) d.transaction("kv", "readwrite").objectStore("kv").put(v, k); }); }
+  function bkinfo() {   // the latest backup's note (when, and whether the private drafts are in it)
+    return gh("/repos/" + REPO + "/contents/backup.json?ref=backup", { allow404: true }).then(function (j) {
+      if (!j || !j.content) return null;
+      var o = JSON.parse(textFromB64(j.content)); o.time = Date.parse(String(o.made || "").replace(" UTC", "Z").replace(" ", "T")); return o;
+    }).catch(function () { return null; });
+  }
+  function bkzip() {
+    return fetch(API + "/repos/" + REPO + "/contents/" + encodeURIComponent(BKNAME) + "?ref=backup", {
+      headers: { Authorization: "Bearer " + token(), Accept: "application/vnd.github.raw+json" }, cache: "no-store"
+    }).then(function (r) { if (!r.ok) throw new Error("download " + r.status); return r.blob(); });
+  }
+  function bkwhen(t) { var d = new Date(t); return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); }
+  function backupSheet() {
+    var canFolders = !!window.showDirectoryPicker;
+    var wrap = sheet("Back up",
+      '<p class="ed-text">One complete backup of the studio: code, design, fonts, writing, pictures, PDFs, every version ever saved, the Thesis and the journal. Unzip it on any computer and double-click “Open the studio.html” to see everything without the internet, or “Restore the studio.html” to put the whole site back online under any address. No AI is needed for either.</p>' +
+      '<p class="ed-text bk-last">Looking for the latest backup…</p>' +
+      '<div class="ed-menu"><button type="button" class="pill solid" data-bk="make">Back up now</button><button type="button" class="pill" data-bk="download">Download the latest</button></div>' +
+      (canFolders ? '<p class="ed-text">Where it is saved on this computer: choose your iCloud Drive folder and your Google Drive folder once (Google Drive needs the Google Drive app on this computer). Each new backup replaces the old file there, so it never piles up.</p>' +
+        '<div class="ed-menu"><button type="button" class="pill" data-bk="folder" data-v="icloud">iCloud Drive folder…</button><button type="button" class="pill" data-bk="folder" data-v="gdrive">Google Drive folder…</button></div>' +
+        '<p class="ed-text bk-folders"></p>'
+        : '<p class="ed-text">This browser downloads the backup; save it to iCloud Drive or Google Drive from there. (In Chrome, the site can save it straight into those folders.)</p>'));
+    var st = wrap.querySelector(".ed-status"), last = wrap.querySelector(".bk-last"), folders = wrap.querySelector(".bk-folders");
+    var say = function (t) { st.textContent = t; };
+    var showFolders = function () {
+      if (!folders) return;
+      Promise.all([bkget("icloud"), bkget("gdrive")]).then(function (h) {
+        folders.textContent = "iCloud Drive: " + (h[0] ? h[0].name : "not chosen") + " · Google Drive: " + (h[1] ? h[1].name : "not chosen");
+      });
+    };
+    var showLast = function () {
+      return bkinfo().then(function (o) {
+        last.innerHTML = o && o.time ? "Latest backup: <b>" + esc(bkwhen(o.time)) + "</b>, kept on GitHub." +
+          (o.drafts ? "" : ' <span class="bad">It doesn\'t include the Thesis and journal yet: the backup needs a read-only key for studio-drafts, saved once as DRAFTS_TOKEN (Settings → Secrets and variables → Actions).</span>') : "No backup yet.";
+        return o;
+      });
+    };
+    showLast(); showFolders();
+    var saveTo = function (blob, handles) {
+      return Promise.all(handles.map(function (h) {
+        if (!h) return null;
+        return h.getFileHandle(BKNAME, { create: true }).then(function (fh) { return fh.createWritable(); })
+          .then(function (w) { return w.write(blob).then(function () { return w.close(); }); }).then(function () { return h.name; })
+          .catch(function () { return null; });
+      })).then(function (names) { return names.filter(Boolean); });
+    };
+    var download = function (blob) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = BKNAME; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000); };
+    wrap.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-bk]"); if (!b) return;
+      var k = b.getAttribute("data-bk");
+      if (k === "folder") {
+        var which = b.getAttribute("data-v");
+        window.showDirectoryPicker({ id: "alyx-" + which, mode: "readwrite" }).then(function (h) { return bkput(which, h); }).then(showFolders).catch(function () {});
+      }
+      if (k === "download") { say("Downloading…"); bkzip().then(function (blob) { download(blob); say("✓ Downloaded"); }).catch(function () { say("No backup to download yet: press Back up now"); }); }
+      if (k === "make") {
+        b.disabled = true;
+        var started = Date.now(), handles = [];
+        // ask for the folders now, while you are pressing the button (the browser allows it only then)
+        Promise.all([bkget("icloud"), bkget("gdrive")]).then(function (h) {
+          return Promise.all(h.map(function (x) { return x && x.requestPermission ? x.requestPermission({ mode: "readwrite" }).then(function (p) { return p === "granted" ? x : null; }).catch(function () { return null; }) : null; }));
+        }).then(function (h) {
+          handles = h;
+          say("Asking GitHub to make the backup…");
+          var path = "/repos/" + REPO + "/contents/.backup/request.json";
+          return gh(path, { allow404: true }).then(function (j) {
+            return gh(path, { method: "PUT", body: { message: "Back up now", content: b64FromText(JSON.stringify({ at: new Date().toISOString() }) + "\n"), sha: j && j.sha || undefined } });
+          });
+        }).then(function () {
+          say("Making the backup on GitHub (about two minutes)…");
+          var tries = 0;
+          var wait = function () {
+            return new Promise(function (r) { setTimeout(r, 10000); }).then(bkinfo).then(function (o) {
+              if (o && o.time > started - 60000) return o;
+              if (++tries > 48) throw new Error("slow");
+              return wait();
+            });
+          };
+          return wait();
+        }).then(function () {
+          showLast(); say("Saving it…");
+          return bkzip();
+        }).then(function (blob) {
+          var places = ["GitHub"];
+          return saveTo(blob, handles).then(function (names) {
+            if (!names.length) download(blob);
+            places = places.concat(names.length ? names : ["Downloads"]);
+            say("✓ Backed up · " + places.join(", "));
+            b.disabled = false;
+          });
+        }).catch(function (er) {
+          b.disabled = false;
+          say(er && er.message === "slow" ? "GitHub is still making it; press Download the latest in a few minutes" : "The backup didn't finish: " + ((er && er.message) || "check the sign-in") );
+        });
+      }
     });
     actions(wrap, [{ label: "Close", run: close }]);
   }
@@ -2011,5 +2140,5 @@
     if (k === "media") return editMedia(spec.mode === "edit" ? spec.id : null, spec.shelf);
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $(".ed-sheet")) close(); });
-  window.AlyxEditor = { open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, toast: function (m) { toast(m); } };
+  window.AlyxEditor = { open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
 })();
