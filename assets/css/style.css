@@ -1323,12 +1323,19 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-part .ag-text { flex: 1 1 100%; min-height: 64px; resize: vertical; }
 
 /* the assistant: a bar with your smiley at the top of the right column; one tap opens a plain full-screen chat.
-   The column runs the height of the calendar: the bar lines up with its top, the notes box fills down to its bottom. */
+   Drawn like the calendar beside it: the bar is the height of the month row and its arrows (36px, same hairline),
+   the notes box starts where the weekdays start and ends where the calendar ends, with the calendar's light lines. */
 .u-side { display: flex; flex-direction: column; gap: 14px; }
-.u-side .ag-box { flex: 1; }
-.ag-bar { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 18px 6px 6px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--mute); font: inherit; text-align: left; cursor: text; }
-.ag-bar img { width: 36px; height: 36px; object-fit: contain; flex: none; }
-.ag-bar:hover { color: var(--ink); }
+.u-side .ag-box { flex: 1; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: transparent; padding: 14px; }
+.u-side .j-head h3 { font-family: var(--head); font-weight: 500; font-size: calc(var(--size-body) * 1.05); }
+.u-side .pill { border-color: var(--line); }
+.u-side .pill.solid { background: transparent; color: var(--ink); border-color: var(--line); }
+.u-side .pill.solid:hover, .u-side .pill:hover { border-color: var(--mute); }
+.u-side .ed-input { border-color: var(--line); }
+.u-side .j-list li { border-color: var(--line); }
+.ag-bar { display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 16px 0 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--mute); font: inherit; text-align: left; cursor: text; }
+.ag-bar img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+.ag-bar:hover { border-color: var(--mute); color: var(--ink); }
 .ag-chat { position: fixed; inset: 0; z-index: 120; background: var(--paper); }
 .ag-chat[hidden] { display: none; }
 .ag-chat-in { height: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
