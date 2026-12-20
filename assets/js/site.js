@@ -1620,11 +1620,16 @@
       return new Promise(function (res) { sw.addEventListener("controllerchange", function () { res(); }); setTimeout(res, 3000); });
     }).catch(function () {});
   }
+  // a visitor sees your own closed page ("Private for now. Back soon."), in your fonts and colours
   function privatePage() {
     var app = document.getElementById("app");
-    document.title = "Alyx's Studio";
-    app.innerHTML = '<main id="main" class="private-page"><img src="' + ROOT + 'assets/img/logo.png" alt="" width="132"><h1>Alyx\'s Studio</h1><p>This studio is private for now.</p></main>';
-    if (NEEDS_SIGNIN) withEditor(function () { window.AlyxEditor.signIn(function () { location.reload(); }, editorCtx()); });
+    Promise.all([getJSON("data/theme.json"), getJSON("data/curtain.json")]).then(function (r) {
+      D.theme = r[0] || {}; D.settings = r[1] || {};
+      applyTheme(D.theme);
+      document.title = D.settings.name || "Alyx's Studio";
+      app.innerHTML = '<main id="main" class="page page-locked">' + render.locked() + "</main>";
+      if (NEEDS_SIGNIN) withEditor(function () { window.AlyxEditor.signIn(function () { location.reload(); }, editorCtx()); });
+    });
   }
 
   vault().then(function () { return getJSON("data/settings.json"); }).then(function (probe) {

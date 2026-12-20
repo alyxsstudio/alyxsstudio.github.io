@@ -94,8 +94,9 @@ function serve(req, rel) {
       };
       // when the site is public again, the files are simply on the website: use them as they are
       var site = function () { return fetch(req.clone ? req.clone() : req).then(function (r) { return r.ok ? r : null; }).catch(function () { return null; }); };
-      var first = keep ? cache.match(key).then(function (hit) { return hit || site().then(function (r) { return r || net(); }); })
-        : site().then(function (r) { return r || net(); }).then(function (res) { return res || cache.match(key); });   // offline: the last copy
+      // your own copy in the private repository comes first; the website's file only if that fails
+      var first = keep ? cache.match(key).then(function (hit) { return hit || net().then(function (r) { return r || site(); }); })
+        : net().then(function (r) { return r || site(); }).then(function (res) { return res || cache.match(key); });   // offline: the last copy
       return first.then(function (res) { return res ? ranged(req, res) : notFound(); });
     });
   });
