@@ -109,7 +109,7 @@
   }
   function keyHTML() {
     return "<h4>Gemini key</h4>" +
-      '<p class="j-hint">Questions are answered by Gemini, and it picks the little pictures for your notes. Make a key for free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and paste it here; it is kept with your journal, in your private repository. With a free key, Google may use what you send to improve its models; with billing turned on for the key, it does not.</p>' +
+      '<p class="j-hint">From <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Kept in your private repository.</p>' +
       '<div class="j-add"><input class="ed-input" type="password" data-a-f="key" placeholder="Paste your Gemini key" autocomplete="off"><button type="button" class="pill solid" data-a="savekey">Save</button></div>';
   }
   function notesHTML() {
@@ -118,15 +118,13 @@
     if (J().failed()) return '<p class="j-hint">Your notes couldn\'t open. Check that you are signed in (open /admin once in this browser).</p>';
     var x = J().day(t) || {}, log = x.log || [];
     return '<section class="ag-part" aria-label="Notes">' +
-      '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + ' · only you</h3><span class="j-status" data-st="notes">' + esc(N.status) + "</span></div>" +
+      '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + '</h3><span class="j-status" data-st="notes">' + esc(N.status) + "</span></div>" +
       cycleHTML() + bodyHTML() +
       '<div class="j-add">' + micBtn("notes") +
-        '<textarea class="ed-input ag-text" rows="2" data-box="notes" placeholder="Type or say anything you want to keep…">' + esc(N.text) + "</textarea>" +
+        '<textarea class="ed-input ag-text" rows="2" data-box="notes" placeholder="Note…">' + esc(N.text) + "</textarea>" +
         '<button type="button" class="pill solid" data-a="send" data-box="notes"' + (N.busy ? " disabled" : "") + ">Save</button></div>" +
-      "<h4>Today</h4>" + (log.length ? '<ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, true); }).join("") + "</ul>"
-        : '<p class="j-hint">Nothing yet. Mention your period, a cold or what you ate, and the calendar shows it.</p>') +
-      (A.keyOpen || !key() ? keyHTML() : "") +
-      (key() && !A.keyOpen ? '<p class="j-hint"><button type="button" class="chip-ed" data-a="keyopen">Change Gemini key</button></p>' : "") + "</section>";
+      (log.length ? '<ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, true); }).join("") + "</ul>" : "") +
+      (A.keyOpen || !key() ? keyHTML() : "") + "</section>";
   }
 
   /* ---------- ask (under the calendar): only the answer you just got shows here ---------- */
@@ -143,15 +141,38 @@
   }
   function askHTML() {
     if (!A.ready || J().failed()) return "";
-    var Q = A.ask;
-    return '<section class="ag-part" aria-label="Ask">' +
-      '<div class="j-head"><h3>Ask · only you</h3><span class="j-status" data-st="ask">' + esc(Q.status) + "</span></div>" +
-      '<p class="j-hint">Ask anything. Your questions stay out of sight: pick a day on the calendar to see what you asked and worked on, and open it to read the answers.</p>' +
-      (A.last ? '<ul class="j-list ag-thread">' + qaLine(A.last) + "</ul>" : "") +
-      (key() ? '<div class="j-add">' + micBtn("ask") +
-        '<textarea class="ed-input ag-text" rows="2" data-box="ask" placeholder="Ask anything…">' + esc(Q.text) + "</textarea>" +
-        '<button type="button" class="pill solid" data-a="send" data-box="ask"' + (Q.busy ? " disabled" : "") + ">" + (Q.busy ? "Thinking…" : "Ask") + "</button></div>"
-        : '<p class="j-hint">Add a Gemini key in Notes to ask.</p>') + "</section>";
+    return '<button type="button" class="ag-buddy" data-a="chat" aria-label="Ask your assistant">' +
+      '<img src="' + esc(A.ctx.root) + 'assets/img/smiley.png" alt="" width="44" height="44"><span>Ask</span></button>';
+  }
+  // the chat: full screen, today's questions and answers, nothing else
+  function chatHTML() {
+    var Q = A.ask, h = (J().day(J().today()) || {}).hollow || [];
+    var me = esc(A.ctx.root) + "assets/img/smiley.png";
+    return '<div class="ag-chat-in" role="dialog" aria-modal="true" aria-label="Assistant">' +
+      '<header class="ag-chat-head"><img src="' + me + '" alt="" width="32" height="32"><b>Assistant</b><span class="j-status" data-st="ask">' + esc(Q.status) + '</span>' +
+        '<button type="button" class="chip-ed" data-a="keyopen">Key</button><button type="button" class="ag-chat-x" data-a="chatclose" aria-label="Close">×</button></header>' +
+      '<div class="ag-chat-body">' + h.map(function (m) {
+        return '<div class="ag-msg me"><div class="ag-bub">' + esc(m.q || "") + '</div></div>' +
+          (m.a ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub">' + fmt(m.a) + "</div></div>" : "");
+      }).join("") + (Q.busy ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub ag-dots">…</div></div>' : "") + "</div>" +
+      (A.keyOpen || !key() ? '<div class="ag-chat-key">' + keyHTML() + "</div>" : "") +
+      '<div class="ag-chat-bar">' + micBtn("ask") +
+        '<textarea class="ed-input ag-text" rows="1" data-box="ask" placeholder="Ask…">' + esc(Q.text) + "</textarea>" +
+        '<button type="button" class="pill solid" data-a="send" data-box="ask"' + (Q.busy ? " disabled" : "") + ">Send</button></div></div>";
+  }
+  function openChat() {
+    var c = document.getElementById("ag-chat");
+    if (!c) { c = document.createElement("div"); c.id = "ag-chat"; c.className = "ag-chat"; document.body.appendChild(c); }
+    c.hidden = false; document.documentElement.classList.add("lb-open");
+    paintChat(true);
+  }
+  function closeChat() { var c = document.getElementById("ag-chat"); if (c) c.hidden = true; document.documentElement.classList.remove("lb-open"); if (A.mic && A.mic.box === "ask") stopMic(); }
+  function paintChat(focus) {
+    var c = document.getElementById("ag-chat"); if (!c || c.hidden) return;
+    var ta = c.querySelector(".ag-text"), had = focus || (ta && document.activeElement === ta);
+    c.innerHTML = chatHTML(); wire(c);
+    var body = c.querySelector(".ag-chat-body"); if (body) body.scrollTop = body.scrollHeight;
+    if (had) { var n = c.querySelector(".ag-text"); if (n) { n.focus(); n.selectionStart = n.selectionEnd = n.value.length; } }
   }
 
   /* ---------- the day you picked on the calendar ---------- */
@@ -179,6 +200,7 @@
       if (focus) { var n = el.querySelector(".ag-text"); if (n) { n.focus(); n.selectionStart = n.selectionEnd = n.value.length; } }
     });
     if (c.dayEl && c.dayEl.isConnected && A.ready) c.dayEl.innerHTML = dayHTML(c.day);
+    paintChat();
   }
   function status(box, t) { A[box].status = t; var s = document.querySelector('[data-st="' + box + '"]'); if (s) s.textContent = t; }
   function redrawCalendar() { if (A.ctx && A.ctx.redraw) A.ctx.redraw(); }
@@ -187,14 +209,19 @@
     if (ta) {
       var box = ta.getAttribute("data-box");
       ta.oninput = function () { A[box].text = ta.value; };
-      ta.onkeydown = function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(box); } };
+      ta.onkeydown = function (e) {
+        if (e.key === "Enter" && (e.metaKey || e.ctrlKey || (box === "ask" && !e.shiftKey && !e.isComposing))) { e.preventDefault(); send(box); }
+        if (e.key === "Escape" && box === "ask") closeChat();
+      };
     }
     el.onclick = function (e) {
       var b = e.target.closest("[data-a]"); if (!b) return;
       var k = b.getAttribute("data-a"), bx = b.getAttribute("data-box");
       if (k === "mic") toggleMic(bx);
       if (k === "send") send(bx);
-      if (k === "keyopen") { A.keyOpen = true; paint(); }
+      if (k === "keyopen") { A.keyOpen = !A.keyOpen; paint(); }
+      if (k === "chat") openChat();
+      if (k === "chatclose") closeChat();
       if (k === "savekey") {
         var v = (el.querySelector('[data-a-f="key"]') || {}).value || "";
         if (!v.trim()) return;
@@ -318,7 +345,8 @@
     var past = history().map(function (m) { return [{ role: "user", parts: [{ text: "(" + m.d + ") " + m.q }] }, { role: "model", parts: [{ text: m.a || "" }] }]; }).reduce(function (a, b) { return a.concat(b); }, []);
     var sys = "You are Alyx's private, thoughtful companion — a tree hollow (树洞) she can ask anything, from her research and writing to daily life. She is a literary scholar who writes fiction and lives a full, travelling life. " +
       "Answer in the language she uses (usually Chinese), honestly and warmly, like a wise friend who knows a lot: give real substance, say plainly when you are unsure, and don't flatter. " +
-      "Keep it readable: short paragraphs, a short list when it helps. If what she says suggests she may be in danger or in crisis, gently encourage her to reach someone she trusts or local emergency help. Today is " + J().today() + ".";
+      "Answer as a few short bullet points (usually 3 to 6, one line each), the most useful first; put any date or deadline at the front of its point (for example '1月5日起可以开始…'). No introduction and no closing remarks; write more only if she asks for detail. " +
+      "If what she says suggests she may be in danger or in crisis, gently encourage her to reach someone she trusts or local emergency help. Today is " + J().today() + ".";
     var mine = audio ? { role: "user", parts: [{ text: "(Spoken; first write out what she asked on the first line as 'Q: …', then answer.)" }, { inline_data: { mime_type: audio.mime, data: audio.data } }] } : { role: "user", parts: [{ text: said }] };
     gemini(k, { systemInstruction: { parts: [{ text: sys }] }, contents: past.concat([mine]), generationConfig: { temperature: 0.7 } })
       .then(function (j) {
