@@ -1,16 +1,21 @@
-/* Alyx's Studio — the AI notebook at the top of the home page. Only for you; never on the website.
-   Say (or type) whatever you feel like keeping — what you ate and how it tasted, your period and whether it
-   hurts, your mood, a plan — and Gemini sorts it into your private journal (studio-drafts → journal/),
-   one little picture per thing, so it shows on the Feed calendar too. What you said and what it answered
-   are kept with the day. The card also tells you where you are in your cycle (an estimate). */
+/* Alyx's Studio — your notebook on the home page. Only for you; never on the website.
+   Notes (right of the calendar): what you type or say is kept word for word, at the time you enter it — no
+   answer, no rewriting. In the background Gemini only picks the little pictures for the calendar (🩸 when
+   your period comes, 🥩 for steak, 🤧 for a cold…), so a day shows at a glance what it held.
+   Ask (under the calendar): a private place to ask anything; it answers. The questions stay out of sight:
+   pick a day on the calendar to see a short summary of what you asked and worked on that day, and open it
+   to read the questions and answers. Everything is kept in your private repository (studio-drafts → journal/). */
 (function () {
   "use strict";
   var J = function () { return window.AlyxJournal.api; };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
   function nowTime() { var d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  function en(day) { var p = String(day).split("-"); return MON[+p[1] - 1] + " " + (+p[2]); }
   var FLOWS = ["", "spotting", "light", "medium", "heavy"], PAINS = ["none", "mild", "moderate", "severe"];
-  // tried in order: when one is busy or doesn't answer within 12 seconds, the next is asked
+
+  /* ---------- Gemini: tried in order; when one is busy or doesn't answer within 12 seconds, the next ---------- */
   var MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
   function gemini(k, body, i) {
     i = i || 0;
@@ -30,8 +35,11 @@
         throw e;
       });
   }
-  var A = { ctx: null, ready: false, busy: false, rec: null, media: null, chunks: [], listening: false, text: "", reply: "", status: "", keyOpen: false, mode: "log" };
-  try { A.mode = localStorage.getItem("alyx-agent-mode") === "hollow" ? "hollow" : "log"; } catch (e) {}
+  function textOf(j) { return ((((j.candidates || [])[0] || {}).content || { parts: [] }).parts || []).map(function (p) { return p.text || ""; }).join("").trim(); }
+  function jsonOf(j) { return JSON.parse(textOf(j).match(/\{[\s\S]*\}/)[0]); }
+
+  var A = { ctx: null, ready: false, keyOpen: false, last: null,
+    notes: { text: "", busy: false, status: "" }, ask: { text: "", busy: false, status: "" }, mic: null };
 
   /* ---------- the Gemini key: kept with the journal settings, in your private repository ---------- */
   function key() { return ((J().settings() || {}).gemini_key) || ""; }
@@ -53,23 +61,19 @@
       });
     }).catch(function () { return ""; });
   }
-
-  /* ---------- loading: settings and the last six months (for the cycle) ---------- */
-  function months() {
+  function months(back) {
     var out = [], t = new Date();
-    for (var i = 0; i <= 6; i++) { var d = new Date(t.getFullYear(), t.getMonth() - i, 1); out.push(d.getFullYear() + "-" + pad(d.getMonth() + 1)); }
+    for (var i = 0; i <= back; i++) { var d = new Date(t.getFullYear(), t.getMonth() - i, 1); out.push(d.getFullYear() + "-" + pad(d.getMonth() + 1)); }
     return out;
   }
   function load() {
-    return J().loadSettings().then(function () { return Promise.all(months().map(J().loadMonth)); }).then(borrowKey).then(function () { A.ready = true; });
+    return J().loadSettings().then(function () { return Promise.all(months(6).map(J().loadMonth)); }).then(borrowKey).then(function () { A.ready = true; });
   }
 
-  /* ---------- the card ---------- */
-  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  function en(day) { var p = String(day).split("-"); return MON[+p[1] - 1] + " " + (+p[2]); }
+  /* ---------- notes (right of the calendar) ---------- */
   function cycleHTML() {
     var t = J().today(), p = J().periodInfo(t), add = J().addDays;
-    if (!p.last) return bodyHTML() + '<p class="j-hint">Mention your period, a cold or anything about how you feel, and it is noted by itself; once a period is noted, your cycle shows here.</p>';
+    if (!p.last) return "";
     var ov = add(p.next, -14), from = add(ov, -5), to = add(ov, 1), parts = [];
     if (p.inPeriod) parts.push("Period day " + p.dayN);
     else parts.push((p.dayN - 1) + " days since your last period (" + en(p.last) + ")");
@@ -79,150 +83,53 @@
       else if (t < from) parts.push("fertile window around " + en(from) + "–" + en(to));
       parts.push("next period around " + en(p.next) + ", in " + (-p.late) + " days");
     } else parts.push(p.late + " days later than expected (" + en(p.next) + ")");
-    return bodyHTML() + '<div class="j-row"><span class="j-c-l">🩸 Cycle</span><span class="j-hint j-period">' + esc(parts.join(" · ")) +
+    return '<div class="j-row"><span class="j-c-l">🩸 Cycle</span><span class="j-hint j-period">' + esc(parts.join(" · ")) +
       " · " + (p.cycles ? "based on your average of " + p.avg + " days" : "counted as 28 days until more are noted") + "; an estimate only</span></div>";
   }
-  // the body over the last week: being sick, pain, sleep… (whatever you mentioned)
+  // how you have been over the last week, from what you mentioned (a cold, a headache…)
   function bodyHTML() {
-    var t = J().today(), seen = [], out = [];
+    var t = J().today(), seen = {}, out = [];
     for (var i = 0; i < 7; i++) {
       var d = J().addDays(t, -i), x = J().day(d) || {};
-      (x.log || []).forEach(function (l) {
-        if (l.kind !== "body") return;
-        var k = (l.emoji || "") + (l.text || "").slice(0, 6); if (seen.indexOf(k) > -1) return; seen.push(k);
-        out.push(esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) + " (" + (i === 0 ? "today" : i === 1 ? "yesterday" : en(d)) + ")");
+      (x.health || []).forEach(function (h) {
+        if (!h.label || seen[h.label]) return; seen[h.label] = 1;
+        out.push(esc((h.emoji ? h.emoji + " " : "") + h.label) + " (" + (i === 0 ? "today" : i === 1 ? "yesterday" : en(d)) + ")");
       });
     }
     return out.length ? '<div class="j-row"><span class="j-c-l">Body</span><span class="j-hint">' + out.slice(0, 4).join(" · ") + "</span></div>" : "";
   }
-  function todayHTML() {
-    var x = J().day(J().today()) || {};
-    var items = (x.log || []).map(function (l, i) {
-      return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) +
-        '</span><span class="j-num"></span><button type="button" class="j-x" data-a="del" data-i="' + i + '" aria-label="Remove">×</button></li>';
-    }).join("");
-    return "<h4>Noted today</h4>" + (items ? '<ul class="j-list">' + items + "</ul>" : '<p class="j-hint">Nothing yet. Say whatever you feel like keeping; there is no need to note everything.</p>');
+  function noteLine(l, i, canDelete) {
+    var pics = (l.emojis || (l.emoji ? [l.emoji] : [])).join("");
+    return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc(l.text || "") + (pics ? " " + esc(pics) : "") +
+      '</span><span class="j-num"></span>' + (canDelete ? '<button type="button" class="j-x" data-a="del" data-i="' + i + '" aria-label="Remove">×</button>' : "<span></span>") + "</li>";
+  }
+  function micBtn(box) {
+    var on = A.mic && A.mic.box === box;
+    return '<button type="button" class="pill' + (on ? " rec" : "") + '" data-a="mic" data-box="' + box + '">' + (on ? "■ Done" : "🎙 Speak") + "</button>";
   }
   function keyHTML() {
     return "<h4>Gemini key</h4>" +
-      '<p class="j-hint">To sort your notes, the notebook needs a Gemini key: make one for free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and paste it here. It is kept with your journal, in your private repository. With a free key, Google may use what you send to improve its models; with billing turned on for the key, it does not.</p>' +
+      '<p class="j-hint">Questions are answered by Gemini, and it picks the little pictures for your notes. Make a key for free at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and paste it here; it is kept with your journal, in your private repository. With a free key, Google may use what you send to improve its models; with billing turned on for the key, it does not.</p>' +
       '<div class="j-add"><input class="ed-input" type="password" data-a-f="key" placeholder="Paste your Gemini key" autocomplete="off"><button type="button" class="pill solid" data-a="savekey">Save</button></div>';
   }
-  function html() {
-    var t = J().today(), d = new Date();
-    if (!A.ready) return '<section class="j-day"><p class="j-hint">Opening your private notebook…</p></section>';
-    if (J().failed()) return '<section class="j-day"><p class="j-hint">Your private notebook couldn\'t open. Check that you are signed in (open /admin once in this browser).</p></section>';
-    var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-    var hollow = A.mode === "hollow";
-    return '<section class="j-day ag" aria-label="Notebook">' +
-      '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + ' · only you</h3><span class="j-status ag-status">' + esc(A.status) + "</span></div>" +
-      '<div class="j-row"><button type="button" class="chip' + (hollow ? "" : " on") + '" data-a="mode" data-v="log">Notes</button>' +
-        '<button type="button" class="chip' + (hollow ? " on" : "") + '" data-a="mode" data-v="hollow">Ask</button></div>' +
-      (hollow ? '<p class="j-hint">Ask anything on your mind. Every question and answer is kept only in your private repository, apart from your notes; pick the day on the calendar to read them again.</p>' + hollowHTML() : cycleHTML()) +
-      (key() && !A.keyOpen ? '<div class="j-add">' +
-        '<button type="button" class="pill' + (A.listening ? " rec" : "") + '" data-a="mic">' + (A.listening ? "■ Done" : "🎙 Speak") + "</button>" +
-        '<textarea class="ed-input ag-text" rows="2" data-a-f="text" placeholder="' + (hollow ? "Ask anything…" : "Say or type: lunch was Brazilian barbecue, three steaks, broccoli and rice, so good…") + '">' + esc(A.text) + "</textarea>" +
-        '<button type="button" class="pill solid" data-a="send"' + (A.busy ? " disabled" : "") + ">" + (A.busy ? (hollow ? "Thinking…" : "Sorting…") : (hollow ? "Ask" : "Note it")) + "</button></div>" +
-        (Speech || window.MediaRecorder ? "" : '<p class="j-hint">This browser can\'t record; you can type.</p>')
-        : keyHTML()) +
-      (!hollow && A.reply ? '<p class="ag-reply">' + esc(A.reply) + "</p>" : "") +
-      (hollow ? "" : todayHTML()) +
-      '<p class="j-hint"><a href="' + esc(A.ctx.root) + "daily/#" + t + '">See it on the calendar →</a>' + (key() ? ' · <button type="button" class="chip-ed" data-a="keyopen">Change key</button>' : "") + "</p></section>";
-  }
-  function paint() {
-    var el = A.ctx && A.ctx.el; if (!el || !el.isConnected) return;
-    var ta = el.querySelector(".ag-text"), focus = ta && document.activeElement === ta;
-    el.innerHTML = html();
-    wire(el);
-    if (focus) { var n = el.querySelector(".ag-text"); if (n) { n.focus(); n.selectionStart = n.selectionEnd = n.value.length; } }
-  }
-  function status(t) { A.status = t; var s = A.ctx && A.ctx.el.querySelector(".ag-status"); if (s) s.textContent = t; }
-
-  function wire(el) {
-    var ta = el.querySelector(".ag-text");
-    if (ta) {
-      ta.oninput = function () { A.text = ta.value; };
-      ta.onkeydown = function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(); } };
-    }
-    el.onclick = function (e) {
-      var b = e.target.closest("[data-a]"); if (!b) return;
-      var k = b.getAttribute("data-a");
-      if (k === "mic") toggleMic();
-      if (k === "mode") { A.mode = b.getAttribute("data-v"); try { localStorage.setItem("alyx-agent-mode", A.mode); } catch (x) {} A.status = ""; paint(); }
-      if (k === "send") send();
-      if (k === "keyopen") { A.keyOpen = true; paint(); }
-      if (k === "savekey") {
-        var v = (el.querySelector('[data-a-f="key"]') || {}).value || "";
-        if (!v.trim()) return;
-        J().settings().gemini_key = v.trim(); J().saveSettings(); A.keyOpen = false; status("✓ Key saved"); paint();
-      }
-      if (k === "delq") {
-        var hx = J().dayW(J().today()); (hx.hollow || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar();
-      }
-      if (k === "del") {
-        var x = J().dayW(J().today()); (x.log || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar();
-      }
-    };
-  }
-  function redrawCalendar() { if (A.ctx && A.ctx.redraw) A.ctx.redraw(); }
-
-  /* ---------- listening: the browser writes down what you say; without that, a recording goes to Gemini ---------- */
-  function toggleMic() {
-    if (A.listening) return stopMic();
-    var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (Speech) {
-      var r = new Speech(), base = A.text ? A.text.replace(/\s*$/, "") + " " : "";
-      r.lang = (J().settings() || {}).voice_lang || "zh-CN"; r.continuous = true; r.interimResults = true;
-      r.onresult = function (e) {
-        var done = "", now = "";
-        for (var i = 0; i < e.results.length; i++) { if (e.results[i].isFinal) done += e.results[i][0].transcript; else now += e.results[i][0].transcript; }
-        A.text = base + done + now;
-        var ta = A.ctx.el.querySelector(".ag-text"); if (ta) ta.value = A.text;
-      };
-      r.onerror = function (e) { if (e.error === "not-allowed") status("Please allow the microphone for this site"); };
-      r.onend = function () { var was = A.listening; A.listening = false; A.rec = null; paint(); if (was && A.text.trim()) send(); };
-      try { r.start(); A.rec = r; A.listening = true; status("Listening… tap Done when you finish"); paint(); } catch (e) { status("The microphone didn't open"); }
-      return;
-    }
-    if (!window.MediaRecorder || !navigator.mediaDevices) { status("This browser can't record; please type"); return; }
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      var m = new MediaRecorder(stream); A.chunks = [];
-      m.ondataavailable = function (e) { if (e.data.size) A.chunks.push(e.data); };
-      m.onstop = function () {
-        stream.getTracks().forEach(function (t) { t.stop(); });
-        var blob = new Blob(A.chunks, { type: m.mimeType || "audio/webm" });
-        A.listening = false; A.media = null; paint();
-        var fr = new FileReader();
-        fr.onload = function () { send({ mime: (m.mimeType || "audio/webm").split(";")[0], data: String(fr.result).split(",")[1] }); };
-        fr.readAsDataURL(blob);
-      };
-      m.start(); A.media = m; A.listening = true; status("Recording… tap Done when you finish"); paint();
-    }).catch(function () { status("Please allow the microphone for this site"); });
-  }
-  function stopMic() {
-    if (A.rec) { try { A.rec.stop(); } catch (e) {} return; }   // onend sends it
-    if (A.media) { try { A.media.stop(); } catch (e) {} }
+  function notesHTML() {
+    var t = J().today(), d = new Date(), N = A.notes;
+    if (!A.ready) return '<section class="j-day"><p class="j-hint">Opening your notes…</p></section>';
+    if (J().failed()) return '<section class="j-day"><p class="j-hint">Your notes couldn\'t open. Check that you are signed in (open /admin once in this browser).</p></section>';
+    var x = J().day(t) || {}, log = x.log || [];
+    return '<section class="j-day ag" aria-label="Notes">' +
+      '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + ' · only you</h3><span class="j-status" data-st="notes">' + esc(N.status) + "</span></div>" +
+      cycleHTML() + bodyHTML() +
+      '<div class="j-add">' + micBtn("notes") +
+        '<textarea class="ed-input ag-text" rows="2" data-box="notes" placeholder="Type or say anything you want to keep…">' + esc(N.text) + "</textarea>" +
+        '<button type="button" class="pill solid" data-a="send" data-box="notes"' + (N.busy ? " disabled" : "") + ">Save</button></div>" +
+      "<h4>Today</h4>" + (log.length ? '<ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, true); }).join("") + "</ul>"
+        : '<p class="j-hint">Nothing yet. Mention your period, a cold or what you ate, and the calendar shows it.</p>') +
+      (A.keyOpen || !key() ? keyHTML() : "") +
+      (key() && !A.keyOpen ? '<p class="j-hint"><button type="button" class="chip-ed" data-a="keyopen">Change Gemini key</button></p>' : "") + "</section>";
   }
 
-  /* ---------- asking Gemini to sort it, then keeping it in the journal ---------- */
-  function prompt() {
-    var t = J().today(), x = J().day(t) || {}, p = J().periodInfo(t), set = J().settings() || {};
-    return [
-      "You keep Alyx's private daily notebook. She mostly speaks Chinese, sometimes English. Today is " + t + " (weekday " + new Date().getDay() + ", 0 = Sunday); the time now is " + nowTime() + ".",
-      "Turn what she said into notebook entries. Keep her own words and details (what, how many, where, how it tasted or felt), written briefly in the language she used. Do not count calories, judge, or add advice she didn't ask for. Record only what she said.",
-      "Each entry gets one fitting emoji (for food, the food itself, e.g. 🥩 for steak). kind is one of: food, drink, period, body, mood, plan, spend, note.",
-      "Anything about her body or health — a cold, fever, cough, headache, stomach ache, cramps, allergies, feeling unwell or better again, sleep, bathroom — always becomes its own body entry, even when she mentions it in passing, with an emoji such as 🤧 🤒 🤕 😴 🚽. Say how it is (e.g. 感冒第二天，好多了).",
-      "Dates such as 昨天 or 前天 are counted from today. If she says no time, leave time empty.",
-      "Period: if she says it came or is on, set period with flow (spotting, light, medium or heavy; medium if she doesn't say) and pain (none, mild, moderate or severe) if she says. If she says it has ended, set flow to an empty string for that day.",
-      "Mood: only if she expresses one, as one of 😄 🙂 😐 😔 😢 😠 😴 🤒.",
-      "Spending: amount as a plain number; cat one of: " + (set.spend_cats || ["Other"]).join(", ") + ".",
-      "Water: only if she says how many cups or glasses.",
-      "reply: one or two short, warm sentences in the language she used. If she asks something, wants a summary or a plan, answer it there briefly and also add one plan entry that keeps the summary.",
-      "Already noted today: " + JSON.stringify((x.log || []).map(function (l) { return l.text; })) + ". Her cycle (estimate): " + JSON.stringify({ last: p.last || null, avg: p.avg, next: p.next || null }) + ".",
-      'Answer with JSON only: {"heard": "what she said, written out", "reply": "...", "items": [{"day": "YYYY-MM-DD", "time": "HH:MM or empty", "kind": "...", "emoji": "...", "text": "..."}], "period": null or {"day": "YYYY-MM-DD", "flow": "...", "pain": "..."}, "mood": null or {"day": "YYYY-MM-DD", "emoji": "..."}, "spend": [{"day": "YYYY-MM-DD", "amount": 0, "cat": "...", "note": "..."}], "water": null or {"day": "YYYY-MM-DD", "cups": 0}}'
-    ].join("\n");
-  }
-  /* ---------- the tree hollow: ask anything; the conversation is kept with the day, apart from the notes ---------- */
+  /* ---------- ask (under the calendar): only the answer you just got shows here ---------- */
   function fmt(t) {   // the answer as simple paragraphs, lists and bold (escaped first)
     return esc(t).split(/\n{2,}/).map(function (p) {
       p = p.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
@@ -230,102 +137,224 @@
       return "<p>" + p.replace(/\n/g, "<br>") + "</p>";
     }).join("");
   }
-  function hollowHTML() {
-    var x = J().day(J().today()) || {}, h = x.hollow || [];
-    if (!h.length) return '<p class="j-hint">Nothing asked today yet.</p>';
-    return '<ul class="j-list ag-thread">' + h.map(function (m, i) {
-      return '<li><span class="j-time">' + esc(m.t || "") + '</span><span class="ag-qa"><b>' + esc(m.q || "") + "</b>" + (m.a ? '<span class="ag-a">' + fmt(m.a) + "</span>" : "") +
-        '</span><span class="j-num"></span><button type="button" class="j-x" data-a="delq" data-i="' + i + '" aria-label="Remove">×</button></li>';
-    }).join("") + "</ul>";
+  function qaLine(m) {
+    return '<li><span class="j-time">' + esc(m.t || "") + '</span><span class="ag-qa"><b>' + esc(m.q || "") + "</b>" + (m.a ? '<span class="ag-a">' + fmt(m.a) + "</span>" : "") +
+      '</span><span class="j-num"></span><span></span></li>';
   }
-  // what was asked before (today first, then the last days), so it can follow the thread
+  function askHTML() {
+    if (!A.ready || J().failed()) return "";
+    var Q = A.ask;
+    return '<section class="j-day ag" aria-label="Ask">' +
+      '<div class="j-head"><h3>Ask · only you</h3><span class="j-status" data-st="ask">' + esc(Q.status) + "</span></div>" +
+      '<p class="j-hint">Ask anything. Your questions stay out of sight: pick a day on the calendar to see what you asked and worked on, and open it to read the answers.</p>' +
+      (A.last ? '<ul class="j-list ag-thread">' + qaLine(A.last) + "</ul>" : "") +
+      (key() ? '<div class="j-add">' + micBtn("ask") +
+        '<textarea class="ed-input ag-text" rows="2" data-box="ask" placeholder="Ask anything…">' + esc(Q.text) + "</textarea>" +
+        '<button type="button" class="pill solid" data-a="send" data-box="ask"' + (Q.busy ? " disabled" : "") + ">" + (Q.busy ? "Thinking…" : "Ask") + "</button></div>"
+        : '<p class="j-hint">Add a Gemini key in Notes to ask.</p>') + "</section>";
+  }
+
+  /* ---------- the day you picked on the calendar ---------- */
+  function sumHTML(s) {
+    if (!s) return "";
+    var row = function (label, list) { return list && list.length ? '<div class="j-row"><span class="j-c-l">' + label + '</span><span class="j-hint">' + esc(list.join(" · ")) + "</span></div>" : ""; };
+    return row("Work", s.work) + row("Life", s.life) + row("On your mind", s.mind);
+  }
+  function dayHTML(d) {
+    var x = J().day(d) || {}, log = x.log || [], h = x.hollow || [];
+    if (!log.length && !h.length) return "";
+    return (log.length ? '<h4>Your notes</h4><ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, false); }).join("") + "</ul>" : "") +
+      (h.length ? "<h4>What you asked · " + h.length + (h.length === 1 ? " question" : " questions") + "</h4>" + sumHTML(x.asksum) +
+        '<details class="j-more"><summary>Open the questions and answers</summary><ul class="j-list ag-thread">' + h.map(qaLine).join("") + "</ul></details>" : "");
+  }
+
+  /* ---------- drawing ---------- */
+  function paint() {
+    var c = A.ctx; if (!c) return;
+    [["notesEl", notesHTML], ["askEl", askHTML]].forEach(function (p) {
+      var el = c[p[0]]; if (!el || !el.isConnected) return;
+      var ta = el.querySelector(".ag-text"), focus = ta && document.activeElement === ta;
+      el.innerHTML = p[1]();
+      wire(el);
+      if (focus) { var n = el.querySelector(".ag-text"); if (n) { n.focus(); n.selectionStart = n.selectionEnd = n.value.length; } }
+    });
+    if (c.dayEl && c.dayEl.isConnected && A.ready) c.dayEl.innerHTML = dayHTML(c.day);
+  }
+  function status(box, t) { A[box].status = t; var s = document.querySelector('[data-st="' + box + '"]'); if (s) s.textContent = t; }
+  function redrawCalendar() { if (A.ctx && A.ctx.redraw) A.ctx.redraw(); }
+  function wire(el) {
+    var ta = el.querySelector(".ag-text");
+    if (ta) {
+      var box = ta.getAttribute("data-box");
+      ta.oninput = function () { A[box].text = ta.value; };
+      ta.onkeydown = function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); send(box); } };
+    }
+    el.onclick = function (e) {
+      var b = e.target.closest("[data-a]"); if (!b) return;
+      var k = b.getAttribute("data-a"), bx = b.getAttribute("data-box");
+      if (k === "mic") toggleMic(bx);
+      if (k === "send") send(bx);
+      if (k === "keyopen") { A.keyOpen = true; paint(); }
+      if (k === "savekey") {
+        var v = (el.querySelector('[data-a-f="key"]') || {}).value || "";
+        if (!v.trim()) return;
+        J().settings().gemini_key = v.trim(); J().saveSettings(); A.keyOpen = false; status("notes", "✓ Key saved"); paint();
+      }
+      if (k === "del") { var x = J().dayW(J().today()); (x.log || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar(); }
+    };
+  }
+
+  /* ---------- listening: the browser writes down what you say; without that, a recording goes to Gemini ---------- */
+  function toggleMic(box) {
+    if (A.mic) { var same = A.mic.box === box; stopMic(); if (same) return; }
+    var Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (Speech) {
+      var r = new Speech(), S = A[box], base = S.text ? S.text.replace(/\s*$/, "") + " " : "";
+      r.lang = (J().settings() || {}).voice_lang || "zh-CN"; r.continuous = true; r.interimResults = true;
+      r.onresult = function (e) {
+        var all = "";
+        for (var i = 0; i < e.results.length; i++) all += e.results[i][0].transcript;
+        S.text = base + all;
+        var ta = document.querySelector('.ag-text[data-box="' + box + '"]'); if (ta) ta.value = S.text;
+      };
+      r.onerror = function (e) { if (e.error === "not-allowed") status(box, "Please allow the microphone for this site"); };
+      r.onend = function () { var was = A.mic && A.mic.box === box; A.mic = null; paint(); if (was && S.text.trim()) send(box); };
+      try { r.start(); A.mic = { box: box, rec: r }; status(box, "Listening… tap Done when you finish"); paint(); } catch (e) { status(box, "The microphone didn't open"); }
+      return;
+    }
+    if (!window.MediaRecorder || !navigator.mediaDevices) { status(box, "This browser can't record; please type"); return; }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var m = new MediaRecorder(stream), chunks = [];
+      m.ondataavailable = function (e) { if (e.data.size) chunks.push(e.data); };
+      m.onstop = function () {
+        stream.getTracks().forEach(function (t) { t.stop(); });
+        A.mic = null; paint();
+        var fr = new FileReader();
+        fr.onload = function () { send(box, { mime: (m.mimeType || "audio/webm").split(";")[0], data: String(fr.result).split(",")[1] }); };
+        fr.readAsDataURL(new Blob(chunks, { type: m.mimeType || "audio/webm" }));
+      };
+      m.start(); A.mic = { box: box, media: m }; status(box, "Recording… tap Done when you finish"); paint();
+    }).catch(function () { status(box, "Please allow the microphone for this site"); });
+  }
+  function stopMic() {
+    var m = A.mic; if (!m) return;
+    if (m.rec) { try { m.rec.stop(); } catch (e) {} return; }   // onend saves it
+    if (m.media) { try { m.media.stop(); } catch (e) {} }
+  }
+
+  /* ---------- saving a note: word for word now; the pictures for the calendar a moment later ---------- */
+  function okDay(d) {
+    var t = J().today();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return t;
+    var diff = J().diffDays(d, t);
+    return diff >= 0 && diff <= 60 ? d : t;
+  }
+  function marksPrompt(text) {
+    return [
+      "Alyx wrote this note in her private diary (today is " + J().today() + "). Don't rewrite or answer it. Only return what the calendar needs:",
+      "emojis: 1 to 3 emojis that show what the note is about (the food itself, e.g. 🥩 🥦 🍚; 🤧 for a cold; 😴 for sleep; ✈️ for a trip…).",
+      "period: if she says her period came or is on, {day, flow: spotting|light|medium|heavy (medium if not said), pain: none|mild|moderate|severe (only if said)}; if she says it ended, flow \"\"; otherwise null.",
+      "mood: only if she clearly expresses one, one of 😄 🙂 😐 😔 😢 😠 😴 🤒; otherwise null.",
+      "health: anything about her body or health — a cold, fever, cough, headache, stomach ache, cramps, allergies, feeling better — as [{day, emoji, label}], label a few words in the note's language (e.g. 感冒, 嗓子疼); otherwise [].",
+      "Dates such as 昨天 are counted from today.",
+      'JSON only: {"emojis": [], "period": null, "mood": null, "health": []}',
+      "The note: " + text
+    ].join("\n");
+  }
+  function saveNote(said) {
+    var t = J().today(), entry = { t: nowTime(), text: said.slice(0, 5000) };
+    return J().loadMonth(t.slice(0, 7)).then(function () {
+      var x = J().dayW(t); (x.log = x.log || []).push(entry); J().save(t);
+      A.notes.text = ""; status("notes", "✓ Saved"); paint(); redrawCalendar();
+      var k = key(); if (!k) return;
+      // the little pictures, the period and how you feel: only for the calendar
+      return gemini(k, { contents: [{ role: "user", parts: [{ text: marksPrompt(said) }] }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } })
+        .then(function (j) {
+          var res = jsonOf(j), days = {};
+          days[t] = 1;
+          entry.emojis = (res.emojis || []).filter(function (e) { return typeof e === "string" && e.length <= 8; }).slice(0, 3);
+          var need = {}; [].concat(res.period ? [res.period] : [], res.mood ? [res.mood] : [], res.health || []).forEach(function (o) { need[okDay(o && o.day).slice(0, 7)] = 1; });
+          return Promise.all(Object.keys(need).map(J().loadMonth)).then(function () {
+            if (res.period && FLOWS.indexOf(res.period.flow == null ? "" : res.period.flow) > -1) {
+              var pd = okDay(res.period.day), px = J().dayW(pd); days[pd] = 1; px.period = res.period.flow || "";
+              if (PAINS.indexOf(res.period.pain) > -1) px.pain = res.period.pain;
+            }
+            if (res.mood && J().MOODS.indexOf(res.mood.emoji) > -1) { var md = okDay(res.mood.day); days[md] = 1; J().dayW(md).mood = res.mood.emoji; }
+            (res.health || []).forEach(function (h) {
+              if (!h || !h.label) return;
+              var hd = okDay(h.day), hx = J().dayW(hd); days[hd] = 1;
+              hx.health = (hx.health || []).filter(function (o) { return o.label !== h.label; }).concat([{ emoji: h.emoji || "", label: String(h.label).slice(0, 40) }]);
+            });
+            Object.keys(days).forEach(function (d) { J().save(d); });
+            paint(); redrawCalendar();
+          });
+        }).catch(function (e) { console.warn("calendar pictures skipped", e); });
+    });
+  }
+
+  /* ---------- asking ---------- */
   function history() {
     var out = [], t = J().today();
     for (var i = 7; i >= 0; i--) { var d = J().addDays(t, -i), x = J().day(d); ((x && x.hollow) || []).forEach(function (m) { out.push({ d: d, q: m.q, a: m.a }); }); }
     return out.slice(-12);
   }
+  // a few keywords for the day: what you worked on, what you asked about life, what is on your mind
+  function summarize(d) {
+    var x = J().day(d), h = (x && x.hollow) || [];
+    if (!h.length || !key()) return Promise.resolve();
+    var p = "These are the questions Alyx asked an assistant on " + d + ". Group what they are about into keywords (2–6 words each, in the language of the questions), " +
+      "without repeating the questions: work (her research, writing, academic or professional tasks), life (practical daily matters), mind (what she worries about or cares about). " +
+      'Leave a group empty if nothing fits. JSON only: {"work": [], "life": [], "mind": []}\n\n' + h.map(function (m) { return "- " + m.q; }).join("\n");
+    return gemini(key(), { contents: [{ role: "user", parts: [{ text: p }] }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } })
+      .then(function (j) {
+        var s = jsonOf(j), clean = function (l) { return (l || []).filter(function (v) { return typeof v === "string" && v.trim(); }).map(function (v) { return v.trim().slice(0, 60); }).slice(0, 6); };
+        J().dayW(d).asksum = { work: clean(s.work), life: clean(s.life), mind: clean(s.mind) };
+        J().save(d); paint();
+      }).catch(function () {});
+  }
   function ask(said, audio) {
-    var k = key();
-    A.busy = true; status("Thinking…"); paint();
+    var k = key(), Q = A.ask;
+    Q.busy = true; status("ask", "Thinking…"); paint();
     var past = history().map(function (m) { return [{ role: "user", parts: [{ text: "(" + m.d + ") " + m.q }] }, { role: "model", parts: [{ text: m.a || "" }] }]; }).reduce(function (a, b) { return a.concat(b); }, []);
-    var sys = "You are Alyx's private, thoughtful companion — a tree hollow (树洞) she can ask anything. She is a literary scholar who writes fiction and lives a full, travelling life. " +
+    var sys = "You are Alyx's private, thoughtful companion — a tree hollow (树洞) she can ask anything, from her research and writing to daily life. She is a literary scholar who writes fiction and lives a full, travelling life. " +
       "Answer in the language she uses (usually Chinese), honestly and warmly, like a wise friend who knows a lot: give real substance, say plainly when you are unsure, and don't flatter. " +
       "Keep it readable: short paragraphs, a short list when it helps. If what she says suggests she may be in danger or in crisis, gently encourage her to reach someone she trusts or local emergency help. Today is " + J().today() + ".";
     var mine = audio ? { role: "user", parts: [{ text: "(Spoken; first write out what she asked on the first line as 'Q: …', then answer.)" }, { inline_data: { mime_type: audio.mime, data: audio.data } }] } : { role: "user", parts: [{ text: said }] };
     gemini(k, { systemInstruction: { parts: [{ text: sys }] }, contents: past.concat([mine]), generationConfig: { temperature: 0.7 } })
       .then(function (j) {
-        var ans = (((j.candidates || [])[0] || {}).content || { parts: [] }).parts.map(function (p) { return p.text || ""; }).join("").trim();
-        var q = said;
+        var ans = textOf(j), q = said, t = J().today();
         if (audio) { var m = /^Q:\s*(.+)\n/.exec(ans); if (m) { q = m[1].trim(); ans = ans.slice(m[0].length).trim(); } else q = "(spoken)"; }
-        return J().loadMonth(J().today().slice(0, 7)).then(function () {
-          var x = J().dayW(J().today()); (x.hollow = x.hollow || []).push({ t: nowTime(), q: q.slice(0, 4000), a: ans.slice(0, 20000) });
-          J().save(J().today());
+        return J().loadMonth(t.slice(0, 7)).then(function () {
+          var item = { t: nowTime(), q: q.slice(0, 4000), a: ans.slice(0, 20000) }, x = J().dayW(t);
+          (x.hollow = x.hollow || []).push(item); J().save(t); A.last = item;
+          summarize(t);
         });
       })
-      .then(function () { A.text = ""; A.busy = false; status("✓ Kept privately"); paint(); redrawCalendar(); })
+      .then(function () { Q.text = ""; Q.busy = false; status("ask", "✓ Kept privately"); paint(); redrawCalendar(); })
       .catch(function (e) {
-        console.error(e); A.busy = false;
-        status(e.status === 400 || e.status === 403 ? "The Gemini key didn't work: tap Change key" : "Gemini is busy right now. Your question is still here; try Ask again in a moment");
+        console.error(e); Q.busy = false;
+        status("ask", e.status === 400 || e.status === 403 ? "The Gemini key didn't work: change it in Notes" : "Gemini is busy right now. Your question is still here; try Ask again in a moment");
         paint();
       });
   }
-  function send(audio) {
-    var said = (A.text || "").trim();
-    if (A.busy || (!said && !audio)) return;
-    var k = key(); if (!k) { A.keyOpen = true; paint(); return; }
-    if (A.mode === "hollow") return ask(said, audio);
-    A.busy = true; status("Sorting…"); paint();
-    var parts = [{ text: prompt() }, audio ? { inline_data: { mime_type: audio.mime, data: audio.data } } : { text: "She said: " + said }];
-    gemini(k, { contents: [{ role: "user", parts: parts }], generationConfig: { temperature: 0.3, responseMimeType: "application/json" } })
-      .then(function (j) {
-        var txt = ((j.candidates || [])[0] || {}).content.parts.map(function (p) { return p.text || ""; }).join("");
-        var res = JSON.parse(txt.match(/\{[\s\S]*\}/)[0]);
-        return keep(res, said || res.heard || "");
-      })
-      .then(function (n) { A.text = ""; A.busy = false; status(n ? "✓ " + n + (n === 1 ? " note" : " notes") + " kept privately" : "✓ Saved"); paint(); redrawCalendar(); })
-      .catch(function (e) {
-        console.error(e); A.busy = false;
-        status(e.status === 400 || e.status === 403 || /API key/.test(String(e.message)) ? "The Gemini key didn't work: tap Change key" : "Gemini is busy right now. Your words are still here; try Note it again in a moment");
-        paint();
-      });
-  }
-  function okDay(d) {
-    var t = J().today();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return t;
-    var diff = J().diffDays(d, t);
-    return diff >= 0 && diff <= 60 ? d : t;   // only today or the past two months
-  }
-  function keep(res, said) {
-    var t = J().today(), now = nowTime(), days = {}, n = 0;
-    var mark = function (d) { days[d] = 1; return J().dayW(d); };
-    var all = [].concat(res.items || [], res.period ? [res.period] : [], res.mood ? [res.mood] : [], res.spend || [], res.water ? [res.water] : []);
-    var need = {}; all.forEach(function (x) { need[okDay(x.day).slice(0, 7)] = 1; }); need[t.slice(0, 7)] = 1;
-    return Promise.all(Object.keys(need).map(J().loadMonth)).then(function () {
-      (res.items || []).forEach(function (it) {
-        if (!it || !it.text) return;
-        var d = okDay(it.day), x = mark(d);
-        (x.log = x.log || []).push({ t: it.time || (d === t ? now : ""), kind: it.kind || "note", emoji: it.emoji || "", text: String(it.text).slice(0, 500) });
-        n++;
-      });
-      if (res.period && FLOWS.indexOf(res.period.flow == null ? "" : res.period.flow) > -1) {
-        var px = mark(okDay(res.period.day)); px.period = res.period.flow || "";
-        if (PAINS.indexOf(res.period.pain) > -1) px.pain = res.period.pain;
-      }
-      if (res.mood && J().MOODS.indexOf(res.mood.emoji) > -1) mark(okDay(res.mood.day)).mood = res.mood.emoji;
-      (res.spend || []).forEach(function (s) { var a = parseFloat(s.amount); if (!a) return; var x = mark(okDay(s.day)); (x.spend = x.spend || []).push({ amount: a, cat: s.cat || "Other", note: s.note || "" }); });
-      if (res.water && +res.water.cups > 0) { var wx = mark(okDay(res.water.day)); wx.water = (wx.water || 0) + Math.round(+res.water.cups); }
-      // what you said and what it answered stay with today
-      var tx = mark(t); (tx.chat = tx.chat || []).push({ t: now, q: said.slice(0, 2000), a: String(res.reply || "").slice(0, 1000) });
-      A.reply = res.reply || "";
-      Object.keys(days).forEach(function (d) { J().save(d); });
-      return n;
-    });
+  function send(box, audio) {
+    var S = A[box], said = (S.text || "").trim();
+    if (S.busy || (!said && !audio)) return;
+    if (box === "ask") { if (!key()) { A.keyOpen = true; paint(); return; } return ask(said, audio); }
+    if (audio) {   // a recording without the browser's own speech-to-text: Gemini writes it out, word for word
+      if (!key()) { status("notes", "Recording needs a Gemini key; please type"); return; }
+      S.busy = true; status("notes", "Writing it down…"); paint();
+      return gemini(key(), { contents: [{ role: "user", parts: [{ text: "Write out exactly what is said, word for word, nothing else." }, { inline_data: { mime_type: audio.mime, data: audio.data } }] }] })
+        .then(function (j) { S.busy = false; return saveNote(textOf(j)); })
+        .catch(function () { S.busy = false; status("notes", "The recording couldn't be written out; please type"); paint(); });
+    }
+    saveNote(said);
   }
 
   function mount(ctx) {
     A.ctx = ctx;
     if (A.ready) return paint();
-    ctx.el.innerHTML = html();
+    if (ctx.notesEl) ctx.notesEl.innerHTML = notesHTML();
     load().then(paint).catch(function () { A.ready = true; paint(); });
   }
   window.AlyxAgent = { mount: mount };

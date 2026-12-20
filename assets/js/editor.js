@@ -1101,6 +1101,7 @@
       PUBLISHING = false;
       savePending(pending().slice(n));
       if (pending().length) return publishPending();
+      savedAt = {};
       setBar("✓ Saved · live on the site in about a minute", "ok");
       clearTimeout(setBar.t); setBar.t = setTimeout(pendingBar, 4000);
     }).catch(function (e) {
@@ -1123,6 +1124,8 @@
     var bad = all.filter(function (c) { return c.state === "error"; }), busy = all.filter(function (c) { return c.state === "saving"; });
     var off = navigator.onLine === false;
     b.className = "own-cloud " + (bad.length ? "bad" : busy.length || off ? "busy" : "ok");
+    b.hidden = !bad.length && !off;   // all is well: each item's own page says so; this shows only a problem
+    savedLines();
     b.textContent = bad.length ? "⚠ Not all saved" : off ? "Offline · saves when back" : busy.length ? "Saving…" : "✓ Saved to the cloud";
     b.title = bad.length ? bad.map(function (c) { return c.note; }).filter(Boolean).join("\n") : "Everything you changed is saved in your private repository.";
   }
@@ -1144,6 +1147,35 @@
     }).catch(function () {});
   }
   window.addEventListener("online", cloudLabel); window.addEventListener("offline", cloudLabel);
+
+  /* ---------- on each item's page: this item, saved in the cloud? ----------
+     Waiting changes for its file mean "Saving…" (or "Not saved yet" if they failed); otherwise the time of the
+     last save of that very file in your private repository. */
+  var savedAt = {};
+  function savedLines() {
+    var els = Array.prototype.slice.call(document.querySelectorAll("[data-saved-file]"));
+    if (!els.length) return;
+    var waiting = pending().map(function (op) { return splitPath(op.path).file; });
+    els.forEach(function (el) {
+      var f = el.getAttribute("data-saved-file");
+      if (waiting.indexOf(f) > -1) {
+        var err = CLOUDS.site && CLOUDS.site.state === "error";
+        el.className = "saved-line" + (err ? " bad" : ""); el.textContent = err ? "⚠ Not saved yet" : "Saving…"; return;
+      }
+      var show = function (iso) {
+        el.className = "saved-line";
+        if (!iso) { el.textContent = "✓ Saved to the cloud"; return; }
+        var d = new Date(iso);
+        el.textContent = "✓ Saved to the cloud · " + d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) + ", " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      };
+      if (f in savedAt) return show(savedAt[f]);
+      el.textContent = "";
+      gh("/repos/" + REPO + "/commits?path=" + encodeURIComponent(BASE + f) + "&per_page=1&sha=" + BRANCH, { allow404: true }).then(function (j) {
+        savedAt[f] = j && j[0] && j[0].commit && j[0].commit.committer ? j[0].commit.committer.date : "";
+        show(savedAt[f]);
+      }).catch(function () { el.textContent = ""; });
+    });
+  }
 
   /* ---------- the owner bar (bottom left) ---------- */
   function ownerBar() {

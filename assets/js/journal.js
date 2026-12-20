@@ -120,7 +120,7 @@
   function empty(x) {
     if (!x) return true;
     return !(x.food && x.food.length) && !(x.drinks && x.drinks.length) && !x.water && !x.bathroom && !x.bowel && !x.period && !x.mood && !(x.spend && x.spend.length) && !(x.notes && x.notes.trim()) &&
-      !(x.log && x.log.length) && !(x.chat && x.chat.length) && !x.pain && !(x.hollow && x.hollow.length);
+      !(x.log && x.log.length) && !(x.chat && x.chat.length) && !x.pain && !(x.hollow && x.hollow.length) && !(x.health && x.health.length);
   }
   function cloud(state, note) { if (window.AlyxCloud) window.AlyxCloud.set("journal", state, note); }
   function setStatus(t) { S.status = t; var el = document.querySelector(".j-status"); if (el) el.textContent = t; }
@@ -160,10 +160,14 @@
     if (x.food && x.food.length) out += '<span class="j-m" title="Food">🍽</span>';
     if (x.spend && x.spend.length) out += '<span class="j-m" title="Spent">💰</span>';
     if (x.notes && x.notes.trim()) out += '<span class="j-m" title="Note">✎</span>';
-    if (x.hollow && x.hollow.length) out += '<span class="j-m" title="Asked">💬</span>';
     // what the AI notebook kept: its own little pictures, up to three
     var seen = {};
-    (x.log || []).forEach(function (l) { if (l.emoji && !seen[l.emoji] && Object.keys(seen).length < 3 && l.emoji !== "🩸") { seen[l.emoji] = 1; out += '<span class="j-m" title="' + esc(l.text || "") + '">' + esc(l.emoji) + "</span>"; } });
+    (x.log || []).forEach(function (l) {
+      (l.emojis || (l.emoji ? [l.emoji] : [])).forEach(function (em) {
+        if (em && !seen[em] && Object.keys(seen).length < 3 && em !== "🩸") { seen[em] = 1; out += '<span class="j-m">' + esc(em) + "</span>"; }
+      });
+    });
+    (x.health || []).forEach(function (h) { if (h.emoji && !seen[h.emoji] && Object.keys(seen).length < 4) { seen[h.emoji] = 1; out += '<span class="j-m" title="' + esc(h.label || "") + '">' + esc(h.emoji) + "</span>"; } });
     return '<span class="j-marks">' + out + "</span>";
   }
 
@@ -223,7 +227,7 @@
     var periodLine = p.inPeriod ? "Day " + p.dayN + " of your period" :
       p.next ? (p.late > 0 ? p.late + (p.late === 1 ? " day" : " days") + " later than expected (" + nice(p.next) + ")" : "Next period expected around " + nice(p.next) + " (in " + (-p.late) + " days)") : "Mark the first day of your period to see the next one";
     var log = (x.log || []).map(function (l, i) {
-      return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc((l.emoji ? l.emoji + " " : "") + (l.text || "")) + '</span><span class="j-num"></span><button type="button" class="j-x" data-j="del" data-list="log" data-i="' + i + '" aria-label="Remove">×</button></li>';
+      return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc((l.text || "") + " " + (l.emojis || (l.emoji ? [l.emoji] : [])).join("")) + '</span><span class="j-num"></span><button type="button" class="j-x" data-j="del" data-list="log" data-i="' + i + '" aria-label="Remove">×</button></li>';
     }).join("");
     var chat = (x.chat || []).map(function (c) { return '<li class="j-chat"><span class="j-time">' + esc(c.t || "") + '</span><span><b>' + esc(c.q || "") + "</b>" + (c.a ? "<br>" + esc(c.a) : "") + "</span></li>"; }).join("");
     return '<section class="j-day"><div class="j-head"><h3>My day · only you</h3><span class="j-status">' + esc(S.status) + "</span></div>" +

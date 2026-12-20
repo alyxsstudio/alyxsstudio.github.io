@@ -1313,3 +1313,9 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-qa { display: grid; gap: 4px; }
 .ag-a p { margin: 0 0 6px; } .ag-a p:last-child { margin: 0; } .ag-a ul { margin: 0 0 6px; padding-left: 18px; }
 .ag-a li { display: list-item; padding: 0; border: 0; }
+.u-ask { margin-top: 28px; }
+.u-ask .j-day { margin: 0; }
+.saved-line { margin: 0 0 10px; font-family: var(--mono); font-size: calc(var(--u) * 12); color: var(--mute); }
+.saved-line:empty { display: none; }
+.saved-line.bad { color: #b3261e; }
+.own-cloud[hidden] { display: none; }

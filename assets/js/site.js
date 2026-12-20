@@ -670,6 +670,8 @@
 
   /* ---------- pages ---------- */
   var TILE_LIMIT = 4;
+  // on each item's own page, for you: is this one saved in the cloud, and when? (filled in by editor.js)
+  function savedLine(file) { return EDIT ? '<p class="saved-line" data-saved-file="' + esc(file) + '"></p>' : ""; }
   var BLOCK = {
     updates: function (b, s, i) {
       var by = activity(), days = Object.keys(by).sort();
@@ -686,10 +688,12 @@
       for (var d = 1; d <= n; d++) {
         var key = month + "-" + pad(d), ups = by[key] || [];
         var secs = []; ups.forEach(function (u) { if (secs.indexOf(u.key) < 0) secs.push(u.key); used[u.key] = 1; });
+        // for you: your private notes' little pictures (🩸, 🥩, 🤧…) sit on the day too
+        var jm = EDIT && window.AlyxJournal ? window.AlyxJournal.marks(key) : "";
         var cls = "u-cell" + (ups.length ? " has" : "") + (key === sel ? " sel" : "") + (key === today() ? " today" : "");
-        cells += ups.length
-          ? '<button type="button" class="' + cls + '" data-act="u-day" data-day="' + key + '" aria-label="' + esc(fmtDay(key) + ": " + secs.map(title).join(", ")) + '">' +
-              '<span class="u-num">' + d + '</span><span class="u-marks">' + secs.map(function (x) { return '<span class="u-mark" title="' + esc(title(x)) + '">' + esc(mark(x)) + "</span>"; }).join("") + "</span></button>"
+        cells += ups.length || jm
+          ? '<button type="button" class="' + cls + '" data-act="u-day" data-day="' + key + '" aria-label="' + esc(fmtDay(key) + (secs.length ? ": " + secs.map(title).join(", ") : "")) + '">' +
+              '<span class="u-num">' + d + '</span><span class="u-marks">' + secs.map(function (x) { return '<span class="u-mark" title="' + esc(title(x)) + '">' + esc(mark(x)) + "</span>"; }).join("") + "</span>" + jm + "</button>"
           : '<span class="' + cls + '"><span class="u-num">' + d + "</span></span>";
       }
       var legend = Object.keys(used).map(function (x) { return '<span><b class="u-mark">' + esc(mark(x)) + "</b> " + esc(title(x)) + "</span>"; }).join("");
@@ -703,11 +707,11 @@
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month"' + (mi >= months.length - 1 ? " disabled" : "") + ">›</button></div>" +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
           (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
-          (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul></div>" : "") + "</div>" +
-          (EDIT ? '<div class="u-side"><div id="agent"></div></div>'
+          (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") + "</div>" +
+          (EDIT ? '<div class="u-side"><div id="agent-notes"></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
-        "</div></section>";
+        "</div>" + (EDIT ? '<div class="u-ask" id="agent-ask"></div>' : "") + "</section>";
     },
     hero: function (b, s, i) {
       var line = b.show_tagline !== false && (s.tagline || EDIT) ? '<p class="hero-line"' + ed("data/settings.json#tagline", s, "tagline", "A line under the logo (optional)") + ">" + esc(s.tagline || "") + "</p>" : "";
@@ -854,7 +858,7 @@
       var s = D.settings || {};
       var blocks = s.home_blocks && s.home_blocks.length ? s.home_blocks : [{ type: "hero" }, { type: "daily" }, { type: "ongoing" }, { type: "visual" }, { type: "store" }, { type: "follow" }];
       var hasCal = blocks.some(function (b) { return b && b.type === "updates"; });
-      return (EDIT && !hasCal ? '<div id="agent"></div>' : "") + blocks.map(function (b, i) {
+      return (EDIT && !hasCal ? '<section class="block updates"><div class="u-wrap"><div class="u-cal-col"><div id="agent-day"></div></div><div class="u-side"><div id="agent-notes"></div></div></div><div class="u-ask" id="agent-ask"></div></section>' : "") + blocks.map(function (b, i) {
         var fn = b && BLOCK[b.type], html = fn ? fn(b, s, i) : "";
         if (!EDIT) return html;
         return '<div class="blk" data-blk="' + i + '" data-type="' + esc(b.type) + '">' +
@@ -866,7 +870,7 @@
       var h = hash(), byDay = postsByDay();
       var single = h.indexOf("p-") === 0 ? posts().filter(function (p) { return "p-" + p.id === h; })[0] : null;
       if (single) {
-        return '<p class="reader-back"><a href="#' + esc(single.day) + '">← ' + esc(fmtDay(single.day)) + "</a></p>" +
+        return '<p class="reader-back"><a href="#' + esc(single.day) + '">← ' + esc(fmtDay(single.day)) + "</a></p>" + savedLine("content/daily/" + single.id + ".json") +
           '<div class="single-post">' + postCard(single, { showDay: true }) + "</div>";
       }
       var view = h === "list" ? "list" : "calendar";
@@ -945,7 +949,7 @@
       var bm = hash().match(/^b-(\d+)$/), book = bm ? its[+bm[1]] : null;
       if (book) {
         var bi = +bm[1], canPdf = book.pdf && (book.pdf_access !== "private" || OWNER);
-        return '<p class="reader-back"><a href="' + esc(href("books")) + '">← ' + esc(title("books")) + "</a></p>" +
+        return '<p class="reader-back"><a href="' + esc(href("books")) + '">← ' + esc(title("books")) + "</a></p>" + savedLine("data/books.json") +
           '<article class="book-page"><div class="book-cover">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="blank"></span>') + "</div>" +
           '<div class="book-info"><p class="series-meta">' + esc(book.category || "") + "</p><h1>" + esc(book.title || "") + "</h1>" +
             (book.note ? '<p class="intro">' + esc(book.note) + "</p>" : "") +
@@ -977,7 +981,7 @@
         var can = s.download === "public" || OWNER;
         var dl = can && imgs.length ? downloadBar("visual:" + s.id, ["zip"], "Download series") : "";
         var vp = "content/visual/" + s.id + ".json#";
-        return '<section class="series" id="s-' + esc(s.id) + '">' +
+        return '<section class="series" id="s-' + esc(s.id) + '">' + savedLine("content/visual/" + s.id + ".json") +
           '<div class="series-head"><h2 class="series-title"' + ed(vp + "title", s, "title", "Series name") + ">" + esc(s.title) + "</h2>" +
           '<p class="series-meta">' + esc([s.kind, imgs.length + (imgs.length === 1 ? " image" : " images")].filter(Boolean).join(" · ")) + "</p>" +
           (s.note || EDIT ? '<p class="intro"' + ed(vp + "note", s, "note", "A line about this series (optional)", true) + ">" + esc(s.note || "") + "</p>" : "") + dl +
@@ -1115,7 +1119,7 @@
     var can = p.download === "public" || OWNER;
     var kind = p.kind || "mixed";
     var formats = kind === "image" ? ["pdf", "epub", "zip"] : ["epub", "pdf", "zip"];
-    var head = '<p class="reader-back"><a href="' + esc(href("ongoing")) + '">← ' + esc(title("ongoing")) + "</a></p>" +
+    var head = '<p class="reader-back"><a href="' + esc(href("ongoing")) + '">← ' + esc(title("ongoing")) + "</a></p>" + (entryId ? "" : savedLine("content/projects/" + p.id + ".json")) +
       '<div class="page-head"><h1' + ed("content/projects/" + p.id + ".json#title", p, "title", "Collection name") + ">" + esc(p.title) + "</h1>" +
       (p.note || EDIT ? '<p class="intro"' + ed("content/projects/" + p.id + ".json#note", p, "note", "A line about this collection (optional)", true) + ">" + esc(p.note || "") + "</p>" : "") +
       '<p class="series-meta">' + esc([es.length + (es.length === 1 ? " entry" : " entries"), SORT_LABEL[p.sort] || "", p.status === "finished" ? "Finished" : "Ongoing"].filter(Boolean).join(" · ")) + "</p>" +
@@ -1129,7 +1133,7 @@
         var e = es[idx];
         var prev = es[idx - 1] ? '<a href="#' + esc(p.id + "/" + es[idx - 1].id) + '">← ' + esc(es[idx - 1].title || entryLabel(es[idx - 1], idx - 1)) + "</a>" : "<span></span>";
         var next = es[idx + 1] ? '<a href="#' + esc(p.id + "/" + es[idx + 1].id) + '">' + esc(es[idx + 1].title || entryLabel(es[idx + 1], idx + 1)) + " →</a>" : "<span></span>";
-        return '<article class="reader"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" +
+        return '<article class="reader"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" + savedLine("content/entries/" + e.id + ".json") +
           '<header class="reader-head"><p class="reader-kicker">' + esc(entryLabel(e, idx)) + "</p><h1>" + esc(e.title || "") + "</h1>" +
           (STATE.readMode === "both" && e.title_zh && e.title_zh !== e.title ? '<p class="reader-alt">' + esc(LANG === "zh" ? e.title_en || "" : e.title_zh) + "</p>" : "") +
           '<p class="reader-meta">' + esc(fmtDay(e.date)) + "</p>" + readerTools(e) + "</header>" +
@@ -1462,19 +1466,19 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=16").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=17").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
       if (window.AlyxJournal) return fn();
-      loadScript(ROOT + "assets/js/journal.js?v=4").then(function () { if (window.AlyxJournal) fn(); });
+      loadScript(ROOT + "assets/js/journal.js?v=5").then(function () { if (window.AlyxJournal) fn(); });
     });
   }
   // the AI notebook at the top of your home page (only for you)
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=5").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=6").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
@@ -1528,8 +1532,9 @@
     if (EDIT && page === "visual" && app.querySelector("#inspo")) withInspo(function () {
       window.AlyxInspo.mount({ el: app.querySelector("#inspo"), root: ROOT });
     });
-    if (EDIT && page === "home" && app.querySelector("#agent")) withAgent(function () {
-      window.AlyxAgent.mount({ el: app.querySelector("#agent"), root: ROOT, redraw: function () {} });
+    if (EDIT && page === "home" && app.querySelector("#agent-notes")) withAgent(function () {
+      window.AlyxAgent.mount({ notesEl: app.querySelector("#agent-notes"), askEl: app.querySelector("#agent-ask"), dayEl: app.querySelector("#agent-day"),
+        day: STATE.uDay || "", root: ROOT, redraw: function () { draw(true); } });
     });
     if (EDIT && page === "daily" && app.querySelector("#journal-day")) withJournal(function () {
       window.AlyxJournal.mount({ app: app, day: STATE.selDay, month: STATE.month, redraw: function () { draw(true); } });
