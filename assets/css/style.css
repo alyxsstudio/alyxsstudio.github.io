@@ -1325,7 +1325,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 /* the assistant: a bar with your smiley at the top of the right column; one tap opens a plain full-screen chat.
    Drawn like the calendar beside it: the bar is the height of the month row and its arrows (36px, same hairline),
    the notes box starts where the weekdays start and ends where the calendar ends, with the calendar's light lines. */
-.u-side { display: flex; flex-direction: column; gap: 14px; }
+.u-side { display: flex; flex-direction: column; gap: 0; }
 .u-side .ag-box { flex: 1; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: transparent; padding: 14px; }
 .u-side .j-head h3 { font-family: var(--head); font-weight: 500; font-size: calc(var(--size-body) * 1.05); }
 .u-side .pill { border-color: var(--line); }
@@ -1362,3 +1362,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-field .ag-mic { position: absolute; right: 8px; bottom: 8px; padding: 4px 12px; font-size: calc(var(--u) * 12); background: var(--paper); border-color: var(--line); }
 .ag-chat-bar .ag-field { flex: 1; }
 .ag-chat-bar .ag-field .ag-text { max-height: 200px; }
+
+/* the bar sits in a row built exactly like the calendar's month row, so it lines up with the arrows */
+.ag-row .ag-ghost { width: 0; overflow: hidden; visibility: hidden; padding: 0; }
+.ag-row #agent-ask { flex: 1; margin: 0; }
