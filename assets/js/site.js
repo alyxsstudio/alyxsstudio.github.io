@@ -725,7 +725,7 @@
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
           (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
           (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") + "</div>" +
-          (EDIT ? '<div class="u-side"><div class="j-day ag-box"><div id="agent-notes"></div></div><div id="agent-ask"></div></div>'
+          (EDIT ? '<div class="u-side"><div id="agent-ask"></div><div class="j-day ag-box"><div id="agent-notes"></div></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
         "</div></section>";
@@ -875,7 +875,7 @@
       var s = D.settings || {};
       var blocks = s.home_blocks && s.home_blocks.length ? s.home_blocks : [{ type: "hero" }, { type: "daily" }, { type: "ongoing" }, { type: "visual" }, { type: "store" }, { type: "follow" }];
       var hasCal = blocks.some(function (b) { return b && b.type === "updates"; });
-      return (EDIT && !hasCal ? '<section class="block updates"><div class="u-wrap"><div class="u-cal-col"><div id="agent-day"></div></div><div class="u-side"><div class="j-day ag-box"><div id="agent-notes"></div></div><div id="agent-ask"></div></div></div></section>' : "") + blocks.map(function (b, i) {
+      return (EDIT && !hasCal ? '<section class="block updates"><div class="u-wrap"><div class="u-cal-col"><div id="agent-day"></div></div><div class="u-side"><div id="agent-ask"></div><div class="j-day ag-box"><div id="agent-notes"></div></div></div></div></section>' : "") + blocks.map(function (b, i) {
         var fn = b && BLOCK[b.type], html = fn ? fn(b, s, i) : "";
         if (!EDIT) return html;
         return '<div class="blk" data-blk="' + i + '" data-type="' + esc(b.type) + '">' +
@@ -1495,7 +1495,7 @@
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=9").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=10").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {

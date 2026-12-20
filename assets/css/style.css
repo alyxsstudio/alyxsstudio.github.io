@@ -1322,10 +1322,13 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-part { display: grid; gap: 12px; }
 .ag-part .ag-text { flex: 1 1 100%; min-height: 64px; resize: vertical; }
 
-/* the assistant: your smiley under the notes; one tap opens a plain full-screen chat */
-#agent-ask { margin-top: 16px; }
-.ag-buddy { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; }
-.ag-buddy img { width: 44px; height: 44px; object-fit: contain; }
+/* the assistant: a bar with your smiley at the top of the right column; one tap opens a plain full-screen chat.
+   The column runs the height of the calendar: the bar lines up with its top, the notes box fills down to its bottom. */
+.u-side { display: flex; flex-direction: column; gap: 14px; }
+.u-side .ag-box { flex: 1; }
+.ag-bar { display: flex; align-items: center; gap: 12px; width: 100%; padding: 6px 18px 6px 6px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--mute); font: inherit; text-align: left; cursor: text; }
+.ag-bar img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.ag-bar:hover { color: var(--ink); }
 .ag-chat { position: fixed; inset: 0; z-index: 120; background: var(--paper); }
 .ag-chat[hidden] { display: none; }
 .ag-chat-in { height: 100%; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
@@ -1343,3 +1346,4 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-chat-key { padding: 0 18px; }
 .ag-chat-bar { display: flex; align-items: flex-end; gap: 8px; padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .ag-chat-bar .ag-text { flex: 1; min-height: 44px; max-height: 160px; resize: none; }
+.u-wrap:has(> .u-side) { align-items: stretch; }

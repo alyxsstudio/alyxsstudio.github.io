@@ -141,8 +141,8 @@
   }
   function askHTML() {
     if (!A.ready || J().failed()) return "";
-    return '<button type="button" class="ag-buddy" data-a="chat" aria-label="Ask your assistant">' +
-      '<img src="' + esc(A.ctx.root) + 'assets/img/smiley.png" alt="" width="44" height="44"><span>Ask</span></button>';
+    return '<button type="button" class="ag-bar" data-a="chat" aria-label="Ask your assistant">' +
+      '<img src="' + esc(A.ctx.root) + 'assets/img/smiley.png" alt="" width="36" height="36"><span>Ask anything…</span></button>';
   }
   // the chat: full screen, today's questions and answers, nothing else
   function chatHTML() {
