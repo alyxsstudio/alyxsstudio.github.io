@@ -1868,7 +1868,8 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 
 /* Video: the phone has more room around it than the TV, so the two feel even; the theatre has a row of its own */
 .rooms:not(.rooms-audio) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(30px, 6vw, 90px); }
-.rooms:not(.rooms-audio) .room-phone .room { width: 74%; margin: 0 auto; }
+.rooms:not(.rooms-audio) { align-items: center; }
+.rooms:not(.rooms-audio) .room-phone .room { width: 100%; }
 .rooms:not(.rooms-audio) > .room-wrap:nth-child(3) { width: min(880px, 100%); margin-top: clamp(40px, 7vw, 90px); }
 .dev-cinema { aspect-ratio: 1000 / 640 !important; }
 .dev-cinema .scr { left: 25% !important; top: 21.875% !important; width: 50% !important; height: 43.9% !important; border-radius: 3px; }
