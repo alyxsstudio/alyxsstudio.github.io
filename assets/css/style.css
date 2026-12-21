@@ -2092,3 +2092,6 @@ svg.doodle .lay-sel { opacity: .5; }
 .lay-whole { left: 0 !important; top: -34px !important; }
 .lay-reset { left: 170px !important; }
 body:has(.lay-whole) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wrap, .rooms) { margin-top: 46px !important; }
+
+/* no line under the menu either: the pictures start right away */
+.page-head .sec-intro { display: none !important; }

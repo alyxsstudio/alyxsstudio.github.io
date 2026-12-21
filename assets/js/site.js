@@ -245,7 +245,7 @@
     // for you, the page's own button sits beside its name
     return '<div class="page-head"><div class="head-row"><h1' + ed(secPath(key, "title"), s, "title", "Page name") + ">" + esc(s.title) + "</h1>" +
       (EDIT ? '<button type="button" class="mini-btn" data-act="sheet" data-sheet="menu">Menu & page names</button>' : "") + "</div>" +
-      (s.intro || EDIT ? '<p class="intro"' + ed(secPath(key, "intro"), s, "intro", "Add a line about this page…", true) + ">" + esc(s.intro || "") + "</p>" : "") +
+      (s.intro || EDIT ? '<p class="intro sec-intro"' + ed(secPath(key, "intro"), s, "intro", "Add a line about this page…", true) + ">" + esc(s.intro || "") + "</p>" : "") +
       (extra || "") + "</div>";
   }
   function pic(img, alt, attrs) {
@@ -1038,6 +1038,28 @@
         });
         el.parentNode.replaceChild(g, el);
       });
+      groupParts(svg);
+    });
+  }
+  // the strokes that touch each other make one thing (an armchair, a TV, a table with what's on it): they are gathered
+  // into one piece, so you can drag or hide the whole thing at once
+  function groupParts(svg) {
+    var root = svg.querySelector(":scope > g"); if (!root) return;
+    var kids = Array.prototype.filter.call(root.children, function (x) { return x.tagName.toLowerCase() === "g" && x.hasAttribute("data-k"); });
+    if (kids.length < 2) return;
+    var bx = kids.map(function (k) { try { var b = k.getBBox(); return [b.x - 3, b.y - 3, b.x + b.width + 3, b.y + b.height + 3]; } catch (e) { return null; } });
+    var par = kids.map(function (_, i) { return i; });
+    var find = function (i) { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+    for (var i = 0; i < kids.length; i++) for (var j = i + 1; j < kids.length; j++) {
+      var A = bx[i], B = bx[j]; if (!A || !B) continue;
+      if (A[0] < B[2] && B[0] < A[2] && A[1] < B[3] && B[1] < A[3]) { var x = find(i), y = find(j); if (x !== y) par[Math.max(x, y)] = Math.min(x, y); }
+    }
+    var groups = {};
+    kids.forEach(function (k, i) { var r = find(i); (groups[r] = groups[r] || []).push(k); });
+    Object.keys(groups).forEach(function (r) {
+      var list = groups[r]; if (list.length < 2) { list[0].setAttribute("data-part", "p" + r); return; }
+      var w = document.createElementNS("http://www.w3.org/2000/svg", "g"); w.setAttribute("data-part", "p" + r);
+      root.insertBefore(w, list[0]); list.forEach(function (k) { w.appendChild(k); });
     });
   }
   window.AlyxDoodle = doodle;
