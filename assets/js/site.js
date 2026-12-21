@@ -241,9 +241,10 @@
   function secPath(key, field) { return "data/sections.json#sections[key=" + key + "]." + field; }
   function pageHead(key, extra) {
     var s = sec(key);
-    return '<div class="page-head"><h1' + ed(secPath(key, "title"), s, "title", "Page name") + ">" + esc(s.title) + "</h1>" +
+    // for you, the page's own button sits beside its name
+    return '<div class="page-head"><div class="head-row"><h1' + ed(secPath(key, "title"), s, "title", "Page name") + ">" + esc(s.title) + "</h1>" +
+      (EDIT ? '<button type="button" class="mini-btn" data-act="sheet" data-sheet="menu">Menu & page names</button>' : "") + "</div>" +
       (s.intro || EDIT ? '<p class="intro"' + ed(secPath(key, "intro"), s, "intro", "Add a line about this page…", true) + ">" + esc(s.intro || "") + "</p>" : "") +
-      (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="sheet" data-sheet="menu">Menu & page names</button></p>' : "") +
       (extra || "") + "</div>";
   }
   function pic(img, alt, attrs) {
@@ -256,7 +257,7 @@
   function natural() { return (D.theme || {}).image_fit !== "crop"; }
   function tiles(items, ratio, n, extra) {
     var t = Math.min(n, 3);
-    return '<ul class="tiles' + (natural() ? " natural" : "") + '" style="--ratio:' + esc(ratio) + ";--cols:" + n + ";--cols-t:" + t + '">' +
+    return '<ul class="tiles framed" style="--ratio:4 / 5;--cols:' + n + ";--cols-t:" + t + '">' +
       items.map(function (it) {
         var media = '<div class="tile-pic">' + pic(it.image, it.title) + (it.badge ? '<span class="badge">' + esc(it.badge) + "</span>" : "") + "</div>";
         var wrapped = it.act
@@ -722,10 +723,11 @@
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month">›</button></div>' +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
           (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
-          (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") + "</div>" +
+          "</div>" +
           (EDIT ? '<div class="u-side"><div class="cal-head ag-row"><h3 class="cal-title ag-ghost" aria-hidden="true">&#8203;</h3><div id="agent-ask"></div></div><div class="j-day ag-box"><div id="agent-notes"></div></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
+        (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") +
         "</div></section>";
     },
     hero: function (b, s, i) {
@@ -1542,6 +1544,12 @@
       nav.classList.toggle("open", !open);
     });
     wireMedia(); markTracks();
+    if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
+      var h = tools.previousElementSibling;
+      if (!h || !/^H[1-4]$/.test(h.tagName) || h.parentNode.classList.contains("head-row")) return;
+      var row = document.createElement("div"); row.className = "head-row";
+      h.parentNode.insertBefore(row, h); row.appendChild(h); row.appendChild(tools);
+    });
     if (OFFLINE) Array.prototype.forEach.call(app.querySelectorAll('[src^="/"],[href^="/"]'), function (el) {
       ["src", "href"].forEach(function (k) { var v = el.getAttribute(k); if (v && v.charAt(0) === "/" && v.charAt(1) !== "/") el.setAttribute(k, ROOT + v.slice(1)); });
     });

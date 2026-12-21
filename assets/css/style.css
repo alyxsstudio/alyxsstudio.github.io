@@ -1327,7 +1327,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
    Drawn like the calendar beside it: the bar is the height of the month row and its arrows (36px, same hairline),
    the notes box starts where the weekdays start and ends where the calendar ends, with the calendar's light lines. */
 .u-side { display: flex; flex-direction: column; gap: 0; }
-.u-side .ag-box { border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: transparent; padding: 14px; }
+.u-side .ag-box { flex: 1; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: transparent; padding: 14px; }
 .u-side .j-head h3 { font-family: var(--head); font-weight: 500; font-size: calc(var(--size-body) * 1.05); }
 .u-side .pill { border-color: var(--line); }
 .u-side .pill.solid { background: transparent; color: var(--ink); border-color: var(--line); }
@@ -1388,3 +1388,22 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .nb-arrow { width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
 .nb-arrow:hover { border-color: var(--mute); }
 .nb .pl-map { height: 220px; }
+
+/* the right column matches the calendar; the day you open goes under the calendar, on its own row */
+.u-wrap:has(> .u-side) { align-items: stretch; }
+.u-wrap > .u-day-below { grid-column: 1; margin-top: 0; }
+
+/* the page name and its button on one line */
+.head-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 14px; }
+.head-row > h1, .head-row > h2, .head-row > h3 { margin: 0; }
+.head-row > .owner-tools { margin: 0; padding: 0; }
+
+/* every list of pictures, in every section: the same 4 : 5 frame (as on Instagram), the whole picture shown inside,
+   only smaller — nothing cut off. A hairline like the calendar's marks the frame. */
+.tiles.framed { align-items: start; }
+.tiles.framed .tile-pic, .post-images:not(.n1) .post-img, .post-images.natural:not(.n1) .post-img, .mini-pic, .m-card-pic, .novel-cover, .ig a {
+  aspect-ratio: 4 / 5; background: var(--paper); border: 1px solid var(--line); box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.tiles.framed .tile-pic img, .post-images:not(.n1) .post-img img, .post-images.natural:not(.n1) .post-img img, .mini-pic img, .m-card-pic img, .novel-cover img, .ig a img {
+  width: 100%; height: 100%; object-fit: contain; display: block; }
+.tiles.framed .tile-pic .blank, .mini-pic .blank, .m-card-pic .blank, .novel-cover .blank, .ig a .blank { width: 100%; height: 100%; background: var(--tile); }
+.novel-cover.square { aspect-ratio: 4 / 5; }
