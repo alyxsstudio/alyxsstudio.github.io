@@ -2373,3 +2373,14 @@ svg.hand-box { position: absolute; left: 0; top: 0; width: 100%; height: 100%; o
 .lib-room2 .lib-spine-t { font-size: 1.35cqw !important; }
 .lib-room2 .lib-spine-n { font-size: .95cqw !important; }
 .lib-room2 .lib-shelf { gap: .6cqw; }
+
+/* Gallery without the arches: more room for the main picture and its card, hung the way a museum does */
+.lv.lv2 .lv-center { top: 20% !important; }
+.lv.lv2 .lv-center .frame.big .frame-in { width: 13.5cqw !important; }
+.lv.lv2 .lv-cardwrap { left: auto !important; right: 50%; top: auto !important; bottom: 37%; width: 8.6cqw !important; transform: translateX(calc(6.75cqw + 3.2cqw + 8.6cqw)); }
+.lv2 .lv-card { padding: .8cqw 1cqw !important; }
+.lv2 .lv-t { font-size: clamp(10px, 1.2cqw, 15px) !important; line-height: 1.25; }
+.lv2 .lv-a, .lv2 .lv-n { font-size: clamp(9px, .95cqw, 12px) !important; line-height: 1.4; }
+.lv2 .lv-wall2 { top: 13% !important; }
+.lv.lv2 .lv-center { top: 13% !important; }
+.lv.lv2 .lv-cardwrap { bottom: 44% !important; }

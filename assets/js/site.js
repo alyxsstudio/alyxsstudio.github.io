@@ -1317,12 +1317,6 @@
 
   // the gallery's hall, drawn once: far arch on two columns, a small arched door, half-moon windows along both walls, benches
   var LV_HALL = '<svg class="doodle lv-hall" viewBox="0 0 1000 440" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    OB("arch", '<path d="M390 140 V312 M404 140 V312 M596 140 V312 M610 140 V312"/><path d="M384 132 H410 V140 H384 Z M590 132 H616 V140 H590 Z M384 312 H410 V320 H384 Z M590 312 H616 V320 H590 Z"/>' +
-      '<path d="M384 132 A116 116 0 0 1 616 132"/><path d="M410 132 A90 90 0 0 1 590 132" stroke-width=".9"/>') +
-    OB("door", '<path d="M300 318 V256 Q300 222 325 222 Q350 222 350 256 V318"/><path d="M308 318 V258 Q308 232 325 232 Q342 232 342 258 V318" stroke-width=".7"/>') +
-    [[36, 116, 66], [146, 206, 80], [228, 266, 90], [884, 964, 66], [794, 854, 80], [734, 772, 90]].map(function (w, n) {
-      var r = (w[1] - w[0]) / 2; return OB("win" + n, '<path d="M' + w[0] + " " + w[2] + " A" + r + " " + r + " 0 0 1 " + w[1] + " " + w[2] + " Z" + '"/><path d="M' + (w[0] + w[1]) / 2 + " " + w[2] + " V" + (w[2] - r) + '" stroke-width=".7"/>');
-    }).join("") +
     OB("bench1", '<path d="M352 382 Q420 368 488 382"/><path d="M352 382 V390 Q420 376 488 390 V382" stroke-width=".9"/><path d="M364 388 V414 M476 388 V414 M420 381 V408" stroke-width=".9"/>') +
     OB("bench2", '<path d="M512 382 Q580 368 648 382"/><path d="M512 382 V390 Q580 376 648 390 V382" stroke-width=".9"/><path d="M524 388 V414 M636 388 V414 M580 381 V408" stroke-width=".9"/>') +
     "</g></svg>";
