@@ -1865,3 +1865,19 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 
 /* the two words, mailbox and phone, on one line, each centred over its picture */
 .cs-word, .cs-word-r { margin: 0 0 18px !important; text-align: center; align-self: center !important; }
+
+/* Video: the phone has more room around it than the TV, so the two feel even; the theatre has a row of its own */
+.rooms:not(.rooms-audio) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(30px, 6vw, 90px); }
+.rooms:not(.rooms-audio) .room-phone .room { width: 74%; margin: 0 auto; }
+.rooms:not(.rooms-audio) > .room-wrap:nth-child(3) { width: min(880px, 100%); margin-top: clamp(40px, 7vw, 90px); }
+.dev-cinema { aspect-ratio: 1000 / 640 !important; }
+.dev-cinema .scr { left: 25% !important; top: 21.875% !important; width: 50% !important; height: 43.9% !important; border-radius: 3px; }
+/* going in: each screen in its true shape — a tall phone the height of the window, a wide TV, the theatre's big screen */
+.ph-big { position: relative; height: min(80vh, 820px); aspect-ratio: 9 / 18.6; box-sizing: border-box; padding: 12px; border: 1.6px solid var(--draw); border-radius: 46px; background: var(--paper); margin: 0 auto; display: flex; }
+.ph-big::before { content: ""; position: absolute; top: 20px; left: 50%; width: 22%; height: 18px; transform: translateX(-50%); border-radius: 999px; border: 1.4px solid var(--draw); background: var(--paper); z-index: 3; }
+.ph-big-scr { position: relative; flex: 1; border-radius: 34px; overflow: hidden; background: var(--tile); }
+.ph-big-scr .mplay { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.ph-big-scr .mplay > img, .ph-big-scr video, .ph-big-scr iframe { width: 100%; height: 100%; object-fit: cover; }
+.in-phone .room-wrap { width: auto !important; }
+.in-tv .room-wrap { width: min(980px, 100%) !important; }
+.in-cinema .room-wrap { width: 100% !important; }
