@@ -983,14 +983,86 @@
         '<g transform="rotate(-2 110 160)"><rect x="56" y="130" width="110" height="62" rx="3" fill="var(--paper)"/><path d="M66 144 h90 M66 156 h70 M66 166 h84 M66 176 h50" stroke-width="1"/><circle cx="111" cy="130" r="4" fill="var(--paper)"/></g>' +
         '<path d="M30 210 V268 M190 210 V268 M6 270 H214"/><path d="M168 240 l18 -6 l2 10 l-18 6 z" fill="var(--paper)"/></g></svg>'
     }[k] || NEW[k];
-    var head = svg.slice(0, svg.indexOf(wob)), body = svg.slice(svg.indexOf(g) + g.length, svg.length - "</g></svg>".length);
-    var id = "sk-" + k, att = ' fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
-    svg = head + '<defs><filter id="' + id + 'a"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="' + (k.length * 7) + '"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>' +
-      '<filter id="' + id + 'b"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="' + (k.length * 13 + 3) + '"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>' +
-      '<g filter="url(#' + id + 'a)" stroke-width="1.1"' + att + ">" + body + "</g>" +
-      '<g filter="url(#' + id + 'b)" stroke-width=".7" opacity=".5"' + att + ">" + body + "</g></svg>";
+    var head = svg.slice(0, svg.indexOf(wob)).replace("<svg ", '<svg class="doodle" '), body = svg.slice(svg.indexOf(g) + g.length, svg.length - "</g></svg>".length);
+    svg = head + '<g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' + body + "</g></svg>";
     return '<span class="dev dev-' + k + '">' + svg + (inner == null ? "" : '<span class="scr">' + inner + "</span>") + "</span>";
   }
+
+  /* ---------- the hand-drawn pen: every line, box and circle in a drawing (svg.doodle) is redrawn as a loose, slightly
+     wobbly pencil line (rough.js), like the logo and the picture dictionary — never ruler-straight ---------- */
+  function doodle(root) {
+    if (!window.rough || !root) return;
+    var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
+    Array.prototype.forEach.call(root.querySelectorAll("svg.doodle:not([data-done])"), function (svg) {
+      svg.setAttribute("data-done", "1");
+      var seed = 1 + (n++ * 37) % 900;
+      Array.prototype.slice.call(svg.querySelectorAll("path, rect, circle, ellipse, line")).forEach(function (el, k) {
+        var sw = parseFloat(el.getAttribute("stroke-width") || (el.closest("[stroke-width]") || svg).getAttribute("stroke-width") || 1.2) || 1.2;
+        var o = { roughness: 1.15, bowing: 1.4, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: sw < 1, preserveVertices: false }, d;
+        try {
+          var t = el.tagName.toLowerCase(), A = function (x) { return parseFloat(el.getAttribute(x) || 0); };
+          if (t === "rect") {
+            var x = A("x"), y = A("y"), w = A("width"), h = A("height"), r = Math.min(A("rx"), w / 2, h / 2);
+            d = r ? gen.path("M" + (x + r) + " " + y + " H" + (x + w - r) + " Q" + (x + w) + " " + y + " " + (x + w) + " " + (y + r) + " V" + (y + h - r) + " Q" + (x + w) + " " + (y + h) + " " + (x + w - r) + " " + (y + h) +
+              " H" + (x + r) + " Q" + x + " " + (y + h) + " " + x + " " + (y + h - r) + " V" + (y + r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Z", o) : gen.rectangle(x, y, w, h, o);
+          } else if (t === "circle") d = gen.ellipse(A("cx"), A("cy"), 2 * A("r"), 2 * A("r"), o);
+          else if (t === "ellipse") d = gen.ellipse(A("cx"), A("cy"), 2 * A("rx"), 2 * A("ry"), o);
+          else if (t === "line") d = gen.line(A("x1"), A("y1"), A("x2"), A("y2"), o);
+          else d = gen.path(el.getAttribute("d"), o);
+        } catch (e) { return; }
+        var g = document.createElementNS(NS, "g");
+        if (el.getAttribute("transform")) g.setAttribute("transform", el.getAttribute("transform"));
+        var fill = el.getAttribute("fill");
+        if (fill && fill !== "none") { var under = el.cloneNode(); under.removeAttribute("transform"); under.setAttribute("stroke", "none"); g.appendChild(under); }
+        gen.toPaths(d).forEach(function (p) {
+          var e2 = document.createElementNS(NS, "path"); e2.setAttribute("d", p.d); e2.setAttribute("fill", "none"); e2.setAttribute("stroke", "currentColor");
+          e2.setAttribute("stroke-width", sw); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
+        });
+        el.parentNode.replaceChild(g, el);
+      });
+    });
+  }
+  window.AlyxDoodle = doodle;
+
+  /* ---------- Serial: the white house — a sunny study on the left, a bedroom at night on the right ---------- */
+  var SERIAL_HOUSE = '<svg class="doodle sc-draw" viewBox="0 0 1200 560" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    // the house: floor, ceiling, and an arched doorway between the two rooms
+    '<path d="M10 512 H1190"/><path d="M10 24 H1190"/><path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
+    // day: a big window onto the garden — a tree, flowers, the sun
+    '<rect x="56" y="62" width="380" height="276" rx="10"/><path d="M182 62 V338 M308 62 V338 M56 210 H436" stroke-width=".9"/>' +
+    '<circle cx="372" cy="118" r="18"/><path d="M372 88 v-10 M398 100 l7 -7 M402 124 h10 M346 100 l-7 -7" stroke-width=".9"/>' +
+    '<path d="M128 330 V246"/><circle cx="110" cy="214" r="30"/><circle cx="148" cy="206" r="34"/><circle cx="128" cy="176" r="30"/>' +
+    [[230, 312], [262, 300], [292, 318], [336, 306], [404, 316]].map(function (p) { return '<path d="M' + p[0] + ' 338 V' + p[1] + '"/><circle cx="' + p[0] + '" cy="' + (p[1] - 8) + '" r="5"/><circle cx="' + (p[0] - 8) + '" cy="' + (p[1] - 8) + '" r="4" stroke-width=".8"/><circle cx="' + (p[0] + 8) + '" cy="' + (p[1] - 8) + '" r="4" stroke-width=".8"/><circle cx="' + p[0] + '" cy="' + (p[1] - 16) + '" r="4" stroke-width=".8"/>'; }).join("") +
+    // the armchair
+    '<path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
+    '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/>' +
+    // the little round table: milk tea, coffee, lemon tea, a slice of cake
+    '<ellipse cx="540" cy="404" rx="54" ry="11" fill="var(--paper)"/><path d="M540 415 V506 M512 510 Q540 498 568 510"/>' +
+    '<path d="M500 398 l3 -26 h16 l3 26 z" fill="var(--paper)"/><path d="M513 372 l6 -16" stroke-width=".9"/><circle cx="507" cy="392" r="1.5"/><circle cx="514" cy="389" r="1.5"/><circle cx="511" cy="395" r="1.5"/>' +
+    '<path d="M530 400 q0 -16 0 -16 h18 q0 16 -2 16 z" fill="var(--paper)"/><path d="M548 388 q8 0 6 6 q-2 4 -7 3"/><path d="M526 401 h26" stroke-width=".9"/><path d="M536 378 q-3 -6 0 -10 M542 378 q-3 -6 0 -10" stroke-width=".8"/>' +
+    '<path d="M562 400 l2 -24 h14 l2 24 z" fill="var(--paper)"/><circle cx="578" cy="378" r="6" stroke-width=".9"/>' +
+    '<path d="M552 404 l16 -10 l16 6 l-16 8 z" stroke-width=".9"/>' +
+    // the floor lamp — no colour, only its light
+    '<path d="M228 506 Q248 500 268 506 M248 504 V218"/><path d="M222 220 L234 182 H262 L274 220 Z" fill="var(--paper)"/>' +
+    '<path d="M222 236 l-22 50 M236 238 l-10 56 M260 238 l10 56 M274 236 l22 50" stroke-width=".7" stroke-dasharray="3 7"/>' +
+    // night: a small window with the moon and stars
+    '<rect x="716" y="70" width="120" height="140" rx="60" /><path d="M790 120 q-24 10 -14 34 q10 18 32 10 q-26 -4 -18 -44 z"/>' +
+    '<path d="M742 104 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 z" stroke-width=".8"/><circle cx="760" cy="176" r="1.6"/><circle cx="812" cy="96" r="1.6"/>' +
+    // the fireplace beside the bed, a little fire
+    '<path d="M700 512 V334 H782 V512" fill="var(--paper)"/><path d="M692 334 H790"/><path d="M712 512 V420 Q712 384 741 384 Q770 384 770 420 V512" stroke-width=".9"/>' +
+    '<path d="M726 500 q-12 -22 8 -40 q0 14 8 18 q4 -16 -2 -30 q24 16 14 52" /><path d="M722 506 l40 -8 M722 498 l40 8" stroke-width=".9"/>' +
+    // the princess bed: canopy, ruffles, a pillow
+    '<path d="M930 40 Q874 44 846 70 Q862 150 830 260 M930 40 Q986 44 1014 70 Q998 150 1030 260"/><path d="M846 70 Q930 96 1014 70" stroke-width=".9"/><circle cx="930" cy="36" r="6"/>' +
+    '<path d="M836 384 V300 Q836 262 930 262 Q1024 262 1024 300 V384" fill="var(--paper)"/>' +
+    '<path d="M818 384 H1042 V430 H818 Z" fill="var(--paper)"/><path d="M818 430 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0" />' +
+    '<path d="M856 382 q0 -26 36 -26 q36 0 36 26" fill="var(--paper)"/><path d="M826 444 v62 M1034 444 v62"/>' +
+    // the bath with candles, an aroma bottle and bath bombs
+    '<path d="M1050 400 H1186 Q1188 468 1140 476 H1096 Q1050 468 1050 400 Z" fill="var(--paper)"/><path d="M1044 400 H1192"/><path d="M1072 476 l-8 26 M1164 476 l8 26"/>' +
+    '<path d="M1180 400 V360 q0 -10 -12 -10 h-10" stroke-width=".9"/><path d="M1100 400 q-4 -12 6 -16 q4 -10 14 -4 q10 -6 14 6 q10 4 4 14" stroke-width=".8"/>' +
+    [[1056, 380], [1072, 372]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="9" height="' + (400 - p[1]) + '" rx="2" fill="var(--paper)"/><path d="M' + (p[0] + 4.5) + ' ' + (p[1] - 2) + ' q-4 -6 0 -12 q4 6 0 12" stroke-width=".8"/>'; }).join("") +
+    '<path d="M1196 512 h-30 v-44 h30" stroke-width=".9"/><path d="M1172 468 l3 -18 h10 l3 18" stroke-width=".9"/><path d="M1180 450 l-4 -22 M1182 450 l4 -24" stroke-width=".7"/>' +
+    '<circle cx="1084" cy="500" r="8"/><circle cx="1102" cy="504" r="7"/>' +
+    "</g></svg>";
 
   /* ---------- Connect: little drawn signs for each place (my own simple doodles, not the companies' logos) ---------- */
   function platformIcon(label) {
@@ -1105,7 +1177,23 @@
         return projectView(D.project, parts[1]);
       }
       var all = OWNER ? '<div class="dl-bar"><span class="dl-label">Owner</span><button type="button" class="pill" data-act="export-all">Download everything</button></div>' : "";
-      return pageHead("ongoing") + all + addButton("+ New collection", 'data-act="new" data-kind="project"') +
+      // a white house: on the left a sunny afternoon study, on the right a little bedroom late at night. My serials lie
+      // about the rooms — on the armchair, on the bed, by the bath — as small covers; tap one to open it.
+      var spots = [[384, 416, -8], [880, 372, 6], [1100, 398, -5], [262, 470, 4], [968, 392, -3], [520, 350, 8]];
+      var covers = projects.slice(0, spots.length).map(function (p, i) {
+        var sp = spots[i];
+        // some lie there as paper books, some on an e-reader showing the cover — both live side by side
+        return '<a class="sc-book' + (i % 2 === 0 ? " kindle" : "") + '" href="' + esc(href("ongoing", p.id)) + '" title="' + esc(p.title) + '" style="left:' + (sp[0] / 12) + "%;top:" + (sp[1] / 5.6) + "%;--tilt:" + sp[2] + 'deg">' +
+          (p.cover ? '<img src="' + esc(asset(p.cover)) + '" alt="' + esc(p.title) + '">' : '<span class="sc-blank"></span>') + "</a>";
+      }).join("");
+      var owner = EDIT ? '<p class="owner-tools sc-owner">' + projects.map(function (p) {
+        return '<button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(p.id) + '">' + esc(p.title) + " · settings</button>";
+      }).join("") + '<button type="button" class="mini-btn" data-act="new" data-kind="project">+ New collection</button></p>' : "";
+      return pageHead("ongoing") + all + '<div class="sc-house">' + SERIAL_HOUSE + covers + "</div>" + owner;
+    },
+    ongoing_old: function () {
+      var projects = (D.ongoing || {}).projects || [];
+      return pageHead("ongoing") + addButton("+ New collection", 'data-act="new" data-kind="project"') +
         (projects.length ? tiles(projects.map(projectTile), "books shelf", 3, EDIT ? function (it) {
           var pr = ((D.ongoing || {}).projects || []).filter(function (x) { return x.id === it.pid; })[0];
           return '<p class="tile-more"><button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(it.pid) + '">Settings</button>' + hiddenBtn("content/projects/" + it.pid + ".json", pr) + "</p>";
@@ -1786,7 +1874,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=31")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=32")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
@@ -1847,6 +1935,7 @@
       if (list.children.length) headRow.appendChild(menu);
       if (!window.__alyxToolsClose) { window.__alyxToolsClose = true; document.addEventListener("click", function (e) { var m = document.querySelector(".page-tools[open]"); if (m && !m.contains(e.target)) m.open = false; }); }
     }
+    doodle(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
       var h = tools.previousElementSibling;
       if (!h || !/^H[1-4]$/.test(h.tagName) || h.parentNode.classList.contains("head-row")) return;

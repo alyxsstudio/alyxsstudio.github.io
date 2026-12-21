@@ -546,12 +546,10 @@
   }
 
   /* ---------- the list: an old library's stacks — your articles stand on the shelves as books ---------- */
-  function sketch(vb, body, id) {
-    var att = ' fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
-    return '<svg viewBox="' + vb + '" aria-hidden="true"><defs><filter id="' + id + 'a"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>' +
-      '<filter id="' + id + 'b"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>' +
-      '<g filter="url(#' + id + 'a)" stroke-width="1.1"' + att + ">" + body + '</g><g filter="url(#' + id + 'b)" stroke-width=".7" opacity=".5"' + att + ">" + body + "</g></svg>";
+  function sketch(vb, body) {
+    return '<svg class="doodle" viewBox="' + vb + '" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' + body + "</g></svg>";
   }
+
   function candle(x, y) { return '<path d="M' + x + " " + y + " v18 h8 v-18 z" + '"/><path d="M' + (x + 4) + " " + (y - 2) + " q-4 -6 0 -12 q4 6 0 12" + '"/>'; }
   // above the shelves: three tall pointed windows, candles floating at different heights, a far-off balcony of more shelves
   var LIB_ROOM = '<div class="lib-room">' + sketch("0 0 900 200",
