@@ -1088,6 +1088,25 @@
     openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 } });
   });
 
+  /* ---------- Concept: the launch hall — screen, turntable and spotlight, a camera, the audience ---------- */
+  var KEYNOTE = '<svg class="doodle kn-draw" viewBox="0 0 1000 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    '<rect x="230" y="30" width="540" height="304" rx="14"/>' +
+    '<path d="M500 0 V8"/><path d="M470 8 H530 L520 30 H480 Z" stroke-width=".9"/>' +
+    '<path d="M430 470 L476 350 M570 470 L524 350" stroke-width=".7" stroke-dasharray="3 8"/>' +
+    '<ellipse cx="500" cy="472" rx="120" ry="22" fill="var(--paper)"/><path d="M380 472 V492 Q500 520 620 492 V472" fill="var(--paper)"/>' +
+    '<path d="M840 470 V360"/><path d="M840 470 L812 560 M840 470 L868 560 M840 470 V560" stroke-width=".9"/><rect x="800" y="320" width="74" height="44" rx="8" fill="var(--paper)"/><circle cx="822" cy="342" r="12"/><path d="M874 334 l22 -10 v36 l-22 -10" />' +
+    [70, 160, 250, 340, 430, 520, 610, 700].map(function (x, n) { var y = 560 + (n % 2) * 8; return '<circle cx="' + x + '" cy="' + (y - 26) + '" r="22" fill="var(--paper)"/><path d="M' + (x - 40) + ' ' + (y + 40) + ' Q' + (x - 38) + ' ' + (y - 4) + ' ' + x + ' ' + (y - 4) + ' Q' + (x + 38) + ' ' + (y - 4) + ' ' + (x + 40) + ' ' + (y + 40) + '" fill="var(--paper)"/>'; }).join("") +
+    '<path d="M80 120 Q120 60 170 90 M70 180 Q110 140 150 160" stroke-width=".7"/>' +
+    "</g></svg>";
+  var KN_TIMER = 0;
+  function keynoteRun(root) {
+    clearInterval(KN_TIMER);
+    var sc = root.querySelector(".kn-screen"); if (!sc) return;
+    var sl = sc.querySelectorAll(".kn-slide"); if (sl.length < 2) return;
+    var n = 0;
+    KN_TIMER = setInterval(function () { if (!document.body.contains(sc)) return clearInterval(KN_TIMER); sl[n].classList.remove("on"); n = (n + 1) % sl.length; sl[n].classList.add("on"); }, 4200);
+  }
+
   /* ---------- Gift Shop: a train table, a station bench, a canvas tote, the shop's rail ---------- */
   var GS = (function () {
     var W = function (body) { return '<svg class="doodle gs-draw" viewBox="0 0 600 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' + body + "</g></svg>"; };
@@ -1414,23 +1433,25 @@
     },
 
     design: function () {
+      // a launch event: a big screen playing the slides on its own, a little turntable under a spotlight with the thing on
+      // it, a camera filming, the audience's heads in the dark — LIVE and REPLAY lights. Below, the line-up; tap one to put
+      // it on stage. (+ adds a new one: pictures become the slides, the line under them is the talk, plus a video or link.)
       var its = (D.design || {}).items || [];
-      var dl = OWNER && its.length ? downloadBar("design", ["zip", "pdf"], "Download all") : "";
-      // like a shop: one shelf per kind of thing (Tops, Bags, Hats, Books…), a hanging sign over each shelf, and under
-      // each thing only a little price tag (the kind and the price, no name). Books stand at a book's size beside the rest.
-      // Tap a thing to see it, as before.
-      var shelves = [], byShelf = {};
-      its.forEach(function (x, i) { var k = x.category || "New"; if (!byShelf[k]) { byShelf[k] = []; shelves.push(k); } byShelf[k].push(i); });
-      var shop = shelves.map(function (k) {
-        return '<section class="aisle"><p class="aisle-sign"><span>' + esc(k) + '</span></p><div class="aisle-row">' + byShelf[k].map(function (i) {
-          var x = its[i], img = list(x.images)[0], book = /book/i.test(k);
-          return '<div class="goods' + (book ? " is-book" : "") + '"><button type="button" class="goods-pic" data-act="lightbox" data-src="design:' + esc(x.id) + '" data-i="0" aria-label="' + esc(x.title || k) + '">' +
-            (img ? '<img src="' + esc(asset(img)) + '" alt="" loading="lazy">' : '<span class="goods-blank"></span>') + "</button>" +
-            '<span class="tag"><span class="tag-k">' + esc(k) + "</span>" + (x.price ? '<span class="tag-p">' + esc(x.price) + "</span>" : "") + "</span>" +
-            (EDIT ? '<button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(x.id) + '">Edit</button>' : "") + "</div>";
-        }).join("") + '</div><div class="aisle-board" aria-hidden="true"></div></section>';
-      }).join("");
-      return pageHead("design") + dl + addButton("+ New sketch", 'data-act="new" data-kind="design"') + (its.length ? '<div class="aisles">' + shop + "</div>" : emptyNote());
+      var at = Math.min(STATE.conceptI || 0, Math.max(0, its.length - 1)), it = its[at] || null, imgs = it ? list(it.images) : [];
+      var slides = imgs.length ? imgs.map(function (im, n) { return '<img class="kn-slide' + (n ? "" : " on") + '" src="' + esc(asset(im)) + '" alt="">'; }).join("") : '<span class="kn-blank"></span>';
+      var hero = imgs[0] ? '<img src="' + esc(asset(imgs[0])) + '" alt="">' : "";
+      var lights = '<p class="kn-lights"><span class="kn-live"><i></i>LIVE</span>' + (it && it.video ? '<a class="kn-tag" href="' + esc(it.video) + '" target="_blank" rel="noopener">REPLAY</a>' : '<span class="kn-tag">REPLAY</span>') +
+        '<span class="kn-tag">ON TV</span>' + (it && it.link ? '<a class="kn-tag" href="' + esc(it.link) + '" target="_blank" rel="noopener">MORE ↗</a>' : "") + "</p>";
+      var lineup = its.map(function (x, n) {
+        var im = list(x.images)[0];
+        return '<button type="button" class="kn-pick' + (n === at ? " on" : "") + '" data-act="kn-pick" data-i="' + n + '" title="' + esc(x.title || "") + '">' + (im ? '<img src="' + esc(asset(im)) + '" alt="">' : "<span></span>") + "</button>";
+      }).join("") + (EDIT ? '<button type="button" class="kn-pick kn-add" data-act="new" data-kind="design" aria-label="New">+</button>' : "");
+      return pageHead("design") + '<div class="kn" data-scene="stage">' + KEYNOTE +
+        '<div class="kn-screen">' + slides + "</div>" + lights +
+        '<div class="kn-hero">' + hero + "</div>" +
+        (it ? '<div class="kn-talk"><p class="kn-title">' + esc(it.title || "") + "</p>" + (it.note ? '<p class="kn-note">' + esc(it.note) + "</p>" : "") +
+          (it.price ? '<p class="kn-price">' + esc(it.price) + "</p>" : "") + (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(it.id) + '">Edit</button></p>' : "") + "</div>" : "") +
+        "</div>" + '<div class="kn-lineup">' + lineup + "</div>";
     },
     design_old: function () {
       var its = (D.design || {}).items || [];
@@ -1889,6 +1910,7 @@
     if (act === "phone-key") { STATE.phoneKey = +t.getAttribute("data-i"); draw(true); }
     if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
     if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
+    if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
     if (act === "listen-cat") { STATE.listenCat = t.getAttribute("data-val"); draw(true); }
@@ -1984,7 +2006,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=28").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=29").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -2065,6 +2087,7 @@
     }
     doodle(app);
     drawSpots(app);
+    keynoteRun(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
       var h = tools.previousElementSibling;
       if (!h || !/^H[1-4]$/.test(h.tagName) || h.parentNode.classList.contains("head-row")) return;

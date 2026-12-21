@@ -1708,8 +1708,8 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .lv-row { display: flex; align-items: center; justify-content: center; gap: 8%; width: 100%; }
 .lv-rope { width: 70%; height: auto; overflow: visible; }
 .lv-left, .lv-right { width: 30%; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8% 10%; padding: 2% 6%; align-items: center; justify-items: center; }
-.lv-left { left: -4%; transform-origin: 100% 50%; transform: rotateY(46deg); }
-.lv-right { right: -4%; transform-origin: 0% 50%; transform: rotateY(-46deg); }
+.lv-left { left: 0; transform-origin: 100% 50%; transform: rotateY(40deg); }
+.lv-right { right: 0; transform-origin: 0% 50%; transform: rotateY(-40deg); }
 .lv .frame { transform: none; gap: 6px; }
 .lv .frame:hover { transform: translateY(-4px); }
 .lv .frame::after { content: none; }
@@ -1718,3 +1718,27 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .lv .frame.big::before { content: ""; position: absolute; left: -60%; right: -60%; top: -30%; bottom: -10%; z-index: -1; background: radial-gradient(ellipse at 50% 20%, rgba(0,0,0,.04), transparent 65%); }
 .lv .frame-label { font-size: calc(var(--u) * 11); }
 .lv-row > .frame:not(.big) .frame-in { width: clamp(70px, 8vw, 110px); }
+
+/* Concept: a launch event — the slides play on the big screen, the thing turns on a little stage under the spotlight */
+.kn { position: relative; margin-top: 4px; color: var(--draw); }
+.kn-draw { display: block; width: 100%; height: auto; overflow: visible; }
+.kn-screen { position: absolute; left: 24%; top: 6%; width: 52%; height: 49%; overflow: hidden; border-radius: 10px; background: var(--paper); }
+.kn-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .8s ease; }
+.kn-slide.on { opacity: 1; }
+.kn-blank { position: absolute; inset: 0; }
+.kn-lights { position: absolute; left: 24%; top: 0; transform: translateY(-120%); margin: 0; display: flex; gap: 8px; }
+.kn-live, .kn-tag { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: calc(var(--u) * 10); letter-spacing: .08em; color: var(--ink); text-decoration: none; background: var(--paper); }
+.kn-live i { width: 7px; height: 7px; border-radius: 999px; background: var(--ink); animation: kn-blink 1.4s infinite; }
+@keyframes kn-blink { 50% { opacity: .2; } }
+.kn-hero { position: absolute; left: 50%; top: 79%; width: 15%; transform: translate(-50%, -100%); display: flex; justify-content: center; animation: kn-turn 6s ease-in-out infinite; }
+.kn-hero img { max-width: 100%; max-height: 150px; object-fit: contain; display: block; }
+@keyframes kn-turn { 50% { transform: translate(-50%, -104%); } }
+.kn-talk { position: absolute; left: 4%; top: 58%; width: 26%; }
+.kn-title { margin: 0; font-size: calc(var(--u) * 16); color: var(--ink); }
+.kn-note { margin: 6px 0 0; font-size: calc(var(--u) * 13); color: var(--mute); }
+.kn-price { margin: 6px 0 0; color: var(--ink); }
+.kn-lineup { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 22px 0 40px; }
+.kn-pick { width: 72px; aspect-ratio: 1; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); cursor: pointer; display: grid; place-items: center; font: inherit; color: var(--mute); font-size: 20px; }
+.kn-pick img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.kn-pick.on { border-color: var(--mute); }
+.kn-add { border-style: dashed; }
