@@ -992,7 +992,7 @@
         '<circle cx="478" cy="236" r="17"/><circle cx="478" cy="290" r="17"/><circle cx="478" cy="344" r="17"/><circle cx="478" cy="404" r="15"/>' +
         '<path d="M478.0 230.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="236" r="1.6" fill="currentColor"/><path d="M478.0 284.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="290" r="1.6" fill="currentColor"/><path d="M478.0 338.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="344" r="1.6" fill="currentColor"/>' +
         '<path d="M232 106 V94 Q232 80 246 80 H442 Q456 80 456 94 V106" stroke-width=".9"/>' +
-        '<ellipse cx="346" cy="474" rx="46" ry="15"/><text x="346" y="479" text-anchor="middle" class="sk-t">Alyx</text><circle cx="420" cy="470" r="3"/></g></svg>',
+        '<ellipse cx="346" cy="474" rx="46" ry="15"/><path d="M332 474 q14 -10 28 0" stroke-width=".9"/><circle cx="420" cy="470" r="3"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
         '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +
@@ -1126,6 +1126,7 @@
     '<rect x="230" y="268" width="64" height="118" rx="12" fill="var(--paper)"/><rect x="236" y="282" width="52" height="92" rx="4"/><rect x="252" y="273" width="20" height="4" rx="2"/><path d="M246 386 L240 394 M278 386 L284 394" stroke-width=".9"/>' +
     // the low console: the TV in the middle, an iPad on its stand, a laptop open — the sideways screens
     '<rect x="360" y="416" width="520" height="30" rx="8" fill="var(--paper)"/><path d="M384 446 V500 M856 446 V500"/>' +
+    '<path d="M630 226 L600 180 M630 226 L664 184"/><circle cx="598" cy="176" r="4"/><circle cx="666" cy="180" r="4"/><g class="vw-signal"><path d="M680 170 q10 10 0 22 M692 162 q18 18 0 38" stroke-width=".9"/><path d="M584 170 q-10 10 0 22 M572 162 q-18 18 0 38" stroke-width=".9"/></g>' +
     '<rect x="470" y="226" width="320" height="184" rx="14" fill="var(--paper)"/><rect x="482" y="238" width="296" height="166.5" rx="4"/><path d="M590 410 L584 416 M670 410 L676 416"/>' +
     '<rect x="374" y="346" width="86" height="64" rx="8" fill="var(--paper)"/><rect x="381" y="353" width="72" height="50" rx="2" stroke-width=".9"/><path d="M430 410 L440 416" stroke-width=".9"/>' +
     '<rect x="806" y="364" width="64" height="44" rx="5" fill="var(--paper)"/><rect x="811" y="369" width="54" height="34" rx="2" stroke-width=".9"/><path d="M798 410 H878 L882 416 H794 Z" fill="var(--paper)"/>' +
@@ -1213,7 +1214,9 @@
     var sc = root.querySelector(".kn-screen"); if (!sc) return;
     var sl = sc.querySelectorAll(".kn-slide"); if (sl.length < 2) return;
     var n = 0;
-    KN_TIMER = setInterval(function () { if (!document.body.contains(sc)) return clearInterval(KN_TIMER); sl[n].classList.remove("on"); n = (n + 1) % sl.length; sl[n].classList.add("on"); }, 4200);
+    var say = root.querySelector(".kn-say-now");
+    KN_TIMER = setInterval(function () { if (!document.body.contains(sc)) return clearInterval(KN_TIMER); sl[n].classList.remove("on"); n = (n + 1) % sl.length; sl[n].classList.add("on");
+      if (say && sl[n].getAttribute("data-say")) say.textContent = sl[n].getAttribute("data-say"); }, 4200);
   }
 
   /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
@@ -1351,7 +1354,7 @@
         '<path d="M84 330 H516" stroke-width="1.4"/><path d="M120 330 V398 M480 330 V398 M100 398 H140 M460 398 H500"/>'),
       // the Underground: a tiled tunnel, the sign, a bench with a backpack on it
       tube: W('<path d="M40 340 V200 Q40 40 300 40 Q560 40 560 200 V340"/><path d="M76 340 V204 Q76 76 300 76 Q524 76 524 204 V340" stroke-width=".6" stroke-dasharray="14 10"/>' +
-        '<rect x="200" y="112" width="200" height="40" rx="20" fill="var(--paper)"/><text x="300" y="138" text-anchor="middle" class="sk-t">MIND THE GAP</text>' +
+        '<rect x="200" y="112" width="200" height="40" rx="20" fill="var(--paper)"/><path d="M226 132 H374" stroke-width="2.2"/><circle cx="300" cy="132" r="14" stroke-width="1.6"/>' +
         '<path d="M60 340 H540" stroke-width="1.3"/><path d="M60 352 H540" stroke-width=".6" stroke-dasharray="4 8"/>' +
         '<path d="M120 300 H300 M134 300 V336 M286 300 V336" /><path d="M118 300 Q118 290 128 290 H292 Q302 290 302 300" fill="var(--paper)"/>' +
         '<path d="M170 290 Q160 236 186 222 Q210 212 234 222 Q256 236 248 290 Z" fill="var(--paper)"/><path d="M186 224 Q210 200 234 224" stroke-width=".9"/><rect x="186" y="254" width="46" height="26" rx="8" stroke-width=".9"/><path d="M176 240 Q164 262 172 288" stroke-width=".8"/>'),
@@ -1691,7 +1694,8 @@
       // leave a word. Below, the line-up; tap one to put it on stage.
       var its = (D.design || {}).items || [];
       var at = Math.min(STATE.conceptI || 0, Math.max(0, its.length - 1)), it = its[at] || null, imgs = it ? list(it.images) : [];
-      var slides = imgs.length ? imgs.map(function (im, n) { return '<img class="kn-slide' + (n ? "" : " on") + '" src="' + esc(asset(im)) + '" alt="">'; }).join("") : '<span class="kn-blank"></span>';
+      var paras = it && it.note ? String(it.note).split(/\n\s*\n/) : [];
+      var slides = imgs.length ? imgs.map(function (im, n) { return '<img class="kn-slide' + (n ? "" : " on") + '" src="' + esc(asset(im)) + '" alt="" data-say="' + esc(paras[n] || "") + '">'; }).join("") : '<span class="kn-blank"></span>';
       var ticker = it ? [it.title, it.note, it.price].filter(Boolean).join("  ·  ") : "Coming soon";
       var screen = '<div class="kn-screen">' + slides + '<span class="kn-live"><i></i>LIVE</span>' + (it && it.video ? '<a class="kn-replay" href="' + esc(it.video) + '" target="_blank" rel="noopener">REPLAY</a>' : "") +
         '<div class="kn-ticker"><span>' + esc(ticker) + "  ·  " + esc(ticker) + "  ·  " + esc(ticker) + "</span></div></div>";
@@ -1706,7 +1710,7 @@
         return '<button type="button" class="kn-pick' + (n === at ? " on" : "") + '" data-act="kn-pick" data-i="' + n + '" title="' + esc(x.title || "") + '">' + (im ? '<img src="' + esc(asset(im)) + '" alt="">' : "<span></span>") + "</button>";
       }).join("") + (EDIT ? '<button type="button" class="kn-pick kn-add" data-act="new" data-kind="design" aria-label="New">+</button>' : "");
       return pageHead("design") + '<div class="kn-wrap"><div class="kn" data-scene="stage">' + KEYNOTE + screen + hero + "</div>" + chat + "</div>" +
-        (it ? '<div class="kn-talk"><p class="kn-title">' + esc(it.title || "") + "</p>" + (it.note ? '<p class="kn-note">' + esc(it.note) + "</p>" : "") +
+        (it ? '<div class="kn-talk"><p class="kn-title">' + esc(it.title || "") + "</p>" + (it.note ? '<p class="kn-note kn-say-now">' + esc(paras.length > 1 ? paras[0] : it.note) + "</p>" : "") +
           (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(it.id) + '">Edit</button></p>' : "") + "</div>" : "") +
         '<div class="kn-lineup">' + lineup + "</div>";
     },
@@ -2293,7 +2297,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=31").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=32").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {

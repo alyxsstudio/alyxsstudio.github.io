@@ -1947,7 +1947,6 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .vz:hover::after { opacity: 1; }
 
 .vw { margin-top: 28px; }
-.vw:has(.vz-tv:hover) .vw-signal { opacity: 0; }
 /* Audio: music and podcasts clearly apart, each with its name when you point at it */
 .rooms-audio { column-gap: clamp(90px, 14vw, 230px); padding: 0 clamp(10px, 3vw, 40px); }
 .rooms-audio .room { position: relative; }
@@ -1961,3 +1960,6 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .kn-wrap { align-items: stretch; }
 .kn-wrap > .kn-chat { contain: size; min-height: 0; height: auto; max-height: none; overflow: hidden; }
 .kn-chat .kn-feed { min-height: 0; max-height: none; }
+
+.room:hover .au-notes { animation: au-rise 1.4s ease-in-out infinite; }
+@keyframes au-rise { 50% { transform: translateY(-14px); opacity: .6; } }
