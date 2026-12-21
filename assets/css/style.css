@@ -1770,3 +1770,19 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .sc-book.kd { width: 4.4%; }
 .kd-screen { display: block; width: 84%; margin: 8% auto 0; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; }
 .kd-name { display: block; text-align: center; font-family: var(--sans); font-size: clamp(6px, .55vw, 9px); line-height: 1; color: var(--draw); padding: 5% 0 6%; }
+
+/* the pen: like the calendar's month name on the home page — dark, not black, not faint */
+:root { --draw: #3d3c39; }
+/* the phone's keys drawn with the same pen */
+.key { border-color: var(--draw); border-width: 1.2px; }
+.key svg { color: var(--draw); }
+.key-slot { border-color: var(--draw); opacity: .35; }
+/* the same breathing room between a page's line and its picture, everywhere */
+.rooms, .gs-shop, .contact-scene, .lv, .sc-house, .lib, .museum-wrap, .aisles, .gs-grid { margin-top: 34px; }
+.kn { margin-top: 64px; }
+.gs-shop2 { width: 46%; margin: 30px auto 0; }
+/* Connect: the word over the mailbox lines up with the top of the phone */
+.contact-scene { align-items: stretch; }
+.cs-left { display: flex; flex-direction: column; }
+.cs-mailbox { flex: 1; grid-template-rows: auto 1fr; align-items: end; }
+.cs-word { align-self: start; margin: 7% 0 0; }

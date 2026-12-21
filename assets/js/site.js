@@ -1025,7 +1025,7 @@
         if (fill && fill !== "none") { var under = el.cloneNode(); under.removeAttribute("transform"); under.setAttribute("stroke", "none"); g.appendChild(under); }
         gen.toPaths(d).forEach(function (p) {
           var e2 = document.createElementNS(NS, "path"); e2.setAttribute("d", p.d); e2.setAttribute("fill", "none"); e2.setAttribute("stroke", "currentColor");
-          e2.setAttribute("stroke-width", sw < 1 ? 1.1 : 1.6); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
+          e2.setAttribute("stroke-width", sw < 1 ? 1.05 : 1.45); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
         });
         el.parentNode.replaceChild(g, el);
       });
@@ -1102,7 +1102,7 @@
   }
 
   /* ---------- Gift Shop: one shop, end to end ---------- */
-  var GS_SHOP = '<svg class="doodle gs-draw" viewBox="0 0 1200 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+  var GS_SHOP = '<svg class="doodle gs-draw" viewBox="20 60 780 540" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the cabinet: a rail of hanging clothes above, folded piles on the shelves below
     '<path d="M40 560 V120 Q40 100 60 100 H250 Q270 100 270 120 V560"/><path d="M40 330 H270 M40 446 H270" stroke-width=".9"/><path d="M60 140 H250" stroke-width=".9"/>' +
     [80, 124, 168, 212].map(function (x) { return '<path d="M' + x + ' 140 q0 -10 6 -10 q6 0 6 6 q0 6 -6 9 l-30 16 l6 70 h48 l6 -70 l-30 -16" fill="var(--paper)"/>'; }).join("") +
@@ -1112,6 +1112,8 @@
     // the table of books
     '<path d="M500 432 H760 Q770 432 768 442 L762 452 H498 L492 442 Q490 432 500 432 Z" fill="var(--paper)"/><path d="M512 452 V560 M748 452 V560"/>' +
     '<rect x="690" y="404" width="54" height="12" rx="3" fill="var(--paper)"/><rect x="694" y="392" width="48" height="12" rx="3" fill="var(--paper)"/><rect x="688" y="416" width="58" height="14" rx="3" fill="var(--paper)"/>' +
+    "</g></svg>";
+  var GS_SHOP2 = '<svg class="doodle gs-draw" viewBox="760 180 460 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the mirror, a little stand for the bag, a charm tree
     '<ellipse cx="900" cy="300" rx="58" ry="110" fill="var(--paper)"/><path d="M872 230 q14 -16 30 -6" stroke-width=".8"/><path d="M900 410 V560 M870 560 H930"/>' +
     '<path d="M840 446 H912 V470 H840 Z" fill="var(--paper)"/><path d="M850 470 V560 M902 470 V560"/>' +
@@ -1521,9 +1523,11 @@
             (x.image ? '<img src="' + esc(asset(x.image)) + '" alt="">' : "") + "</a>";
         };
         return pageHead("store") + '<div class="gs-shop" data-scene="shop">' + GS_SHOP +
-          thing(clothes[0], 31.5, 59, 7) + thing(clothes[1], 13, 40, 6) + thing(bags[0], 72, 74, 6) + thing(charms[0], 81, 60, 3.6) +
-          book(bk[0], 50.5, 70, 5.4, -3, true) + book(bk[1], 56.5, 70, 4.6, 4) + book(bk[2], 45, 70, 4.4, -6) + book(bk[1] || bk[0], 93.5, 75, 4, 10) +
+          thing(clothes[0], 45.9, 50.0, 10) + thing(clothes[1], 19.2, 36.1, 9) +
+          book(bk[0], 75.1, 68.5, 6.6, -3, true) + book(bk[1], 84.4, 68.5, 6.2, 4) + book(bk[2], 69.2, 68.5, 6, -6) +
           (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") +
+          '</div><div class="gs-shop gs-shop2" data-scene="shop2">' + GS_SHOP2 +
+          thing(bags[0], 25.2, 63.3, 13) + thing(charms[0], 46.1, 50.0, 8) + book(bk[1] || bk[0], 76.5, 69.0, 9, 10) +
           '</div><p class="gs-more"><a class="mini-btn" href="#things">Everything in the shop</a> <a class="mini-btn" href="#books">' + esc(title("books")) + "</a></p>";
       }
       if (r === "books") {
