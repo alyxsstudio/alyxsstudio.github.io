@@ -2023,3 +2023,5 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .cs-grid .cs-phone { width: 86%; justify-self: center; }
 /* the owner's buttons live at the very bottom of the page, not over it */
 .own-bar { position: static !important; display: flex; justify-content: center; gap: 10px; padding: 18px 0 30px; transform: none !important; }
+
+.vw-plus-phone { left: 96%; top: 30%; } .vw-plus-tv { left: 24%; top: 20%; } .vw-plus-cinema { left: 67%; top: 3%; }
