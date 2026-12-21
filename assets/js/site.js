@@ -49,6 +49,7 @@
 
   /* ---------- language: Chinese is written, English is shown (the build makes the English) ---------- */
   var EDIT = OWNER && !PREVIEW;   // owner mode: everything on the page can be changed
+  if (EDIT) document.documentElement.classList.add("editing");
   var LANG = "en";
   try {
     var savedLang = localStorage.getItem("alyx-lang");
@@ -775,13 +776,13 @@
         return '<li><a href="' + esc(u.url) + '"><span class="u-sec">' + esc(title(u.key)) + '</span><span class="u-what">' + esc(u.what) + "</span></a></li>";
       }).join("") : "";
       return '<section class="block updates">' + blockHead(b.title || "Updates", null, null, bt(b, i)) +
-        '<div class="u-wrap"><div class="u-cal-col desk-cal"><svg class="desk-stand" aria-hidden="true"></svg><div class="desk-sheet">' + DESK_RINGS + '<i class="dc tl"></i><i class="dc tr"></i><i class="dc bl"></i><i class="dc br"></i><div class="dc-page"><div class="cal-head">' +
+        '<div class="u-wrap"><div class="u-cal-col desk-cal" data-scene="calendar"><svg class="desk-stand" aria-hidden="true"></svg><div class="desk-sheet">' + DESK_RINGS + '<i class="dc tl"></i><i class="dc tr"></i><i class="dc bl"></i><i class="dc br"></i><div class="dc-page"><div class="cal-head">' +
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="-1" aria-label="Previous month">‹</button>' +
           '<h3 class="cal-title">' + esc(fmtMonth(month)) + "</h3>" +
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month">›</button></div>' +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
           "</div></div></div>" +
-          '<div class="u-side bubble">' + BUBBLE + '<div class="bubble-in">' +
+          '<div class="u-side bubble" data-scene="note">' + BUBBLE + '<div class="bubble-in">' +
           (EDIT ? '<div class="j-day ag-box"><div id="agent-notes"></div></div><div class="ag-row"><div id="agent-ask"></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
@@ -992,18 +993,38 @@
         "</g></svg>",
       // music: the click-wheel player with its big play button in the middle; around it, apart from each other, the
       // streaming app's note, big over-ear headphones, the little earbud case, wired earbuds; notes rise when you point
-      stage: V('<rect x="112" y="92" width="80" height="138" rx="14" fill="var(--paper)"/><rect x="122" y="102" width="60" height="42" rx="5"/><path d="M130 130 h44" stroke-width=".7"/>' +
-        '<circle cx="152" cy="190" r="29"/><circle cx="152" cy="190" r="11"/><path d="M148 184 V196 L158 190 Z" fill="currentColor"/>' +
-        '<rect x="22" y="22" width="58" height="58" rx="16" fill="var(--paper)"/><path d="M44 66 V38 L66 33 V60"/><ellipse cx="39" cy="67" rx="5" ry="4" fill="currentColor"/><ellipse cx="61" cy="61" rx="5" ry="4" fill="currentColor"/>' +
-        '<path d="M206 70 Q206 20 244 20 Q282 20 282 70"/><rect x="196" y="62" width="20" height="36" rx="9" fill="var(--paper)"/><rect x="272" y="62" width="20" height="36" rx="9" fill="var(--paper)"/>' +
-        '<rect x="22" y="200" width="56" height="44" rx="18" fill="var(--paper)"/><path d="M22 216 H78" stroke-width=".8"/><circle cx="50" cy="230" r="2" fill="currentColor"/>' +
-        '<path d="M192 210 Q236 206 236 238 Q236 262 262 262"/><path d="M236 238 Q250 226 270 232"/><circle cx="270" cy="226" r="7"/><circle cx="268" cy="262" r="7"/>' +
+      stage: V(
+        // the click-wheel player: its play button lights and the song's progress runs along the screen
+        '<g data-obj="ipod" class="au-dev"><rect class="hit" x="112" y="92" width="80" height="138" fill="transparent" stroke="none"/><rect x="112" y="92" width="80" height="138" rx="14" fill="var(--paper)"/><rect x="122" y="102" width="60" height="42" rx="5"/><path d="M130 126 h44" stroke-width=".7"/>' +
+          '<g class="fx-prog"><path d="M130 134 h44" stroke-width="1.6"/></g>' +
+          '<circle cx="152" cy="190" r="29"/><g class="fx-glow"><circle cx="152" cy="190" r="11"/><path d="M148 184 V196 L158 190 Z" fill="currentColor"/></g></g>' +
+        // the streaming app's icon hops up
+        '<g data-obj="app" class="au-dev"><rect class="hit" x="22" y="22" width="58" height="58" fill="transparent" stroke="none"/><rect x="22" y="22" width="58" height="58" rx="16" fill="var(--paper)"/><path d="M44 66 V38 L66 33 V60"/><ellipse cx="39" cy="67" rx="5" ry="4" fill="currentColor"/><ellipse cx="61" cy="61" rx="5" ry="4" fill="currentColor"/></g>' +
+        // over-ear headphones: the little light on the cup turns green
+        '<g data-obj="headphones" class="au-dev"><rect class="hit" x="194" y="18" width="100" height="82" fill="transparent" stroke="none"/><path d="M206 70 Q206 20 244 20 Q282 20 282 70"/><rect x="196" y="62" width="20" height="36" rx="9" fill="var(--paper)"/><rect x="272" y="62" width="20" height="36" rx="9" fill="var(--paper)"/>' +
+          '<g class="fx-led"><circle cx="282" cy="90" r="2.2" fill="var(--paper)"/></g></g>' +
+        // the earbud case: its lid lifts and the charge light turns green
+        '<g data-obj="case" class="au-dev"><rect class="hit" x="20" y="196" width="60" height="50" fill="transparent" stroke="none"/><path d="M22 216 V236 Q22 244 40 244 H60 Q78 244 78 236 V216 Z" fill="var(--paper)"/><g class="fx-lid"><path d="M22 214 V210 Q22 200 40 200 H60 Q78 200 78 210 V214 Z" fill="var(--paper)"/></g>' +
+          '<g class="fx-led"><circle cx="50" cy="230" r="2.2" fill="var(--paper)"/></g></g>' +
+        // wired earbuds: a little sound comes out of them
+        '<g data-obj="earbuds" class="au-dev"><rect class="hit" x="188" y="226" width="106" height="56" fill="transparent" stroke="none"/><path d="M192 236 Q236 232 236 252 Q236 270 254 270"/><path d="M236 252 Q250 240 266 244"/><circle cx="272" cy="240" r="7"/><circle cx="262" cy="272" r="7"/>' +
+          '<g class="fx-waves"><path d="M283 234 q6 6 0 12 M289 229 q11 11 0 22" stroke-width=".8"/></g></g>' +
         '<g class="au-notes"><path d="M222 150 V128 L244 123 V145"/><ellipse cx="218" cy="151" rx="5" ry="4" fill="currentColor"/><ellipse cx="240" cy="146" rx="5" ry="4" fill="currentColor"/><path d="M76 132 V112"/><ellipse cx="72" cy="133" rx="5" ry="4" fill="currentColor"/></g>'),
-      // podcasts: the podcast sign with its rings, a microphone, a car radio
-      mic: V('<g transform="translate(0 -17)"><rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
-        '<g class="au-rings"><path d="M126 102 Q114 80 126 58 M174 102 Q186 80 174 58 M112 114 Q92 80 112 46 M188 114 Q208 80 188 46" stroke-width=".9"/></g>' +
-        '<rect x="34" y="190" width="34" height="62" rx="17" fill="var(--paper)"/><path d="M40 210 h22 M40 226 h22" stroke-width=".8"/><path d="M26 240 Q28 270 51 270 Q74 270 76 240 M51 270 V286"/>' +
-        '<rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/><path d="M134 233 h40" stroke-width=".7"/><circle cx="240" cy="242" r="16"/><path d="M240 242 l7 -7" stroke-width=".9"/><path d="M126 258 h10 M144 258 h10 M162 258 h10 M180 258 h10" stroke-width=".9"/></g>')
+      // podcasts: the podcast sign with its rings, a microphone, a car radio — and, tucked in the corner, a tiny clip-on mic
+      mic: V(
+        '<g data-obj="sign" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="90" y="32" width="120" height="120" fill="transparent" stroke="none"/><rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
+          '<g class="au-rings"><path d="M126 102 Q114 80 126 58 M174 102 Q186 80 174 58 M112 114 Q92 80 112 46 M188 114 Q208 80 188 46" stroke-width=".9"/></g></g>' +
+        // the microphone: its light turns on and its voice comes out — "test, test"
+        '<g data-obj="mic" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="22" y="188" width="84" height="100" fill="transparent" stroke="none"/><rect x="34" y="190" width="34" height="62" rx="17" fill="var(--paper)"/><path d="M40 210 h22 M40 226 h22" stroke-width=".8"/><path d="M26 240 Q28 270 51 270 Q74 270 76 240 M51 270 V286"/>' +
+          '<g class="fx-led"><circle cx="51" cy="242" r="2.2" fill="var(--paper)"/></g><g class="fx-waves"><path d="M84 206 q8 9 0 18 M92 200 q14 15 0 30" stroke-width=".8"/></g></g>' +
+        // the car radio: turn the knob and the station number runs
+        '<g data-obj="radio" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="110" y="208" width="164" height="68" fill="transparent" stroke="none"/><rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/>' +
+          '<g class="fx-dial"><path d="M134 233 h40" stroke-width=".7"/></g>' +
+          '<g class="fx-fm"><text x="160" y="238" text-anchor="middle">88.1</text><text x="160" y="238" text-anchor="middle">95.5</text><text x="160" y="238" text-anchor="middle">101.7</text><text x="160" y="238" text-anchor="middle">104.3</text></g>' +
+          '<circle cx="240" cy="242" r="16"/><g class="fx-knob"><path d="M240 242 l7 -7" stroke-width=".9"/></g><path d="M126 258 h10 M144 258 h10 M162 258 h10 M180 258 h10" stroke-width=".9"/></g>' +
+        // the tiny clip-on wireless mic, a little surprise: its light blinks when you find it
+        '<g data-obj="minimic" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="232" y="52" width="34" height="50" fill="transparent" stroke="none"/><rect x="236" y="62" width="26" height="36" rx="8" fill="var(--paper)"/><circle cx="249" cy="76" r="6" stroke-width=".8"/><path d="M246 76 h6 M249 73 v6" stroke-width=".5"/>' +
+          '<path d="M242 62 V56 H256 V62" stroke-width=".8"/><g class="fx-led"><circle cx="249" cy="91" r="1.8" fill="var(--paper)"/></g></g>')
 
     };
     var svg = {
@@ -1071,6 +1092,7 @@
       svg.setAttribute("data-done", "1");
       var seed = 1 + (n++ * 37) % 900;
       Array.prototype.slice.call(svg.querySelectorAll("path, rect, circle, ellipse, line")).forEach(function (el, k) {
+        if (el.classList && el.classList.contains("hit")) return;
         var sw = parseFloat(el.getAttribute("stroke-width") || (el.closest("[stroke-width]") || svg).getAttribute("stroke-width") || 1.2) || 1.2;
         var o = { roughness: 0.7, bowing: 1, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: true, preserveVertices: true, curveFitting: 0.96 }, d;
         try {
@@ -1179,7 +1201,7 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
-  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
+  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
@@ -1206,7 +1228,10 @@
     if (ed) items.push(["Edit", function () { openEditor(JSON.parse(ed.getAttribute("data-edit-spec"))); }]);
     var room = e.target.closest("[data-add-room]");
     if (room) items.push(["Add here", function () { openEditor({ mode: "new", kind: "media", shelf: room.getAttribute("data-add-shelf"), room: room.getAttribute("data-add-room") }); }]);
-    if (piece) items.push(["Hide this", function () { var M = L(); M[piece.getAttribute("data-lk")] = { hide: true }; piece.classList.add("lay-hidden"); saveLayout(key, M); }]);
+    if (piece && piece.classList.contains("lay-hidden")) items.push(["Show this again", function () { var M = L(); delete M[piece.getAttribute("data-lk")]; piece.classList.remove("lay-hidden"); saveLayout(key, M); }]);
+    else if (piece) items.push(["Hide this", function () { var M = L(); M[piece.getAttribute("data-lk")] = { hide: true }; piece.classList.add("lay-hidden"); saveLayout(key, M); }]);
+    if (piece) items.push(["Delete", function () { var M = L(); M[piece.getAttribute("data-lk")] = { del: true }; piece.classList.add("lay-deleted"); saveLayout(key, M); }]);
+    items.push(["Move or resize the whole picture", function () { boxMode(sc); }]);
     items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
     items.push(["Hide the whole picture", function () { var M = L(); M.__hide = true; saveLayout(key, M); draw(true); }]);
     items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
@@ -1455,12 +1480,14 @@
         var k = pieceKey(el, sc), o = L[k];
         el.setAttribute("data-lk", k);
         if (!o) return;
+        if (o.del) { el.classList.add("lay-deleted"); return; }
         if (o.hide) { el.classList.add("lay-hidden"); return; }
         if (el.namespaceURI === "http://www.w3.org/2000/svg") {
           if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || "");
           el.setAttribute("transform", "translate(" + (o.dx || 0) + " " + (o.dy || 0) + ") " + el.getAttribute("data-t0"));
         } else { el.style.marginLeft = (o.dx || 0) + "%"; el.style.marginTop = (o.dy || 0) + "%"; }   // % of the picture's width, both ways
       });
+      var bx = L.__box; sc.style.transform = bx ? "translate(" + (bx.dx || 0) + "%, " + (bx.dy || 0) + "%) scale(" + (bx.s || 1) + ")" : ""; sc.style.transformOrigin = bx ? "50% 0" : "";
       sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
       sc.classList.toggle("lay-off", !!L.__hide);
       if (EDIT && !sc.querySelector(":scope > .lay-whole")) {
@@ -1480,6 +1507,43 @@
         sc.appendChild(b);
       }
     });
+  }
+  // move or resize a whole picture (or a block on the home page): drag inside the dashed box to move it, drag its corner
+  // to make it bigger or smaller; ✓ or a click outside to finish. Kept in layout.json as __box
+  function boxMode(sc) {
+    var old = document.querySelector(".lay-box"); if (old) old.remove();
+    var key = layKey(sc), b = document.createElement("div"); b.className = "lay-box";
+    b.innerHTML = '<span class="lay-grip" title="Drag to resize"></span><button type="button" class="lay-done" title="Done" aria-label="Done"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + MENU_ICON.Done + "</g></svg></button>";
+    document.body.appendChild(b);
+    var place = function () { var r = sc.getBoundingClientRect(); b.style.left = r.left + window.scrollX + "px"; b.style.top = r.top + window.scrollY + "px"; b.style.width = r.width + "px"; b.style.height = r.height + "px"; };
+    place();
+    var M = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}), bx = Object.assign({ dx: 0, dy: 0, s: 1 }, M.__box || {}), start = JSON.stringify(M);
+    var show = function () { sc.style.transform = "translate(" + bx.dx + "%, " + bx.dy + "%) scale(" + bx.s + ")"; sc.style.transformOrigin = "50% 0"; place(); };
+    var drag = null;
+    b.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".lay-done")) return;
+      e.preventDefault(); e.stopPropagation();
+      var w = sc.offsetWidth, h = sc.offsetHeight;
+      drag = { x: e.clientX, y: e.clientY, grip: !!e.target.closest(".lay-grip"), b0: Object.assign({}, bx), w: w, h: h };
+      b.setPointerCapture(e.pointerId);
+    });
+    b.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (drag.grip) bx.s = Math.max(.4, Math.min(1.8, Math.round((drag.b0.s * (1 + dx / (drag.w * drag.b0.s / 2))) * 100) / 100));
+      else { bx.dx = Math.round((drag.b0.dx + dx / drag.w * 100) * 10) / 10; bx.dy = Math.round((drag.b0.dy + dy / drag.h * 100) * 10) / 10; }
+      show();
+    });
+    var finish = function () { drag = null; };
+    b.addEventListener("pointerup", finish);
+    var done = function () {
+      document.removeEventListener("pointerdown", outside, true); b.remove();
+      var N = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); N.__box = bx;
+      if (JSON.stringify(N) !== start) saveLayout(key, N);
+    };
+    var outside = function (e) { if (!b.contains(e.target)) done(); };
+    b.querySelector(".lay-done").addEventListener("click", function (e) { e.stopPropagation(); done(); });
+    setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
   }
   var UNDO = [], REDO = [];
   function saveLayout(key, L, noHist) {
