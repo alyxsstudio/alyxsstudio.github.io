@@ -2525,3 +2525,59 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .in-dv > .dv-aside { grid-column: 3; justify-self: start; max-width: 250px; }
 .lv.lv2 .lv-center { left: 50% !important; transform: translateX(-50%) !important; }
 .lv.lv2 .lv-cardwrap { left: calc(50% + 9.5cqw) !important; }
+
+/* Connect: the mailbox opens when you come near; the phone lights up and lifts its handset */
+.mb-open, .mb-inside { opacity: 0; transition: opacity .25s ease .1s; }
+.mb-shut { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .35s ease, opacity .2s ease .15s; }
+.mb-flag { transform-box: fill-box; transform-origin: 0% 100%; transition: transform .4s ease; transform: rotate(80deg); }
+.mb-letter { opacity: 0; transform: translateY(-46px); transition: transform .6s ease .25s, opacity .3s ease .25s; }
+.cs-mailbox:hover .mb-shut, .cs-mailbox.open .mb-shut { transform: scaleY(.02); opacity: 0; }
+.cs-mailbox:hover .mb-open, .cs-mailbox:hover .mb-inside, .cs-mailbox.open .mb-open, .cs-mailbox.open .mb-inside { opacity: 1; }
+.cs-mailbox:hover .mb-flag, .cs-mailbox.open .mb-flag { transform: rotate(0); }
+.cs-mailbox:hover .mb-letter { opacity: 1; transform: translateY(40px); }
+.cs-mailbox.sent .mb-letter { animation: mb-post 1.2s ease forwards; }
+@keyframes mb-post { from { opacity: 1; transform: translateY(-46px); } to { opacity: 0; transform: translateY(46px); } }
+.ph-keys circle, .ph-keys path, .ph-lcd rect, .ph-lcd path { transition: fill .3s ease; }
+.cs-phone:hover .ph-keys *, .cs-phone.dialing .ph-keys * { fill: rgba(245, 228, 124, .55); }
+.cs-phone:hover .ph-lcd *, .cs-phone.dialing .ph-lcd * { fill: rgba(245, 228, 124, .7); }
+.cs-phone:hover .ph-handset { transform: translate(-6%, -22%) rotate(-14deg); }
+.ph-dial { display: inline-flex; gap: 6px; font-size: 18px; }
+.ph-dial i { font-style: normal; opacity: .15; animation: ph-dial 1.6s steps(1) infinite; }
+.ph-dial i:nth-child(2) { animation-delay: .4s; } .ph-dial i:nth-child(3) { animation-delay: .8s; } .ph-dial i:nth-child(4) { animation-delay: 1.2s; }
+@keyframes ph-dial { 0% { opacity: 1; } 50% { opacity: .15; } }
+/* inside: the mailbox or the phone on the left, the letter or the ways to keep in touch on the right; one screen */
+.cs-room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-top: 56px; min-height: calc(100vh - 230px); }
+.cs-room .cs-mailbox-wrap, .cs-room .cs-phone { width: min(100%, calc((100vh - 240px) * 1.05)); justify-self: center; }
+.cs-room .cs-mailbox { display: block; width: 100%; }
+.cs-side { max-height: calc(100vh - 210px); overflow: auto; }
+.cs-h { margin: 0 0 10px; font-size: 24px; }
+.cs-lead { margin: 0 0 14px; color: var(--mute); font-size: 15px; }
+.cs-sub { margin: 14px 0 8px; font-size: 13px; color: var(--mute); letter-spacing: .04em; }
+.cs-side .mail-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cs-side .mail-form textarea { height: clamp(80px, calc(100vh - 470px), 240px); }
+.kt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.kt { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: var(--ink); text-decoration: none; border-radius: 14px; transition: transform .2s ease; }
+.kt:hover { transform: translateY(-2px); text-decoration: none; }
+.kt.off { opacity: .45; }
+.kt-ic { width: 34px; height: 34px; flex: none; }
+.kt-ic svg { width: 100%; height: 100%; }
+.kt-t { display: flex; flex-direction: column; min-width: 0; }
+.kt-t b { font-weight: 400; font-size: 16px; }
+.kt-t i { font-style: normal; font-size: 12px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-side .mail-form { border: 0 !important; padding: 0 !important; box-shadow: none !important; background: none !important; }
+.cs-side .ed-field { margin: 0 0 8px !important; }
+.cs-side .ed-input { padding: 7px 10px !important; }
+.cs-side .mail-form textarea { height: clamp(70px, calc(100vh - 440px), 220px) !important; }
+.cs-side .mail-row { margin: 4px 0 0; }
+.cs-h { font-size: 21px; margin-bottom: 6px; }
+.cs-lead { margin-bottom: 4px; font-size: 13px; }
+.cs-sub { margin: 10px 0 6px; }
+.kt-grid { gap: 8px; }
+.kt { padding: 8px 12px; gap: 10px; }
+.kt-ic { width: 26px; height: 26px; }
+.kt-t b { font-size: 15px; }
+.cs-side { max-height: none; overflow: visible; }
+.cs-side input.ed-input { height: 34px !important; min-height: 0 !important; }
+.cs-side .ed-label { margin-bottom: 3px !important; font-size: 11px; }
+.cs-side .mail-form textarea { height: clamp(60px, calc(100vh - 460px), 200px) !important; min-height: 0 !important; }
+.cs-side .mail-form textarea { height: clamp(56px, calc(100vh - 482px), 200px) !important; }

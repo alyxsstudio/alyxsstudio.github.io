@@ -1051,14 +1051,15 @@
       // a US curbside mailbox, door down and flag up: open, waiting for a letter
       // an American mailbox on its post, seen from the front corner: the arched door folded down, letters inside, flag up
       mailbox: '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g +
-        '<path d="M112 214 V298 M136 214 V298"/><path d="M58 202 H196 V214 H58 Z" fill="var(--paper)"/>' +
-        '<path d="M40 202 V126 Q40 84 84 84 H206" fill="var(--paper)"/><path d="M40 202 H176"/><path d="M48 122 H172 M48 182 H172" stroke-width=".8"/>' +
-        '<path d="M172 202 V130 Q172 82 218 82 Q264 82 264 130 V202 Z" fill="var(--paper)"/>' +
-        '<path d="M182 202 V134 Q182 94 218 94 Q254 94 254 134 V202" stroke-width=".9"/>' +
-        '<g transform="rotate(-8 218 170)"><rect x="192" y="150" width="52" height="30" rx="2" fill="var(--paper)"/><path d="M192 151 L218 168 L244 151" stroke-width=".8"/></g>' +
-        '<rect x="198" y="136" width="44" height="16" rx="2" stroke-width=".8" transform="rotate(6 220 144)"/>' +
-        '<path d="M172 202 L158 262 Q156 272 166 272 H270 Q280 272 278 262 L264 202 Z" fill="var(--paper)"/><path d="M186 262 L194 218 H242 L250 262" stroke-width=".8"/>' +
-        '<path d="M72 150 V54"/><path d="M72 56 H112 V78 H72" fill="var(--paper)"/><circle cx="72" cy="152" r="3.5"/></g></svg>',
+        '<g data-obj="post"><path d="M112 214 V298 M136 214 V298"/><path d="M58 202 H196 V214 H58 Z" fill="var(--paper)"/></g>' +
+        '<g data-obj="box"><path d="M40 202 V126 Q40 84 84 84 H206" fill="var(--paper)"/><path d="M40 202 H176"/><path d="M48 122 H172 M48 182 H172" stroke-width=".8"/>' +
+          '<path d="M172 202 V130 Q172 82 218 82 Q264 82 264 130 V202 Z" fill="var(--paper)"/>' +
+          '<g class="mb-inside"><path d="M182 202 V134 Q182 94 218 94 Q254 94 254 134 V202" stroke-width=".9"/>' +
+            '<g transform="rotate(-8 218 170)"><rect x="192" y="150" width="52" height="30" rx="2" fill="var(--paper)"/><path d="M192 151 L218 168 L244 151" stroke-width=".8"/></g></g>' +
+          '<g class="mb-shut"><path d="M176 200 V132 Q176 88 218 88 Q260 88 260 132 V200 Z" fill="var(--paper)"/><path d="M210 150 h16" stroke-width="1.4"/></g>' +
+          '<g class="mb-open"><path d="M172 202 L158 262 Q156 272 166 272 H270 Q280 272 278 262 L264 202 Z" fill="var(--paper)"/><path d="M186 262 L194 218 H242 L250 262" stroke-width=".8"/></g>' +
+          '<g class="mb-letter"><rect x="200" y="112" width="40" height="26" rx="2" fill="var(--paper)"/><path d="M200 113 L220 127 L240 113" stroke-width=".8"/></g></g>' +
+        '<g data-obj="flag"><g class="mb-flag"><path d="M72 150 V54"/><path d="M72 56 H112 V78 H72" fill="var(--paper)"/></g><circle cx="72" cy="152" r="3.5"/></g></g></svg>',
       // a toy cordless phone like the one we grew up with: the handset docked on the left with its little aerial, a small
       // screen, round keys, a column of round buttons, a badge with our name
       phone2: '<svg viewBox="0 0 560 510" aria-hidden="true">' + wob + g +
@@ -1067,8 +1068,8 @@
         '<g class="ph-handset"><path d="M100 150 V96 Q100 88 107 88 Q114 88 114 96 V146" fill="var(--paper)"/>' +
         '<rect x="80" y="140" width="130" height="346" rx="44" fill="var(--paper)"/><path d="M84 380 Q145 392 206 380" stroke-width=".9"/>' +
         '<path d="M128 178 h34 M124 190 h42 M128 202 h34" stroke-width=".8"/></g>' +
-        [272, 342, 412].map(function (x) { return [236, 290, 344, 398].map(function (y) { return '<circle cx="' + x + '" cy="' + y + '" r="19"/>'; }).join(""); }).join("") +
-        '<rect x="244" y="128" width="200" height="66" rx="12"/>' +
+        '<g class="ph-keys">' + [272, 342, 412].map(function (x) { return [236, 290, 344, 398].map(function (y) { return '<circle cx="' + x + '" cy="' + y + '" r="19" fill="var(--paper)"/>'; }).join(""); }).join("") + "</g>" +
+        '<g class="ph-lcd"><rect x="244" y="128" width="200" height="66" rx="12" fill="var(--paper)"/></g>' +
         '<circle cx="478" cy="236" r="17"/><circle cx="478" cy="290" r="17"/><circle cx="478" cy="344" r="17"/><circle cx="478" cy="404" r="15"/>' +
         '<path d="M478.0 230.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="236" r="1.6" fill="currentColor"/><path d="M478.0 284.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="290" r="1.6" fill="currentColor"/><path d="M478.0 338.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="344" r="1.6" fill="currentColor"/>' +
         '<path d="M232 106 V94 Q232 80 246 80 H442 Q456 80 456 94 V106" stroke-width=".9"/>' +
@@ -1449,7 +1450,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"]];
   function handBox() {
     if (!window.rough) return;
     var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
@@ -2234,31 +2235,38 @@
     },
 
     follow: function () {
-      // a mailbox (tap it: a letter opens to write in) and a phone (tap it: the handset lifts and the places I can be
-      // found appear — Instagram, YouTube, a number). Nothing else opens with them.
-      var s = D.settings || {}, all = [];
-      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT) && (l.url || /instagram|youtube/i.test(l.label))) all.push({ l: l, g: g, gi: gi }); }); });
-      var lines = all.map(function (x) {
-        var inner = '<span class="pp-ic">' + platformIcon(x.l.label) + '</span><span class="pp-n">' + esc(x.l.label) + '</span><span class="pp-a">' + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "soon")) + "</span>";
-        return EDIT ? '<button type="button" class="pp-row" data-act="item" data-file="follow" data-i="' + x.gi + '">' + inner + '<span class="pp-ed">Edit</span></button>'
-          : x.l.url ? '<a class="pp-row" href="' + esc(x.l.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<span class="pp-row off">' + inner + "</span>";
-      }).join("") + (s.phone ? '<a class="pp-row" href="tel:' + esc(String(s.phone).replace(/[^+\d]/g, "")) + '"><span class="pp-ic">' + platformIcon("phone") + '</span><span class="pp-n">Call</span><span class="pp-a">' + esc(s.phone) + "</span></a>" : "") +
-        (EDIT ? '<button type="button" class="pp-row pp-add" data-act="item" data-file="follow"><span class="pp-n">+ Add a place</span></button>' : "");
-      // the phone's list opens in the same window as the letter: centred, with × at its corner; a tap outside closes it
-      var panel = STATE.phoneOpen ? '<div class="mail-modal" data-close="phone" role="dialog" aria-label="Find me here"><div class="mail-card pp-card"><button type="button" class="mail-close" data-act="phone" aria-label="Close">×</button>' +
-        '<p class="pp-h">Find me here</p><div class="pp-list">' + lines + "</div></div></div>" : "";
-      var mail = STATE.mailOpen ? '<div class="mail-modal" data-close="mailbox" role="dialog" aria-label="Send me a letter"><div class="mail-card"><button type="button" class="mail-close" data-act="mailbox" aria-label="Close">×</button><p class="pp-h">Send me a letter</p>' +
+      // a mailbox and a phone. Come near the mailbox and its door folds open, the flag goes up, a letter slips in; tap it
+      // and you're at the mailbox, writing — the letter on the right, nothing to close by accident. Come near the phone and
+      // it lights up, the handset lifts; tap it and it's dialling, with the ways to keep in touch beside it: follow,
+      // subscribe, find the books. All on one screen.
+      var s = D.settings || {}, r = hash(), all = [];
+      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, gi: gi }); }); });
+      var tile = function (x) {
+        var inner = '<span class="kt-ic">' + platformIcon(x.l.label) + '</span><span class="kt-t"><b>' + esc(x.l.label) + "</b><i>" + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "add a link")) + "</i></span>";
+        var spec = EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "follow", i: String(x.gi) })) + '"' : "";
+        return x.l.url ? '<a class="kt" href="' + esc(x.l.url) + '" target="_blank" rel="noopener"' + spec + ">" + inner + "</a>" : '<span class="kt off"' + spec + ">" + inner + "</span>";
+      };
+      var shop = all.filter(function (x) { return /kindle|amazon|apple books|books|shop|store|gumroad|etsy/i.test(x.l.label); }), follow = all.filter(function (x) { return shop.indexOf(x) < 0; });
+      var mailbox = '<div class="cs-mailbox-wrap" data-scene="mailbox"><a class="room cs-mailbox' + (r === "mail" ? " open" : "") + '" href="#mail" aria-label="Send me a letter">' + device("mailbox") + "</a></div>";
+      var phone = '<div class="cs-phone' + (r === "phone" ? " lifted dialing" : "") + '" data-scene="phone"><a class="ph-tap" href="#phone" aria-label="Keep in touch"></a>' +
+        device("phone2", '<span class="ph-screen">' + (r === "phone" ? '<span class="ph-dial"><i>1</i><i>2</i><i>3</i><i>…</i></span>' : "") + "</span>") + "</div>";
+      if (r === "mail") {
+        return '<div class="cs-room">' + mailbox + '<div class="cs-side"><p class="cs-h">Send me a letter</p>' +
           '<form class="mail-form" data-form="message">' +
-          '<label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
-          '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label>' +
+          '<div class="mail-two"><label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
+          '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label></div>' +
           '<label class="ed-field"><span class="ed-label">Other ways to reach you (optional)</span><input class="ed-input" name="contact" maxlength="200"></label>' +
-          '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="7" maxlength="10000" required></textarea></label>' +
-          '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form></div></div>' : "";
+          '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="6" maxlength="10000" required></textarea></label>' +
+          '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form></div></div>';
+      }
+      if (r === "phone") {
+        return '<div class="cs-room">' + phone + '<div class="cs-side"><p class="cs-h">Keep in touch</p><p class="cs-lead">Follow along, subscribe for what’s new, or find the books.</p>' +
+          (follow.length ? '<p class="cs-sub">Follow &amp; subscribe</p><div class="kt-grid">' + follow.map(tile).join("") + "</div>" : "") +
+          (shop.length ? '<p class="cs-sub">Books</p><div class="kt-grid">' + shop.map(tile).join("") + "</div>" : "") +
+          (EDIT ? '<p class="owner-tools"><button type="button" class="pill" data-act="item" data-file="follow">+ Add a place</button></p>' : "") + "</div></div>";
+      }
       return pageHead("follow") + '<div class="contact-scene cs-grid">' +
-        '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Find me here</p>' +
-        '<div class="cs-mailbox-wrap" data-scene="mailbox"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Send me a letter">' + device("mailbox") + "</button></div>" +
-        '<div class="cs-phone' + (STATE.phoneOpen ? " lifted" : "") + '" data-scene="phone"><button type="button" class="ph-tap" data-act="phone" aria-label="Find me here"></button>' + device("phone2", '<span class="ph-screen">' + esc(STATE.phoneOpen ? "Hello!" : "") + "</span>") + "</div>" +
-        "</div>" + mail + panel;
+        '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Keep in touch</p>' + mailbox + phone + "</div>";
     },
 
     write: function () {
@@ -2593,7 +2601,7 @@
     e.preventDefault();
     var s = D.settings || {}, msg = { name: f.name.value.trim(), email: f.email.value.trim(), contact: f.contact.value.trim(), text: f.text.value.slice(0, 10000), page: location.href, at: new Date().toISOString() };
     var btn = f.querySelector("button[type=submit]");
-    var done = function (txt) { f.innerHTML = '<p class="mail-done">' + esc(txt) + "</p>"; STATE.mailOpen = false; };
+    var done = function (txt) { f.innerHTML = '<p class="mail-done">' + esc(txt) + "</p>"; var mb = document.querySelector(".cs-mailbox"); if (mb) mb.classList.add("sent"); };
     if (s.message_endpoint) {
       btn.disabled = true; btn.textContent = "Sending…";
       fetch(s.message_endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ kind: "message", message: msg }) })
