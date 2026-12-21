@@ -979,14 +979,17 @@
         '<path d="M246 140 V48"/><path d="M246 50 H282 V74 H246" fill="var(--paper)"/><circle cx="246" cy="142" r="3.5"/>' +
         '<path d="M100 82 Q118 70 140 74" stroke-width=".7"/></g></svg>',
       // a curvy little telephone (a dome with a soft belly), its handset lifted off and lying beside it
+      // a toy cordless phone like the one we grew up with: the handset docked on the left with its little aerial, a small
+      // screen, round keys, a column of round buttons, a badge with our name
       phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
-        '<path d="M216 498 L236 152 Q240 118 274 118 H454 Q488 118 492 152 L512 498 Q512 512 496 512 H232 Q216 512 216 498 Z" fill="var(--paper)"/>' +
-        '<path d="M262 118 Q256 92 280 88 H302 Q318 90 318 106 M410 106 Q410 90 426 88 H448 Q472 92 466 118"/>' +
-        '<path d="M364 104 q-9 -10 -16 -3 q-6 7 4 15 l12 9 l12 -9 q10 -8 4 -15 q-7 -7 -16 3 z" stroke-width=".9"/>' +
-        '<rect x="292" y="130" width="144" height="28" rx="14"/>' +
-        '<path d="M28 482 Q22 452 50 448 L68 446 Q82 444 88 432 Q118 400 148 432 Q154 444 168 446 L186 448 Q214 452 208 482 Q204 498 180 496 L158 494 Q144 492 140 478 Q118 452 96 478 Q92 492 78 494 L56 496 Q32 498 28 482 Z" fill="var(--paper)"/>' +
-        '<ellipse cx="58" cy="474" rx="14" ry="6" stroke-width=".8"/><ellipse cx="178" cy="474" rx="14" ry="6" stroke-width=".8"/>' +
-        '<path d="M206 476 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6  Q232 488 226 470" stroke-width=".9"/></g></svg>',
+        '<rect x="56" y="104" width="468" height="404" rx="56" fill="var(--paper)"/>' +
+        '<path d="M488 112 L502 52 Q504 42 512 44 Q520 46 518 56 L506 112" fill="var(--paper)"/>' +
+        '<path d="M98 150 L70 70 Q66 60 74 58 Q82 56 86 66 L114 146" fill="var(--paper)"/>' +
+        '<rect x="80" y="140" width="130" height="346" rx="44" fill="var(--paper)"/><path d="M84 380 Q145 392 206 380" stroke-width=".9"/>' +
+        '<path d="M128 178 h34 M124 190 h42 M128 202 h34" stroke-width=".8"/>' +
+        '<rect x="244" y="128" width="200" height="66" rx="12"/>' +
+        '<circle cx="478" cy="236" r="17"/><circle cx="478" cy="290" r="17"/><circle cx="478" cy="344" r="17"/><circle cx="478" cy="404" r="15"/>' +
+        '<ellipse cx="346" cy="474" rx="46" ry="15"/><text x="346" y="479" text-anchor="middle" class="sk-t">Alyx</text><circle cx="420" cy="470" r="3"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
         '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +

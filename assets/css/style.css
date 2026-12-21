@@ -1857,3 +1857,8 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .kn-say .ed-input { font-size: calc(var(--u) * 12); padding: 6px 10px; }
 .kn-talk { position: static; width: auto; margin: 16px 0 0; }
 @media (max-width: 760px) { .kn-wrap { grid-template-columns: 1fr; } }
+
+/* the toy phone: the screen and the keys sit where they are drawn */
+.dev-phone2 .scr { left: 43.6% !important; top: 24.6% !important; width: 35.7% !important; height: 12.7% !important; }
+.keypad { left: 42.5% !important; width: 37.5% !important; top: 40% !important; height: 46% !important; grid-template-rows: repeat(4, 1fr); }
+.key { width: 30cqw; }
