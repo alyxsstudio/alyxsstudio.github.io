@@ -896,10 +896,19 @@
     var pics = books.filter(function (b) { return b.image; }).slice(0, 4);
     return pics.length ? '<span class="shop-covers">' + pics.map(function (b) { return '<img src="' + esc(asset(b.image)) + '" alt="" loading="lazy">'; }).join("") + "</span>" : "";
   }
+  // the screen's own little signs: a phone feed has its heart, comment and share down the side; a TV its play bar
+  var UI_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
+  var SCR_UI = {
+    phone: '<span class="scr-ui scr-feed">' + UI_ICON + '<path d="M12 20 C4 14 3 9 6.5 6.5 C9 5 11 6 12 8 C13 6 15 5 17.5 6.5 C21 9 20 14 12 20 Z"/></g></svg>' +
+      UI_ICON + '<path d="M5 6 H19 Q20 6 20 7 V15 Q20 16 19 16 H10 L6 19 V16 H5 Q4 16 4 15 V7 Q4 6 5 6 Z"/></g></svg>' + UI_ICON + '<path d="M14 5 L20 11 L14 17 M20 11 H10 Q5 11 5 17"/></g></svg></span>',
+    tv: '<span class="scr-ui scr-bar"><span class="scr-play"></span><span class="scr-line"><span></span></span></span>',
+    cinema: ""
+  };
   function screenThumbs(k, list) {
     var pics = list.filter(function (i) { return i.cover; }).slice(0, k === "tv" ? 4 : 1);
-    if (!pics.length) return '<span class="scr-empty"></span>';
-    return '<span class="scr-thumbs n' + pics.length + '">' + pics.map(function (i) { return '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">'; }).join("") + "</span>";
+    var ui = SCR_UI[k] || "";
+    if (!pics.length) return '<span class="scr-empty"></span>' + ui;
+    return '<span class="scr-thumbs n' + pics.length + '">' + pics.map(function (i) { return '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">'; }).join("") + "</span>" + ui;
   }
   // hand-drawn line pictures (a slight wobble on the lines), with the screen left open for the pictures or the player
   function device(k, inner) {
