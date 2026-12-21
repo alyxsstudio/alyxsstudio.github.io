@@ -1315,6 +1315,17 @@
     '<rect x="1070" y="300" width="110" height="56" rx="8"/><path d="M1084 318 h40 M1084 330 h60 M1084 342 h30" stroke-width=".8"/><path d="M1150 318 l12 -4 l-4 8 z" stroke-width=".8"/>' +
     "</g></svg>";
 
+  // the gallery's hall, drawn once: far arch on two columns, a small arched door, half-moon windows along both walls, benches
+  var LV_HALL = '<svg class="doodle lv-hall" viewBox="0 0 1000 440" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    OB("arch", '<path d="M390 140 V312 M404 140 V312 M596 140 V312 M610 140 V312"/><path d="M384 132 H410 V140 H384 Z M590 132 H616 V140 H590 Z M384 312 H410 V320 H384 Z M590 312 H616 V320 H590 Z"/>' +
+      '<path d="M384 132 A116 116 0 0 1 616 132"/><path d="M410 132 A90 90 0 0 1 590 132" stroke-width=".9"/>') +
+    OB("door", '<path d="M300 318 V256 Q300 222 325 222 Q350 222 350 256 V318"/><path d="M308 318 V258 Q308 232 325 232 Q342 232 342 258 V318" stroke-width=".7"/>') +
+    [[36, 116, 66], [146, 206, 80], [228, 266, 90], [884, 964, 66], [794, 854, 80], [734, 772, 90]].map(function (w, n) {
+      var r = (w[1] - w[0]) / 2; return OB("win" + n, '<path d="M' + w[0] + " " + w[2] + " A" + r + " " + r + " 0 0 1 " + w[1] + " " + w[2] + " Z" + '"/><path d="M' + (w[0] + w[1]) / 2 + " " + w[2] + " V" + (w[2] - r) + '" stroke-width=".7"/>');
+    }).join("") +
+    OB("bench1", '<path d="M352 382 Q420 368 488 382"/><path d="M352 382 V390 Q420 376 488 390 V382" stroke-width=".9"/><path d="M364 388 V414 M476 388 V414 M420 381 V408" stroke-width=".9"/>') +
+    OB("bench2", '<path d="M512 382 Q580 368 648 382"/><path d="M512 382 V390 Q580 376 648 390 V382" stroke-width=".9"/><path d="M524 388 V414 M636 388 V414 M580 381 V408" stroke-width=".9"/>') +
+    "</g></svg>";
   /* ---------- Concept: the launch hall — screen, turntable and spotlight, a camera, the audience ---------- */
   var KEYNOTE = '<svg class="doodle kn-draw" viewBox="0 0 1000 624" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the wide, gently curved screen of a launch hall
@@ -1403,6 +1414,13 @@
   window.addEventListener("resize", function () { clearTimeout(fitScreen.t); fitScreen.t = setTimeout(fitScreen, 150); });
   window.addEventListener("load", function () { fitScreen(); });
   window.AlyxFit = fitScreen;
+  // the wobble that makes outlines drawn by the page look drawn by hand (used through CSS: filter: url(#wob))
+  (function () {
+    if (document.getElementById("wob")) return;
+    var d = document.createElement("div"); d.className = "wob-src"; d.setAttribute("aria-hidden", "true");
+    d.innerHTML = '<svg width="0" height="0"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>';
+    (document.body || document.documentElement).appendChild(d);
+  })();
 
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
@@ -1883,11 +1901,13 @@
         var main = fr[0], rest = fr.slice(1), L = [], R = [], B = [];
         rest.forEach(function (x, n) { (n % 2 ? R : L).length < 4 && (n % 2 ? R : L).push(x) || B.push(x); });
         var add = EDIT ? '<button type="button" class="frame frame-new" data-act="new" data-kind="visual" data-id="__new" aria-label="New series"><span class="frame-in"><span>+</span></span></button>' : "";
-        return pageHead("visual") + '<div class="lv" data-scene="hall">' +
-          '<div class="lv-wall lv-left">' + L.map(function (x) { return frame(x, false, "left"); }).join("") + "</div>" +
-          '<div class="lv-wall lv-back"><div class="lv-row">' + B.slice(0, 1).map(function (x) { return frame(x); }).join("") + (main ? frame(main, true) + wallLabel(main) : "") + B.slice(1, 2).map(function (x) { return frame(x); }).join("") + "</div>" +
-            '<svg class="doodle lv-rope" viewBox="0 0 400 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M40 68 V18 M360 68 V18"/><circle cx="40" cy="14" r="5"/><circle cx="360" cy="14" r="5"/><path d="M28 68 H52 M348 68 H372"/><path d="M44 18 Q200 64 356 18"/></g></svg></div>' +
-          '<div class="lv-wall lv-right">' + R.map(function (x) { return frame(x, false, "right"); }).join("") + add + "</div>" +
+        // a long hall seen from its middle, like the Raphael court at the V&A: the main picture under the far arch with its
+        // card beside it, the others hung along the two side walls running away from you, half-moon windows high up, a door
+        // at the back, two curved benches on the floor. Only lines, nothing touching
+        var side = function (arr, k) { return '<div class="lv-wall2 lv-' + k + '"><div class="lv-run">' + arr.map(function (x) { return frame(x, false, k); }).join("") + (k === "right" ? add : "") + "</div></div>"; };
+        return pageHead("visual") + '<div class="lv lv2" data-scene="hall">' + LV_HALL +
+          side(L.concat(B.slice(0, 1)), "left") + side(R.concat(B.slice(1)), "right") +
+          '<div class="lv-center">' + (main ? frame(main, true) : "") + "</div>" + (main ? '<div class="lv-cardwrap">' + wallLabel(main) + "</div>" : "") +
           "</div>";
       }
       var html = [album].map(function (s) {
