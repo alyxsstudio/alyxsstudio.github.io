@@ -157,7 +157,7 @@
       '<div class="ag-chat-body">' + h.map(function (m) {
         return '<div class="ag-msg me"><div class="ag-bub">' + esc(m.q || "") + '</div></div>' +
           (m.a ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub">' + fmt(m.a) + "</div></div>" : "");
-      }).join("") + (Q.busy ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub ag-dots">…</div></div>' : "") + "</div>" +
+      }).join("") + (Q.busy && Q.pending ? '<div class="ag-msg me"><div class="ag-bub">' + esc(Q.pending) + "</div></div>" : "") + (Q.busy ? '<div class="ag-msg"><img src="' + me + '" alt="" width="28" height="28"><div class="ag-bub ag-dots">…</div></div>' : "") + "</div>" +
       (A.keyOpen || !key() ? '<div class="ag-chat-key">' + keyHTML() + "</div>" : "") +
       '<div class="ag-chat-bar">' + field("ask", 2, "Ask…") +
         '<button type="button" class="pill solid" data-a="send" data-box="ask"' + (Q.busy ? " disabled" : "") + ">Send</button></div></div>";
@@ -353,7 +353,7 @@
   }
   function ask(said, audio) {
     var k = key(), Q = A.ask;
-    Q.busy = true; status("ask", "Thinking…"); paint();
+    Q.busy = true; Q.pending = audio ? "🎙 …" : said; Q.text = ""; status("ask", "Thinking…"); paint();
     var past = history().map(function (m) { return [{ role: "user", parts: [{ text: "(" + m.d + ") " + m.q }] }, { role: "model", parts: [{ text: m.a || "" }] }]; }).reduce(function (a, b) { return a.concat(b); }, []);
     var sys = "You are Alyx's private, thoughtful companion — a tree hollow (树洞) she can ask anything, from her research and writing to daily life. She is a literary scholar who writes fiction and lives a full, travelling life. " +
       "Answer in the language she uses (usually Chinese), honestly and warmly, like a wise friend who knows a lot: give real substance, say plainly when you are unsure, and don't flatter. " +
@@ -370,9 +370,11 @@
           summarize(t);
         });
       })
-      .then(function () { Q.text = ""; Q.busy = false; status("ask", "✓ Kept privately"); paint(); redrawCalendar(); })
+      .then(function () { Q.busy = false; Q.pending = ""; status("ask", "✓ Kept privately"); paint(); redrawCalendar(); })
       .catch(function (e) {
         console.error(e); Q.busy = false;
+        if (!audio && Q.pending && !Q.text) Q.text = Q.pending;   // not answered: your question goes back in the box
+        Q.pending = "";
         status("ask", e.status === 400 || e.status === 403 ? "The Gemini key didn't work: change it in Notes" : "Gemini is busy right now. Your question is still here; try Ask again in a moment");
         paint();
       });
