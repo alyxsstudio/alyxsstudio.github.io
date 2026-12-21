@@ -268,8 +268,8 @@
     if (NB.day !== d) { NB.day = d; NB.page = 0; NB.open = -1; }
     if (NB.page >= pages.length) NB.page = 0;
     var p = pages[NB.page];
-    if (!p) return '<div class="nb"><div class="nb-rings" aria-hidden="true"></div><div class="nb-page"><p class="j-hint">Nothing kept on this day.</p></div></div>';
-    return '<div class="nb" data-p="' + p + '"><div class="nb-rings" aria-hidden="true"></div>' +
+    if (!p) return '<div class="nb"><div class="nb-page"><p class="j-hint">Nothing kept on this day.</p></div></div>';
+    return '<div class="nb" data-p="' + p + '">' +
       '<div class="nb-page" data-a="nbnext" title="Turn the page">' + pageHTML(d, p) + "</div>" +
       (pages.length > 1 ? '<div class="nb-turn"><button type="button" class="nb-arrow" data-a="nbprev" aria-label="Previous page">‹</button><button type="button" class="nb-arrow" data-a="nbnext" aria-label="Next page">›</button></div>' : "") + "</div>";
   }

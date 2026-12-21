@@ -125,6 +125,7 @@
   }
   function title(key) { return sec(key).title || key; }
   function href(key, frag) {
+    if (key === "daily" && !(frag && frag.indexOf("p-") === 0)) key = "home";   // the feed is the home page now; only a single post still opens on its own
     var base = key === "home" ? (ROOT || "./") : ROOT + key + "/";
     if (OFFLINE) base += "index.html";   // a folder on disk doesn't open its index.html by itself
     return base + Q + (frag ? "#" + frag : "");
@@ -199,7 +200,7 @@
   function header(current) {
     var s = D.settings || {};
     var items = sections().filter(function (x) { return x.in_menu !== false; }).map(function (x) {
-      var cur = x.key === current ? ' aria-current="page"' : "";
+      var cur = x.key === current || (x.key === "daily" && current === "home") ? ' aria-current="page"' : "";
       return '<li><a href="' + esc(href(x.key)) + '"' + cur + ">" + esc(x.title || x.key) + "</a></li>";
     }).join("");
     return (
@@ -886,8 +887,9 @@
     daily: function () {
       var h = hash(), byDay = postsByDay();
       var single = h.indexOf("p-") === 0 ? posts().filter(function (p) { return "p-" + p.id === h; })[0] : null;
+      if (!single) { location.replace(href("home")); return ""; }   // the old feed page is gone: the home page is the feed
       if (single) {
-        return '<p class="reader-back"><a href="#' + esc(single.day) + '">← ' + esc(fmtDay(single.day)) + "</a></p>" + savedLine("content/daily/" + single.id + ".json") +
+        return '<p class="reader-back"><a href="' + esc(href("home")) + '">← ' + esc(fmtDay(single.day)) + "</a></p>" + savedLine("content/daily/" + single.id + ".json") +
           '<div class="single-post">' + postCard(single, { showDay: true }) + "</div>";
       }
       var view = h === "list" ? "list" : "calendar";
@@ -1507,7 +1509,7 @@
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=18").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=19").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
