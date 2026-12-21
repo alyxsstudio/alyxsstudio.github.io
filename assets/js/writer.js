@@ -568,6 +568,47 @@
   // the rolling ladder leaning on the side of the bookcase
   var LIB_LADDER = '<div class="lib-ladder">' + sketch("0 0 80 600", '<path d="M10 596 L50 4 M40 600 L78 8"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (n) { var y = 40 + n * 40, t = (596 - y) / 592; return '<path d="M' + (10 + 40 * (1 - t)).toFixed(1) + " " + y + " L" + (40 + 38 * (1 - t)).toFixed(1) + " " + (y + 2) + '"/>'; }).join("") + '<circle cx="12" cy="594" r="4"/><circle cx="42" cy="596" r="4"/>', "libl") + "</div>";
   var LIB_LEGS = '';
+
+  // the library: four carved bookcases side by side, like an old university reading room — pediments and rosettes on top,
+  // pilasters at the sides, two shelves and a panelled plinth. Your articles stand on the upper shelves, the published
+  // pieces on the lower ones; the rest of each shelf is filled with plain books, a few lying flat
+  var CASE_X = [6, 312, 618, 924];
+  var LIB_CASES = sketch("0 0 1200 440", CASE_X.map(function (x0, n) {
+    var x1 = x0 + 270, cx = x0 + 135, top = n === 0 || n === 3
+      ? '<path d="M' + (x0 + 10) + ' 56 L' + cx + ' 14 L' + (x1 - 10) + ' 56"/><circle cx="' + cx + '" cy="42" r="6" stroke-width=".9"/>'
+      : '<path d="M' + (x0 + 30) + ' 56 Q' + (x0 + 30) + " 12 " + cx + " 12 Q" + (x1 - 30) + " 12 " + (x1 - 30) + ' 56"/><circle cx="' + cx + '" cy="38" r="7" stroke-width=".9"/>';
+    return '<g data-obj="case' + (n + 1) + '">' + top +
+      '<rect x="' + x0 + '" y="56" width="270" height="14"/><rect x="' + (x0 + 6) + '" y="70" width="258" height="10"/>' +
+      '<rect x="' + (x0 + 8) + '" y="80" width="18" height="300"/><rect x="' + (x1 - 26) + '" y="80" width="18" height="300"/>' +
+      '<path d="M' + (x0 + 8) + " 94 H" + (x0 + 26) + " M" + (x1 - 26) + " 94 H" + (x1 - 8) + " M" + (x0 + 8) + " 366 H" + (x0 + 26) + " M" + (x1 - 26) + " 366 H" + (x1 - 8) + '" stroke-width=".8"/>' +
+      '<rect x="' + (x0 + 26) + '" y="224" width="218" height="8"/><rect x="' + (x0 + 26) + '" y="368" width="218" height="12"/>' +
+      '<rect x="' + x0 + '" y="380" width="270" height="52"/><rect x="' + (x0 + 16) + '" y="390" width="112" height="32" rx="3" stroke-width=".8"/><rect x="' + (x0 + 142) + '" y="390" width="112" height="32" rx="3" stroke-width=".8"/>' +
+      "</g>";
+  }).join(""));
+  function libHall(list) {
+    var arts = list.map(function (x, i) {
+      var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))), h = [176, 188, 168, 182, 194, 172][i % 6];
+      return { u: Math.round(w * 0.8), html: '<li class="lib-book" style="--w:' + (w * 0.8 / 12).toFixed(2) + "cqw;--h:" + Math.round(h / 2) + "%;--tilt:" + [0, 0, -4, 0, 3, 0, 0, -2][i % 8] + 'deg"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
+        '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a></li>" };
+    });
+    var press = String(W.ctx.moreBooks ? W.ctx.moreBooks() : "").split(/(?=<li )/).filter(Boolean).map(function (li) {
+      var m = /--w:(\d+)px;--h:(\d+)px/.exec(li) || [0, 44, 180], w = +m[1] * 0.8;
+      return { u: Math.round(w), html: li.replace(m[0], "--w:" + (w / 12).toFixed(2) + "cqw;--h:" + Math.round(+m[2] / 2) + "%") };
+    });
+    var plus = { u: 24, html: '<li class="lib-book lib-new" style="--w:2cqw;--h:80%"><button type="button" data-l="new" aria-label="New article">+</button></li>' };
+    var share = function (arr, k, n) { return arr.slice(Math.floor(k * arr.length / n), Math.floor((k + 1) * arr.length / n)); };
+    var DW = [18, 24, 14, 22, 28, 16, 20, 26, 15, 23], DH = [78, 88, 70, 92, 84, 74, 90, 80, 86, 72], seed = 0;
+    var shelf = function (items, x0, top, hgt, flatAt) {
+      var used = 6, inner = items.map(function (b) { used += b.u + 3; return b.html; }).join(""), deco = "", cap = items.length ? Math.min(used + 70, 206) : 170, kept = 0;
+      while (cap - used >= 14) { var w = DW[seed % 10], h = DH[(seed * 3) % 10]; seed++; if (used + w + 3 > cap) break; used += w + 3; deco += '<li class="lib-deco" style="--w:' + (w / 12).toFixed(2) + "cqw;--h:" + h + '%"></li>'; }
+      if (flatAt) deco += '<li class="lib-flat"><span style="width:3.4cqw"></span><span style="width:3cqw"></span><span style="width:3.6cqw"></span></li>';
+      return '<ul class="lib-shelf" style="left:' + ((x0 + 26) / 12).toFixed(3) + "%;top:" + (top / 4.4).toFixed(3) + "%;width:" + (218 / 12).toFixed(3) + "%;height:" + (hgt / 4.4).toFixed(3) + '%">' + inner + deco + "</ul>";
+    };
+    return '<div class="lib lib-hall" data-scene="lib">' + LIB_CASES + CASE_X.map(function (x0, k) {
+      var up = share(arts, k, 4); if (k === 3) up = up.concat([plus]);
+      return shelf(up, x0, 80, 144, k === 1) + shelf(share(press, k, 4), x0, 232, 136, k === 2);
+    }).join("") + "</div>";
+  }
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
     el.innerHTML = '<div class="page-head"><h1>' + esc(W.ctx.title || "Thesis") + "</h1></div>" +
@@ -575,16 +616,10 @@
       missingMoved().map(function (m) { return '<p class="wr-moved">“' + esc(m.title) + '” from Novel isn\'t here yet' + (W.moveErr ? " (" + esc(W.moveErr) + ")" : "") + '. <button type="button" class="pill solid" data-l="move">Bring “' + esc(m.title) + '” here</button></p>'; }).join("") +
       // a reading room like an old university library: arched windows, shelves, a lamp — and a long desk with your
       // articles lying on it as sheets of paper; tap one to sit down and work on it
-      '<div class="lib"><div class="lib-case"><ul class="lib-books">' + list.map(function (x, i) {
-          var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))), h = [176, 188, 168, 182, 194, 172][i % 6];
-          return '<li class="lib-book" style="--w:' + w + "px;--h:" + h + "px;--tilt:" + [0, 0, -4, 0, 3, 0, 0, -2][i % 8] + 'deg"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
-            '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a>" +
-            "</li>";
-        }).join("") +
-        (W.ctx.moreBooks ? W.ctx.moreBooks() : "") +
-        '<li class="lib-book lib-new" style="--w:44px;--h:170px"><button type="button" data-l="new" aria-label="New article">+</button></li>' +
-        "</ul></div></div>" + '<p class="j-hint wr-cloud lib-foot" hidden></p>';
+      libHall(list) + '<p class="j-hint wr-cloud lib-foot" hidden></p>';
     syncBar();
+    if (window.AlyxDoodle) window.AlyxDoodle(el);
+    if (window.AlyxFit) window.AlyxFit();
     el.onclick = function (e) {
       var b = e.target.closest("[data-l]"); if (!b) return;
       if (b.getAttribute("data-l") === "move") { b.disabled = true; b.textContent = "Bringing it…"; moveFromNovel(true).then(function () { renderList(el); }); return; }

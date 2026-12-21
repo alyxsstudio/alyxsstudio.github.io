@@ -111,6 +111,59 @@
     var m = String(day || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
     return m ? MONTHS[+m[2] - 1].slice(0, 3) + " " + (+m[3]) + ", " + m[1] : String(day || "");
   }
+
+  /* ---------- holidays on the calendar: US federal holidays, mainland China's public holidays, a few festivals ---------- */
+  var LUNAR = {   // the moon's days for the Chinese festivals (Spring Festival, Lantern, Qingming, Dragon Boat, Mid-Autumn)
+    2025: ["01-29", "02-12", "04-04", "05-31", "10-06"], 2026: ["02-17", "03-03", "04-05", "06-19", "09-25"],
+    2027: ["02-06", "02-20", "04-05", "06-09", "09-15"], 2028: ["01-26", "02-09", "04-04", "05-28", "10-03"]
+  };
+  function nthDay(y, m, wd, n) { var d = new Date(y, m - 1, 1), c = 0; while (true) { if (d.getDay() === wd && ++c === n) return d.getDate(); d.setDate(d.getDate() + 1); } }
+  function lastDay(y, m, wd) { var d = new Date(y, m, 0); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); return d.getDate(); }
+  function holidays(y) {
+    if (holidays[y]) return holidays[y];
+    var H = {}, put = function (m, d, name) { var k = y + "-" + pad(m) + "-" + pad(d); H[k] = H[k] ? H[k] + " · " + name : name; };
+    put(1, 1, "New Year"); put(1, nthDay(y, 1, 1, 3), "MLK Day"); put(2, 14, "Valentine's"); put(2, nthDay(y, 2, 1, 3), "Presidents Day");
+    put(5, 1, "May Day"); put(5, nthDay(y, 5, 0, 2), "Mother's Day"); put(5, lastDay(y, 5, 1), "Memorial Day"); put(6, nthDay(y, 6, 0, 3), "Father's Day");
+    put(6, 19, "Juneteenth"); put(7, 4, "July 4th"); put(9, nthDay(y, 9, 1, 1), "Labor Day"); put(10, 1, "National Day");
+    put(10, nthDay(y, 10, 1, 2), "Columbus Day"); put(10, 31, "Halloween"); put(11, 11, "Veterans Day"); put(11, nthDay(y, 11, 4, 4), "Thanksgiving");
+    put(12, 24, "Xmas Eve"); put(12, 25, "Christmas"); put(12, 31, "NYE");
+    var L = LUNAR[y]; if (L) ["Spring Festival", "Lantern Festival", "Qingming", "Dragon Boat", "Mid-Autumn"].forEach(function (name, i) { var p = L[i].split("-"); put(+p[0], +p[1], name); });
+    else put(4, 5, "Qingming");
+    return (holidays[y] = H);
+  }
+  // a loose pen circle drawn round a day that has something on it — around the number, never over it
+  var DAY_RING = '<svg class="u-ring" viewBox="0 0 44 32" aria-hidden="true"><path d="M9 19 C5 8 30 2 38 11 C44 19 31 29 17 28 C6 27 4 17 12 9 Q16 6 21 5"/></svg>';
+  // the desk calendar: a page on a little easel stand, its rings along the top; the month sits on the page
+  var DESK_CAL = '<svg class="doodle desk-draw" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M80 90 L22 650 M920 90 L978 650"/><path d="M22 650 H978 L956 690 H44 Z" fill="var(--paper)"/>' +
+    '<path d="M90 618 H910 M98 628 H902" stroke-width=".8"/>' +
+    '<rect x="80" y="60" width="840" height="550" rx="12" fill="var(--paper)"/>' +
+    [150, 210, 270, 330, 390, 450, 530, 590, 650, 710, 770, 830].map(function (x) { return '<path d="M' + x + ' 60 C' + x + ' 22 ' + (x + 18) + ' 22 ' + (x + 18) + ' 60"/>'; }).join("") +
+    "</g></svg>";
+  var DESK_RINGS = '<svg class="doodle desk-rings" viewBox="0 0 840 40" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round">' +
+    [20, 90, 160, 230, 300, 370, 450, 520, 590, 660, 730, 800].map(function (x) { return '<path d="M' + x + ' 40 C' + x + ' 0 ' + (x + 22) + ' 0 ' + (x + 22) + ' 40"/>'; }).join("") + "</g></svg>";
+  // the easel behind the leaning page and the plate it stands on, drawn to wherever the page's corners fall on screen
+  function deskStand() {
+    Array.prototype.forEach.call(document.querySelectorAll(".desk-cal"), function (cal) {
+      var old = cal.querySelector(".desk-stand"), box = cal.getBoundingClientRect(); if (!old || !box.width) return;
+      var at = function (c) { var r = cal.querySelector(".dc." + c).getBoundingClientRect(); return [r.left - box.left, r.top - box.top]; };
+      var TL = at("tl"), TR = at("tr"), BL = at("bl"), BR = at("br"), w = BR[0] - BL[0], h = BL[1] - TL[1];
+      var d = [-0.1 * w, -0.13 * h], F = function (p, dx, dy) { return (p[0] + (dx || 0)).toFixed(1) + " " + (p[1] + (dy || 0)).toFixed(1); };
+      var BLb = [BL[0] + d[0], BL[1] + d[1]], BRb = [BR[0] + d[0], BR[1] + d[1]];
+      var svg = '<svg class="doodle desk-stand" viewBox="0 0 ' + box.width.toFixed(0) + " " + box.height.toFixed(0) + '" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M' + F(BL, -14, 24) + " L" + F(BR, 14, 24) + " L" + F(BRb, 14, 24) + " L" + F(BLb, -14, 24) + ' Z" fill="var(--paper)"/>' +
+        '<path d="M' + F(TL, 0, 10) + " L" + F(BLb) + " L" + F(BL, 0, 0) + ' Z" fill="var(--paper)"/>' +
+        "</g></svg>";
+      var tmp = document.createElement("div"); tmp.innerHTML = svg; var nu = tmp.firstChild;
+      old.parentNode.replaceChild(nu, old);
+      doodle(cal);
+    });
+  }
+  // the note and the question in one speech bubble, a little face speaking it
+  var BUBBLE = '<svg class="doodle bubble-draw" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M44 26 Q130 6 226 12 Q334 8 374 44 Q398 118 388 196 Q382 262 330 280 Q240 298 134 292 L84 334 L98 288 Q38 280 22 228 Q4 140 14 80 Q22 38 44 26 Z"/></g></svg>';
+  var FACE = '<svg class="doodle bubble-face" viewBox="0 0 60 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M30 6 C46 5 55 17 54 31 C53 46 42 55 29 54 C15 53 6 43 7 29 C8 16 17 7 30 6 Z"/><path d="M19 26 Q22 22 25 26 M35 26 Q38 22 41 26"/><path d="M20 36 Q30 46 40 35"/></g></svg>';
   function fmtMonth(ym) { var m = ym.split("-"); return MONTHS[+m[1] - 1] + " " + m[0]; }
   function timeOf(d) { var m = String(d || "").match(/T(\d{2}:\d{2})/); return m ? m[1] : ""; }
   function today() { var t = new Date(); return t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate()); }
@@ -709,27 +762,30 @@
         var secs = []; ups.forEach(function (u) { if (secs.indexOf(u.key) < 0) secs.push(u.key); used[u.key] = 1; });
         // for you: your private notes' little pictures (🩸, 🥩, 🤧…) sit on the day too
         var jm = EDIT && window.AlyxJournal ? window.AlyxJournal.marks(key) + (window.AlyxAgent ? window.AlyxAgent.marks(key) : "") : "";
-        var cls = "u-cell" + (ups.length ? " has" : "") + (key === sel ? " sel" : "") + (key === today() ? " today" : "");
+        var hol = holidays(y)[key] || "", marked = ups.length || jm;
+        var cls = "u-cell" + (ups.length ? " has" : "") + (marked ? " marked" : "") + (hol ? " hol" : "") + (key === sel ? " sel" : "") + (key === today() ? " today" : "");
+        var num = '<span class="u-num">' + (marked ? DAY_RING : "") + d + "</span>" + (hol ? '<span class="u-hol">' + esc(hol) + "</span>" : "");
+        var tip = fmtDay(key) + (hol ? " · " + hol : "") + (secs.length ? ": " + secs.map(title).join(", ") : "");
         cells += ups.length || jm || EDIT
-          ? '<button type="button" class="' + cls + '" data-act="u-day" data-day="' + key + '" aria-label="' + esc(fmtDay(key) + (secs.length ? ": " + secs.map(title).join(", ") : "")) + '">' +
-              '<span class="u-num">' + d + '</span><span class="u-marks">' + secs.map(function (x) { return '<span class="u-mark" title="' + esc(title(x)) + '">' + esc(mark(x)) + "</span>"; }).join("") + "</span>" + jm + "</button>"
-          : '<span class="' + cls + '"><span class="u-num">' + d + "</span></span>";
+          ? '<button type="button" class="' + cls + '" data-act="u-day" data-day="' + key + '" title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' + num + "</button>"
+          : '<span class="' + cls + '" title="' + esc(tip) + '">' + num + "</span>";
       }
       var legend = Object.keys(used).map(function (x) { return '<span><b class="u-mark">' + esc(mark(x)) + "</b> " + esc(title(x)) + "</span>"; }).join("");
       var list = sel ? (by[sel] || []).map(function (u) {
         return '<li><a href="' + esc(u.url) + '"><span class="u-sec">' + esc(title(u.key)) + '</span><span class="u-what">' + esc(u.what) + "</span></a></li>";
       }).join("") : "";
       return '<section class="block updates">' + blockHead(b.title || "Updates", null, null, bt(b, i)) +
-        '<div class="u-wrap"><div class="u-cal-col"><div class="cal-head">' +
+        '<div class="u-wrap"><div class="u-cal-col desk-cal"><svg class="desk-stand" aria-hidden="true"></svg><div class="desk-sheet">' + DESK_RINGS + '<i class="dc tl"></i><i class="dc tr"></i><i class="dc bl"></i><i class="dc br"></i><div class="dc-page"><div class="cal-head">' +
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="-1" aria-label="Previous month">‹</button>' +
           '<h3 class="cal-title">' + esc(fmtMonth(month)) + "</h3>" +
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month">›</button></div>' +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
-          "</div>" +
-          (EDIT ? '<div class="u-side"><div class="cal-head ag-row"><h3 class="cal-title ag-ghost" aria-hidden="true">&#8203;</h3><div id="agent-ask"></div></div><div class="j-day ag-box"><div id="agent-notes"></div></div></div>'
+          "</div></div></div>" +
+          '<div class="u-side bubble">' + BUBBLE + '<div class="bubble-in">' +
+          (EDIT ? '<div class="j-day ag-box"><div id="agent-notes"></div></div><div class="ag-row"><div id="agent-ask"></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
-        (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
+          "</div></div>" +
         (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") +
         "</div></section>";
     },
@@ -1044,8 +1100,10 @@
   }
   // the strokes that touch each other make one thing (an armchair, a TV, a table with what's on it): they are gathered
   // into one piece, so you can drag or hide the whole thing at once
+  function OB(k, s) { return '<g data-obj="' + k + '">' + s + "</g>"; }
   function groupParts(svg) {
     var root = svg.querySelector(":scope > g"); if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll(":scope > g[data-obj]"), function (o) { o.setAttribute("data-part", o.getAttribute("data-obj")); });
     var kids = Array.prototype.filter.call(root.children, function (x) { return x.tagName.toLowerCase() === "g" && x.hasAttribute("data-k"); });
     if (kids.length < 2) return;
     var bx = kids.map(function (k) { try { var b = k.getBBox(); return [b.x - 3, b.y - 3, b.x + b.width + 3, b.y + b.height + 3]; } catch (e) { return null; } });
@@ -1183,37 +1241,48 @@
 
   /* ---------- Video: one room — phone, the sideways screens, the little theatre next door ---------- */
   var VIDEO_ROOM = '<svg class="doodle vw-draw" viewBox="0 0 1200 500" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    // in the middle: a stage that is a little of everything — a theatre's curtains, a cinema's screen, a comedy club's
-    // microphone in its spotlight
-    '<path d="M396 296 V82 Q396 18 600 14 Q804 18 804 82 V296"/><path d="M410 78 Q490 104 556 80 Q600 98 644 80 Q710 104 790 78" stroke-width=".9"/>' +
-    '<rect x="440" y="70" width="320" height="180" rx="4"/><g class="vw-glow"><path d="M588 142 L622 160 L588 178 Z" stroke-width="1.1"/></g>' +
-    '<g class="vw-curtL"><path d="M410 82 Q424 196 412 292 Q436 294 444 276 Q434 186 456 86 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M790 82 Q776 196 788 292 Q764 294 756 276 Q766 186 744 86 Z" fill="var(--paper)"/></g>' +
-    '<path d="M380 296 Q600 318 820 296" stroke-width=".9"/><path d="M690 296 V262 M680 296 H700"/><ellipse cx="690" cy="256" rx="5" ry="7"/><ellipse cx="690" cy="300" rx="34" ry="5" stroke-width=".7" stroke-dasharray="3 5"/>' +
-    // left wall: the old television; right side, its mirror: a phone held up on a selfie stick
-    '<path d="M171 122 L133 60 M171 122 L213 64"/><circle cx="131" cy="56" r="4"/><circle cx="215" cy="60" r="4"/><g class="vw-signal"><path d="M227 50 q10 10 0 22 M239 42 q18 18 0 38" stroke-width=".9"/></g>' +
-    '<rect x="40" y="122" width="262" height="164" rx="24" fill="var(--paper)"/><rect x="54" y="136" width="188" height="136" rx="20"/>' +
-    '<circle cx="272" cy="160" r="11"/><path d="M272 152 v8" stroke-width=".9"/><circle cx="272" cy="196" r="11"/><path d="M266 196 h8" stroke-width=".9"/><path d="M258 226 h28 M258 238 h28 M258 250 h28 M258 262 h28" stroke-width=".8"/>' +
-    '<path d="M74 286 L64 304 M268 286 L278 304"/>' +
-    '<rect x="990" y="110" width="78" height="140" rx="13" fill="var(--paper)"/><rect x="997" y="124" width="64" height="112" rx="4"/><rect x="1020" y="114" width="18" height="4" rx="2"/>' +
-    '<path d="M1012 250 H1046 M1029 250 V256"/><rect x="1023" y="256" width="12" height="150" rx="5"/><path d="M1029 406 L1000 452 M1029 406 L1058 452 M1029 406 V454"/>' +
-    // left: a tablet held by a bendy clamp arm; right, its mirror: a laptop up on its stand
-    '<path d="M256 438 h22 v-14 h-22 z" fill="var(--paper)"/><path d="M267 424 Q250 380 300 360 Q326 350 330 342" stroke-width="1.3"/>' +
-    '<rect x="270" y="300" width="120" height="80" rx="11" fill="var(--paper)"/><rect x="278" y="308" width="104" height="64" rx="4" stroke-width=".9"/><circle cx="330" cy="304" r="1.6" fill="currentColor"/>' +
-    '<rect x="810" y="296" width="120" height="78" rx="6" fill="var(--paper)"/><rect x="818" y="304" width="104" height="62" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="870" cy="335" r="7" stroke-width=".9"/><path d="M870 324 v5" stroke-width=".9"/></g>' +
-    '<path d="M804 374 H936 L954 396 H786 Z" fill="var(--paper)"/><path d="M800 384 H940" stroke-width=".6" stroke-dasharray="3 3"/><path d="M810 396 L796 440 M930 396 L944 440 M796 440 H944" />' +
-    // your seat: two soft arms with snacks — popcorn, an ice-cream cone, an ice pop on the left; a takeaway box and a bowl of
-    // fruit on the right — and between them the leg rest stretched out, like a first-class seat
-    '<path d="M20 500 V448 Q20 414 56 414 H220 Q256 414 256 448 V500" fill="var(--paper)"/><path d="M1180 500 V448 Q1180 414 1144 414 H980 Q944 414 944 448 V500" fill="var(--paper)"/>' +
-    '<path d="M70 414 L62 352 H132 L124 414 Z" fill="var(--paper)"/><path d="M82 414 L78 352 M97 414 V352 M112 414 L116 352" stroke-width=".8"/><path d="M64 352 q4 -14 16 -10 q6 -12 18 -5 q10 -10 20 0 q12 -3 14 12" fill="var(--paper)"/>' +
-    '<path d="M150 380 L162 414 L174 380 Z" fill="var(--paper)"/><circle cx="162" cy="372" r="13" fill="var(--paper)"/>' +
-    '<rect x="194" y="364" width="22" height="36" rx="10" fill="var(--paper)"/><path d="M205 400 V414"/>' +
-    '<path d="M980 414 L972 368 H1036 L1028 414 Z" fill="var(--paper)"/><path d="M972 368 L986 352 H1022 L1036 368" stroke-width=".9"/><path d="M996 352 Q1004 338 1012 352" stroke-width=".9"/>' +
-    '<path d="M1060 392 Q1060 414 1100 414 Q1140 414 1140 392 Z" fill="var(--paper)"/><circle cx="1084" cy="384" r="9"/><circle cx="1104" cy="380" r="10"/><circle cx="1122" cy="386" r="8"/><path d="M1104 370 q2 -8 8 -10" stroke-width=".8"/>' +
-    '<path d="M450 500 L486 448 Q600 438 714 448 L750 500" fill="var(--paper)"/><path d="M470 474 Q600 464 730 474" stroke-width=".7"/>' +
+    // in the middle: a stage that is a little of everything — a theatre's swagged curtains, a cinema's screen, a comedy
+    // club's lone microphone
+    OB("stage", '<path d="M384 300 V84 Q384 18 600 14 Q816 18 816 84 V300"/><path d="M402 76 Q484 104 554 80 Q600 98 646 80 Q716 104 798 76" stroke-width=".9"/>' +
+      '<rect x="462" y="112" width="276" height="140" rx="4"/><g class="vw-glow"><path d="M588 164 L620 182 L588 200 Z" stroke-width="1.1"/></g>' +
+      '<g class="vw-curtL"><path d="M404 96 Q418 200 406 294 Q430 296 440 280 Q430 190 448 100 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M796 96 Q782 200 794 294 Q770 296 760 280 Q770 190 752 100 Z" fill="var(--paper)"/></g>' +
+      '<path d="M366 300 Q600 322 834 300" stroke-width=".9"/><path d="M700 300 V286 M688 300 H712" stroke-width=".9"/><ellipse cx="700" cy="278" rx="5" ry="7"/>') +
+    // left: the old television with its rabbit ears; right, its mirror: a phone in a ring light on a little tripod
+    OB("tv", '<path d="M171 128 L135 62 M171 128 L209 66"/><circle cx="133" cy="58" r="4"/><circle cx="211" cy="62" r="4"/><g class="vw-signal"><path d="M227 48 q10 10 0 22 M241 40 q18 18 0 38" stroke-width=".9"/></g>' +
+      '<rect x="40" y="128" width="262" height="160" rx="24" fill="var(--paper)"/><rect x="54" y="140" width="188" height="136" rx="20"/>' +
+      '<circle cx="272" cy="164" r="11"/><path d="M272 156 v8" stroke-width=".9"/><circle cx="272" cy="200" r="11"/><path d="M266 200 h8" stroke-width=".9"/><path d="M258 230 h28 M258 242 h28 M258 254 h28 M258 266 h28" stroke-width=".8"/>' +
+      '<path d="M76 288 L66 304 M266 288 L276 304"/>') +
+    OB("phone", '<g class="vw-ring"><circle cx="1039" cy="118" r="104"/><circle cx="1039" cy="118" r="90" stroke-width=".7" stroke-dasharray="2 7"/></g>' +
+      '<rect x="1000" y="44" width="78" height="140" rx="13" fill="var(--paper)"/><rect x="1007" y="58" width="64" height="112" rx="4"/><rect x="1030" y="49" width="18" height="4" rx="2"/>' +
+      '<path d="M1039 222 V280"/><path d="M1039 280 L1006 304 M1039 280 L1072 304 M1039 280 V304"/>') +
+    // your seat: two soft arms, and between them the leg rest stretched out like a first-class seat, your slippers on it
+    OB("armL", '<path d="M20 500 V452 Q20 418 56 418 H218 Q254 418 254 452 V500" fill="var(--paper)"/>') +
+    OB("armR", '<path d="M1180 500 V452 Q1180 418 1144 418 H982 Q946 418 946 452 V500" fill="var(--paper)"/>') +
+    OB("legrest", '<path d="M470 500 L496 460 H704 L730 500" fill="var(--paper)"/><path d="M488 482 H712" stroke-width=".7"/>') +
+    OB("slippers", '<path d="M546 460 V428 Q546 404 568 404 Q590 404 590 428 V460" fill="var(--paper)"/><path d="M546 432 Q568 442 590 432" stroke-width=".8"/><circle cx="568" cy="420" r="6" stroke-width=".8"/>' +
+      '<path d="M610 460 V428 Q610 404 632 404 Q654 404 654 428 V460" fill="var(--paper)"/><path d="M610 432 Q632 442 654 432" stroke-width=".8"/><circle cx="632" cy="420" r="6" stroke-width=".8"/>') +
+    // left: a tablet held by a clamp arm gripping the seat's arm, its pencil on top; right, its mirror: a laptop on a stand
+    OB("ipad", '<rect x="290" y="338" width="120" height="80" rx="11" fill="var(--paper)"/><rect x="298" y="346" width="104" height="64" rx="4" stroke-width=".9"/>' +
+      '<rect x="318" y="330" width="64" height="8" rx="4"/><path d="M382 334 L392 334" stroke-width=".9"/>' +
+      '<path d="M254 440 H272 V466 H254"/><path d="M272 452 Q322 452 338 432 Q346 422 350 418"/>') +
+    OB("laptop", '<rect x="790" y="328" width="120" height="76" rx="6" fill="var(--paper)"/><rect x="798" y="336" width="104" height="60" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="850" cy="366" r="7" stroke-width=".9"/><path d="M850 355 v5" stroke-width=".9"/></g>' +
+      '<path d="M786 404 H914 L930 424 H770 Z" fill="var(--paper)"/><path d="M792 411 H908 M790 417 H910" stroke-width=".6" stroke-dasharray="3 3"/><path d="M836 420 H864" stroke-width=".7"/>' +
+      '<path d="M790 424 L800 476 M910 424 L900 476 M786 476 H914"/>') +
+    // snacks on the left arm — popcorn, an ice-cream cone, an ice pop; on the right — a takeaway box, a bowl of fruit
+    OB("popcorn", '<path d="M64 418 L56 356 H126 L118 418 Z" fill="var(--paper)"/><path d="M76 418 L72 356 M91 418 V356 M106 418 L110 356" stroke-width=".8"/><path d="M58 356 q4 -14 16 -10 q6 -12 18 -5 q10 -10 20 0 q12 -3 14 12"/>') +
+    OB("cone", '<path d="M148 384 Q148 358 162 358 Q176 358 176 384 q-3.5 4 -7 0 q-3.5 4 -7 0 q-3.5 4 -7 0 q-3.5 4 -7 0"/><path d="M151 388 L162 418 L173 388"/>') +
+    OB("icepop", '<rect x="194" y="366" width="22" height="36" rx="10"/><path d="M205 402 V418"/>') +
+    OB("takeaway", '<path d="M982 418 L974 372 H1038 L1030 418 Z" fill="var(--paper)"/><path d="M974 372 L988 356 H1024 L1038 372" stroke-width=".9"/><path d="M998 356 Q1006 342 1014 356" stroke-width=".9"/>') +
+    OB("fruit", '<path d="M1066 396 Q1066 418 1104 418 Q1142 418 1142 396 Z" fill="var(--paper)"/><circle cx="1084" cy="384" r="9"/><circle cx="1105" cy="379" r="10"/><circle cx="1125" cy="385" r="8"/><path d="M1105 369 q2 -8 8 -10" stroke-width=".8"/>') +
     "</g></svg>";
 
   /* ---------- Gift Shop: one shop, end to end ---------- */
   // the till: a counter with the register, a card reader, and paper shopping bags with handles waiting to be filled
+  // the shop, end to end like a general store at Christmas: bunting across the top; a rail of clothes with a crate of
+  // folded tees; totes and a cap on pegs, a shelf of mugs, candles, a plant and soap, a basket of rolled blankets; a wreath
+  // over the table of books, gift boxes beneath; the till with its register, card reader and a paper bag, a clock above;
+  // a long mirror, a tree of little charms, a straw hat on a hook. Every thing is drawn on its own, so it can be moved
+  var GS_STORE = '<svg class="doodle gs-draw" viewBox="0 0 1200 480" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><g data-obj="lamp120"><path d="M120 0 V14"/><path d="M96 40 Q96 14 120 14 Q144 14 144 40 Z" fill="var(--paper)"/><path d="M112 40 Q120 48 128 40" stroke-width=".8"/></g><g data-obj="lamp710"><path d="M710 0 V14"/><path d="M686 40 Q686 14 710 14 Q734 14 734 40 Z" fill="var(--paper)"/><path d="M702 40 Q710 48 718 40" stroke-width=".8"/></g><g data-obj="lamp930"><path d="M930 0 V14"/><path d="M906 40 Q906 14 930 14 Q954 14 954 40 Z" fill="var(--paper)"/><path d="M922 40 Q930 48 938 40" stroke-width=".8"/></g><g data-obj="tree"><path d="M110 96 L148 178 L132 178 L170 268 L150 268 L190 368 L30 368 L70 268 L50 268 L88 178 L72 178 Z" fill="var(--paper)"/><rect x="100" y="368" width="20" height="24" rx="2" fill="var(--paper)"/><path d="M86 160 Q110 172 134 158 M70 240 Q110 258 150 238 M58 330 Q110 350 164 328" stroke-width=".7"/><circle cx="100" cy="140" r="4.5" stroke-width=".8"/><circle cx="122" cy="196" r="4.5" stroke-width=".8"/><circle cx="92" cy="212" r="4.5" stroke-width=".8"/><circle cx="140" cy="300" r="4.5" stroke-width=".8"/><circle cx="80" cy="296" r="4.5" stroke-width=".8"/><circle cx="112" cy="278" r="4.5" stroke-width=".8"/><circle cx="64" cy="352" r="4.5" stroke-width=".8"/><circle cx="152" cy="352" r="4.5" stroke-width=".8"/><circle cx="110" cy="316" r="4.5" stroke-width=".8"/></g><g data-obj="star"><path d="M110 64 L114 76 L126 76 L116 84 L120 96 L110 89 L100 96 L104 84 L94 76 L106 76 Z" fill="var(--paper)"/></g><g data-obj="gift1"><rect x="34" y="420" width="58" height="50" rx="2" fill="var(--paper)"/><path d="M63 420 V470 M34 442.5 H92" stroke-width=".8"/><path d="M63 420 Q48 406 51 418 Z M63 420 Q78 406 75 418 Z" stroke-width=".8"/></g><g data-obj="gift2"><rect x="104" y="436" width="42" height="34" rx="2" fill="var(--paper)"/><path d="M125 436 V470 M104 451.3 H146" stroke-width=".8"/><path d="M125 436 Q110 422 113 434 Z M125 436 Q140 422 137 434 Z" stroke-width=".8"/></g><g data-obj="gift3"><rect x="154" y="424" width="38" height="46" rx="2" fill="var(--paper)"/><path d="M173 424 V470 M154 444.7 H192" stroke-width=".8"/><path d="M173 424 Q158 410 161 422 Z M173 424 Q188 410 185 422 Z" stroke-width=".8"/></g><g data-obj="shelves"><rect x="208" y="70" width="364" height="10" rx="2" fill="var(--paper)"/><rect x="214" y="80" width="352" height="320" rx="0" fill="var(--paper)"/><rect x="327" y="80" width="8" height="314" rx="0" fill="var(--paper)"/><rect x="445" y="80" width="8" height="314" rx="0" fill="var(--paper)"/><rect x="214" y="160" width="352" height="6" rx="0" fill="var(--paper)"/><rect x="214" y="250" width="352" height="6" rx="0" fill="var(--paper)"/><rect x="214" y="340" width="352" height="6" rx="0" fill="var(--paper)"/><rect x="214" y="394" width="352" height="6" rx="0" fill="var(--paper)"/><rect x="214" y="400" width="352" height="70" rx="0" fill="var(--paper)"/><rect x="222" y="407" width="164" height="56" rx="2" fill="var(--paper)" stroke-width=".8"/><rect x="394" y="407" width="164" height="56" rx="2" fill="var(--paper)" stroke-width=".8"/><circle cx="378" cy="435" r="3" stroke-width=".8"/><circle cx="402" cy="435" r="3" stroke-width=".8"/></g><g data-obj="basket-top"><path d="M232 70 L238 46 H298 L304 70 Z" fill="var(--paper)"/><path d="M236 56 H300" stroke-width=".7"/><path d="M250 46 Q268 30 286 46" stroke-width=".8"/></g><g data-obj="boxes-top"><rect x="470" y="52" width="70" height="18" rx="2" fill="var(--paper)"/><rect x="480" y="38" width="52" height="14" rx="2" fill="var(--paper)"/></g><g data-obj="o12"><rect x="224" y="121.56" width="18" height="38.44" rx="4" fill="var(--paper)"/><rect x="229.4" y="106" width="7.2" height="15.56" rx="0" fill="var(--paper)"/><rect x="228.5" y="98" width="9" height="8" rx="2" fill="var(--paper)"/><rect x="227" y="131.56" width="12" height="15.376" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o13"><rect x="250" y="125.28" width="18" height="34.72" rx="4" fill="var(--paper)"/><rect x="255.4" y="112" width="7.2" height="13.28" rx="0" fill="var(--paper)"/><rect x="254.5" y="104" width="9" height="8" rx="2" fill="var(--paper)"/><rect x="253" y="135.28" width="12" height="13.888" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o14"><rect x="276" y="121.56" width="18" height="38.44" rx="4" fill="var(--paper)"/><rect x="281.4" y="106" width="7.2" height="15.56" rx="0" fill="var(--paper)"/><rect x="280.5" y="98" width="9" height="8" rx="2" fill="var(--paper)"/><rect x="279" y="131.56" width="12" height="15.376" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o15"><rect x="302" y="127.76" width="18" height="32.24" rx="4" fill="var(--paper)"/><rect x="307.4" y="116" width="7.2" height="11.76" rx="0" fill="var(--paper)"/><rect x="306.5" y="108" width="9" height="8" rx="2" fill="var(--paper)"/><rect x="305" y="137.76" width="12" height="12.896" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o16"><path d="M342 160 V112 Q342 98 355 98 Q368 98 368 112 V160 Z" fill="var(--paper)"/><path d="M342 116 H368" stroke-width=".7"/><rect x="351" y="92" width="8" height="6" rx="2" fill="var(--paper)"/></g><g data-obj="o17"><path d="M376 160 V120 Q376 106 388 106 Q400 106 400 120 V160 Z" fill="var(--paper)"/><path d="M376 124 H400" stroke-width=".7"/><rect x="384" y="100" width="8" height="6" rx="2" fill="var(--paper)"/></g><g data-obj="o18"><path d="M414 160 H434 M424 160 V142 M424 142 Q414 138 414 120 Q434 120 434 138 Z" fill="var(--paper)"/></g><g data-obj="o19"><rect x="460" y="124.04" width="20" height="35.96" rx="4" fill="var(--paper)"/><rect x="466" y="110" width="8" height="14.04" rx="0" fill="var(--paper)"/><rect x="465" y="102" width="10" height="8" rx="2" fill="var(--paper)"/><rect x="463" y="134.04" width="14" height="14.384" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o20"><rect x="488" y="120.32" width="18" height="39.68" rx="4" fill="var(--paper)"/><rect x="493.4" y="104" width="7.2" height="16.32" rx="0" fill="var(--paper)"/><rect x="492.5" y="96" width="9" height="8" rx="2" fill="var(--paper)"/><rect x="491" y="130.32" width="12" height="15.872" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o21"><rect x="516" y="133" width="28" height="27" rx="5" fill="var(--paper)"/><rect x="518" y="126" width="24" height="7" rx="2" fill="var(--paper)"/><rect x="521" y="139" width="18" height="10" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o22"><path d="M224 250 H244 M234 250 V232 M234 232 Q224 228 224 210 Q244 210 244 228 Z" fill="var(--paper)"/></g><g data-obj="o23"><path d="M252 250 H272 M262 250 V232 M262 232 Q252 228 252 210 Q272 210 272 228 Z" fill="var(--paper)"/></g><g data-obj="o24"><path d="M280 250 H300 M290 250 V232 M290 232 Q280 228 280 210 Q300 210 300 228 Z" fill="var(--paper)"/></g><g data-obj="o25"><rect x="306" y="220" width="16" height="30" rx="3" fill="var(--paper)"/><path d="M306 225 H322" stroke-width=".7"/></g><g data-obj="o26"><rect x="342" y="188" width="40" height="62" rx="2" fill="var(--paper)"/><path d="M346 196 H378 M346 238 H378" stroke-width=".7"/></g><g data-obj="o27"><rect x="388" y="200" width="14" height="50" rx="2" fill="var(--paper)"/><path d="M392 208 H398 M392 238 H398" stroke-width=".7"/></g><g data-obj="o28"><rect x="410" y="227" width="26" height="23" rx="5" fill="var(--paper)"/><rect x="412" y="220" width="22" height="7" rx="2" fill="var(--paper)"/><rect x="415" y="233" width="16" height="6" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o29"><path d="M462 250 V194 Q467 188 472 194 V250" fill="var(--paper)"/><path d="M467 188 V182" stroke-width=".7"/><path d="M474 250 V194 Q479 188 484 194 V250" fill="var(--paper)"/><path d="M479 188 V182" stroke-width=".7"/><path d="M462 222 Q473 230 484 222" stroke-width=".8"/></g><g data-obj="o30"><rect x="498" y="234" width="40" height="16" rx="3" fill="var(--paper)"/><path d="M502 242 H534" stroke-width=".7"/><rect x="502" y="220" width="32" height="14" rx="3" fill="var(--paper)"/><path d="M506 227 H530" stroke-width=".7"/></g><g data-obj="o31"><rect x="222" y="317" width="26" height="23" rx="5" fill="var(--paper)"/><rect x="224" y="310" width="22" height="7" rx="2" fill="var(--paper)"/><rect x="227" y="323" width="16" height="6" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o32"><rect x="256" y="321" width="24" height="19" rx="5" fill="var(--paper)"/><rect x="258" y="314" width="20" height="7" rx="2" fill="var(--paper)"/><rect x="261" y="327" width="14" height="2" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o33"><rect x="288" y="313" width="30" height="27" rx="5" fill="var(--paper)"/><rect x="290" y="306" width="26" height="7" rx="2" fill="var(--paper)"/><rect x="293" y="319" width="20" height="10" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o34"><rect x="342" y="324" width="34" height="16" rx="3" fill="var(--paper)"/><path d="M346 332 H372" stroke-width=".7"/><rect x="344" y="310" width="30" height="14" rx="3" fill="var(--paper)"/><path d="M348 317 H370" stroke-width=".7"/><rect x="346" y="298" width="26" height="12" rx="3" fill="var(--paper)"/><path d="M350 304 H368" stroke-width=".7"/></g><g data-obj="o35"><rect x="392" y="322" width="40" height="18" rx="3" fill="var(--paper)"/><path d="M396 331 H428" stroke-width=".7"/><rect x="396" y="308" width="32" height="14" rx="3" fill="var(--paper)"/><path d="M400 315 H424" stroke-width=".7"/></g><g data-obj="o36"><rect x="462" y="314" width="28" height="26" rx="4" fill="var(--paper)"/><path d="M468 314 L464 290 M476 314 V284 M484 314 L489 292" stroke-width=".8"/><circle cx="464" cy="286" r="4" stroke-width=".8"/><circle cx="476" cy="280" r="4" stroke-width=".8"/><circle cx="489" cy="288" r="4" stroke-width=".8"/></g><g data-obj="o37"><rect x="502" y="328" width="30" height="12" rx="3" fill="var(--paper)"/><rect x="505" y="316" width="24" height="12" rx="3" fill="var(--paper)"/></g><g data-obj="o38"><rect x="222" y="370" width="20" height="24" rx="3" fill="var(--paper)"/><path d="M222 375 H242" stroke-width=".7"/></g><g data-obj="o39"><rect x="250" y="370" width="20" height="24" rx="3" fill="var(--paper)"/><path d="M250 375 H270" stroke-width=".7"/></g><g data-obj="o40"><rect x="278" y="370" width="20" height="24" rx="3" fill="var(--paper)"/><path d="M278 375 H298" stroke-width=".7"/></g><g data-obj="o41"><rect x="306" y="370" width="20" height="24" rx="3" fill="var(--paper)"/><path d="M306 375 H326" stroke-width=".7"/></g><g data-obj="o42"><rect x="342" y="382" width="48" height="12" rx="2" fill="var(--paper)"/><rect x="346" y="370" width="40" height="12" rx="2" fill="var(--paper)"/></g><g data-obj="o43"><rect x="400" y="378" width="36" height="16" rx="2" fill="var(--paper)"/></g><g data-obj="o44"><rect x="460" y="371.68" width="14" height="22.32" rx="4" fill="var(--paper)"/><rect x="464.2" y="366" width="5.6" height="5.68" rx="0" fill="var(--paper)"/><rect x="463.5" y="358" width="7" height="8" rx="2" fill="var(--paper)"/><rect x="463" y="381.68" width="8" height="8.928" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o45"><rect x="484" y="371.68" width="14" height="22.32" rx="4" fill="var(--paper)"/><rect x="488.2" y="366" width="5.6" height="5.68" rx="0" fill="var(--paper)"/><rect x="487.5" y="358" width="7" height="8" rx="2" fill="var(--paper)"/><rect x="487" y="381.68" width="8" height="8.928" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o46"><rect x="508" y="371.68" width="14" height="22.32" rx="4" fill="var(--paper)"/><rect x="512.2" y="366" width="5.6" height="5.68" rx="0" fill="var(--paper)"/><rect x="511.5" y="358" width="7" height="8" rx="2" fill="var(--paper)"/><rect x="511" y="381.68" width="8" height="8.928" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="o47"><rect x="532" y="371.68" width="14" height="22.32" rx="4" fill="var(--paper)"/><rect x="536.2" y="366" width="5.6" height="5.68" rx="0" fill="var(--paper)"/><rect x="535.5" y="358" width="7" height="8" rx="2" fill="var(--paper)"/><rect x="535" y="381.68" width="8" height="8.928" rx="1" fill="var(--paper)" stroke-width=".7"/></g><g data-obj="wreath"><circle cx="710" cy="128" r="44"/><circle cx="710" cy="128" r="28"/><path d="M741.5 133.6 L748.5 142.2" stroke-width=".7"/><path d="M734.5 148.6 L736.2 159.6" stroke-width=".7"/><path d="M689.4 152.5 L678.4 154.2" stroke-width=".7"/><path d="M679.9 138.9 L669.6 134.9" stroke-width=".7"/><path d="M678.5 122.4 L671.5 113.8" stroke-width=".7"/><path d="M685.5 107.4 L683.8 96.4" stroke-width=".7"/><path d="M699.1 97.9 L703.1 87.6" stroke-width=".7"/><path d="M715.6 96.5 L724.2 89.5" stroke-width=".7"/><path d="M730.6 103.5 L741.6 101.8" stroke-width=".7"/><path d="M740.1 117.1 L750.4 121.1" stroke-width=".7"/><path d="M710 170 Q684 156 684 174 Q686 188 710 176 Z" fill="var(--paper)"/><path d="M710 170 Q736 156 736 174 Q734 188 710 176 Z" fill="var(--paper)"/><circle cx="710" cy="173" r="5" fill="var(--paper)"/><path d="M707 178 L700 196 M713 178 L720 196" stroke-width=".8"/></g><g data-obj="table"><path d="M598 310 H822 Q832 310 830 318 L826 324 H594 L590 318 Q588 310 598 310 Z" fill="var(--paper)"/><path d="M606 324 V470 M814 324 V470"/></g><g data-obj="crate1"><rect x="616" y="410" width="84" height="60" rx="2" fill="var(--paper)"/><path d="M616 430 H700 M616 450 H700" stroke-width=".7"/><rect x="624" y="396" width="20" height="14" rx="4" fill="var(--paper)"/><rect x="648" y="396" width="20" height="14" rx="4" fill="var(--paper)"/><rect x="672" y="396" width="20" height="14" rx="4" fill="var(--paper)"/></g><g data-obj="crate2"><rect x="720" y="410" width="84" height="60" rx="2" fill="var(--paper)"/><path d="M720 430 H804 M720 450 H804" stroke-width=".7"/><rect x="728" y="396" width="20" height="14" rx="4" fill="var(--paper)"/><rect x="752" y="396" width="20" height="14" rx="4" fill="var(--paper)"/><rect x="776" y="396" width="20" height="14" rx="4" fill="var(--paper)"/></g><g data-obj="counter"><rect x="850" y="330" width="160" height="140" rx="0" fill="var(--paper)"/><rect x="844" y="318" width="172" height="12" rx="0" fill="var(--paper)"/><path d="M890 340 V460 M930 340 V460 M970 340 V460" stroke-width=".6"/></g><g data-obj="register"><path d="M864 318 L872 270 H924 L932 318 Z" fill="var(--paper)"/><rect x="876" y="230" width="40" height="34" rx="5" fill="var(--paper)"/><path d="M896 264 V270"/><path d="M878 282 h40 M878 294 h40 M878 306 h40" stroke-width=".6" stroke-dasharray="4 6"/></g><g data-obj="reader"><rect x="942" y="290" width="22" height="28" rx="5" fill="var(--paper)"/><path d="M947 298 h12" stroke-width=".8"/></g><g data-obj="kraftbag"><path d="M972 318 L975 262 H1005 L1008 318 Z" fill="var(--paper)"/><path d="M982 262 Q982 246 990 246 Q998 246 998 262" stroke-width=".8"/><path d="M990 296 l-6 -6 a4 4 0 0 1 6 -5 a4 4 0 0 1 6 5 Z" stroke-width=".8"/></g><g data-obj="frame1"><rect x="872" y="104" width="60" height="76" rx="3" fill="var(--paper)"/><rect x="880" y="112" width="44" height="60" rx="2" fill="var(--paper)" stroke-width=".7"/><path d="M884 166 L896 148 L906 160 L912 152 L920 166" stroke-width=".7"/></g><g data-obj="frame2"><rect x="950" y="120" width="40" height="52" rx="3" fill="var(--paper)"/><circle cx="970" cy="142" r="8" stroke-width=".7"/><path d="M958 166 Q970 152 982 166" stroke-width=".7"/></g><g data-obj="pegs"><path d="M1032 96 H1194"/><path d="M1066 96 v10 M1132 96 v10 M1176 96 v10" stroke-width="1.3"/></g><g data-obj="cardigan"><path d="M1066 106 L1046 118 H1086 Z" stroke-width=".8"/><path d="M1048 118 H1084 L1098 136 L1092 140 V208 H1040 V140 L1034 136 Z" fill="var(--paper)"/><path d="M1066 118 V208" stroke-width=".7"/><circle cx="1070" cy="140" r="1.6" fill="currentColor"/><circle cx="1070" cy="162" r="1.6" fill="currentColor"/><circle cx="1070" cy="184" r="1.6" fill="currentColor"/></g><g data-obj="mittens"><path d="M1132 106 L1124 120 M1132 106 L1140 120" stroke-width=".7"/><path d="M1114 120 H1128 V160 Q1128 170 1120 170 Q1112 170 1112 160 V140 Q1106 138 1108 130 Z" fill="var(--paper)"/><path d="M1136 120 H1150 V160 Q1150 170 1142 170 Q1134 170 1134 160 V140 Q1128 138 1130 130 Z" fill="var(--paper)"/></g><g data-obj="tote"><path d="M1172 106 Q1176 98 1180 106" stroke-width=".8"/><path d="M1166 128 Q1166 106 1176 106 Q1186 106 1186 128" stroke-width=".8"/><rect x="1160" y="128" width="32" height="50" rx="3" fill="var(--paper)"/><path d="M1166 146 H1186 M1166 156 H1180" stroke-width=".7"/></g><g data-obj="mirror"><circle cx="1086" cy="270" r="38" fill="var(--paper)"/><circle cx="1086" cy="270" r="30" stroke-width=".7"/><path d="M1068 256 q8 -14 22 -12" stroke-width=".7"/><path d="M1086 232 V222" stroke-width=".8"/></g><g data-obj="baskets"><path d="M1040 470 L1036 424 H1112 L1108 470 Z" fill="var(--paper)"/><path d="M1038 440 H1110 M1037 456 H1110" stroke-width=".7"/><path d="M1054 424 Q1060 402 1074 402 Q1088 402 1094 424" stroke-width=".8"/><path d="M1044 412 L1042 386 H1104 L1102 412 Z" fill="var(--paper)"/><path d="M1043 399 H1103" stroke-width=".7"/><path d="M1060 386 Q1073 370 1086 386" stroke-width=".8"/></g><g data-obj="charms"><path d="M1160 470 V324 M1140 470 H1180"/><path d="M1160 352 Q1146 346 1140 332 M1160 380 Q1174 374 1180 360 M1160 410 Q1146 404 1140 392" stroke-width=".8"/><path d="M1140 332 v8" stroke-width=".7"/><circle cx="1140" cy="344.5" r="4.5" stroke-width=".8"/><path d="M1180 360 v8" stroke-width=".7"/><circle cx="1180" cy="372.5" r="4.5" stroke-width=".8"/><path d="M1140 392 v8" stroke-width=".7"/><circle cx="1140" cy="404.5" r="4.5" stroke-width=".8"/></g></g></svg>';
   var GS_TILL = '<svg class="doodle gs-draw" viewBox="0 0 300 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M20 250 H280 V400 H20 Z" fill="var(--paper)"/><path d="M14 244 H286 V256 H14 Z" fill="var(--paper)"/>' +
     '<path d="M70 244 L78 196 H160 L168 244 Z" fill="var(--paper)"/><rect x="92" y="152" width="58" height="40" rx="6" fill="var(--paper)"/><path d="M121 192 V196" /><path d="M100 164 h42 M100 174 h30" stroke-width=".8"/>' +
@@ -1303,22 +1372,37 @@
 
   /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
      picture fit in the window without scrolling ---------- */
-  function fitScreen() {
+  function fitScreen(early) {
+    deskStand();
     // sized by its width (never by squeezing), worked out from its natural size, once — the same every time
     var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-first, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
     if (!el) return;
+    // pictures inside (covers, frames) change the height once they arrive: measure only after they have, or 1.5s
+    var waiting = Array.prototype.filter.call(el.querySelectorAll("img"), function (im) { return !im.complete; });
+    if (waiting.length && fitScreen.for !== el) {
+      if (fitScreen.pending === el) return;
+      fitScreen.pending = el;
+      Promise.race([Promise.all(waiting.map(function (im) { return new Promise(function (r) { im.addEventListener("load", r); im.addEventListener("error", r); }); })), new Promise(function (r) { setTimeout(r, 1500); })])
+        .then(function () { fitScreen.pending = null; fitScreen.for = el; fitScreen(); });
+      return;
+    }
     el.style.transform = ""; el.style.marginBottom = ""; el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
     if (window.innerWidth < 760) { el.classList.add("fitted"); return; }
     var r = el.getBoundingClientRect(), top = r.top + window.scrollY;
-    var room = window.innerHeight - top - 16, h = r.height;
-    if (h > room && room > 160) {
-      el.style.maxWidth = Math.floor(r.width * room / h) + "px";
+    var room = window.innerHeight - top - 16;
+    // measured to the lowest thing drawn inside; a grid doesn't shrink in step with its width, so try a few times
+    var low = function () { var b = el.getBoundingClientRect().bottom; Array.prototype.forEach.call(el.children, function (c) { var cb = c.getBoundingClientRect(); if (cb.height) b = Math.max(b, cb.bottom); }); return b + window.scrollY - top; };
+    for (var k = 0, h = low(); k < 5 && h > room + 2 && room > 160; k++, h = low()) {
+      el.style.maxWidth = Math.floor(el.getBoundingClientRect().width * room / h) + "px";
       el.style.marginLeft = "auto"; el.style.marginRight = "auto";
     }
+    // the first try comes before every font and picture has settled: look again a moment later before showing it
+    if (early === "first") { setTimeout(fitScreen, 350); return; }
     el.classList.add("fitted");
   }
   window.addEventListener("resize", function () { clearTimeout(fitScreen.t); fitScreen.t = setTimeout(fitScreen, 150); });
   window.addEventListener("load", function () { fitScreen(); });
+  window.AlyxFit = fitScreen;
 
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
@@ -1691,10 +1775,10 @@
         var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-add-shelf="watch" data-add-room="' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" href="#' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
         var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
-          S("vw-tv", 4.5, 27.2, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 23.17, 61.6, 8.67, 12.8, screenThumbs("ipad", rooms.tv)) +
-          S("vw-laptop", 68.17, 60.8, 8.67, 12.4, '<span class="scr-empty"></span>') + S("vw-phone", 83.08, 24.8, 5.33, 22.4, screenThumbs("phone", rooms.phone)) +
-          S("vw-stage", 36.67, 14, 26.67, 36, "") +
-          Z("tv", 2.5, 20, 24, 40, "Videos") + Z("ipad", 21, 56, 13, 26, "Videos") + Z("laptop", 66, 56, 13, 24, "Videos") + Z("phone", 80, 18, 12, 64, "Short videos") + Z("cinema", 33, 2, 34, 58, "Long films") +
+          S("vw-tv", 4.5, 28, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 24.83, 68.8, 8.67, 12.8, screenThumbs("ipad", rooms.tv)) +
+          S("vw-laptop", 66.5, 67.2, 8.67, 12, '<span class="scr-empty"></span>') + S("vw-phone", 83.92, 11.6, 5.33, 22.4, screenThumbs("phone", rooms.phone)) +
+          S("vw-stage", 38.5, 22.4, 23, 28, "") +
+          Z("tv", 2.5, 8, 24, 54, "Videos") + Z("ipad", 23, 64, 13, 36, "Videos") + Z("laptop", 63.5, 64, 15, 32, "Videos") + Z("phone", 78, 0, 18, 62, "Short videos") + Z("cinema", 31, 2, 38, 62, "Long films") +
           (EDIT ? ["phone", "tv", "cinema"].map(function (k) { return roomPlus("watch", k).replace('class="room-plus"', 'class="room-plus vw-plus vw-plus-' + k + '"'); }).join("") : "") + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
@@ -1888,11 +1972,17 @@
             (kindle ? '<span class="kd-screen">' + img + '</span><span class="kd-name">kindle</span>' : img) + "</a>";
         };
         var sc = function (key, svg, items) { return '<div class="gs-scene gs-' + key + '" data-scene="' + key + '">' + svg + items + "</div>"; };
-        return pageHead("store") + '<div class="gs-first"><div class="gs-shop" data-scene="shop">' + GS_SHOP +
-          thing(clothes[0], 45.9, 50.0, 10) + thing(clothes[1], 19.2, 36.1, 9) +
-          book(bk[0], 75.1, 68.5, 6.6, -3, true) + book(bk[1], 84.4, 68.5, 6.2, 4) + book(bk[2], 69.2, 68.5, 6, -6) +
+        var onTable = function (x, l, kindle) {
+          if (!x) return "";
+          var img = '<img src="' + esc(asset(x.b.image)) + '" alt="' + esc(x.b.title || "") + '">';
+          return '<a class="gs-item gift on-table' + (kindle ? " kd" : "") + '" data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(x.i) })) + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '" style="left:' + l + '%;bottom:35.42%;width:4.2%;--tilt:0deg">' +
+            (kindle ? '<span class="kd-screen">' + img + '</span><span class="kd-name">kindle</span>' : img) + "</a>";
+        };
+        return pageHead("store") + '<div class="gs-first gs-store" data-scene="shop">' + GS_STORE +
+          (function () { var n = Math.min(3, bk.length), w = 4.2, g = 3, x0 = 59.17 - (n * w + (n - 1) * g) / 2; return bk.slice(0, 3).map(function (x, k) { return onTable(x, (x0 + k * (w + g)).toFixed(2), k === 0); }).join(""); })() +
+          thing(clothes[0], 86.5, 25, 5) + thing(clothes[1], 92.7, 25, 3) + thing(bags[0], 87.2, 82, 5) + thing(charms[0], 96, 70, 3) +
           (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") +
-          '</div>' + sc("mirror", GS_SHOP2, thing(bags[0], 28, 66.5, 30) + thing(charms[0], 76, 52.5, 16)) + sc("till", GS_TILL, "") + '</div><div class="gs-grid">' +
+          '</div><div class="gs-grid">' +
             sc("tote", GS.tote, bk.slice(0, 3).map(function (x, n) { return put(x, [40, 52, 63][n], [44, 40, 45][n], 12, [-10, 2, 12][n]); }).join("")) +
             sc("train", GS.train, put(bk[0], 46, 69, 9, -4, true) + put(bk[1], 62, 70, 9, 6)) +
             sc("airport", GS.airport, put(bk[1] || bk[0], 41, 71, 8, -8)) +
@@ -2450,7 +2540,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=34")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=35")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
@@ -2524,7 +2614,7 @@
       document.body.appendChild(ab);
     }
     if (ab) { ab.hidden = true; ab.textContent = STATE.arrange ? "✓ Done" : "✥ Move · hide"; ab.classList.toggle("on", !!STATE.arrange); }
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(function () { fitScreen(); }); });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(function () { fitScreen("first"); }); });
     applyLayout(app);
     keynoteRun(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
