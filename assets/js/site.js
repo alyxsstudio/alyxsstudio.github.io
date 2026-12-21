@@ -969,16 +969,16 @@
         '<path d="M156 182 l6 -34 h30 l6 34 z" fill="var(--paper)"/><path d="M166 148 q11 -14 22 0"/>' +
         '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--paper)"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
       // a US curbside mailbox, door down and flag up: open, waiting for a letter
+      // an American mailbox on its post, seen from the front corner: the arched door folded down, letters inside, flag up
       mailbox: '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g +
-        '<path d="M150 178 V296 M176 178 V296" stroke-width="1.3"/><path d="M144 178 H182"/>' +
-        '<path d="M100 82 H240 Q272 82 272 116 V178 H100" fill="var(--paper)"/>' +
-        '<path d="M60 178 V118 Q60 82 100 82 Q140 82 140 118 V178 Z" fill="var(--paper)"/>' +
-        '<path d="M70 178 V122 Q70 94 100 94 Q130 94 130 122 V178" stroke-width=".8"/>' +
-        '<path d="M60 178 L36 236 Q30 252 48 256 Q76 262 92 250 L140 178" fill="var(--paper)"/><path d="M58 228 Q70 236 86 232" stroke-width=".8"/>' +
-        '<g transform="rotate(-14 104 150)"><rect x="74" y="132" width="66" height="40" rx="3" fill="var(--paper)"/><path d="M74 134 L107 156 L140 134" stroke-width=".9"/></g>' +
-        '<path d="M246 140 V48"/><path d="M246 50 H282 V74 H246" fill="var(--paper)"/><circle cx="246" cy="142" r="3.5"/>' +
-        '<path d="M100 82 Q118 70 140 74" stroke-width=".7"/></g></svg>',
-      // a curvy little telephone (a dome with a soft belly), its handset lifted off and lying beside it
+        '<path d="M112 214 V298 M136 214 V298"/><path d="M58 202 H196 V214 H58 Z" fill="var(--paper)"/>' +
+        '<path d="M40 202 V126 Q40 84 84 84 H206" fill="var(--paper)"/><path d="M40 202 H176"/><path d="M48 122 H172 M48 182 H172" stroke-width=".8"/>' +
+        '<path d="M172 202 V130 Q172 82 218 82 Q264 82 264 130 V202 Z" fill="var(--paper)"/>' +
+        '<path d="M182 202 V134 Q182 94 218 94 Q254 94 254 134 V202" stroke-width=".9"/>' +
+        '<g transform="rotate(-8 218 170)"><rect x="192" y="150" width="52" height="30" rx="2" fill="var(--paper)"/><path d="M192 151 L218 168 L244 151" stroke-width=".8"/></g>' +
+        '<rect x="198" y="136" width="44" height="16" rx="2" stroke-width=".8" transform="rotate(6 220 144)"/>' +
+        '<path d="M172 202 L158 262 Q156 272 166 272 H270 Q280 272 278 262 L264 202 Z" fill="var(--paper)"/><path d="M186 262 L194 218 H242 L250 262" stroke-width=".8"/>' +
+        '<path d="M72 150 V54"/><path d="M72 56 H112 V78 H72" fill="var(--paper)"/><circle cx="72" cy="152" r="3.5"/></g></svg>',
       // a toy cordless phone like the one we grew up with: the handset docked on the left with its little aerial, a small
       // screen, round keys, a column of round buttons, a badge with our name
       phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +

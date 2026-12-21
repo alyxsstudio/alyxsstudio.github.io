@@ -1862,3 +1862,6 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .dev-phone2 .scr { left: 43.6% !important; top: 24.6% !important; width: 35.7% !important; height: 12.7% !important; }
 .keypad { left: 42.5% !important; width: 37.5% !important; top: 40% !important; height: 46% !important; grid-template-rows: repeat(4, 1fr); }
 .key { width: 30cqw; }
+
+/* the two words, mailbox and phone, on one line, each centred over its picture */
+.cs-word, .cs-word-r { margin: 0 0 18px !important; text-align: center; align-self: center !important; }
