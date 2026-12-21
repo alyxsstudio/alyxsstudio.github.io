@@ -1280,7 +1280,6 @@
     // what you hid stays out of sight; this brings all of it back in this picture (deleted things stay gone)
     if (sc.querySelector(".lay-hidden")) items.push(["Show this again", function () { var M = L(); Object.keys(M).forEach(function (k) { if (M[k] && M[k].hide) delete M[k]; }); saveLayout(key, M); draw(true); }]);
     items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
-    items.push(["Hide the whole picture", function () { var M = L(); M.__hide = true; saveLayout(key, M); draw(true); }]);
     items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
     items.push(["Undo", function () { if (!UNDO.length) return; var u = UNDO.pop(); REDO.push([u[0], JSON.stringify((((D.layout || {}).scenes || {})[u[0]]) || {})]); saveLayout(u[0], JSON.parse(u[1]), true); draw(true); }]);
     items.push(["Redo", function () { if (!REDO.length) return; var r = REDO.pop(); UNDO.push([r[0], JSON.stringify((((D.layout || {}).scenes || {})[r[0]]) || {})]); saveLayout(r[0], JSON.parse(r[1]), true); draw(true); }]);

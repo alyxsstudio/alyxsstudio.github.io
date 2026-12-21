@@ -2581,3 +2581,6 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .cs-side .ed-label { margin-bottom: 3px !important; font-size: 11px; }
 .cs-side .mail-form textarea { height: clamp(60px, calc(100vh - 460px), 200px) !important; min-height: 0 !important; }
 .cs-side .mail-form textarea { height: clamp(56px, calc(100vh - 482px), 200px) !important; }
+
+/* pieces can be moved anywhere: nothing is cut off at the picture's edge */
+#main [data-scene], #main [data-scene] svg, #main .lv2, #main .lib-hall, #main .gs-store, #main .vw, #main .sc-house { overflow: visible !important; }
