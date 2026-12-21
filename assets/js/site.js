@@ -1226,7 +1226,15 @@
   /* ---------- Connect: little drawn signs for each place (my own simple doodles, not the companies' logos) ---------- */
   function platformIcon(label) {
     var L = String(label).toLowerCase(), p;
-    if (/insta/.test(L)) p = '<rect x="5" y="7" width="22" height="18" rx="5"/><circle cx="16" cy="16" r="5"/><path d="M21 10 h2"/>';
+    if (/kindle/.test(L)) p = '<rect x="8" y="4" width="16" height="24" rx="3"/><rect x="11" y="7" width="10" height="13" rx="1"/><path d="M13 11 h6 M13 14 h6 M13 17 h4" stroke-width=".8"/><path d="M14 24 h4"/>';
+    else if (/tiktok|douyin|抖音/.test(L)) p = '<path d="M14 6 V21 Q14 26 9 26 Q5 26 5 22 Q5 18 10 18 M14 6 Q16 11 22 12"/>';
+    else if (/linkedin/.test(L)) p = '<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M11 14 V22 M11 10 v.5 M16 22 V14 M16 17 Q16 14 19 14 Q22 14 22 17 V22"/>';
+    else if (/pinterest/.test(L)) p = '<circle cx="16" cy="13" r="8"/><path d="M15 12 L12 27"/>';
+    else if (/facebook/.test(L)) p = '<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M19 27 V15 Q19 11 23 11 M15 17 H23"/>';
+    else if (/wechat|微信/.test(L)) p = '<ellipse cx="13" cy="13" rx="9" ry="7"/><path d="M9 19 l-2 4 l5 -3"/><ellipse cx="21" cy="20" rx="7" ry="5.5"/>';
+    else if (/substack|newsletter|blog/.test(L)) p = '<path d="M8 7 H24 M8 12 H24 M8 17 V27 L16 22 L24 27 V17 Z"/>';
+    else if (/goodreads/.test(L)) p = '<path d="M16 10 q-5 -3 -10 -1 v14 q5 -2 10 1 q5 -3 10 -1 V9 q-5 -2 -10 1 v14"/><circle cx="21" cy="15" r="2" stroke-width=".9"/>';
+    else if (/insta/.test(L)) p = '<rect x="5" y="7" width="22" height="18" rx="5"/><circle cx="16" cy="16" r="5"/><path d="M21 10 h2"/>';
     else if (/thread/.test(L)) p = '<path d="M8 22 q0 -12 9 -12 q7 0 7 6 q0 6 -7 6 q-4 0 -4 -3 q0 -3 5 -3 q6 0 6 4"/>';
     else if (/^x$|twitter/.test(L)) p = '<path d="M9 9 L23 23 M23 9 L9 23"/>';
     else if (/rednote|小红书/.test(L)) p = '<rect x="8" y="6" width="16" height="20" rx="3"/><path d="M12 12 h8 M12 16 h8 M12 20 h5"/>';
