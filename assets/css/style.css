@@ -1935,3 +1935,13 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 /* a book slides out and opens; a thing comes up to you */
 .lib-book > a.opening { transform: translateY(-26px) rotateY(-28deg) scale(1.12) !important; transition: transform .4s ease; box-shadow: 8px 10px 0 -2px var(--paper), 8px 10px 0 -1px var(--draw); }
 .gs-item.opening, .sc-book.opening { transition: transform .4s ease, opacity .4s ease; transform: translate(-50%, -100%) scale(1.8) rotate(0deg) !important; z-index: 9; }
+
+/* Connect: the mailbox and the phone stand apart, each with its own word, on one line */
+.contact-scene { column-gap: clamp(60px, 10vw, 160px); }
+.cs-word, .cs-word-r { white-space: nowrap; }
+/* Gallery: the side walls stay inside the page */
+.lv { overflow: visible; }
+.lv-left { left: 2% !important; } .lv-right { right: 2% !important; }
+/* what you can tap shows its name when you point at it */
+.vz::after { content: attr(title); position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: calc(var(--u) * 12); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.vz:hover::after { opacity: 1; }
