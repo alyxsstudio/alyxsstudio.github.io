@@ -2425,8 +2425,6 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 
 /* arranging: hidden things stay faintly visible to you (double-click to show them again); deleted ones are gone */
 .lay-deleted { display: none !important; }
-.editing .lay-hidden { display: revert !important; opacity: .14; }
-svg g.lay-hidden { display: inline !important; }
 .lay-box { position: absolute; z-index: 60; border: 1.5px dashed var(--ink); border-radius: 10px; cursor: move; touch-action: none; }
 .lay-grip { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--ink); cursor: nwse-resize; }
 .lay-done { position: absolute; right: -14px; top: -14px; width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--paper); display: grid; place-items: center; padding: 0; cursor: pointer; }

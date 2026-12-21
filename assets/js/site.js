@@ -1275,6 +1275,8 @@
     if (piece) items.push(["Make this bigger or smaller", function () { pieceSize(piece, sc); }]);
     if (piece) items.push(["Delete", function () { var M = L(); M[piece.getAttribute("data-lk")] = { del: true }; piece.classList.add("lay-deleted"); saveLayout(key, M); }]);
     items.push(["Move or resize the whole picture", function () { boxMode(sc); }]);
+    // what you hid stays out of sight; this brings all of it back in this picture (deleted things stay gone)
+    if (sc.querySelector(".lay-hidden")) items.push(["Show this again", function () { var M = L(); Object.keys(M).forEach(function (k) { if (M[k] && M[k].hide) delete M[k]; }); saveLayout(key, M); draw(true); }]);
     items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
     items.push(["Hide the whole picture", function () { var M = L(); M.__hide = true; saveLayout(key, M); draw(true); }]);
     items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
