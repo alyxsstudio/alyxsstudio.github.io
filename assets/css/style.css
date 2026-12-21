@@ -1802,3 +1802,8 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .gs-item.gift img { border-left: 1px solid var(--line); box-shadow: none; }
 .gs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 50px; }
 .gs-mirror { width: 46%; justify-self: center; }
+
+/* Connect: the mailbox stands as tall as the phone, its word level with the phone's top */
+.cs-mailbox { flex: 0 0 auto; grid-template-rows: auto auto; align-content: start; }
+.cs-word { margin: 3% 0 6%; }
+.dev-mailbox { width: 92%; justify-self: center; }

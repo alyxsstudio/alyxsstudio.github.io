@@ -970,22 +970,24 @@
         '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--paper)"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
       // a US curbside mailbox, door down and flag up: open, waiting for a letter
       mailbox: '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g +
-        '<path d="M150 292 Q148 236 152 178" stroke-width="1.6"/>' +
-        '<path d="M88 178 Q84 120 96 98 Q112 74 150 74 H222 Q240 76 242 98 Q246 140 240 178 Q160 186 88 178 Z" fill="var(--paper)"/>' +
-        '<path d="M222 76 Q206 100 208 178" stroke-width=".8"/>' +
-        '<path d="M90 176 Q70 200 64 232 Q62 242 72 240 Q88 214 104 180" fill="var(--paper)"/>' +
-        '<path d="M80 152 Q98 134 124 140 Q128 158 112 168 Q94 172 80 152 Z" fill="var(--paper)"/><path d="M84 150 Q102 156 122 142" stroke-width=".8"/>' +
-        '<path d="M226 120 Q224 82 230 46"/><path d="M230 46 Q248 40 262 50 Q252 62 232 66" fill="var(--paper)"/>' +
-        '<path d="M64 120 q-10 -6 -12 -16 M54 136 q-12 -2 -18 -10" stroke-width=".8"/></g></svg>',
-      // an old desk telephone with its handset lifted off and lying beside it, ready to dial
+        '<path d="M150 178 V296 M176 178 V296" stroke-width="1.3"/><path d="M144 178 H182"/>' +
+        '<path d="M100 82 H240 Q272 82 272 116 V178 H100" fill="var(--paper)"/>' +
+        '<path d="M60 178 V118 Q60 82 100 82 Q140 82 140 118 V178 Z" fill="var(--paper)"/>' +
+        '<path d="M70 178 V122 Q70 94 100 94 Q130 94 130 122 V178" stroke-width=".8"/>' +
+        '<path d="M60 178 L36 236 Q30 252 48 256 Q76 262 92 250 L140 178" fill="var(--paper)"/><path d="M58 228 Q70 236 86 232" stroke-width=".8"/>' +
+        '<g transform="rotate(-14 104 150)"><rect x="74" y="132" width="66" height="40" rx="3" fill="var(--paper)"/><path d="M74 134 L107 156 L140 134" stroke-width=".9"/></g>' +
+        '<path d="M246 140 V48"/><path d="M246 50 H282 V74 H246" fill="var(--paper)"/><circle cx="246" cy="142" r="3.5"/>' +
+        '<path d="M100 82 Q118 70 140 74" stroke-width=".7"/></g></svg>',
       // a curvy little telephone (a dome with a soft belly), its handset lifted off and lying beside it
       phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
-        '<path d="M196 504 Q174 330 232 196 Q268 104 364 104 Q460 104 496 196 Q554 330 532 504 Q364 520 196 504 Z" fill="var(--paper)"/>' +
-        '<path d="M300 106 Q296 82 318 80 Q336 80 336 98 M392 98 Q392 80 410 80 Q432 82 428 106" />' +
-        '<rect x="292" y="122" width="144" height="30" rx="15"/>' +
-        '<path d="M34 474 Q18 436 52 424 Q78 416 88 390 Q102 344 94 306 Q90 280 112 272 Q138 264 150 288 Q162 312 142 336 Q124 362 126 420 Q130 470 102 490 Q64 510 34 474 Z" fill="var(--paper)"/>' +
-        '<ellipse cx="122" cy="292" rx="14" ry="10" transform="rotate(-30 122 292)" stroke-width=".9"/><ellipse cx="64" cy="462" rx="16" ry="11" transform="rotate(-20 64 462)" stroke-width=".9"/>' +
-        '<path d="M120 452 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 " stroke-width=".9"/></g></svg>',
+        '<path d="M206 500 Q176 472 190 382 Q206 254 248 172 Q278 118 364 118 Q450 118 480 172 Q522 254 538 382 Q552 472 522 500 Q364 522 206 500 Z" fill="var(--paper)"/>' +
+        '<path d="M296 120 Q290 92 314 88 Q336 86 338 106 M390 106 Q392 86 414 88 Q438 92 432 120"/>' +
+        '<rect x="292" y="130" width="144" height="30" rx="15"/>' +
+        '<path d="M358 492 q6 -8 12 -2 q6 -6 12 2 q-6 8 -12 12 q-6 -4 -12 -12 z" stroke-width=".9"/>' +
+        '<ellipse cx="58" cy="470" rx="34" ry="22" fill="var(--paper)"/><ellipse cx="160" cy="470" rx="34" ry="22" fill="var(--paper)"/>' +
+        '<path d="M70 450 Q110 396 148 450" /><path d="M80 456 Q110 416 138 456" stroke-width=".8"/>' +
+        '<ellipse cx="58" cy="468" rx="16" ry="9" stroke-width=".8"/><ellipse cx="160" cy="468" rx="16" ry="9" stroke-width=".8"/>' +
+        '<path d="M192 474 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 " stroke-width=".9"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
         '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +
