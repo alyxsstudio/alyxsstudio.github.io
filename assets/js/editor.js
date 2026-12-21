@@ -1732,8 +1732,11 @@
         body = field("Name", input("name", it.name)) + field("Words", input("text", it.text)) + '<input type="hidden" name="item" value="' + esc(it.item || "") + '">';
       }
       if (file === "spots") {
-        body = '<p class="ed-hint">A pin in the picture. Visitors tap it to open the link.</p>' + field("Name (optional, shown when you point at it)", input("title", it.title)) +
-          field("Link — a web page, a thing to buy, anything", input("url", it.url, "url")) + '<div data-slot="img"></div>' + field("A line about it (optional)", input("note", it.note)) +
+        // anything you put on the page by double-clicking an empty place: a few words, a link, a picture or a player
+        body = field("What is it", select("kind", it.kind || (it.url ? "link" : "text"), [["text", "Words"], ["link", "A link (a word or a picture that opens a page)"], ["image", "A picture"], ["player", "A player (YouTube, Apple Podcasts, Spotify, a video or song link)"]])) +
+          field("Words (for words or a link)", area("text", it.text || it.title, 3)) +
+          field("Link — a page, a thing to buy, a video or podcast to play here", input("url", it.url, "url")) + '<div data-slot="img"></div>' +
+          '<div class="ed-row2">' + field("Width (% of the area)", input("w", it.w || "", "number", ' step="1" min="4" max="100"')) + field("Letter size (px)", input("size", it.size || "", "number", ' step="1" min="9" max="80"')) + "</div>" +
           '<div class="ed-row2">' + field("Across (%)", input("x", it.x, "number", ' step="0.1"')) + field("Down (%)", input("y", it.y, "number", ' step="0.1"')) + "</div>" +
           '<input type="hidden" name="page" value="' + esc(it.page || "") + '"><input type="hidden" name="scene" value="' + esc(it.scene || "") + '">';
       }
@@ -1741,7 +1744,7 @@
         body = field("Group name (Social, Watch, Listen, Read…)", input("name", it.name)) + '<div class="ed-field"><span class="ed-label">Platforms (empty link = hidden from visitors)</span><div data-slot="rows"></div></div>';
       }
       var wrap = sheet((isNew ? "New " : "Edit ") + L.name, body);
-      if (file === "books" || file === "store" || file === "spots") { pic = imagePicker(it.image ? [it.image] : [], file === "books" ? "Cover" : file === "spots" ? "A small picture for the pin (optional)" : "Picture"); $("[data-slot=img]", wrap).appendChild(pic.el); wrap.addEventListener("paste", pic.onPaste); }
+      if (file === "books" || file === "store" || file === "spots") { pic = imagePicker(it.image ? [it.image] : [], file === "books" ? "Cover" : file === "spots" ? "A picture (for a picture, or a link shown as a picture)" : "Picture"); $("[data-slot=img]", wrap).appendChild(pic.el); wrap.addEventListener("paste", pic.onPaste); }
       if (file === "books") { rows = rowsEditor(it.links, [{ key: "label", label: "Kindle" }, { key: "url", label: "https://…", wide: true }], "+ Add a link"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
       if (file === "follow") { rows = rowsEditor(it.links, [{ key: "label", label: "Platform" }, { key: "url", label: "https://…", wide: true }, { key: "handle", label: "@name (optional)" }], "+ Add a platform"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
       var pdf = { blob: null, path: it.pdf || "" };

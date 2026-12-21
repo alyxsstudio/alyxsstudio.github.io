@@ -997,36 +997,37 @@
       // streaming app's note, big over-ear headphones, the little earbud case, wired earbuds; notes rise when you point
       stage: V(
         // the click-wheel player: its play button lights and the song's progress runs along the screen
-        '<g data-obj="ipod" class="au-dev"><rect class="hit" x="112" y="92" width="80" height="138" fill="transparent" stroke="none"/><rect x="112" y="92" width="80" height="138" rx="14" fill="var(--paper)"/><rect x="122" y="102" width="60" height="42" rx="5"/><path d="M130 126 h44" stroke-width=".7"/>' +
+        '<a href="#au-ipod" class="au-link"><g data-obj="ipod" class="au-dev"><rect class="hit" x="112" y="92" width="80" height="138" fill="transparent" stroke="none"/><rect x="112" y="92" width="80" height="138" rx="14" fill="var(--paper)"/><rect x="122" y="102" width="60" height="42" rx="5"/><path d="M130 126 h44" stroke-width=".7"/>' +
           '<g class="fx-prog"><path d="M130 134 h44" stroke-width="1.6"/></g>' +
           '<circle cx="152" cy="190" r="29"/><g class="fx-glow"><circle cx="152" cy="190" r="11"/><path d="M148 184 V196 L158 190 Z" fill="currentColor"/></g></g>' +
         // the streaming app's icon hops up
-        '<g data-obj="app" class="au-dev"><rect class="hit" x="22" y="22" width="58" height="58" fill="transparent" stroke="none"/><rect x="22" y="22" width="58" height="58" rx="16" fill="var(--paper)"/><path d="M44 66 V38 L66 33 V60"/><ellipse cx="39" cy="67" rx="5" ry="4" fill="currentColor"/><ellipse cx="61" cy="61" rx="5" ry="4" fill="currentColor"/></g>' +
+        '</a><a href="#au-app" class="au-link"><g data-obj="app" class="au-dev"><rect class="hit" x="22" y="22" width="58" height="58" fill="transparent" stroke="none"/><rect x="22" y="22" width="58" height="58" rx="16" fill="var(--paper)"/><path d="M44 66 V38 L66 33 V60"/><ellipse cx="39" cy="67" rx="5" ry="4" fill="currentColor"/><ellipse cx="61" cy="61" rx="5" ry="4" fill="currentColor"/></g>' +
         // over-ear headphones: the little light on the cup turns green
-        '<g data-obj="headphones" class="au-dev"><rect class="hit" x="194" y="18" width="100" height="82" fill="transparent" stroke="none"/><path d="M206 70 Q206 20 244 20 Q282 20 282 70"/><rect x="196" y="62" width="20" height="36" rx="9" fill="var(--paper)"/><rect x="272" y="62" width="20" height="36" rx="9" fill="var(--paper)"/>' +
+        '</a><a href="#au-headphones" class="au-link"><g data-obj="headphones" class="au-dev"><rect class="hit" x="194" y="18" width="100" height="82" fill="transparent" stroke="none"/><path d="M206 70 Q206 20 244 20 Q282 20 282 70"/><rect x="196" y="62" width="20" height="36" rx="9" fill="var(--paper)"/><rect x="272" y="62" width="20" height="36" rx="9" fill="var(--paper)"/>' +
           '<g class="fx-led"><circle cx="282" cy="90" r="2.2" fill="var(--paper)"/></g></g>' +
         // the earbud case: its lid lifts and the charge light turns green
-        '<g data-obj="case" class="au-dev"><rect class="hit" x="20" y="196" width="60" height="50" fill="transparent" stroke="none"/><path d="M22 216 V236 Q22 244 40 244 H60 Q78 244 78 236 V216 Z" fill="var(--paper)"/><g class="fx-lid"><path d="M22 214 V210 Q22 200 40 200 H60 Q78 200 78 210 V214 Z" fill="var(--paper)"/></g>' +
+        '</a><a href="#au-case" class="au-link"><g data-obj="case" class="au-dev"><rect class="hit" x="20" y="196" width="60" height="50" fill="transparent" stroke="none"/><path d="M22 216 V236 Q22 244 40 244 H60 Q78 244 78 236 V216 Z" fill="var(--paper)"/><g class="fx-lid"><path d="M22 214 V210 Q22 200 40 200 H60 Q78 200 78 210 V214 Z" fill="var(--paper)"/></g>' +
           '<g class="fx-led"><circle cx="50" cy="230" r="2.2" fill="var(--paper)"/></g></g>' +
         // wired earbuds: a little sound comes out of them
-        '<g data-obj="earbuds" class="au-dev"><rect class="hit" x="188" y="226" width="106" height="56" fill="transparent" stroke="none"/><path d="M192 236 Q236 232 236 252 Q236 270 254 270"/><path d="M236 252 Q250 240 266 244"/><circle cx="272" cy="240" r="7"/><circle cx="262" cy="272" r="7"/>' +
+        '</a><a href="#au-earbuds" class="au-link"><g data-obj="earbuds" class="au-dev"><rect class="hit" x="188" y="226" width="106" height="56" fill="transparent" stroke="none"/><path d="M192 236 Q236 232 236 252 Q236 270 254 270"/><path d="M236 252 Q250 240 266 244"/><circle cx="272" cy="240" r="7"/><circle cx="262" cy="272" r="7"/>' +
           '<g class="fx-waves"><path d="M283 234 q6 6 0 12 M289 229 q11 11 0 22" stroke-width=".8"/></g></g>' +
+        '</a>' +
         '<g class="au-notes"><path d="M222 150 V128 L244 123 V145"/><ellipse cx="218" cy="151" rx="5" ry="4" fill="currentColor"/><ellipse cx="240" cy="146" rx="5" ry="4" fill="currentColor"/><path d="M76 132 V112"/><ellipse cx="72" cy="133" rx="5" ry="4" fill="currentColor"/></g>'),
       // podcasts: the podcast sign with its rings, a microphone, a car radio — and, tucked in the corner, a tiny clip-on mic
       mic: V(
-        '<g data-obj="sign" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="90" y="32" width="120" height="120" fill="transparent" stroke="none"/><rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
+        '<a href="#au-sign" class="au-link"><g data-obj="sign" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="90" y="32" width="120" height="120" fill="transparent" stroke="none"/><rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
           '<g class="au-rings"><path d="M126 102 Q114 80 126 58 M174 102 Q186 80 174 58 M112 114 Q92 80 112 46 M188 114 Q208 80 188 46" stroke-width=".9"/></g></g>' +
         // the microphone: its light turns on and its voice comes out — "test, test"
-        '<g data-obj="mic" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="22" y="188" width="84" height="100" fill="transparent" stroke="none"/><rect x="34" y="190" width="34" height="62" rx="17" fill="var(--paper)"/><path d="M40 210 h22 M40 226 h22" stroke-width=".8"/><path d="M26 240 Q28 270 51 270 Q74 270 76 240 M51 270 V286"/>' +
+        '</a><a href="#au-mic" class="au-link"><g data-obj="mic" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="22" y="188" width="84" height="100" fill="transparent" stroke="none"/><rect x="34" y="190" width="34" height="62" rx="17" fill="var(--paper)"/><path d="M40 210 h22 M40 226 h22" stroke-width=".8"/><path d="M26 240 Q28 270 51 270 Q74 270 76 240 M51 270 V286"/>' +
           '<g class="fx-led"><circle cx="51" cy="242" r="2.2" fill="var(--paper)"/></g><g class="fx-waves"><path d="M84 206 q8 9 0 18 M92 200 q14 15 0 30" stroke-width=".8"/></g></g>' +
         // the car radio: turn the knob and the station number runs
-        '<g data-obj="radio" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="110" y="208" width="164" height="68" fill="transparent" stroke="none"/><rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/>' +
+        '</a><a href="#au-radio" class="au-link"><g data-obj="radio" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="110" y="208" width="164" height="68" fill="transparent" stroke="none"/><rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/>' +
           '<g class="fx-dial"><path d="M134 233 h40" stroke-width=".7"/></g>' +
           '<g class="fx-fm"><text x="160" y="238" text-anchor="middle">88.1</text><text x="160" y="238" text-anchor="middle">95.5</text><text x="160" y="238" text-anchor="middle">101.7</text><text x="160" y="238" text-anchor="middle">104.3</text></g>' +
           '<circle cx="240" cy="242" r="16"/><g class="fx-knob"><path d="M240 242 l7 -7" stroke-width=".9"/></g><path d="M126 258 h10 M144 258 h10 M162 258 h10 M180 258 h10" stroke-width=".9"/></g>' +
         // the tiny clip-on wireless mic, a little surprise: its light blinks when you find it
-        '<g data-obj="minimic" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="232" y="52" width="34" height="50" fill="transparent" stroke="none"/><rect x="236" y="62" width="26" height="36" rx="8" fill="var(--paper)"/><circle cx="249" cy="76" r="6" stroke-width=".8"/><path d="M246 76 h6 M249 73 v6" stroke-width=".5"/>' +
-          '<path d="M242 62 V56 H256 V62" stroke-width=".8"/><g class="fx-led"><circle cx="249" cy="91" r="1.8" fill="var(--paper)"/></g></g>')
+        '</a><a href="#au-minimic" class="au-link"><g data-obj="minimic" class="au-dev" transform="translate(0 -17)"><rect class="hit" x="232" y="52" width="34" height="50" fill="transparent" stroke="none"/><rect x="236" y="62" width="26" height="36" rx="8" fill="var(--paper)"/><circle cx="249" cy="76" r="6" stroke-width=".8"/><path d="M246 76 h6 M249 73 v6" stroke-width=".5"/>' +
+          '<path d="M242 62 V56 H256 V62" stroke-width=".8"/><g class="fx-led"><circle cx="249" cy="91" r="1.8" fill="var(--paper)"/></g></g></a>')
 
     };
     var svg = {
@@ -1068,10 +1069,10 @@
         '<g class="ph-handset"><path d="M100 150 V96 Q100 88 107 88 Q114 88 114 96 V146" fill="var(--paper)"/>' +
         '<rect x="80" y="140" width="130" height="346" rx="44" fill="var(--paper)"/><path d="M84 380 Q145 392 206 380" stroke-width=".9"/>' +
         '<path d="M128 178 h34 M124 190 h42 M128 202 h34" stroke-width=".8"/></g>' +
-        '<g class="ph-keys">' + [272, 342, 412].map(function (x) { return [236, 290, 344, 398].map(function (y) { return '<circle cx="' + x + '" cy="' + y + '" r="19" fill="var(--paper)"/>'; }).join(""); }).join("") + "</g>" +
+        '<g class="ph-keys">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map(function (d, n) { var x = [272, 342, 412][n % 3], y = [236, 290, 344, 398][Math.floor(n / 3)];
+          return '<g class="ph-k" data-d="' + d + '"><circle cx="' + x + '" cy="' + y + '" r="19" fill="var(--paper)"/><text x="' + x + '" y="' + (y + 6) + '" text-anchor="middle">' + d + "</text></g>"; }).join("") + "</g>" +
         '<g class="ph-lcd"><rect x="244" y="128" width="200" height="66" rx="12" fill="var(--paper)"/></g>' +
         '<circle cx="478" cy="236" r="17"/><circle cx="478" cy="290" r="17"/><circle cx="478" cy="344" r="17"/><circle cx="478" cy="404" r="15"/>' +
-        '<path d="M478.0 230.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="236" r="1.6" fill="currentColor"/><path d="M478.0 284.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="290" r="1.6" fill="currentColor"/><path d="M478.0 338.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="344" r="1.6" fill="currentColor"/>' +
         '<path d="M232 106 V94 Q232 80 246 80 H442 Q456 80 456 94 V106" stroke-width=".9"/>' +
         '<ellipse cx="346" cy="474" rx="46" ry="15"/><path d="M332 474 q14 -10 28 0" stroke-width=".9"/><circle cx="420" cy="470" r="3"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
@@ -1128,7 +1129,7 @@
   function OB(k, s) { return '<g data-obj="' + k + '">' + s + "</g>"; }
   function groupParts(svg) {
     var root = svg.querySelector(":scope > g"); if (!root) return;
-    Array.prototype.forEach.call(root.querySelectorAll(":scope > g[data-obj]"), function (o) { o.setAttribute("data-part", o.getAttribute("data-obj")); });
+    Array.prototype.forEach.call(root.querySelectorAll(":scope > g[data-obj], :scope > a > g[data-obj]"), function (o) { o.setAttribute("data-part", o.getAttribute("data-obj")); });
     var kids = Array.prototype.filter.call(root.children, function (x) { return x.tagName.toLowerCase() === "g" && x.hasAttribute("data-k"); });
     if (kids.length < 2) return;
     var bx = kids.map(function (k) { try { var b = k.getBBox(); return [b.x - 3, b.y - 3, b.x + b.width + 3, b.y + b.height + 3]; } catch (e) { return null; } });
@@ -1152,17 +1153,23 @@
      picture to pin one (only you); visitors see the pin and tap it to open the link. Saved in data/spots.json ---------- */
   function drawSpots(root) {
     var list = ((D.spots || {}).items || []);
-    Array.prototype.forEach.call(root.querySelectorAll("[data-scene]"), function (sc) {
-      var key = sc.getAttribute("data-scene");
+    var zones = Array.prototype.slice.call(root.querySelectorAll("[data-scene]")); var mainEl = document.getElementById("main"); if (mainEl && (root === mainEl || root.contains(mainEl) || mainEl.contains(root))) zones.push(mainEl);
+    zones.forEach(function (sc) {
+      var key = sc === mainEl ? "page" : sc.getAttribute("data-scene");
+      Array.prototype.forEach.call(sc.querySelectorAll(":scope > .spot"), function (x) { x.remove(); });
       list.forEach(function (p, i) {
         if (p.page !== PAGE || p.scene !== key) return;
-        var inner = (p.image ? '<img src="' + esc(asset(p.image)) + '" alt="">' : '<span class="spot-dot"></span>') + (p.title ? '<span class="spot-t">' + esc(p.title) + "</span>" : "");
-        var el = document.createElement(EDIT ? "button" : "a");
-        el.className = "spot" + (p.image ? " pic" : "");
-        el.style.left = p.x + "%"; el.style.top = p.y + "%";
-        if (EDIT) { el.type = "button"; el.setAttribute("data-act", "item"); el.setAttribute("data-file", "spots"); el.setAttribute("data-i", i); el.title = "Edit this pin"; }
-        else if (p.url) { el.href = p.url; el.target = "_blank"; el.rel = "noopener"; }
+        var kind = p.kind || (p.url ? "link" : p.image ? "image" : "text"), words = p.text || p.title || "", inner;
+        if (kind === "player" && p.url && window.AlyxMedia) { var info = window.AlyxMedia.parse(p.url) || {}; info.title = info.title || words; inner = player(info, { auto: false }); }
+        else if (kind === "image" || (kind === "link" && p.image)) inner = p.image ? '<img src="' + esc(asset(p.image)) + '" alt="' + esc(words) + '">' + (words && kind === "link" ? '<span class="spot-t">' + esc(words) + "</span>" : "") : "";
+        else inner = words ? '<span class="spot-w">' + esc(words).replace(/\n/g, "<br>") + "</span>" : (EDIT ? '<span class="spot-dot"></span>' : "");
+        var el = document.createElement(kind === "link" && p.url && !EDIT ? "a" : "div");
+        el.className = "spot spot-" + kind; el.style.left = p.x + "%"; el.style.top = p.y + "%";
+        if (p.w) el.style.width = p.w + "%"; if (p.size) el.style.fontSize = p.size + "px";
+        if (el.tagName === "A") { el.href = p.url; el.target = "_blank"; el.rel = "noopener"; }
+        if (EDIT) el.setAttribute("data-edit-spec", JSON.stringify({ mode: "item", file: "spots", i: String(i) }));
         el.innerHTML = inner;
+        if (sc === mainEl && getComputedStyle(mainEl).position === "static") mainEl.style.position = "relative";
         sc.appendChild(el);
       });
     });
@@ -1199,12 +1206,14 @@
     if (STATE.arrange || e.metaKey || e.ctrlKey || e.shiftKey) return;
     var a = e.target.closest && e.target.closest(".lib-book > a, .gs-item, .sc-book");
     if (!a || !a.href || a.target === "_blank" || a.classList.contains("opening")) return;
+    // just let go after dragging it somewhere: it stays where you put it and doesn't open
+    if (typeof CLK !== "undefined" && CLK.drag && Date.now() - CLK.drag < 500) { e.preventDefault(); e.stopPropagation(); return; }
     e.preventDefault(); a.classList.add("opening");
     setTimeout(function () { location.href = a.href; }, 420);
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
-  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 10 Q12 18 21 10\"/><path d=\"M6.5 13.5 L5 16 M12 15.5 V18.5 M17.5 13.5 L19 16\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
+  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 10 Q12 18 21 10\"/><path d=\"M6.5 13.5 L5 16 M12 15.5 V18.5 M17.5 13.5 L19 16\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Put words, a link, a picture or a player here": "<path d=\"M12 5 V19 M5 12 H19\"/><path d=\"M4 4 H8 M4 4 V8 M20 20 H16 M20 20 V16\" stroke-width=\"1.2\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
@@ -1251,6 +1260,8 @@
         if (z.id === "main") break;
       }
       if (!items0.length && PAGE === "home" && BL) items0.push(["Add here", function () { BL.add(document.querySelectorAll(".blk[data-blk]").length); }]);
+      var mainR = document.getElementById("main").getBoundingClientRect(), qx = Math.round((e.clientX - mainR.left) / mainR.width * 1000) / 10, qy = Math.round((e.clientY - mainR.top) / mainR.height * 1000) / 10;
+      items0.push(["Put words, a link, a picture or a player here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: "page", x: qx, y: qy } }); }]);
       if (items0.length) { e.preventDefault(); ownerMenu(X, Y, items0.slice(0, 9)); }
       return;
     }
@@ -1276,10 +1287,10 @@
     else if (piece) items.push(["Hide this", function () { var M = L(); M[piece.getAttribute("data-lk")] = { hide: true }; piece.classList.add("lay-hidden"); saveLayout(key, M); }]);
     if (piece) items.push(["Make this bigger or smaller", function () { pieceSize(piece, sc); }]);
     if (piece) items.push(["Delete", function () { var M = L(); M[piece.getAttribute("data-lk")] = { del: true }; piece.classList.add("lay-deleted"); saveLayout(key, M); }]);
-    items.push(["Move or resize the whole picture", function () { boxMode(sc); }]);
+    items.push(["Move or resize", function () { boxMode(sc); }]);
     // what you hid stays out of sight; this brings all of it back in this picture (deleted things stay gone)
     if (sc.querySelector(".lay-hidden")) items.push(["Show this again", function () { var M = L(); Object.keys(M).forEach(function (k) { if (M[k] && M[k].hide) delete M[k]; }); saveLayout(key, M); draw(true); }]);
-    items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
+    items.push(["Put words, a link, a picture or a player here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
     items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
     items.push(["Undo", function () { if (!UNDO.length) return; var u = UNDO.pop(); REDO.push([u[0], JSON.stringify((((D.layout || {}).scenes || {})[u[0]]) || {})]); saveLayout(u[0], JSON.parse(u[1]), true); draw(true); }]);
     items.push(["Redo", function () { if (!REDO.length) return; var r = REDO.pop(); UNDO.push([r[0], JSON.stringify((((D.layout || {}).scenes || {})[r[0]]) || {})]); saveLayout(r[0], JSON.parse(r[1]), true); draw(true); }]);
@@ -1517,11 +1528,11 @@
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
   function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
-  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt")); }
+  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt")); }
   function pieceKey(el, sc) {
     if (el.getAttribute("data-part")) return el.getAttribute("data-part");
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
-    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt"), el);
+    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt"), el);
   }
   // a piece's place and size inside its drawing: moved by dx/dy, scaled about its own middle
   function pieceT(el, o) {
@@ -1666,6 +1677,12 @@
     PBt = setTimeout(function () { PB.hidden = true; el.classList.remove("lay-sel"); }, 500);
   });
   window.addEventListener("scroll", function () { if (PB) PB.hidden = true; }, { passive: true });
+  app.addEventListener("click", function (e) {
+    var k = e.target.closest && e.target.closest(".cs-room .ph-k"); if (!k) return;
+    STATE.dialed = ((STATE.dialed || "") + k.getAttribute("data-d")).slice(-14);
+    var sc = document.querySelector(".cs-room .ph-screen"); if (sc) sc.innerHTML = esc(STATE.dialed) + '<span class="ph-cur">_</span>';
+    k.classList.add("down"); setTimeout(function () { k.classList.remove("down"); }, 160);
+  });
   app.addEventListener("dragstart", function (e) { if (EDIT && e.target.closest && e.target.closest("[data-scene]")) e.preventDefault(); });
   function startLay(el, e) {
     var sc = el.closest("[data-scene]"), svg = el.ownerSVGElement, r = (svg || sc).getBoundingClientRect(), vb = svg && svg.viewBox.baseVal;
@@ -1993,7 +2010,7 @@
       }[r];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +
         '<div class="in-room in-dv in-' + r + '"><div class="dv" data-scene="in-' + r + '" data-add-shelf="watch" data-add-room="' + r + '">' + dev + roomPlus("watch", r) + "</div>" +
-          '<aside class="dv-aside">' + (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — double-click to add a video." : "Nothing here yet.")) +
+          '<aside class="dv-aside" data-scene="aside">' + (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — double-click to add a video." : "Nothing here yet.")) +
           (list.length > 1 ? '<div class="room-strip">' + list.map(function (i, k) {
             return '<button type="button" class="room-pick' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + r + '" data-i="' + k + '" aria-label="' + esc(i.title || "Video " + (k + 1)) + '">' +
               (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">' : "<span></span>") + "</button>";
@@ -2013,6 +2030,21 @@
       var all = mediaOn("listen"), rooms = { stage: [], mic: [] };
       all.forEach(function (i) { rooms[audioRoomOf(i)].push(i); });
       var r = hash();
+      // one device: it on the left, playing; on the right what plays on it — the cover, the name, a few words, the player
+      // right here (YouTube, Apple Podcasts, Spotify, an uploaded file), and the others to pick from
+      var AU = { ipod: ["stage", "100 80 104 162"], app: ["stage", "10 10 82 82"], headphones: ["stage", "182 6 124 106"], "case": ["stage", "8 184 84 74"], earbuds: ["stage", "176 214 132 80"],
+        sign: ["mic", "78 3 144 144"], mic: ["mic", "10 159 108 124"], radio: ["mic", "98 179 188 92"], minimic: ["mic", "220 23 58 74"] };
+      var am = /^au-([a-z]+)$/.exec(r);
+      if (am && AU[am[1]]) {
+        var dk = am[1], room = AU[dk][0], lst = rooms[room], at = Math.min(STATE["room_" + room] || 0, Math.max(0, lst.length - 1)), cur = lst[at];
+        var art = device(room).replace('viewBox="0 0 300 300"', 'viewBox="' + AU[dk][1] + '"');
+        var side = '<aside class="au-aside" data-scene="au-side">' + (cur ?
+            '<div class="au-head">' + (cur.cover ? '<img class="au-cover" src="' + esc(asset(cur.cover)) + '" alt="">' : "") + '<div class="au-ht"><p class="au-t">' + esc(cur.title || "") + '</p><p class="au-m">' + esc([cur.platform, cur.date ? String(cur.date).slice(0, 10) : ""].filter(Boolean).join(" · ")) + "</p></div></div>" +
+            '<div class="au-play">' + player(cur, { auto: false }) + "</div>" + (cur.note ? '<p class="au-note">' + esc(cur.note) + "</p>" : "") +
+            (lst.length > 1 ? '<ol class="au-list">' + lst.map(function (i, k) { return '<li><button type="button" class="au-ep' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + room + '" data-i="' + k + '">' + (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="">' : "<span></span>") + "<b>" + esc(i.title || "Untitled") + "</b></button></li>"; }).join("") + "</ol>" : "")
+          : emptyNote(EDIT ? "Nothing here yet — double-click to add a song, an episode or a link." : "Nothing here yet.")) + "</aside>";
+        return '<div class="au-room"><div class="au-dev-big au-live au-only-' + dk + '" data-scene="au-' + dk + '" data-add-shelf="listen" data-add-room="' + room + '">' + art + roomPlus("listen", room) + "</div>" + side + "</div>";
+      }
       if (!rooms[r]) {
         return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic"].map(function (k) {
           return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" data-add-shelf="listen" data-add-room="' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
@@ -2104,7 +2136,7 @@
       var imgs = list(album.images), at = Math.min(STATE.vimg && STATE.vimg.id === album.id ? STATE.vimg.i : 0, Math.max(0, imgs.length - 1)), im = imgs[at] || null;
       var can = album.download === "public" || OWNER, vp = "content/visual/" + album.id + ".json#";
       var year = String(album.date || "").slice(0, 4), added = im && im.date ? fmtDay(String(im.date).slice(0, 10)) : album.date ? fmtDay(String(album.date).slice(0, 10)) : "";
-      var left = '<div class="vr-info"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" +
+      var left = '<div class="vr-info" data-scene="info"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" +
         '<p class="vr-name">' + esc(album.title || "") + "</p>" + (im && im.title ? '<p class="vr-sub">' + esc(im.title) + "</p>" : "") +
         '<dl class="vr-facts">' + (year ? "<dt>Year</dt><dd>" + esc(year) + "</dd>" : "") + (album.kind ? "<dt>Kind</dt><dd>" + esc(album.kind) + "</dd>" : "") + (added ? "<dt>Added</dt><dd>" + esc(added) + "</dd>" : "") +
           (imgs.length > 1 ? "<dt>Picture</dt><dd>" + (at + 1) + " of " + imgs.length + "</dd>" : "") + "</dl>" +
@@ -2113,7 +2145,7 @@
       var mid = '<div class="vr-mid">' + (im ? '<button type="button" class="vr-pic" data-act="lightbox" data-src="visual:' + esc(album.id) + '" data-i="' + at + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "vimage", id: album.id, i: String(at) })) + '"' : "") + '><img src="' + esc(asset(im.image)) + '" alt="' + esc(im.title || album.title || "") + '"></button>'
           : '<div class="vr-pic vr-empty"></div>') +
         (imgs.length > 1 ? '<div class="vr-nav"><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="-1" aria-label="Previous">‹</button><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="1" aria-label="Next">›</button></div>' : "") + "</div>";
-      var right = '<div class="vr-story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story ? md(album.story) : im && im.note ? "<p>" + esc(im.note) + "</p>" : "") + "</div>";
+      var right = '<div class="vr-story" data-scene="story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story ? md(album.story) : im && im.note ? "<p>" + esc(im.note) + "</p>" : "") + "</div>";
       var tools = EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="visual" data-id="' + esc(album.id) + '">+ Add images</button>' + hiddenBtn(vp.replace("#", ""), album) + "</p>" : "";
       return '<div class="vroom">' + left + mid + right + "</div>" + tools;
     },
@@ -2131,7 +2163,7 @@
         '<div class="kn-ticker"><span>' + esc(ticker) + "  ·  " + esc(ticker) + "  ·  " + esc(ticker) + "</span></div></div>";
       var hero = '<div class="kn-hero">' + (imgs[0] ? '<img src="' + esc(asset(imgs[0])) + '" alt="">' : "") + "</div>";
       var cs = ((D.comments || {}).items || []).filter(function (c) { return !it || !c.item || c.item === it.id; });
-      var chat = '<aside class="kn-chat"><p class="kn-chat-h"><i></i>Live chat</p><div class="kn-feed">' +
+      var chat = '<aside class="kn-chat" data-scene="chat"><p class="kn-chat-h"><i></i>Live chat</p><div class="kn-feed">' +
         (cs.length ? cs.map(function (c, n) { return '<p class="kn-c"><b>' + esc(c.name || "Guest") + "</b> " + esc(c.text) + (EDIT ? ' <button type="button" class="kn-x" data-act="item" data-file="comments" data-i="' + ((D.comments.items || []).indexOf(c)) + '" aria-label="Edit">✎</button>' : "") + "</p>"; }).join("")
           : '<p class="kn-c kn-empty">Say something — your words show up here.</p>') + "</div>" +
         '<form class="kn-say" data-item="' + esc(it ? it.id : "") + '"><input class="ed-input" name="name" maxlength="40" placeholder="Name"><input class="ed-input" name="text" maxlength="400" placeholder="Say something…" required><button type="submit" class="pill solid">Send</button></form></aside>';
@@ -2241,6 +2273,7 @@
       // it lights up, the handset lifts; tap it and it's dialling, with the ways to keep in touch beside it: follow,
       // subscribe, find the books. All on one screen.
       var s = D.settings || {}, r = hash(), all = [];
+      var T = function (key, def, cls, ph) { var v = key in s ? s[key] : def; if (!v && !EDIT) return ""; return '<p class="' + cls + ' lay-txt"' + ed("data/settings.json#" + key, s, key, ph || def) + ">" + esc(v || "") + "</p>"; };
       ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, gi: gi }); }); });
       var tile = function (x) {
         var inner = '<span class="kt-ic">' + platformIcon(x.l.label) + '</span><span class="kt-t"><b>' + esc(x.l.label) + "</b><i>" + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "add a link")) + "</i></span>";
@@ -2250,9 +2283,9 @@
       var shop = all.filter(function (x) { return /kindle|amazon|apple books|books|shop|store|gumroad|etsy/i.test(x.l.label); }), follow = all.filter(function (x) { return shop.indexOf(x) < 0; });
       var mailbox = '<div class="cs-mailbox-wrap" data-scene="mailbox"><a class="room cs-mailbox' + (r === "mail" ? " open" : "") + '" href="#mail" aria-label="Send me a letter">' + device("mailbox") + "</a></div>";
       var phone = '<div class="cs-phone' + (r === "phone" ? " lifted dialing" : "") + '" data-scene="phone"><a class="ph-tap" href="#phone" aria-label="Keep in touch"></a>' +
-        device("phone2", '<span class="ph-screen">' + (r === "phone" ? '<span class="ph-dial"><i>1</i><i>2</i><i>3</i><i>…</i></span>' : "") + "</span>") + "</div>";
+        device("phone2", '<span class="ph-screen">' + (r === "phone" ? esc(STATE.dialed || "") + '<span class="ph-cur">_</span>' : "") + "</span>") + "</div>";
       if (r === "mail") {
-        return '<div class="cs-room">' + mailbox + '<div class="cs-side"><p class="cs-h">Send me a letter</p>' +
+        return '<div class="cs-room">' + mailbox + '<div class="cs-side" data-scene="letter">' + T("connect_mail_h", "Send me a letter", "cs-h") +
           '<form class="mail-form" data-form="message">' +
           '<div class="mail-two"><label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
           '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label></div>' +
@@ -2261,13 +2294,13 @@
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form></div></div>';
       }
       if (r === "phone") {
-        return '<div class="cs-room">' + phone + '<div class="cs-side" data-scene="keep"><p class="cs-h">Keep in touch</p><p class="cs-lead">Follow along, subscribe for what’s new, or find the books.</p>' +
-          (follow.length ? '<p class="cs-sub">Follow &amp; subscribe</p><div class="kt-grid">' + follow.map(tile).join("") + "</div>" : "") +
-          (shop.length ? '<p class="cs-sub">Books</p><div class="kt-grid">' + shop.map(tile).join("") + "</div>" : "") +
+        return '<div class="cs-room">' + phone + '<div class="cs-side" data-scene="keep">' + T("connect_keep_h", "Keep in touch", "cs-h") + T("connect_lead", "", "cs-lead", "A line under it (optional)") +
+          (follow.length ? T("connect_follow", "Follow & subscribe", "cs-sub") + '<div class="kt-grid">' + follow.map(tile).join("") + "</div>" : "") +
+          (shop.length ? T("connect_books", "Books", "cs-sub") + '<div class="kt-grid">' + shop.map(tile).join("") + "</div>" : "") +
           (EDIT ? '<p class="owner-tools"><button type="button" class="pill" data-act="item" data-file="follow">+ Add a place</button></p>' : "") + "</div></div>";
       }
-      return pageHead("follow") + '<div class="contact-scene cs-grid">' +
-        '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Keep in touch</p>' + mailbox + phone + "</div>";
+      return pageHead("follow") + '<div class="contact-scene cs-grid" data-scene="connect">' +
+        T("connect_w1", "Send me a letter", "cs-word cs-w1") + T("connect_w2", "Keep in touch", "cs-word cs-w2") + mailbox + phone + "</div>";
     },
 
     write: function () {
@@ -2754,7 +2787,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=34").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=35").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {

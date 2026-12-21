@@ -2584,3 +2584,55 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 
 /* pieces can be moved anywhere: nothing is cut off at the picture's edge */
 #main [data-scene], #main [data-scene] svg, #main .lv2, #main .lib-hall, #main .gs-store, #main .vw, #main .sc-house { overflow: visible !important; }
+
+/* the phone: digits on its keys; no yellow — it comes alive by lifting the handset, the cursor blinking on its screen */
+.cs-phone:hover .ph-keys circle, .cs-phone.dialing .ph-keys circle, .cs-phone:hover .ph-keys path, .cs-phone.dialing .ph-keys path, .cs-phone:hover .ph-lcd *, .cs-phone.dialing .ph-lcd * { fill: var(--paper) !important; }
+.ph-keys text { fill: currentColor !important; }
+.ph-k text { font-family: inherit; font-size: 20px; fill: currentColor; stroke: none; }
+.cs-room .ph-k { cursor: pointer; }
+.cs-room .ph-k.down circle, .cs-room .ph-k.down path { fill: rgba(0, 0, 0, .07) !important; }
+.ph-cur { animation: ph-blink 1s steps(1) infinite; }
+@keyframes ph-blink { 50% { opacity: 0; } }
+.cs-room .ph-tap { display: none; }
+.lay-txt:empty::before { content: attr(data-ph); color: var(--mute); }
+
+/* things you put on the page yourself: words, links, pictures, players */
+.spot.spot-text, .spot.spot-link, .spot.spot-image, .spot.spot-player { transform: none; background: none; border: 0; padding: 0; min-width: 40px; }
+.spot-w { display: block; font-size: inherit; line-height: 1.45; color: var(--ink); white-space: normal; }
+.spot.spot-link .spot-w { text-decoration: underline; text-underline-offset: 3px; }
+.spot.spot-image img, .spot.spot-link img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.spot.spot-player { width: 30%; }
+.spot.spot-player .mplay, .spot.spot-player iframe { width: 100%; }
+
+/* Audio, inside one device: the device on the left (playing), what plays on it on the right */
+.au-room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(30px, 5vw, 70px); align-items: center; margin-top: 56px; min-height: calc(100vh - 230px); }
+.au-dev-big { position: relative; justify-self: center; width: min(100%, calc(100vh - 250px)); color: var(--draw); }
+.au-dev-big svg { display: block; width: 100%; height: auto; max-height: calc(100vh - 250px); overflow: visible; }
+.au-dev-big .au-notes { display: none; }
+.au-only-ipod .au-link:not([href="#au-ipod"]), .au-only-app .au-link:not([href="#au-app"]), .au-only-headphones .au-link:not([href="#au-headphones"]), .au-only-case .au-link:not([href="#au-case"]),
+.au-only-earbuds .au-link:not([href="#au-earbuds"]), .au-only-sign .au-link:not([href="#au-sign"]), .au-only-mic .au-link:not([href="#au-mic"]), .au-only-radio .au-link:not([href="#au-radio"]),
+.au-only-minimic .au-link:not([href="#au-minimic"]) { display: none; }
+.au-only-ipod .au-notes, .au-only-app .au-notes, .au-only-headphones .au-notes { display: inline; }
+.au-live .fx-prog { animation: au-prog 2.4s linear infinite; }
+.au-live .fx-glow { filter: drop-shadow(0 0 5px var(--sun, #f5e47c)) drop-shadow(0 0 2px var(--sun, #f5e47c)); }
+.au-live .fx-led, .au-live .fx-led * { fill: #34c759; stroke: #2a9d4a; filter: drop-shadow(0 0 3px #34c759); }
+.au-live .fx-lid { transform: rotate(-24deg) translate(-2px, -3px); }
+.au-live .fx-waves { opacity: 1; animation: au-wave 1s ease-in-out infinite; }
+.au-live .au-rings { animation: au-pulse 1.2s ease-in-out infinite !important; }
+.au-live .fx-fm text { animation: au-fm 3.2s steps(1) infinite; }
+.au-live .fx-dial { opacity: 0; }
+.au-live .fx-knob { animation: au-knob 3.2s ease-in-out infinite; }
+.au-live .au-notes { animation: au-rise 1.4s ease-in-out infinite; opacity: 1; }
+.au-aside { max-height: calc(100vh - 220px); overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.au-head { display: flex; gap: 14px; align-items: center; }
+.au-cover { width: 92px; height: 92px; object-fit: cover; border-radius: 12px; }
+.au-t { margin: 0; font-size: 20px; } .au-m { margin: 2px 0 0; font-size: 12px; color: var(--mute); }
+.au-play iframe { width: 100%; border: 0; border-radius: 12px; }
+.au-note { margin: 0; font-size: 14px; line-height: 1.5; }
+.au-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.au-ep { display: flex; align-items: center; gap: 10px; width: 100%; padding: 4px 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--ink); }
+.au-ep img, .au-ep span { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; flex: none; }
+.au-ep.on b { text-decoration: underline; text-underline-offset: 3px; }
+.au-ep b { font-weight: 400; font-size: 14px; }
+.au-dev-big { width: 100% !important; }
+.au-dev-big svg { max-width: 100%; }
