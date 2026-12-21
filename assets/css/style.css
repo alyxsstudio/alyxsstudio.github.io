@@ -1742,3 +1742,22 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .kn-pick img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
 .kn-pick.on { border-color: var(--mute); }
 .kn-add { border-style: dashed; }
+
+/* the one shop */
+.gs-shop { position: relative; margin-top: 4px; color: var(--draw); }
+.gs-shop .gs-item { position: absolute; }
+.gs-more { display: flex; justify-content: center; gap: 10px; margin: 18px 0 40px; }
+/* an e-reader: a thin frame, the cover on its screen, its name on the chin */
+.gs-item.kd { box-sizing: border-box; padding: 6% 6% 0; border: 1.6px solid var(--draw); border-radius: 8px; background: var(--paper); }
+.gs-item.kd::before { content: none; }
+.kd-screen { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; }
+.kd-screen img { width: 100%; height: 100%; object-fit: cover; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.kd-name { display: block; text-align: center; font-family: var(--sans); font-size: clamp(7px, .7vw, 10px); color: var(--draw); padding: 4% 0 6%; }
+/* wrapped like a present: a ribbon across, a small bow */
+.gift::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(to right, transparent calc(68% - 2px), rgba(255,255,255,.9) calc(68% - 2px), rgba(255,255,255,.9) calc(68% + 2px), transparent calc(68% + 2px)),
+              linear-gradient(to bottom, transparent calc(30% - 2px), rgba(255,255,255,.9) calc(30% - 2px), rgba(255,255,255,.9) calc(30% + 2px), transparent calc(30% + 2px)); }
+.gift.kd::after { content: none; }
+.gs-shop .thing img { border: 0; box-shadow: none; background: none; }
+.sc-book.kd { width: 5.4%; box-sizing: border-box; padding: 6% 6% 0; padding: 5px 5px 0; border: 1.6px solid var(--draw); border-radius: 8px; background: var(--paper); }
+.sc-book.kd img { border: 0; box-shadow: none; border-radius: 0; }
