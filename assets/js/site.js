@@ -985,9 +985,10 @@
       phone2: '<svg viewBox="0 0 560 510" aria-hidden="true">' + wob + g +
         '<rect x="56" y="104" width="468" height="404" rx="56" fill="var(--paper)"/>' +
         '<path d="M506 150 V44 Q506 34 514 34 Q522 34 522 44 V156" fill="var(--paper)"/>' +
-        '<path d="M100 150 V96 Q100 88 107 88 Q114 88 114 96 V146" fill="var(--paper)"/>' +
+        '<g class="ph-handset"><path d="M100 150 V96 Q100 88 107 88 Q114 88 114 96 V146" fill="var(--paper)"/>' +
         '<rect x="80" y="140" width="130" height="346" rx="44" fill="var(--paper)"/><path d="M84 380 Q145 392 206 380" stroke-width=".9"/>' +
-        '<path d="M128 178 h34 M124 190 h42 M128 202 h34" stroke-width=".8"/>' +
+        '<path d="M128 178 h34 M124 190 h42 M128 202 h34" stroke-width=".8"/></g>' +
+        [272, 342, 412].map(function (x) { return [236, 290, 344, 398].map(function (y) { return '<circle cx="' + x + '" cy="' + y + '" r="19"/>'; }).join(""); }).join("") +
         '<rect x="244" y="128" width="200" height="66" rx="12"/>' +
         '<circle cx="478" cy="236" r="17"/><circle cx="478" cy="290" r="17"/><circle cx="478" cy="344" r="17"/><circle cx="478" cy="404" r="15"/>' +
         '<path d="M478.0 230.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 240.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 234.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="236" r="1.6" fill="currentColor"/><path d="M478.0 284.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 294.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 288.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="290" r="1.6" fill="currentColor"/><path d="M478.0 338.5 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M483.2 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M481.2 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M474.8 348.4 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M472.8 342.3 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0" stroke-width=".8"/><circle cx="478" cy="344" r="1.6" fill="currentColor"/>' +
@@ -1474,7 +1475,8 @@
   /* ---------- Connect: little drawn signs for each place (my own simple doodles, not the companies' logos) ---------- */
   function platformIcon(label) {
     var L = String(label).toLowerCase(), p;
-    if (/kindle/.test(L)) p = '<rect x="8" y="4" width="16" height="24" rx="3"/><rect x="11" y="7" width="10" height="13" rx="1"/><path d="M13 11 h6 M13 14 h6 M13 17 h4" stroke-width=".8"/><path d="M14 24 h4"/>';
+    if (/^phone$|call|tel/.test(L)) p = '<path d="M9 6 Q6 6 6 9 Q7 19 16 25 Q20 27 23 26 Q26 25 26 22 L22 19 Q20 18 18 20 Q13 17 11 12 Q13 10 12 8 Z"/>';
+    else if (/kindle/.test(L)) p = '<rect x="8" y="4" width="16" height="24" rx="3"/><rect x="11" y="7" width="10" height="13" rx="1"/><path d="M13 11 h6 M13 14 h6 M13 17 h4" stroke-width=".8"/><path d="M14 24 h4"/>';
     else if (/tiktok|douyin|抖音/.test(L)) p = '<path d="M14 6 V21 Q14 26 9 26 Q5 26 5 22 Q5 18 10 18 M14 6 Q16 11 22 12"/>';
     else if (/linkedin/.test(L)) p = '<rect x="5" y="5" width="22" height="22" rx="5"/><path d="M11 14 V22 M11 10 v.5 M16 22 V14 M16 17 Q16 14 19 14 Q22 14 22 17 V22"/>';
     else if (/pinterest/.test(L)) p = '<circle cx="16" cy="13" r="8"/><path d="M15 12 L12 27"/>';
@@ -1871,35 +1873,29 @@
     },
 
     follow: function () {
-      // a mailbox standing open (tap it to leave a letter), and an old telephone off the hook: each round key holds a
-      // place I post and my name there; tap a key to go there (or, for you, to edit it)
+      // a mailbox (tap it: a letter opens to write in) and a phone (tap it: the handset lifts and the places I can be
+      // found appear — Instagram, YouTube, a number). Nothing else opens with them.
       var s = D.settings || {}, all = [];
-      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l, li) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, g: g, gi: gi }); }); });
-      // each key sits where you put it (drag it to any of the 12 places — gaps stay gaps; only you)
-      var slots = (D.follow || {}).slots || {}, taken = {};
-      all = all.filter(function (x) { return x.l.url || /instagram|youtube/i.test(x.l.label); }).slice(0, 12);
-      all.forEach(function (x) { var p = slots[x.l.label]; if (p >= 0 && p < 12 && !taken[p]) { x.slot = p; taken[p] = 1; } });
-      var free = 0; all.forEach(function (x) { if (x.slot == null) { while (taken[free]) free++; x.slot = free; taken[free] = 1; } });
-      var keys = (EDIT ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(function (p) { return !taken[p]; }).map(function (p) { return '<span class="key-slot" style="grid-column:' + (p % 3 + 1) + ";grid-row:" + (Math.floor(p / 3) + 1) + '"></span>'; }).join("") : "") +
-        all.map(function (x) {
-        var at = ' style="grid-column:' + (x.slot % 3 + 1) + ";grid-row:" + (Math.floor(x.slot / 3) + 1) + '"';
-        var inner = platformIcon(x.l.label) + '<span class="key-n">' + esc(x.l.label.replace(/\s+[\u3400-\u9fff]+$/, "")) + '</span><span class="key-a">' + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "soon")) + "</span>";
-        if (EDIT) return '<button type="button" class="key" data-label="' + esc(x.l.label) + '" data-act="item" data-file="follow" data-i="' + x.gi + '" title="Tap to edit · drag to move"' + at + ">" + inner + "</button>";
-        return x.l.url ? '<a class="key" href="' + esc(x.l.url) + '" target="_blank" rel="noopener"' + at + ">" + inner + "</a>" : '<span class="key off"' + at + ">" + inner + "</span>";
-      }).join("");
-      var mail = STATE.mailOpen ? '<form class="mail-form" data-form="message">' +
+      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT) && (l.url || /instagram|youtube/i.test(l.label))) all.push({ l: l, g: g, gi: gi }); }); });
+      var lines = all.map(function (x) {
+        var inner = '<span class="pp-ic">' + platformIcon(x.l.label) + '</span><span class="pp-n">' + esc(x.l.label) + '</span><span class="pp-a">' + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "soon")) + "</span>";
+        return EDIT ? '<button type="button" class="pp-row" data-act="item" data-file="follow" data-i="' + x.gi + '">' + inner + '<span class="pp-ed">Edit</span></button>'
+          : x.l.url ? '<a class="pp-row" href="' + esc(x.l.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<span class="pp-row off">' + inner + "</span>";
+      }).join("") + (s.phone ? '<a class="pp-row" href="tel:' + esc(String(s.phone).replace(/[^+\d]/g, "")) + '"><span class="pp-ic">' + platformIcon("phone") + '</span><span class="pp-n">Call</span><span class="pp-a">' + esc(s.phone) + "</span></a>" : "") +
+        (EDIT ? '<button type="button" class="pp-row pp-add" data-act="item" data-file="follow"><span class="pp-n">+ Add a place</span></button>' : "");
+      var panel = STATE.phoneOpen ? '<div class="ph-panel" role="dialog" aria-label="Find me here">' + lines + "</div>" : "";
+      var mail = STATE.mailOpen ? '<div class="mail-modal" role="dialog" aria-label="Send me a letter"><div class="mail-card"><button type="button" class="mail-close" data-act="mailbox" aria-label="Close">×</button>' +
+          '<form class="mail-form" data-form="message">' +
           '<label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
           '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label>' +
           '<label class="ed-field"><span class="ed-label">Other ways to reach you (optional)</span><input class="ed-input" name="contact" maxlength="200"></label>' +
           '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="7" maxlength="10000" required></textarea></label>' +
-          '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form>' : "";
-      // two columns: the words on one line at the top, the mailbox and the phone standing on the same bottom line
+          '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form></div></div>' : "";
       return pageHead("follow") + '<div class="contact-scene cs-grid">' +
         '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Find me here</p>' +
         '<button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Send me a letter">' + device("mailbox") + "</button>" +
-        '<div class="cs-phone" data-scene="phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") + '<div class="keypad">' + keys + "</div></div>" +
-        (mail ? '<div class="cs-mailform">' + mail + "</div>" : "") +
-        (EDIT ? '<p class="owner-tools cs-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div>";
+        '<div class="cs-phone' + (STATE.phoneOpen ? " lifted" : "") + '" data-scene="phone"><button type="button" class="ph-tap" data-act="phone" aria-label="Find me here"></button>' + device("phone2", '<span class="ph-screen">' + esc(STATE.phoneOpen ? "Hello!" : "") + "</span>") + panel + "</div>" +
+        "</div>" + mail;
     },
 
     write: function () {
@@ -2269,7 +2265,8 @@
       STATE.uMonth = nd.getFullYear() + "-" + (nd.getMonth() < 9 ? "0" : "") + (nd.getMonth() + 1); STATE.uDay = ""; draw(true);
     }
     if (act === "phone-key") { STATE.phoneKey = +t.getAttribute("data-i"); draw(true); }
-    if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
+    if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; STATE.phoneOpen = false; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
+    if (act === "phone") { STATE.phoneOpen = !STATE.phoneOpen; STATE.mailOpen = false; draw(true); }
     if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
     if (act === "lv-pick") { STATE.lvMain = t.getAttribute("data-key"); STATE.lvFrom = t.getAttribute("data-from"); draw(true); STATE.lvFrom = ""; return; }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }

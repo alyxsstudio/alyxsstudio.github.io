@@ -2095,3 +2095,25 @@ body:has(.lay-whole) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wra
 
 /* no line under the menu either: the pictures start right away */
 .page-head .sec-intro { display: none !important; }
+
+/* Connect: tap the phone — the handset lifts and the places appear beside it; tap the mailbox — a letter opens */
+.cs-phone { position: relative; }
+.ph-tap { position: absolute; inset: 0; z-index: 2; border: 0; background: none; cursor: pointer; border-radius: 24px; }
+.ph-handset { transition: transform .45s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+.cs-phone.lifted .ph-handset { transform: translate(-6%, -22%) rotate(-14deg); }
+.ph-panel { position: absolute; left: 48%; top: 38%; z-index: 4; display: grid; gap: 8px; width: min(320px, 56%); padding: 14px; border: 1.6px solid var(--draw); border-radius: 18px; background: var(--paper); animation: pp-in .3s ease both; }
+@keyframes pp-in { from { opacity: 0; transform: translateY(10px); } }
+.pp-row { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); text-decoration: none; font: inherit; cursor: pointer; text-align: left; }
+.pp-row:hover { border-color: var(--draw); text-decoration: none; }
+.pp-row.off { opacity: .6; cursor: default; }
+.pp-ic svg { width: 24px; height: 24px; display: block; color: var(--draw); }
+.pp-n { font-size: calc(var(--u) * 14); }
+.pp-a { font-size: calc(var(--u) * 11); color: var(--mute); }
+.pp-ed { font-size: calc(var(--u) * 11); color: var(--mute); }
+.pp-add { grid-template-columns: 1fr; border-style: dashed; }
+.keypad { display: none !important; }
+.mail-modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: rgba(255,255,255,.6); backdrop-filter: blur(2px); }
+.mail-card { position: relative; width: min(560px, 92vw); max-height: 88vh; overflow: auto; padding: 22px; border: 1.6px solid var(--draw); border-radius: 22px; background: var(--paper); }
+.mail-card .mail-form { margin: 0; border: 0; padding: 0; }
+.mail-close { position: absolute; right: 12px; top: 10px; width: 30px; height: 30px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); font: inherit; cursor: pointer; }
+.cs-mailbox:hover, .cs-phone:hover { background: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.045), transparent 70%); }
