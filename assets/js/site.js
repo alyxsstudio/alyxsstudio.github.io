@@ -1119,13 +1119,47 @@
     e.preventDefault(); a.classList.add("opening");
     setTimeout(function () { location.href = a.href; }, 420);
   }, true);
+  // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
+  // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
+  function ownerMenu(x, y, items) {
+    var old = document.querySelector(".dbl-menu"); if (old) old.remove();
+    var m = document.createElement("div"); m.className = "dbl-menu";
+    m.style.left = Math.min(x, window.innerWidth - 230) + "px"; m.style.top = Math.min(y, window.innerHeight - 40 * items.length - 20) + "px";
+    items.forEach(function (it) { var b = document.createElement("button"); b.type = "button"; b.textContent = it[0]; b.addEventListener("click", function () { m.remove(); it[1](); }); m.appendChild(b); });
+    document.body.appendChild(m);
+    setTimeout(function () { document.addEventListener("pointerdown", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("pointerdown", off, true); } }, true); }, 0);
+  }
   app.addEventListener("dblclick", function (e) {
     if (!EDIT) return;
-    var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc || e.target.closest(".spot")) return;
-    e.preventDefault();
-    var r = sc.getBoundingClientRect();
-    openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 } });
+    if (e.target.closest && e.target.closest(".site-nav, .brand")) { e.preventDefault(); openEditor({ mode: "sheet", sheet: "menu" }); return; }
+    var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc || e.target.closest(".spot, .dbl-menu")) return;
+    e.preventDefault(); clearTimeout(CLK.t);
+    var r = sc.getBoundingClientRect(), key = layKey(sc), piece = e.target.closest("[data-lk]");
+    var px = Math.round((e.clientX - r.left) / r.width * 1000) / 10, py = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
+    var L = function () { return Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); };
+    var items = [];
+    // the thing's own edit, where it has one
+    var ed = e.target.closest("[data-edit-spec]");
+    if (ed) items.push(["Edit", function () { openEditor(JSON.parse(ed.getAttribute("data-edit-spec"))); }]);
+    var room = e.target.closest("[data-add-room]");
+    if (room) items.push(["Add here", function () { openEditor({ mode: "new", kind: "media", shelf: room.getAttribute("data-add-shelf"), room: room.getAttribute("data-add-room") }); }]);
+    if (piece) items.push(["Hide this", function () { var M = L(); M[piece.getAttribute("data-lk")] = { hide: true }; piece.classList.add("lay-hidden"); saveLayout(key, M); }]);
+    items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
+    items.push(["Hide the whole picture", function () { var M = L(); M.__hide = true; saveLayout(key, M); draw(true); }]);
+    items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
+    ownerMenu(e.clientX + 6, e.clientY + 6, items);
   });
+  // one click in a picture waits a moment, in case it becomes a double-click (only for you)
+  var CLK = { t: 0, pass: false };
+  app.addEventListener("click", function (e) {
+    if (!EDIT || CLK.pass || e.detail === 0) return;
+    if (CLK.drag && Date.now() - CLK.drag < 400 && e.target.closest && e.target.closest("[data-scene]")) { e.preventDefault(); e.stopPropagation(); return; }
+    var t = e.target.closest && e.target.closest("[data-scene] a[href], [data-scene] button[data-act], [data-scene] .ph-tap");
+    if (!t || e.target.closest(".dbl-menu")) return;
+    e.preventDefault(); e.stopPropagation();
+    if (e.detail > 1) { clearTimeout(CLK.t); return; }
+    CLK.t = setTimeout(function () { CLK.pass = true; t.click(); CLK.pass = false; }, 260);
+  }, true);
 
   // what has come out (published papers, talks, press) stands on the Library's one bookcase with the articles
   function pressBooks() {
@@ -1279,11 +1313,11 @@
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
   function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
-  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot")); }
+  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card")); }
   function pieceKey(el, sc) {
     if (el.getAttribute("data-part")) return el.getAttribute("data-part");
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
-    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot"), el);
+    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card"), el);
   }
   function applyLayout(root) {
     var all = ((D.layout || {}).scenes) || {};
@@ -1340,7 +1374,7 @@
     return PB;
   }
   app.addEventListener("mouseover", function (e) {
-    if (!EDIT || LAY) return;
+    if (true || !EDIT || LAY) return;
     var el = e.target.closest && e.target.closest("[data-scene] [data-lk]"); if (!el) return;
     clearTimeout(PBt); PBel = el; var r = el.getBoundingClientRect(), b = pieceBar();
     b.hidden = false; b.style.left = Math.max(4, r.right - 6) + "px"; b.style.top = Math.max(4, r.top - 30) + "px";
@@ -1359,6 +1393,11 @@
     if (PB) PB.hidden = true;
   }
   app.addEventListener("pointerdown", function (e) {
+    if (!EDIT || e.button !== 0) return;
+    var pc = e.target.closest && e.target.closest("[data-scene] [data-lk]");
+    if (pc && !e.target.closest(".dbl-menu")) { startLay(pc, e); LAY.soft = true; }
+  });
+  app.addEventListener("pointerdown", function (e) {
     if (!EDIT || !STATE.arrange) return;
     var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc) return;
     var el = e.target.closest("[data-lk]"); if (!el || !sc.contains(el)) return;
@@ -1373,7 +1412,7 @@
   window.addEventListener("pointermove", function (e) {
     if (!LAY) return;
     var dx = (e.clientX - LAY.x) * LAY.kx, dy = (e.clientY - LAY.y) * LAY.ky;
-    if (!LAY.moved && Math.abs(e.clientX - LAY.x) + Math.abs(e.clientY - LAY.y) < 4) return;
+    if (!LAY.moved && Math.abs(e.clientX - LAY.x) + Math.abs(e.clientY - LAY.y) < (LAY.soft ? 7 : 4)) return;
     LAY.moved = true; LAY.dx = LAY.dx0 + dx; LAY.dy = LAY.dy0 + dy;
     var el = LAY.el;
     if (LAY.svg) { if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || ""); el.setAttribute("transform", "translate(" + LAY.dx + " " + LAY.dy + ") " + el.getAttribute("data-t0")); }
@@ -1384,6 +1423,7 @@
   window.addEventListener("pointerup", function () {
     if (!LAY) return; var d = LAY; LAY = null;
     if (!d.moved) return;
+    CLK.drag = Date.now();
     var key = layKey(d.sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
     L[d.el.getAttribute("data-lk")] = { dx: Math.round(d.dx * 10) / 10, dy: Math.round(d.dy * 10) / 10 };
     saveLayout(key, L);
@@ -1608,7 +1648,7 @@
       var covers = projects.slice(0, spots.length).map(function (p, i) {
         var sp = spots[i];
         // some lie there as paper books, some on an e-reader showing the cover — both live side by side
-        return '<a class="sc-book' + (i % 2 === 0 ? " kd" : "") + '" href="' + esc(href("ongoing", p.id)) + '" title="' + esc(p.title) + '" style="left:' + (sp[0] / 12) + "%;top:" + (sp[1] / 5.6) + "%;--tilt:" + sp[2] + 'deg">' +
+        return '<a class="sc-book' + (i % 2 === 0 ? " kd" : "") + '" data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "project", id: p.id })) + '" href="' + esc(href("ongoing", p.id)) + '" title="' + esc(p.title) + '" style="left:' + (sp[0] / 12) + "%;top:" + (sp[1] / 5.6) + "%;--tilt:" + sp[2] + 'deg">' +
           (i % 2 === 0 ? '<span class="kd-screen">' + (p.cover ? '<img src="' + esc(asset(p.cover)) + '" alt="' + esc(p.title) + '">' : "") + '</span><span class="kd-name">kindle</span>'
             : p.cover ? '<img src="' + esc(asset(p.cover)) + '" alt="' + esc(p.title) + '">' : '<span class="sc-blank"></span>') + "</a>";
       }).join("");
@@ -1636,7 +1676,7 @@
         // one scene: a phone on its stand (tall videos), a low console with a TV, an iPad and a laptop (anything you watch
         // sideways), and next door a little theatre with its lit sign (long films). Tap any of them to go in.
         var zone = function (k, l, t, w, h) { return '<a class="vz vz-' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>' + (EDIT ? '<button type="button" class="room-plus" style="left:' + (l + w) + "%;top:" + t + '%;right:auto" data-act="new" data-kind="media" data-shelf="watch" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : ""); };
-        var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" href="#' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
+        var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-add-shelf="watch" data-add-room="' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" href="#' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
         var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
           S("vw-tv", 3.67, 27.2, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 25.33, 67.2, 7.33, 11.2, screenThumbs("ipad", rooms.tv)) +
@@ -1672,7 +1712,7 @@
       var r = hash();
       if (!rooms[r]) {
         return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic"].map(function (k) {
-          return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
+          return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" data-add-shelf="listen" data-add-room="' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
         }).join("") + "</div>";
       }
       return '<p class="reader-back"><a href="#">← ' + esc(title("listen")) + "</a></p>" +
@@ -1729,8 +1769,9 @@
         });
         if (EDIT) fr.push({ href: "#inspiration", cover: "", title: "Inspiration · only you", cork: true });
         var frame = function (x, big, side) {
-          var open = big ? '<a class="frame big' + (x.cork ? " frame-cork" : "") + (STATE.lvFrom ? " lv-in-" + STATE.lvFrom : "") + '" href="' + x.href + '">'
-            : '<button type="button" class="frame' + (x.cork ? " frame-cork" : "") + '" data-act="lv-pick" data-key="' + esc(x.href) + '" data-from="' + (side || "back") + '" title="' + esc(x.title) + '">';
+          var spec = x.id ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: x.id })) + '"' : "";
+          var open = big ? '<a class="frame big' + (x.cork ? " frame-cork" : "") + (STATE.lvFrom ? " lv-in-" + STATE.lvFrom : "") + '"' + spec + ' href="' + x.href + '">'
+            : '<button type="button" class="frame' + (x.cork ? " frame-cork" : "") + '"' + spec + ' data-act="lv-pick" data-key="' + esc(x.href) + '" data-from="' + (side || "back") + '" title="' + esc(x.title) + '">';
           return open + '<span class="frame-in">' +
             (x.cover ? '<img src="' + esc(asset(x.cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + '</span><span class="frame-label">' + esc(x.title) + "</span>" + (big ? "</a>" : "</button>");
         };
@@ -1820,18 +1861,18 @@
         var book = function (x, l, t, w, tilt, kindle) {
           if (!x) return "";
           var img = '<img src="' + esc(asset(x.b.image)) + '" alt="' + esc(x.b.title || "") + '">';
-          return '<a class="gs-item gift' + (kindle ? " kd" : "") + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '"' + at(l, t, w, tilt) + ">" +
+          return '<a class="gs-item gift' + (kindle ? " kd" : "") + '" data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(x.i) })) + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '"' + at(l, t, w, tilt) + ">" +
             (kindle ? '<span class="kd-screen">' + img + '</span><span class="kd-name">kindle</span>' : img) + "</a>";
         };
         var thing = function (x, l, t, w, tilt) {
           if (!x) return "";
-          return '<a class="gs-item gift thing" href="' + esc(x.url || "#things") + '"' + (x.url ? ' target="_blank" rel="noopener"' : "") + ' title="' + esc(x.title || "") + '"' + at(l, t, w, tilt) + ">" +
+          return '<a class="gs-item gift thing" data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "store", i: String(its.indexOf(x)) })) + '" href="' + esc(x.url || "#things") + '"' + (x.url ? ' target="_blank" rel="noopener"' : "") + ' title="' + esc(x.title || "") + '"' + at(l, t, w, tilt) + ">" +
             (x.image ? '<img src="' + esc(asset(x.image)) + '" alt="">' : "") + "</a>";
         };
         var put = function (x, left, top, w, tilt, kindle) {
           if (!x) return "";
           var img = '<img src="' + esc(asset(x.b.image)) + '" alt="' + esc(x.b.title || "") + '">';
-          return '<a class="gs-item gift' + (kindle ? " kd" : "") + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '" style="left:' + left + "%;top:" + top + "%;width:" + w + "%;--tilt:" + tilt + 'deg">' +
+          return '<a class="gs-item gift' + (kindle ? " kd" : "") + '" data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(x.i) })) + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '" style="left:' + left + "%;top:" + top + "%;width:" + w + "%;--tilt:" + tilt + 'deg">' +
             (kindle ? '<span class="kd-screen">' + img + '</span><span class="kd-name">kindle</span>' : img) + "</a>";
         };
         var sc = function (key, svg, items) { return '<div class="gs-scene gs-' + key + '" data-scene="' + key + '">' + svg + items + "</div>"; };
