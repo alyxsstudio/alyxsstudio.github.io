@@ -1266,13 +1266,16 @@
 
   /* ---------- Serial: the white house — a sunny study on the left, a bedroom at night on the right ---------- */
   var SERIAL_HOUSE = '<svg class="doodle sc-draw" viewBox="0 0 1200 560" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    // the house: floor, ceiling, and an arched doorway between the two rooms
-    '<path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
-    // day: a big window onto the garden — a tree, flowers, the sun
-    '<rect x="40" y="62" width="228" height="276" rx="10"/><path d="M116 62 V338 M192 62 V338 M40 210 H268" stroke-width=".9"/>' +
-    '<circle cx="230" cy="120" r="20"/><circle cx="223" cy="116" r="1.8" fill="currentColor"/><circle cx="237" cy="116" r="1.8" fill="currentColor"/><path d="M221 125 q9 8 18 0" stroke-width=".9"/><path d="M258 120 L268 120 M250 140 L257 147 M230 148 L230 158 M210 140 L203 147 M202 120 L192 120 M210 100 L203 93 M230 92 L230 82 M250 100 L257 93" stroke-width=".9"/>' +
-    '<path d="M86 336 Q84 290 88 250 M87 280 Q70 268 62 254 M88 266 Q104 256 110 242"/><path d="M50 216 Q44 192 62 182 Q66 158 90 160 Q108 150 122 166 Q142 170 138 194 Q146 214 128 224 Q120 244 98 238 Q78 248 64 236 Q46 234 50 216 Z" fill="var(--paper)"/>' +
-    '<path d="M162 338 Q164 318 166 298"/><path d="M166 298 Q156 292 152 282 Q162 286 166 276 Q172 286 180 282 Q176 292 166 298" fill="var(--paper)"/><path d="M162 326 Q152 318 148 310" stroke-width=".8"/><path d="M196 338 Q194 311 192 284"/><path d="M192 284 Q182 278 178 268 Q188 272 192 262 Q198 272 206 268 Q202 278 192 284" fill="var(--paper)"/><path d="M196 326 Q186 318 182 310" stroke-width=".8"/><path d="M232 338 Q235 320 238 302"/><path d="M238 302 Q228 296 224 286 Q234 290 238 280 Q244 290 252 286 Q248 296 238 302" fill="var(--paper)"/><path d="M232 326 Q222 318 218 310" stroke-width=".8"/>' +
+    // day: a floor-to-ceiling window onto a lovely garden — far hills, a tree, birds, the smiling sun, white double lilies
+    '<path d="M30 512 V100 Q30 24 165 24 Q300 24 300 100 V512"/><path d="M165 24 V512 M30 210 H300" stroke-width=".9"/>' +
+    '<path d="M30 318 Q90 286 150 304 Q214 280 300 312" stroke-width=".9"/><path d="M30 346 Q120 328 210 344 Q260 336 300 344" stroke-width=".8"/>' +
+    '<path d="M88 316 Q86 292 90 262"/><path d="M52 236 Q48 214 66 206 Q70 186 92 188 Q110 180 122 196 Q140 200 136 222 Q142 240 124 248 Q116 262 96 258 Q76 266 64 254 Q48 252 52 236 Z" fill="var(--paper)"/>' +
+    '<circle cx="246" cy="104" r="20"/><circle cx="239" cy="100" r="1.8" fill="currentColor"/><circle cx="253" cy="100" r="1.8" fill="currentColor"/><path d="M237 109 q9 8 18 0" stroke-width=".9"/>' +
+    '<path d="M214 72 l-8 -6 M246 66 v-10 M278 72 l8 -6 M286 104 h10 M206 104 h-10" stroke-width=".9"/>' +
+    '<path d="M196 150 q6 -6 12 0 q6 -6 12 0 M226 172 q5 -5 10 0 q5 -5 10 0" stroke-width=".9"/>' +
+    '<path d="M92 512 Q98 461 92 418"/><path d="M94 470 Q70 454 62 440 Q78 450 94 470" fill="var(--paper)" stroke-width=".8"/><path d="M92.0 410.0 Q103.2 401.1 117.6 405.5 Q105.5 414.6 92.0 410.0 M92.0 410.0 Q105.3 415.2 108.7 429.9 Q94.8 424.0 92.0 410.0 M92.0 410.0 Q94.2 424.1 83.1 434.4 Q81.3 419.4 92.0 410.0 M92.0 410.0 Q80.8 418.9 66.4 414.5 Q78.5 405.4 92.0 410.0 M92.0 410.0 Q78.7 404.8 75.3 390.1 Q89.2 396.0 92.0 410.0 M92.0 410.0 Q89.8 395.9 100.9 385.6 Q102.7 400.6 92.0 410.0" fill="var(--paper)"/><path d="M92.0 410.0 Q99.6 408.1 104.2 414.4 Q96.5 416.3 92.0 410.0 M92.0 410.0 Q96.2 416.6 91.5 423.0 Q87.4 416.3 92.0 410.0 M92.0 410.0 Q87.0 416.0 79.5 413.6 Q84.6 407.5 92.0 410.0 M92.0 410.0 Q84.7 407.1 84.7 399.2 Q92.1 402.2 92.0 410.0 M92.0 410.0 Q92.5 402.2 100.0 399.8 Q99.4 407.6 92.0 410.0" fill="var(--paper)" stroke-width=".8"/><circle cx="102.9" cy="409.6" r="1.1" fill="currentColor"/><circle cx="97.8" cy="419.3" r="1.1" fill="currentColor"/><circle cx="86.9" cy="419.6" r="1.1" fill="currentColor"/><circle cx="81.1" cy="410.4" r="1.1" fill="currentColor"/><circle cx="86.2" cy="400.7" r="1.1" fill="currentColor"/><circle cx="97.1" cy="400.4" r="1.1" fill="currentColor"/><circle cx="107.1" cy="404.5" r="1" fill="currentColor"/><circle cx="104.3" cy="420.4" r="1" fill="currentColor"/><circle cx="89.2" cy="425.9" r="1" fill="currentColor"/><circle cx="76.9" cy="415.5" r="1" fill="currentColor"/><circle cx="79.7" cy="399.6" r="1" fill="currentColor"/><circle cx="94.8" cy="394.1" r="1" fill="currentColor"/><path d="M170 512 Q174 448 168 392"/><path d="M170 444 Q146 428 138 414 Q154 424 170 444" fill="var(--paper)" stroke-width=".8"/><path d="M168.0 384.0 Q183.8 379.3 197.3 390.2 Q180.5 394.7 168.0 384.0 M168.0 384.0 Q180.0 395.3 177.3 412.5 Q165.0 400.2 168.0 384.0 M168.0 384.0 Q164.2 400.1 147.9 406.3 Q152.4 389.5 168.0 384.0 M168.0 384.0 Q152.2 388.7 138.7 377.8 Q155.5 373.3 168.0 384.0 M168.0 384.0 Q156.0 372.7 158.7 355.5 Q171.0 367.8 168.0 384.0 M168.0 384.0 Q171.8 367.9 188.1 361.7 Q183.6 378.5 168.0 384.0" fill="var(--paper)"/><path d="M168.0 384.0 Q176.9 385.2 179.1 394.0 Q170.1 392.7 168.0 384.0 M168.0 384.0 Q169.6 392.9 161.9 397.7 Q160.3 388.7 168.0 384.0 M168.0 384.0 Q160.1 388.3 153.1 382.4 Q161.1 378.2 168.0 384.0 M168.0 384.0 Q161.5 377.8 164.9 369.3 Q171.4 375.7 168.0 384.0 M168.0 384.0 Q171.9 375.9 181.0 376.5 Q177.0 384.7 168.0 384.0" fill="var(--paper)" stroke-width=".8"/><circle cx="179.8" cy="388.3" r="1.1" fill="currentColor"/><circle cx="170.2" cy="396.4" r="1.1" fill="currentColor"/><circle cx="158.3" cy="392.1" r="1.1" fill="currentColor"/><circle cx="156.2" cy="379.7" r="1.1" fill="currentColor"/><circle cx="165.8" cy="371.6" r="1.1" fill="currentColor"/><circle cx="177.7" cy="375.9" r="1.1" fill="currentColor"/><circle cx="186.6" cy="384.6" r="1" fill="currentColor"/><circle cx="176.7" cy="400.4" r="1" fill="currentColor"/><circle cx="158.1" cy="399.8" r="1" fill="currentColor"/><circle cx="149.4" cy="383.4" r="1" fill="currentColor"/><circle cx="159.3" cy="367.6" r="1" fill="currentColor"/><circle cx="177.9" cy="368.2" r="1" fill="currentColor"/><path d="M242 512 Q250 466 244 428"/><path d="M246 480 Q222 464 214 450 Q230 460 246 480" fill="var(--paper)" stroke-width=".8"/><path d="M244.0 420.0 Q255.1 412.9 267.9 418.3 Q256.0 425.5 244.0 420.0 M244.0 420.0 Q255.7 426.1 257.4 439.9 Q245.2 433.1 244.0 420.0 M244.0 420.0 Q244.6 433.2 233.5 441.6 Q233.2 427.6 244.0 420.0 M244.0 420.0 Q232.9 427.1 220.1 421.7 Q232.0 414.5 244.0 420.0 M244.0 420.0 Q232.3 413.9 230.6 400.1 Q242.8 406.9 244.0 420.0 M244.0 420.0 Q243.4 406.8 254.5 398.4 Q254.8 412.4 244.0 420.0" fill="var(--paper)"/><path d="M244.0 420.0 Q251.1 419.0 254.8 425.3 Q247.6 426.3 244.0 420.0 M244.0 420.0 Q247.2 426.5 242.3 431.9 Q239.1 425.3 244.0 420.0 M244.0 420.0 Q238.9 425.0 232.2 422.1 Q237.4 417.0 244.0 420.0 M244.0 420.0 Q237.6 416.7 238.4 409.4 Q244.8 412.8 244.0 420.0 M244.0 420.0 Q245.2 412.9 252.3 411.4 Q251.1 418.5 244.0 420.0" fill="var(--paper)" stroke-width=".8"/><circle cx="254.1" cy="420.7" r="1.1" fill="currentColor"/><circle cx="248.4" cy="429.1" r="1.1" fill="currentColor"/><circle cx="238.4" cy="428.4" r="1.1" fill="currentColor"/><circle cx="233.9" cy="419.3" r="1.1" fill="currentColor"/><circle cx="239.6" cy="410.9" r="1.1" fill="currentColor"/><circle cx="249.6" cy="411.6" r="1.1" fill="currentColor"/><circle cx="258.4" cy="416.4" r="1" fill="currentColor"/><circle cx="254.3" cy="430.7" r="1" fill="currentColor"/><circle cx="239.9" cy="434.3" r="1" fill="currentColor"/><circle cx="229.6" cy="423.6" r="1" fill="currentColor"/><circle cx="233.7" cy="409.3" r="1" fill="currentColor"/><circle cx="248.1" cy="405.7" r="1" fill="currentColor"/>' +
+    // a small wall lamp, out of the way — its light is a soft glow
+    '<path d="M560 214 V230 H572"/><path d="M566 230 L556 252 H588 L578 230 Z" fill="var(--paper)"/>' +
     // the armchair
     '<g transform="translate(24 0)"><path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
     '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/></g>' +
@@ -1282,9 +1285,6 @@
     '<path d="M530 400 q0 -16 0 -16 h18 q0 16 -2 16 z" fill="var(--paper)"/><path d="M548 388 q8 0 6 6 q-2 4 -7 3"/><path d="M526 401 h26" stroke-width=".9"/><path d="M536 378 q-3 -6 0 -10 M542 378 q-3 -6 0 -10" stroke-width=".8"/>' +
     '<path d="M562 400 l2 -24 h14 l2 24 z" fill="var(--paper)"/><circle cx="578" cy="378" r="6" stroke-width=".9"/>' +
     '<path d="M552 404 l16 -10 l16 6 l-16 8 z" stroke-width=".9"/>' +
-    // the floor lamp — no colour, only its light
-    '<g transform="translate(48 0)"><path d="M228 506 Q248 500 268 506 M248 504 V218"/><path d="M222 220 L234 182 H262 L274 220 Z" fill="var(--paper)"/>' +
-    '</g>' +
     // night: a small window with the moon and stars
     '<rect x="716" y="70" width="120" height="140" rx="60"/><path d="M792 110 q-30 12 -18 44 q12 22 40 12 q-32 -6 -22 -56 z"/>' +
     '<path d="M748 112 l2.5 5 l5 .8 l-3.8 3.4 l1 5 l-4.7 -2.6 l-4.7 2.6 l1 -5 l-3.8 -3.4 l5 -.8 z" stroke-width=".8"/><path d="M812 178 l2 4 l4 .6 l-3 2.7 l.8 4 l-3.8 -2 l-3.8 2 l.8 -4 l-3 -2.7 l4 -.6 z" stroke-width=".8"/>' +
@@ -1292,15 +1292,17 @@
     '<path d="M700 512 V334 H782 V512" fill="var(--paper)"/><path d="M692 334 H790"/><path d="M712 512 V420 Q712 384 741 384 Q770 384 770 420 V512" stroke-width=".9"/>' +
     '<path d="M726 500 q-12 -22 8 -40 q0 14 8 18 q4 -16 -2 -30 q24 16 14 52" /><path d="M722 506 l40 -8 M722 498 l40 8" stroke-width=".9"/>' +
     // the princess bed: canopy, ruffles, a pillow
+    '<g transform="translate(-24 0)">' +
     '<path d="M930 40 Q874 44 846 70 Q862 150 830 260 M930 40 Q986 44 1014 70 Q998 150 1030 260"/><path d="M846 70 Q930 96 1014 70" stroke-width=".9"/><circle cx="930" cy="36" r="6"/>' +
     '<path d="M836 384 V300 Q836 262 930 262 Q1024 262 1024 300 V384" fill="var(--paper)"/>' +
     '<path d="M818 384 H1042 V430 H818 Z" fill="var(--paper)"/><path d="M818 430 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0" />' +
     '<path d="M856 382 q0 -26 36 -26 q36 0 36 26" fill="var(--paper)"/><path d="M826 444 v62 M1034 444 v62"/>' +
-    // the bath with candles, an aroma bottle on a stool, bath bombs
-    '<path d="M1046 404 H1176 Q1178 470 1132 478 H1090 Q1046 470 1046 404 Z" fill="var(--paper)"/><path d="M1040 404 H1182"/><path d="M1068 478 l-8 26 M1154 478 l8 26"/>' +
-    [[1054, 382], [1068, 374]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="9" height="' + (404 - p[1]) + '" rx="2" fill="var(--paper)"/><path d="M' + (p[0] + 4.5) + ' ' + (p[1] - 3) + ' q-4 -6 0 -12 q4 6 0 12" stroke-width=".8"/>'; }).join("") +
-    '<path d="M1166 512 V478 H1196 V512"/><path d="M1172 478 Q1170 456 1181 450 Q1192 456 1190 478" fill="var(--paper)"/><path d="M1178 450 L1172 428 M1184 450 L1190 426" stroke-width=".8"/>' +
-    '<circle cx="1094" cy="502" r="8"/><circle cx="1114" cy="506" r="6.5"/>' +
+    '</g>' +
+    // the bath with candles on its rim, bath bombs on the floor, an aroma bottle on a stool of its own
+    '<path d="M1030 404 H1150 Q1152 470 1108 478 H1072 Q1030 470 1030 404 Z" fill="var(--paper)"/><path d="M1024 404 H1156"/><path d="M1050 478 l-8 26 M1130 478 l8 26"/>' +
+    [[1036, 382], [1050, 374]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="9" height="' + (404 - p[1]) + '" rx="2" fill="var(--paper)"/><path d="M' + (p[0] + 4.5) + ' ' + (p[1] - 3) + ' q-4 -6 0 -12 q4 6 0 12" stroke-width=".8"/>'; }).join("") +
+    '<path d="M1168 512 V480 H1196 V512"/><path d="M1173 480 Q1171 460 1182 454 Q1193 460 1191 480" fill="var(--paper)"/><path d="M1179 454 L1174 432 M1185 454 L1190 430" stroke-width=".8"/>' +
+    '<circle cx="1082" cy="504" r="7"/><circle cx="1100" cy="506" r="6"/>' +
 "</g></svg>";
 
   /* ---------- Connect: little drawn signs for each place (my own simple doodles, not the companies' logos) ---------- */
@@ -1426,7 +1428,7 @@
       var all = OWNER ? '<div class="dl-bar"><span class="dl-label">Owner</span><button type="button" class="pill" data-act="export-all">Download everything</button></div>' : "";
       // a white house: on the left a sunny afternoon study, on the right a little bedroom late at night. My serials lie
       // about the rooms — on the armchair, on the bed, by the bath — as small covers; tap one to open it.
-      var spots = [[408, 416, -8], [880, 372, 6], [1100, 398, -5], [262, 470, 4], [968, 392, -3], [520, 350, 8]];
+      var spots = [[408, 416, -8], [858, 372, 6], [1090, 398, -5], [640, 506, 4], [944, 392, -3], [330, 506, 8]];
       var covers = projects.slice(0, spots.length).map(function (p, i) {
         var sp = spots[i];
         // some lie there as paper books, some on an e-reader showing the cover — both live side by side
@@ -1437,7 +1439,7 @@
       var owner = EDIT ? '<p class="owner-tools sc-owner">' + projects.map(function (p) {
         return '<button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(p.id) + '">' + esc(p.title) + " · settings</button>";
       }).join("") + '<button type="button" class="mini-btn" data-act="new" data-kind="project">+ New collection</button></p>' : "";
-      return pageHead("ongoing") + all + '<div class="sc-house" data-scene="house">' + '<span class="sc-glow" style="left:24.7%;top:43%"></span><span class="sc-glow fire" style="left:61.8%;top:84%"></span>' + SERIAL_HOUSE + covers + "</div>" + owner;
+      return pageHead("ongoing") + all + '<div class="sc-house" data-scene="house">' + '<span class="sc-glow" style="left:47.6%;top:45%;width:10%"></span><span class="sc-glow fire" style="left:61.8%;top:84%"></span>' + SERIAL_HOUSE + covers + "</div>" + owner;
     },
     ongoing_old: function () {
       var projects = (D.ongoing || {}).projects || [];
@@ -1537,19 +1539,25 @@
         // others line the walls to the left and right, all around you. Tap a frame to step into that series.
         var fr = series.map(function (s) {
           var imgs = list(s.images);
-          return { href: "#s-" + s.id, cover: s.cover || (imgs[0] || {}).image, title: s.title + (s.hidden ? " · hidden" : "") };
+          return { href: "#s-" + s.id, cover: s.cover || (imgs[0] || {}).image, title: s.title + (s.hidden ? " · hidden" : ""), year: String(s.date || "").slice(0, 4), note: s.note || "", id: s.id };
         });
         if (EDIT) fr.push({ href: "#inspiration", cover: "", title: "Inspiration · only you", cork: true });
         var frame = function (x, big) {
           return '<a class="frame' + (big ? " big" : "") + (x.cork ? " frame-cork" : "") + '" href="' + x.href + '"><span class="frame-in">' +
             (x.cover ? '<img src="' + esc(asset(x.cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + '</span><span class="frame-label">' + esc(x.title) + "</span></a>";
         };
+        // the little card beside a picture, as in a museum: its name, who made it and when, and a few lines of its story
+        // (you write these in the series' settings: name, date, a line about it)
+        var wallLabel = function (x) {
+          return '<div class="lv-card"><p class="lv-t">' + esc(x.title) + '</p><p class="lv-a">' + esc(((D.settings || {}).author || "Alyx") + (x.year ? ", " + x.year : "")) + "</p>" +
+            (x.note ? '<p class="lv-n">' + esc(x.note) + "</p>" : (EDIT && x.id ? '<p class="lv-n"><button type="button" class="mini-btn" data-act="sheet" data-sheet="series" data-id="' + esc(x.id) + '">Write its story</button></p>' : "")) + "</div>";
+        };
         var main = fr[0], rest = fr.slice(1), L = [], R = [], B = [];
         rest.forEach(function (x, n) { (n % 2 ? R : L).length < 4 && (n % 2 ? R : L).push(x) || B.push(x); });
         var add = EDIT ? '<button type="button" class="frame frame-new" data-act="new" data-kind="visual" data-id="__new" aria-label="New series"><span class="frame-in"><span>+</span></span></button>' : "";
         return pageHead("visual") + '<div class="lv" data-scene="hall">' +
           '<div class="lv-wall lv-left">' + L.map(function (x) { return frame(x); }).join("") + "</div>" +
-          '<div class="lv-wall lv-back"><div class="lv-row">' + B.slice(0, 1).map(function (x) { return frame(x); }).join("") + (main ? frame(main, true) : "") + B.slice(1, 2).map(function (x) { return frame(x); }).join("") + "</div>" +
+          '<div class="lv-wall lv-back"><div class="lv-row">' + B.slice(0, 1).map(function (x) { return frame(x); }).join("") + (main ? frame(main, true) + wallLabel(main) : "") + B.slice(1, 2).map(function (x) { return frame(x); }).join("") + "</div>" +
             '<svg class="doodle lv-rope" viewBox="0 0 400 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M40 68 V18 M360 68 V18"/><circle cx="40" cy="14" r="5"/><circle cx="360" cy="14" r="5"/><path d="M28 68 H52 M348 68 H372"/><path d="M44 18 Q200 64 356 18"/></g></svg></div>' +
           '<div class="lv-wall lv-right">' + R.map(function (x) { return frame(x); }).join("") + add + "</div>" +
           "</div>";
