@@ -2027,9 +2027,9 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .vw-plus-phone { left: 96%; top: 30%; } .vw-plus-tv { left: 24%; top: 20%; } .vw-plus-cinema { left: 67%; top: 3%; }
 
 /* pages with a picture: a slimmer head, the page's line beside its name, so the picture can use the width */
-body:has(#main [data-scene]) .site-head { padding-block: 14px 6px; }
-body:has(#main [data-scene]) .page-head { padding-block: 4px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 26px; }
-body:has(#main [data-scene]) .page-head .intro { margin: 0; }
+.site-head { padding-block: 14px 6px; }
+.page-head { padding-block: 4px 0 !important; display: flex !important; align-items: baseline; flex-wrap: wrap; gap: 6px 26px; min-height: 56px; }
+.page-head .intro { margin: 0; }
 .rooms, .gs-first, .contact-scene, .lv, .sc-house, .lib, .kn-wrap, .vw { margin-top: 18px !important; }
 /* Gift Shop: the shop and the mirror corner side by side in the first row */
 .gs-first { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); gap: clamp(20px, 4vw, 60px); align-items: end; }

@@ -1015,7 +1015,7 @@
       var seed = 1 + (n++ * 37) % 900;
       Array.prototype.slice.call(svg.querySelectorAll("path, rect, circle, ellipse, line")).forEach(function (el, k) {
         var sw = parseFloat(el.getAttribute("stroke-width") || (el.closest("[stroke-width]") || svg).getAttribute("stroke-width") || 1.2) || 1.2;
-        var o = { roughness: 0.55, bowing: 0.9, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: true, preserveVertices: true, curveFitting: 0.96 }, d;
+        var o = { roughness: 0.7, bowing: 1, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: true, preserveVertices: true, curveFitting: 0.96 }, d;
         try {
           var t = el.tagName.toLowerCase(), A = function (x) { return parseFloat(el.getAttribute(x) || 0); };
           if (t === "rect") {
