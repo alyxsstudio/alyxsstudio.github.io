@@ -1615,7 +1615,7 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .lib-book { position: relative; height: 230px; display: flex; align-items: flex-end; padding-bottom: 1px; box-sizing: border-box; }
 .lib-book > a, .lib-book > button, .lib-book > .lib-spine { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: var(--w, 44px); height: var(--h, 180px); box-sizing: border-box; padding: 14px 0 10px;
   border: 1px solid var(--line); border-radius: 4px 4px 2px 2px; background: var(--paper); color: var(--ink); text-decoration: none; transform: rotate(var(--tilt, 0deg)); transform-origin: bottom left; transition: transform .2s ease; font: inherit; }
-.lib-book > a:hover { transform: translateY(-10px); text-decoration: none; }
+.lib-book > a:hover { transform: translateY(-16px); text-decoration: none; }
 .lib-spine-t { writing-mode: vertical-rl; font-size: calc(var(--u) * 13); line-height: 1.2; max-height: calc(var(--h, 180px) - 52px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lib-spine-n { font-size: calc(var(--u) * 10); color: var(--mute); }
 .lib-new > button { border-style: dashed; justify-content: center; color: var(--mute); font-size: 20px; cursor: pointer; }
@@ -1907,7 +1907,7 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .vw { position: relative; margin-top: 22px; color: var(--draw); }
 .vw-draw { display: block; width: 100%; height: auto; overflow: visible; }
 .vw .scr { position: absolute; overflow: hidden; display: block; background: none; }
-.vw-phone { left: 19.67%; top: 52.2%; width: 4.33%; height: 17%; border-radius: 4px; }
+.vw-phone { left: 18.58%; top: 45.19%; width: 6.5%; height: 25.56%; border-radius: 5px; }
 .vw-tv { left: 40.17%; top: 44.07%; width: 24.67%; height: 30.83%; border-radius: 3px; }
 .vz { position: absolute; z-index: 2; border-radius: 18px; }
 .vz:hover { background: radial-gradient(ellipse, rgba(0,0,0,.035), transparent 70%); }
@@ -1933,7 +1933,8 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .room:hover .au-rings { animation: au-pulse 1.2s ease-in-out infinite; transform-origin: center; }
 @keyframes au-pulse { 50% { opacity: .35; transform: scale(1.06); } }
 /* a book slides out and opens; a thing comes up to you */
-.lib-book > a.opening { transform: translateY(-26px) rotateY(-28deg) scale(1.12) !important; transition: transform .4s ease; box-shadow: 8px 10px 0 -2px var(--paper), 8px 10px 0 -1px var(--draw); }
+.lib-book > a.opening { animation: lib-take .45s ease forwards; }
+@keyframes lib-take { 0% { transform: translateY(-16px); } 45% { transform: translateY(-70px); } 100% { transform: translate(30px, -40px) rotate(-10deg) scale(1.5); opacity: .9; } }
 .gs-item.opening, .sc-book.opening { transition: transform .4s ease, opacity .4s ease; transform: translate(-50%, -100%) scale(1.8) rotate(0deg) !important; z-index: 9; }
 
 /* Connect: the mailbox and the phone stand apart, each with its own word, on one line */
@@ -1963,3 +1964,9 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 
 .room:hover .au-notes { animation: au-rise 1.4s ease-in-out infinite; }
 @keyframes au-rise { 50% { transform: translateY(-14px); opacity: .6; } }
+
+.lib-book .lib-x { display: none; }
+
+/* going in: everything in the window — the phone as tall as the window allows */
+.ph-big { height: calc(100vh - 300px) !important; min-height: 360px; }
+.in-room { gap: 12px; margin: 8px 0 20px; }

@@ -1123,7 +1123,7 @@
     '<g transform="translate(-250 -12)"><path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
     '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/></g>' +
     '<ellipse cx="262" cy="396" rx="46" ry="10" fill="var(--paper)"/><path d="M262 406 V496 M236 500 Q262 490 288 500"/>' +
-    '<rect x="230" y="268" width="64" height="118" rx="12" fill="var(--paper)"/><rect x="236" y="282" width="52" height="92" rx="4"/><rect x="252" y="273" width="20" height="4" rx="2"/><path d="M246 386 L240 394 M278 386 L284 394" stroke-width=".9"/>' +
+    '<rect x="214" y="226" width="96" height="166" rx="16" fill="var(--paper)"/><rect x="223" y="244" width="78" height="138" rx="5"/><rect x="250" y="232" width="24" height="5" rx="2.5"/><path d="M232 392 L224 396 M292 392 L300 396" stroke-width=".9"/>' +
     // the low console: the TV in the middle, an iPad on its stand, a laptop open — the sideways screens
     '<rect x="360" y="416" width="520" height="30" rx="8" fill="var(--paper)"/><path d="M384 446 V500 M856 446 V500"/>' +
     '<path d="M630 226 L600 180 M630 226 L664 184"/><circle cx="598" cy="176" r="4"/><circle cx="666" cy="180" r="4"/><g class="vw-signal"><path d="M680 170 q10 10 0 22 M692 162 q18 18 0 38" stroke-width=".9"/><path d="M584 170 q-10 10 0 22 M572 162 q-18 18 0 38" stroke-width=".9"/></g>' +
@@ -1231,7 +1231,7 @@
     var room = window.innerHeight - top - 24;
     if (h > room && room > 200) {
       var full = el.getBoundingClientRect().width;
-      el.style.maxWidth = Math.max(Math.floor(full * room / h), Math.floor(full * (el.classList.contains("contact-scene") ? .86 : .7))) + "px";
+      el.style.maxWidth = Math.floor(full * room / h) + "px";
       el.style.marginLeft = "auto"; el.style.marginRight = "auto";
     }
   }
@@ -1562,7 +1562,7 @@
         var zone = function (k, l, t, w, h) { return '<a class="vz vz-' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>' + (EDIT ? '<button type="button" class="room-plus" style="left:' + (l + w) + "%;top:" + t + '%;right:auto" data-act="new" data-kind="media" data-shelf="watch" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : ""); };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
           '<span class="scr vw-phone">' + screenThumbs("phone", rooms.phone) + '</span><span class="scr vw-tv">' + screenThumbs("tv", rooms.tv) + "</span>" +
-          zone("phone", 17.5, 47, 8.5, 30) + zone("tv", 30, 40, 43.4, 46) + zone("cinema", 77.5, 14, 20, 78) + "</div>";
+          zone("phone", 16.5, 40, 11, 37) + zone("tv", 30, 40, 43.4, 46) + zone("cinema", 77.5, 14, 20, 78) + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +
@@ -2315,7 +2315,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=33")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=34")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {

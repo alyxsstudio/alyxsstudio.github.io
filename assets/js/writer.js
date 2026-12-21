@@ -522,7 +522,8 @@
         '<input class="wr-title" value="' + esc(p.title) + '" aria-label="Title">' +
         '<span class="wr-count">' + fmtN(c.total) + " 字 / words</span>" +
         '<span class="wr-status">' + esc(statusLabel(W.status)) + "</span>" +
-        '<button type="button" class="mini-btn" data-w="settings" title="Thesis, readers, style, Gemini">Thesis & style</button></div>' +
+        '<button type="button" class="mini-btn" data-w="settings" title="Thesis, readers, style, Gemini">Thesis & style</button>' +
+        '<button type="button" class="mini-btn wr-remove">Take off the shelf</button></div>' +
       '<nav class="wr-steps">' + steps.map(function (s) {
         return '<button type="button" class="wr-step' + (W.step === s[0] ? " on" : "") + '" data-w="step" data-v="' + s[0] + '"><b>' + s[0] + "</b> " + s[1] + "</button>";
       }).join('<span class="wr-arrow">→</span>') + "</nav>" +
@@ -534,6 +535,13 @@
     var t = $(".wr-title", el);
     t.addEventListener("input", function () { W.paper.title = t.value; save(); });
     $(".wr-back", el).addEventListener("click", function (e) { e.preventDefault(); flush(); saveNow(); W.ctx.setHash(""); });
+    // taking an article off the shelf (it is kept in the cloud's history, just no longer on the shelf)
+    $(".wr-remove", el).addEventListener("click", function (e) {
+      var b = e.currentTarget; if (!twice(b, "Click again to take it off")) return;
+      var did = W.paper.id; flush(); saveNow();
+      W.list = W.list.filter(function (x) { return x.id !== did; }); (W.removed = W.removed || []).push(did); saveList();
+      W.paper = null; W.ctx.setHash("");
+    });
     el.onclick = function (e) {
       var b = e.target.closest("[data-w]"); if (!b) return;
       var k = b.getAttribute("data-w");
@@ -571,7 +579,7 @@
           var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))), h = [176, 188, 168, 182, 194, 172][i % 6];
           return '<li class="lib-book" style="--w:' + w + "px;--h:" + h + "px;--tilt:" + [0, 0, -4, 0, 3, 0, 0, -2][i % 8] + 'deg"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
             '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a>" +
-            '<button type="button" class="lib-x" data-l="del" data-id="' + esc(x.id) + '" aria-label="Remove">×</button></li>';
+            "</li>";
         }).join("") +
         (W.ctx.moreBooks ? W.ctx.moreBooks() : "") +
         '<li class="lib-book lib-new" style="--w:44px;--h:170px"><button type="button" data-l="new" aria-label="New article">+</button></li>' +
