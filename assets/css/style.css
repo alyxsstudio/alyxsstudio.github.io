@@ -2013,3 +2013,13 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .arranging > .lay-toggle { opacity: 1; background: var(--ink); color: var(--paper); }
 .lay-whole { left: 120px !important; top: -40px !important; }
 .lay-bar { top: -40px !important; }
+
+/* the first picture stays hidden for a blink until it has its final size — no jumping */
+#main .sc-house, #main .vw, #main .gs-shop:first-of-type, #main .contact-scene, #main .lv, #main .kn-wrap, #main .rooms, #main .in-room { visibility: hidden; }
+#main .fitted { visibility: visible; }
+/* Connect: the mailbox and the phone look the same size, standing on one line */
+.cs-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.cs-grid .cs-mailbox .dev-mailbox { width: 100% !important; }
+.cs-grid .cs-phone { width: 86%; justify-self: center; }
+/* the owner's buttons live at the very bottom of the page, not over it */
+.own-bar { position: static !important; display: flex; justify-content: center; gap: 10px; padding: 18px 0 30px; transform: none !important; }

@@ -1226,18 +1226,20 @@
   /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
      picture fit in the window without scrolling ---------- */
   function fitScreen() {
+    // the whole picture is scaled as one piece (so nothing inside it shifts or overlaps), always from its natural size,
+    // so the result is the same every time the page opens
     var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-shop, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
     if (!el) return;
-    el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
-    if (window.innerWidth < 760) return;
-    var row = el.classList.contains("rooms") ? el.firstElementChild : el;   // for two-row pages, the first row
-    var top = el.getBoundingClientRect().top + window.scrollY, h = row.getBoundingClientRect().bottom + window.scrollY - top;
-    var room = window.innerHeight - top - 24;
-    if (h > room && room > 200) {
-      var full = el.getBoundingClientRect().width;
-      el.style.maxWidth = Math.floor(full * room / h) + "px";
-      el.style.marginLeft = "auto"; el.style.marginRight = "auto";
+    el.style.transform = ""; el.style.marginBottom = ""; el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
+    if (window.innerWidth < 760) { el.classList.add("fitted"); return; }
+    var r = el.getBoundingClientRect(), top = r.top + window.scrollY;
+    var room = window.innerHeight - top - 24, h = r.height;
+    if (h > room && room > 160) {
+      var k = room / h;
+      el.style.transformOrigin = "top center"; el.style.transform = "scale(" + k.toFixed(4) + ")";
+      el.style.marginBottom = (-(h * (1 - k))).toFixed(1) + "px";
     }
+    el.classList.add("fitted");
   }
   window.addEventListener("resize", function () { clearTimeout(fitScreen.t); fitScreen.t = setTimeout(fitScreen, 150); });
   window.addEventListener("load", function () { fitScreen(); });
@@ -2408,8 +2410,7 @@
       document.body.appendChild(ab);
     }
     if (ab) { ab.hidden = true; ab.textContent = STATE.arrange ? "✓ Done" : "✥ Move · hide"; ab.classList.toggle("on", !!STATE.arrange); }
-    fitScreen(); setTimeout(fitScreen, 300); setTimeout(fitScreen, 1200);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () { requestAnimationFrame(function () { fitScreen(); }); });
     applyLayout(app);
     keynoteRun(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
