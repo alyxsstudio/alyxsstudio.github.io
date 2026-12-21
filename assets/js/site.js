@@ -1224,7 +1224,7 @@
   function fitScreen() {
     // the whole picture is scaled as one piece (so nothing inside it shifts or overlaps), always from its natural size,
     // so the result is the same every time the page opens
-    var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-shop, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
+    var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-first, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
     if (!el) return;
     el.style.transform = ""; el.style.marginBottom = ""; el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
     if (window.innerWidth < 760) { el.classList.add("fitted"); return; }
@@ -1769,12 +1769,11 @@
             (kindle ? '<span class="kd-screen">' + img + '</span><span class="kd-name">kindle</span>' : img) + "</a>";
         };
         var sc = function (key, svg, items) { return '<div class="gs-scene gs-' + key + '" data-scene="' + key + '">' + svg + items + "</div>"; };
-        return pageHead("store") + '<div class="gs-shop" data-scene="shop">' + GS_SHOP +
+        return pageHead("store") + '<div class="gs-first"><div class="gs-shop" data-scene="shop">' + GS_SHOP +
           thing(clothes[0], 45.9, 50.0, 10) + thing(clothes[1], 19.2, 36.1, 9) +
           book(bk[0], 75.1, 68.5, 6.6, -3, true) + book(bk[1], 84.4, 68.5, 6.2, 4) + book(bk[2], 69.2, 68.5, 6, -6) +
           (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") +
-          '</div><div class="gs-grid">' +
-            sc("mirror", GS_SHOP2, thing(bags[0], 28, 66.5, 30) + thing(charms[0], 76, 52.5, 16)) +
+          '</div>' + sc("mirror", GS_SHOP2, thing(bags[0], 28, 66.5, 30) + thing(charms[0], 76, 52.5, 16)) + '</div><div class="gs-grid">' +
             sc("tote", GS.tote, bk.slice(0, 3).map(function (x, n) { return put(x, [40, 52, 63][n], [44, 40, 45][n], 12, [-10, 2, 12][n]); }).join("")) +
             sc("train", GS.train, put(bk[0], 46, 69, 9, -4, true) + put(bk[1], 62, 70, 9, 6)) +
             sc("airport", GS.airport, put(bk[1] || bk[0], 41, 71, 8, -8)) +

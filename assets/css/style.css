@@ -2015,7 +2015,7 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .lay-bar { top: -40px !important; }
 
 /* the first picture stays hidden for a blink until it has its final size — no jumping */
-#main .sc-house, #main .vw, #main .gs-shop:first-of-type, #main .contact-scene, #main .lv, #main .kn-wrap, #main .rooms, #main .in-room { visibility: hidden; }
+#main .sc-house, #main .vw, #main .gs-first, #main .contact-scene, #main .lv, #main .kn-wrap, #main .rooms, #main .in-room { visibility: hidden; }
 #main .fitted { visibility: visible; }
 /* Connect: the mailbox and the phone look the same size, standing on one line */
 .cs-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
@@ -2025,3 +2025,22 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .own-bar { position: static !important; display: flex; justify-content: center; gap: 10px; padding: 18px 0 30px; transform: none !important; }
 
 .vw-plus-phone { left: 96%; top: 30%; } .vw-plus-tv { left: 24%; top: 20%; } .vw-plus-cinema { left: 67%; top: 3%; }
+
+/* pages with a picture: a slimmer head, the page's line beside its name, so the picture can use the width */
+body:has(#main [data-scene]) .site-head { padding-block: 14px 6px; }
+body:has(#main [data-scene]) .page-head { padding-block: 4px 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 26px; }
+body:has(#main [data-scene]) .page-head .intro { margin: 0; }
+.rooms, .gs-first, .contact-scene, .lv, .sc-house, .lib, .kn-wrap, .vw { margin-top: 18px !important; }
+/* Gift Shop: the shop and the mirror corner side by side in the first row */
+.gs-first { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, .55fr); gap: clamp(20px, 4vw, 60px); align-items: end; }
+.gs-first .gs-mirror { width: auto; }
+/* Gallery: a wide hall; everything in it sized from the hall's width, so it scales as one */
+.lv { aspect-ratio: 1000 / 420; container-type: inline-size; }
+.lv-wall { top: 4%; height: 84%; }
+.lv .frame-in { width: 8.5cqw !important; }
+.lv .frame.big .frame-in { width: 15cqw !important; }
+.lv .lv-row > .frame:not(.big) .frame-in { width: 7cqw !important; }
+.lv-card { width: 13cqw; padding: .8cqw 1cqw; }
+.lv-t { font-size: clamp(10px, 1.15cqw, 14px); } .lv-a, .lv-n { font-size: clamp(9px, .95cqw, 12px); }
+.lv .frame-label { font-size: clamp(9px, .95cqw, 12px); }
+.lv-rope { width: 52%; }
