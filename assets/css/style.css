@@ -1948,3 +1948,8 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 
 .vw { margin-top: 28px; }
 .vw:has(.vz-tv:hover) .vw-signal { opacity: 0; }
+/* Audio: music and podcasts clearly apart, each with its name when you point at it */
+.rooms-audio { column-gap: clamp(90px, 14vw, 230px); padding: 0 clamp(10px, 3vw, 40px); }
+.rooms-audio .room { position: relative; }
+.rooms-audio .room::after { content: attr(title); position: absolute; left: 50%; bottom: -4px; transform: translate(-50%, 100%); padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: calc(var(--u) * 12); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
+.rooms-audio .room:hover::after { opacity: 1; }
