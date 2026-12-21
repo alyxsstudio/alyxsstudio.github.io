@@ -1791,3 +1791,14 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .sc-glow { position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 999px; pointer-events: none;
   background: radial-gradient(circle, rgba(0,0,0,.06), rgba(0,0,0,.025) 40%, transparent 70%); }
 .sc-glow.fire { width: 12%; }
+
+/* a book as a present: it sits in an open gift box (a frame around it) with a bow on top — the cover stays clear */
+.gift::after { content: none !important; }
+.gs-item.gift { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7.3px var(--draw); border-radius: 4px; }
+.gs-item.gift::before { content: ""; position: absolute; left: 50%; top: -22px; width: 30px; height: 16px; transform: translateX(-50%); z-index: 3;
+  background: no-repeat center / contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 16'%3E%3Cg fill='white' stroke='%233d3c39' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 9 Q6 -2 2 4 Q0 10 15 9 Z'/%3E%3Cpath d='M15 9 Q24 -2 28 4 Q30 10 15 9 Z'/%3E%3Cpath d='M13 9 L9 15 M17 9 L21 15'/%3E%3Ccircle cx='15' cy='9' r='2'/%3E%3C/g%3E%3C/svg%3E"); }
+.gs-item.gift.kd { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7.3px var(--draw); }
+.gs-item.gift.kd::before { content: ""; border: 0; border-radius: 0; inset: auto; }
+.gs-item.gift img { border-left: 1px solid var(--line); box-shadow: none; }
+.gs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 50px; }
+.gs-mirror { width: 46%; justify-self: center; }

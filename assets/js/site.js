@@ -1110,11 +1110,15 @@
     [[70, 330], [140, 330], [205, 330], [70, 446], [140, 446], [205, 446]].map(function (p, n) { var o = ""; for (var k = 0; k < 3 + (n % 2); k++) o += '<rect x="' + (p[0] - 4 + (k % 2) * 3) + '" y="' + (p[1] - 18 - k * 16) + '" width="56" height="16" rx="5" fill="var(--paper)"/>'; return o; }).join("") +
     // the mannequin
     '<path d="M378 560 V470 M346 560 H410"/><path d="M350 330 Q340 300 356 284 Q378 272 400 284 Q416 300 406 330 Q414 400 398 470 H358 Q342 400 350 330 Z" fill="var(--paper)"/><path d="M370 276 Q378 262 386 276"/>' +
+    // on the wall: a framed print over the mannequin, a little shelf with caps and a hanging tote over the book table
+    '<rect x="318" y="104" width="120" height="140" rx="6" fill="var(--paper)"/><rect x="332" y="118" width="92" height="112" rx="3" stroke-width=".8"/><path d="M350 200 Q378 150 406 200" stroke-width=".8"/><circle cx="392" cy="150" r="9" stroke-width=".8"/>' +
+    '<path d="M540 186 H764 M556 186 v10 M748 186 v10"/><path d="M566 186 Q566 160 590 158 Q614 160 614 186 M556 186 H620" stroke-width=".9"/><path d="M636 186 Q636 160 660 158 Q684 160 684 186 M630 186 H694" stroke-width=".9"/>' +
+    '<path d="M720 104 V118"/><path d="M700 160 L704 118 H736 L740 160 Z" fill="var(--paper)"/><path d="M708 118 Q720 100 732 118" stroke-width=".9"/>' +
     // the table of books
     '<path d="M500 432 H760 Q770 432 768 442 L762 452 H498 L492 442 Q490 432 500 432 Z" fill="var(--paper)"/><path d="M512 452 V560 M748 452 V560"/>' +
     '<rect x="690" y="404" width="54" height="12" rx="3" fill="var(--paper)"/><rect x="694" y="392" width="48" height="12" rx="3" fill="var(--paper)"/><rect x="688" y="416" width="58" height="14" rx="3" fill="var(--paper)"/>' +
     "</g></svg>";
-  var GS_SHOP2 = '<svg class="doodle gs-draw" viewBox="760 180 460 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+  var GS_SHOP2 = '<svg class="doodle gs-draw" viewBox="820 180 200 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the mirror, a little stand for the bag, a charm tree
     '<ellipse cx="900" cy="300" rx="58" ry="110" fill="var(--paper)"/><path d="M872 230 q14 -16 30 -6" stroke-width=".8"/><path d="M900 410 V560 M870 560 H930"/>' +
     '<path d="M840 446 H912 V470 H840 Z" fill="var(--paper)"/><path d="M850 470 V560 M902 470 V560"/>' +
@@ -1162,6 +1166,16 @@
       tote: W('<path d="M150 190 L130 392 Q130 400 140 400 H460 Q470 400 470 392 L450 190 Z" fill="var(--paper)"/>' +
         '<path d="M210 190 Q210 70 300 70 Q390 70 390 190"/><path d="M228 190 Q228 88 300 88 Q372 88 372 190" stroke-width=".8"/>' +
         '<path d="M150 214 H450" stroke-width=".7" stroke-dasharray="4 6"/>'),
+      // an airport gate: a big window with a plane going by, a row of steel seats
+      airport: W('<rect x="60" y="40" width="480" height="160" rx="18"/><path d="M60 120 H540" stroke-width=".6"/><path d="M200 96 Q250 86 330 88 L356 70 H368 L360 90 Q392 92 400 98 Q392 104 360 106 L368 124 H356 L330 108 Q250 108 200 100 Z" fill="var(--paper)" stroke-width=".9"/>' +
+        [92, 196, 300, 404].map(function (x) { return '<rect x="' + x + '" y="246" width="96" height="52" rx="14" fill="var(--paper)"/><path d="M' + (x + 14) + ' 262 h68 M' + (x + 14) + ' 274 h68 M' + (x + 14) + ' 286 h68" stroke-width=".6" stroke-dasharray="1 7"/><rect x="' + (x + 2) + '" y="300" width="92" height="16" rx="7" fill="var(--paper)"/>'; }).join("") +
+        '<path d="M84 330 H516" stroke-width="1.4"/><path d="M120 330 V398 M480 330 V398 M100 398 H140 M460 398 H500"/>'),
+      // the Underground: a tiled tunnel, the sign, a bench with a backpack on it
+      tube: W('<path d="M40 340 V200 Q40 40 300 40 Q560 40 560 200 V340"/><path d="M76 340 V204 Q76 76 300 76 Q524 76 524 204 V340" stroke-width=".6" stroke-dasharray="14 10"/>' +
+        '<rect x="200" y="112" width="200" height="40" rx="20" fill="var(--paper)"/><text x="300" y="138" text-anchor="middle" class="sk-t">MIND THE GAP</text>' +
+        '<path d="M60 340 H540" stroke-width="1.3"/><path d="M60 352 H540" stroke-width=".6" stroke-dasharray="4 8"/>' +
+        '<path d="M120 300 H300 M134 300 V336 M286 300 V336" /><path d="M118 300 Q118 290 128 290 H292 Q302 290 302 300" fill="var(--paper)"/>' +
+        '<path d="M170 290 Q160 236 186 222 Q210 212 234 222 Q256 236 248 290 Z" fill="var(--paper)"/><path d="M186 224 Q210 200 234 224" stroke-width=".9"/><rect x="186" y="254" width="46" height="26" rx="8" stroke-width=".9"/><path d="M176 240 Q164 262 172 288" stroke-width=".8"/>'),
       // the shop's rail: hangers, a shelf for hats and bags
       rail: W('<path d="M60 70 H540 M80 70 V400 M520 70 V400"/>' +
         [150, 246, 342, 438].map(function (x) { return '<path d="M' + x + ' 70 q0 -12 8 -12 q8 0 8 8 q0 8 -8 12 l-46 22 h92 l-46 -22"/>'; }).join("") +
@@ -1522,12 +1536,24 @@
           return '<a class="gs-item gift thing" href="' + esc(x.url || "#things") + '"' + (x.url ? ' target="_blank" rel="noopener"' : "") + ' title="' + esc(x.title || "") + '"' + at(l, t, w, tilt) + ">" +
             (x.image ? '<img src="' + esc(asset(x.image)) + '" alt="">' : "") + "</a>";
         };
+        var put = function (x, left, top, w, tilt, kindle) {
+          if (!x) return "";
+          var img = '<img src="' + esc(asset(x.b.image)) + '" alt="' + esc(x.b.title || "") + '">';
+          return '<a class="gs-item gift' + (kindle ? " kd" : "") + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '" style="left:' + left + "%;top:" + top + "%;width:" + w + "%;--tilt:" + tilt + 'deg">' +
+            (kindle ? '<span class="kd-screen">' + img + '</span><span class="kd-name">kindle</span>' : img) + "</a>";
+        };
+        var sc = function (key, svg, items) { return '<div class="gs-scene gs-' + key + '" data-scene="' + key + '">' + svg + items + "</div>"; };
         return pageHead("store") + '<div class="gs-shop" data-scene="shop">' + GS_SHOP +
           thing(clothes[0], 45.9, 50.0, 10) + thing(clothes[1], 19.2, 36.1, 9) +
           book(bk[0], 75.1, 68.5, 6.6, -3, true) + book(bk[1], 84.4, 68.5, 6.2, 4) + book(bk[2], 69.2, 68.5, 6, -6) +
           (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") +
-          '</div><div class="gs-shop gs-shop2" data-scene="shop2">' + GS_SHOP2 +
-          thing(bags[0], 25.2, 63.3, 13) + thing(charms[0], 46.1, 50.0, 8) + book(bk[1] || bk[0], 76.5, 69.0, 9, 10) +
+          '</div><div class="gs-grid">' +
+            sc("mirror", GS_SHOP2, thing(bags[0], 28, 66.5, 30) + thing(charms[0], 76, 52.5, 16)) +
+            sc("tote", GS.tote, bk.slice(0, 3).map(function (x, n) { return put(x, [40, 52, 63][n], [44, 40, 45][n], 12, [-10, 2, 12][n]); }).join("")) +
+            sc("train", GS.train, put(bk[0], 46, 69, 9, -4, true) + put(bk[1], 62, 70, 9, 6)) +
+            sc("airport", GS.airport, put(bk[1] || bk[0], 41, 71, 8, -8)) +
+            sc("station", GS.station, put(bk[2] || bk[0], 38, 62, 9, -6) + put(bk[0], 64, 62, 8, 5, true)) +
+            sc("tube", GS.tube, put(bk[1] || bk[0], 35, 56, 7, -12)) +
           '</div><p class="gs-more"><a class="mini-btn" href="#things">Everything in the shop</a> <a class="mini-btn" href="#books">' + esc(title("books")) + "</a></p>";
       }
       if (r === "books") {
