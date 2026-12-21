@@ -1165,7 +1165,7 @@
     "</g></svg>";
 
   /* ---------- Concept: the launch hall — screen, turntable and spotlight, a camera, the audience ---------- */
-  var KEYNOTE = '<svg class="doodle kn-draw" viewBox="0 0 1000 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+  var KEYNOTE = '<svg class="doodle kn-draw" viewBox="0 0 1000 624" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the wide, gently curved screen of a launch hall
     '<path d="M70 44 Q500 14 930 44 V304 Q500 334 70 304 Z"/>' +
     // the stage and the little turntable at its centre

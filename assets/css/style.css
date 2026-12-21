@@ -1970,3 +1970,7 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 /* going in: everything in the window — the phone as tall as the window allows */
 .ph-big { height: calc(100vh - 300px) !important; min-height: 360px; }
 .in-room { gap: 12px; margin: 8px 0 20px; }
+
+/* Concept: the picture now ends at the last row's shoulders, so the chat ends there too */
+.kn-screen { top: 4.04% !important; height: 44.2% !important; }
+.kn-hero { top: 63.1% !important; }
