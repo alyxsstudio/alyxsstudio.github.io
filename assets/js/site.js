@@ -1118,24 +1118,24 @@
   }
 
   /* ---------- Video: one room — phone, the sideways screens, the little theatre next door ---------- */
-  var VIDEO_ROOM = '<svg class="doodle vw-draw" viewBox="0 0 1200 520" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    // the phone on a little stand
-    '<rect x="66" y="146" width="108" height="190" rx="18" fill="var(--paper)"/><rect x="78" y="168" width="84" height="144" rx="5"/><rect x="104" y="154" width="32" height="6" rx="3"/>' +
-    '<path d="M96 336 L82 372 H158 L144 336"/>' +
-    // the console with the TV, an iPad on its stand and an open laptop
-    '<rect x="296" y="400" width="530" height="36" rx="8" fill="var(--paper)"/><path d="M322 436 V478 M800 436 V478"/>' +
-    '<path d="M560 198 L532 150 M560 198 L592 154"/><circle cx="530" cy="146" r="4"/><circle cx="594" cy="150" r="4"/>' +
-    '<g class="vw-signal"><path d="M610 136 q10 10 0 22 M622 128 q18 18 0 38" stroke-width=".9"/></g>' +
-    '<rect x="420" y="198" width="280" height="184" rx="14" fill="var(--paper)"/><rect x="432" y="212" width="256" height="144" rx="4"/><path d="M520 382 L510 400 M600 382 L610 400"/>' +
-    '<rect x="314" y="318" width="100" height="74" rx="9" fill="var(--paper)"/><rect x="322" y="326" width="84" height="58" rx="3" stroke-width=".9"/><path d="M380 392 L392 400" stroke-width=".9"/>' +
-    '<rect x="722" y="324" width="92" height="62" rx="6" fill="var(--paper)"/><rect x="729" y="331" width="78" height="48" rx="2" stroke-width=".9"/><path d="M712 392 H824 L830 400 H706 Z" fill="var(--paper)"/>' +
-    // next door: the little theatre — its lit sign, the arch, the curtains drawn back, the rope
-    '<rect x="902" y="84" width="252" height="74" rx="12" fill="var(--paper)"/>' + [920, 950, 980, 1010, 1040, 1070, 1100, 1130].map(function (x) { return '<circle cx="' + x + '" cy="96" r="3.5"/><circle cx="' + x + '" cy="146" r="3.5"/>'; }).join("") +
-    '<text x="1028" y="127" text-anchor="middle" class="sk-t sk-big">NOW SHOWING</text>' +
-    '<path d="M936 436 V236 Q936 176 1028 176 Q1120 176 1120 236 V436"/><path d="M948 436 V240 Q948 190 1028 190 Q1108 190 1108 240 V436" stroke-width=".8"/>' +
-    '<g class="vw-glow"><path d="M1010 260 L1046 284 L1010 308 Z" stroke-width="1.1"/></g>' +
-    '<g class="vw-curtL"><path d="M950 236 Q964 340 952 430 Q976 432 984 414 Q974 330 1000 196 Q1028 300 1028 436 H950 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M1106 236 Q1092 340 1104 430 Q1080 432 1072 414 Q1082 330 1056 196 Q1028 300 1028 436 H1106 Z" fill="var(--paper)"/></g>' +
-    '<path d="M924 470 V420 M1132 470 V420"/><circle cx="924" cy="416" r="5"/><circle cx="1132" cy="416" r="5"/><path d="M928 418 Q1028 452 1128 418" stroke-width=".9"/>' +
+  var VIDEO_ROOM = '<svg class="doodle vw-draw" viewBox="0 0 1200 540" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    // a corner to curl up in: the armchair, a little round table, a phone on its stand for the tall videos
+    '<g transform="translate(-250 -12)"><path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
+    '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/></g>' +
+    '<ellipse cx="262" cy="396" rx="46" ry="10" fill="var(--paper)"/><path d="M262 406 V496 M236 500 Q262 490 288 500"/>' +
+    '<rect x="230" y="268" width="64" height="118" rx="12" fill="var(--paper)"/><rect x="236" y="282" width="52" height="92" rx="4"/><rect x="252" y="273" width="20" height="4" rx="2"/><path d="M246 386 L240 394 M278 386 L284 394" stroke-width=".9"/>' +
+    // the low console: the TV in the middle, an iPad on its stand, a laptop open — the sideways screens
+    '<rect x="360" y="416" width="520" height="30" rx="8" fill="var(--paper)"/><path d="M384 446 V500 M856 446 V500"/>' +
+    '<rect x="470" y="226" width="320" height="184" rx="14" fill="var(--paper)"/><rect x="482" y="238" width="296" height="166.5" rx="4"/><path d="M590 410 L584 416 M670 410 L676 416"/>' +
+    '<rect x="374" y="346" width="86" height="64" rx="8" fill="var(--paper)"/><rect x="381" y="353" width="72" height="50" rx="2" stroke-width=".9"/><path d="M430 410 L440 416" stroke-width=".9"/>' +
+    '<rect x="806" y="364" width="64" height="44" rx="5" fill="var(--paper)"/><rect x="811" y="369" width="54" height="34" rx="2" stroke-width=".9"/><path d="M798 410 H878 L882 416 H794 Z" fill="var(--paper)"/>' +
+    // through an arch, the little theatre next door: its plaque, curtains tied back, the screen, the projector's beam, two seats
+    '<rect x="1000" y="82" width="140" height="30" rx="10" fill="var(--paper)"/><text x="1070" y="102" text-anchor="middle" class="sk-t">NOW SHOWING</text>' +
+    '<path d="M930 500 V190 Q930 122 1050 122 Q1170 122 1170 190 V500"/>' +
+    '<rect x="990" y="176" width="160" height="92" rx="3"/><g class="vw-glow"><path d="M1060 206 L1086 222 L1060 238 Z" stroke-width="1.1"/></g>' +
+    '<path d="M960 160 L990 178 M960 160 L990 266" stroke-width=".7" stroke-dasharray="3 7"/><rect x="946" y="150" width="18" height="14" rx="3"/>' +
+    '<g class="vw-curtL"><path d="M942 176 Q954 300 944 420 Q962 424 970 408 Q962 300 978 170 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M1158 176 Q1146 300 1156 420 Q1138 424 1130 408 Q1138 300 1122 170 Z" fill="var(--paper)"/></g>' +
+    '<path d="M996 492 V452 Q996 432 1018 432 H1034 Q1056 432 1056 452 V492" fill="var(--paper)"/><path d="M1078 492 V452 Q1078 432 1100 432 H1116 Q1138 432 1138 452 V492" fill="var(--paper)"/>' +
     "</g></svg>";
 
   /* ---------- Gift Shop: one shop, end to end ---------- */
@@ -1560,7 +1560,7 @@
         var zone = function (k, l, t, w, h) { return '<a class="vz vz-' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>' + (EDIT ? '<button type="button" class="room-plus" style="left:' + (l + w) + "%;top:" + t + '%;right:auto" data-act="new" data-kind="media" data-shelf="watch" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : ""); };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
           '<span class="scr vw-phone">' + screenThumbs("phone", rooms.phone) + '</span><span class="scr vw-tv">' + screenThumbs("tv", rooms.tv) + "</span>" +
-          zone("phone", 4, 24, 13.5, 52) + zone("tv", 24, 34, 46, 52) + zone("cinema", 74, 14, 24, 76) + "</div>";
+          zone("phone", 17.5, 47, 8.5, 30) + zone("tv", 30, 40, 43.4, 46) + zone("cinema", 77.5, 14, 20, 78) + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +

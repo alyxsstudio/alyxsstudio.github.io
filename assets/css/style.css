@@ -1907,8 +1907,8 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .vw { position: relative; margin-top: 22px; color: var(--draw); }
 .vw-draw { display: block; width: 100%; height: auto; overflow: visible; }
 .vw .scr { position: absolute; overflow: hidden; display: block; background: none; }
-.vw-phone { left: 6.5%; top: 32.3%; width: 7%; height: 27.7%; border-radius: 4px; }
-.vw-tv { left: 36%; top: 40.8%; width: 21.33%; height: 27.7%; border-radius: 3px; }
+.vw-phone { left: 19.67%; top: 52.2%; width: 4.33%; height: 17%; border-radius: 4px; }
+.vw-tv { left: 40.17%; top: 44.07%; width: 24.67%; height: 30.83%; border-radius: 3px; }
 .vz { position: absolute; z-index: 2; border-radius: 18px; }
 .vz:hover { background: radial-gradient(ellipse, rgba(0,0,0,.035), transparent 70%); }
 .vw .room-plus { position: absolute; transform: translate(-50%, -50%); z-index: 3; }
@@ -1945,3 +1945,6 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 /* what you can tap shows its name when you point at it */
 .vz::after { content: attr(title); position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: calc(var(--u) * 12); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .vz:hover::after { opacity: 1; }
+
+.vw { margin-top: 28px; }
+.vw:has(.vz-tv:hover) .vw-signal { opacity: 0; }
