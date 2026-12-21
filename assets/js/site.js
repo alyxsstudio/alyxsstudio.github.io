@@ -1121,11 +1121,16 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
+  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
-    m.style.left = Math.min(x, window.innerWidth - 230) + "px"; m.style.top = Math.min(y, window.innerHeight - 40 * items.length - 20) + "px";
-    items.forEach(function (it) { var b = document.createElement("button"); b.type = "button"; b.textContent = it[0]; b.addEventListener("click", function () { m.remove(); it[1](); }); m.appendChild(b); });
+    m.style.left = Math.min(x, window.innerWidth - 44 * items.length - 20) + "px"; m.style.top = Math.min(y, window.innerHeight - 60) + "px";
+    items.forEach(function (it) {
+      var b = document.createElement("button"); b.type = "button"; b.title = it[0]; b.setAttribute("aria-label", it[0]);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (MENU_ICON[it[0]] || "") + "</g></svg>";
+      b.addEventListener("click", function () { m.remove(); it[1](); }); m.appendChild(b);
+    });
     document.body.appendChild(m);
     setTimeout(function () { document.addEventListener("pointerdown", function off(ev) { if (!m.contains(ev.target)) { m.remove(); document.removeEventListener("pointerdown", off, true); } }, true); }, 0);
   }
@@ -1147,6 +1152,8 @@
     items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
     items.push(["Hide the whole picture", function () { var M = L(); M.__hide = true; saveLayout(key, M); draw(true); }]);
     items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
+    if (UNDO.length) items.push(["Undo", function () { var u = UNDO.pop(); REDO.push([u[0], JSON.stringify((((D.layout || {}).scenes || {})[u[0]]) || {})]); saveLayout(u[0], JSON.parse(u[1]), true); draw(true); }]);
+    if (REDO.length) items.push(["Redo", function () { var r = REDO.pop(); UNDO.push([r[0], JSON.stringify((((D.layout || {}).scenes || {})[r[0]]) || {})]); saveLayout(r[0], JSON.parse(r[1]), true); draw(true); }]);
     ownerMenu(e.clientX + 6, e.clientY + 6, items);
   });
   // one click in a picture waits a moment, in case it becomes a double-click (only for you)
@@ -1353,7 +1360,9 @@
       }
     });
   }
-  function saveLayout(key, L) {
+  var UNDO = [], REDO = [];
+  function saveLayout(key, L, noHist) {
+    if (!noHist) { UNDO.push([key, JSON.stringify((((D.layout || {}).scenes || {})[key]) || {})]); REDO = []; }
     D.layout = D.layout || { scenes: {} }; D.layout.scenes = D.layout.scenes || {}; D.layout.scenes[key] = L;
     clearTimeout(saveLayout.t);
     saveLayout.t = setTimeout(function () { withEditor(function () { window.AlyxEditor.saveLayout(key, L, editorCtx()); }); }, 600);
@@ -1932,8 +1941,10 @@
           : x.l.url ? '<a class="pp-row" href="' + esc(x.l.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<span class="pp-row off">' + inner + "</span>";
       }).join("") + (s.phone ? '<a class="pp-row" href="tel:' + esc(String(s.phone).replace(/[^+\d]/g, "")) + '"><span class="pp-ic">' + platformIcon("phone") + '</span><span class="pp-n">Call</span><span class="pp-a">' + esc(s.phone) + "</span></a>" : "") +
         (EDIT ? '<button type="button" class="pp-row pp-add" data-act="item" data-file="follow"><span class="pp-n">+ Add a place</span></button>' : "");
-      var panel = STATE.phoneOpen ? '<div class="ph-panel" role="dialog" aria-label="Find me here">' + lines + "</div>" : "";
-      var mail = STATE.mailOpen ? '<div class="mail-modal" role="dialog" aria-label="Send me a letter"><div class="mail-card"><button type="button" class="mail-close" data-act="mailbox" aria-label="Close">×</button>' +
+      // the phone's list opens in the same window as the letter: centred, with × at its corner; a tap outside closes it
+      var panel = STATE.phoneOpen ? '<div class="mail-modal" data-close="phone" role="dialog" aria-label="Find me here"><div class="mail-card pp-card"><button type="button" class="mail-close" data-act="phone" aria-label="Close">×</button>' +
+        '<p class="pp-h">Find me here</p><div class="pp-list">' + lines + "</div></div></div>" : "";
+      var mail = STATE.mailOpen ? '<div class="mail-modal" data-close="mailbox" role="dialog" aria-label="Send me a letter"><div class="mail-card"><button type="button" class="mail-close" data-act="mailbox" aria-label="Close">×</button><p class="pp-h">Send me a letter</p>' +
           '<form class="mail-form" data-form="message">' +
           '<label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
           '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label>' +
@@ -1943,8 +1954,8 @@
       return pageHead("follow") + '<div class="contact-scene cs-grid">' +
         '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Find me here</p>' +
         '<button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Send me a letter">' + device("mailbox") + "</button>" +
-        '<div class="cs-phone' + (STATE.phoneOpen ? " lifted" : "") + '" data-scene="phone"><button type="button" class="ph-tap" data-act="phone" aria-label="Find me here"></button>' + device("phone2", '<span class="ph-screen">' + esc(STATE.phoneOpen ? "Hello!" : "") + "</span>") + panel + "</div>" +
-        "</div>" + mail;
+        '<div class="cs-phone' + (STATE.phoneOpen ? " lifted" : "") + '" data-scene="phone"><button type="button" class="ph-tap" data-act="phone" aria-label="Find me here"></button>' + device("phone2", '<span class="ph-screen">' + esc(STATE.phoneOpen ? "Hello!" : "") + "</span>") + "</div>" +
+        "</div>" + mail + panel;
     },
 
     write: function () {
@@ -2291,6 +2302,9 @@
     }
   });
   app.addEventListener("click", function (e) {
+    var bd = e.target.classList && e.target.classList.contains("mail-modal") ? e.target.getAttribute("data-close") : "";
+    if (bd === "phone") { STATE.phoneOpen = false; draw(true); return; }
+    if (bd === "mailbox") { STATE.mailOpen = false; draw(true); return; }
     var t = e.target.closest("[data-act]");
     if (!t) return;
     var act = t.getAttribute("data-act");
