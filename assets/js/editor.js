@@ -1687,7 +1687,8 @@
     store: { key: "items", name: "item", first: true },
     traces: { key: "items", name: "trace", first: false },
     follow: { key: "groups", name: "group", first: false },
-    spots: { key: "items", name: "pin", first: false }
+    spots: { key: "items", name: "pin", first: false },
+    comments: { key: "items", name: "comment", first: false }
   };
   var TRACE_KINDS = ["Published", "Shown", "Talks", "Collaborations", "Memberships", "Mentions"];
   function viewList(file) { var d = CTX.D[file] = CTX.D[file] || {}; var k = LISTS[file].key; if (!Array.isArray(d[k])) d[k] = []; return d[k]; }
@@ -1726,6 +1727,9 @@
         body = '<div class="ed-row2">' + field("Kind (pick or type)", input("kind", it.kind || "Published", "text", ' list="cats-traces"')) + field("Year", input("year", it.year, "text", ' placeholder="2026"')) + "</div>" +
           datalist("cats-traces", categoriesOf("traces", "kind")) +
           field("What", input("title", it.title)) + field("Where (journal, gallery, event…)", input("where", it.where)) + field("Link (optional)", input("url", it.url, "url"));
+      }
+      if (file === "comments") {
+        body = field("Name", input("name", it.name)) + field("Words", input("text", it.text)) + '<input type="hidden" name="item" value="' + esc(it.item || "") + '">';
       }
       if (file === "spots") {
         body = '<p class="ed-hint">A pin in the picture. Visitors tap it to open the link.</p>' + field("Name (optional, shown when you point at it)", input("title", it.title)) +
@@ -2174,5 +2178,10 @@
       .then(function (o) { CTX.D.layout = clone(o); rawData().layout = clone(o); toast("Saved. The site updates in about a minute."); })
       .catch(function (err) { toast(explain(err)); });
   }
-  window.AlyxEditor = { saveLayout: function (key, L, ctx) { if (ctx) CTX = ctx; return saveLayout(key, L); }, saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
+  function addComment(c) {
+    return changeFile("data/comments.json", function (o) { o.items = o.items || []; o.items.push(c); return o; }, "A word in the live chat")
+      .then(function (o) { CTX.D.comments = clone(o); rawData().comments = clone(o); })
+      .catch(function (err) { toast(explain(err)); });
+  }
+  window.AlyxEditor = { addComment: function (c, ctx) { if (ctx) CTX = ctx; return addComment(c); }, saveLayout: function (key, L, ctx) { if (ctx) CTX = ctx; return saveLayout(key, L); }, saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
 })();

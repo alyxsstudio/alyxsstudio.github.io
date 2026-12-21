@@ -1132,16 +1132,50 @@
 
   /* ---------- Concept: the launch hall — screen, turntable and spotlight, a camera, the audience ---------- */
   var KEYNOTE = '<svg class="doodle kn-draw" viewBox="0 0 1000 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    '<rect x="230" y="30" width="540" height="304" rx="14"/>' +
-    '<path d="M500 0 V8"/><path d="M470 8 H530 L520 30 H480 Z" stroke-width=".9"/>' +
-    '<path d="M430 470 L476 350 M570 470 L524 350" stroke-width=".7" stroke-dasharray="3 8"/>' +
-    '<ellipse cx="500" cy="472" rx="120" ry="22" fill="var(--paper)"/><path d="M380 472 V492 Q500 520 620 492 V472" fill="var(--paper)"/>' +
-    '<path d="M840 470 V360"/><path d="M840 470 L812 560 M840 470 L868 560 M840 470 V560" stroke-width=".9"/><rect x="800" y="320" width="74" height="44" rx="8" fill="var(--paper)"/><circle cx="822" cy="342" r="12"/><path d="M874 334 l22 -10 v36 l-22 -10" />' +
-    [70, 160, 250, 340, 430, 520, 610, 700].map(function (x, n) { var y = 560 + (n % 2) * 8; return '<circle cx="' + x + '" cy="' + (y - 26) + '" r="22" fill="var(--paper)"/><path d="M' + (x - 40) + ' ' + (y + 40) + ' Q' + (x - 38) + ' ' + (y - 4) + ' ' + x + ' ' + (y - 4) + ' Q' + (x + 38) + ' ' + (y - 4) + ' ' + (x + 40) + ' ' + (y + 40) + '" fill="var(--paper)"/>'; }).join("") +
-    '<path d="M80 120 Q120 60 170 90 M70 180 Q110 140 150 160" stroke-width=".7"/>' +
+    // the wide, gently curved screen of a launch hall
+    '<path d="M70 44 Q500 14 930 44 V304 Q500 334 70 304 Z"/>' +
+    // the stage and the little turntable at its centre
+    '<path d="M40 404 Q500 362 960 404"/><path d="M40 404 V420 Q500 378 960 420 V404" stroke-width=".9"/>' +
+    '<path d="M424 392 V402 Q500 414 576 402 V392"/><ellipse cx="500" cy="392" rx="76" ry="12" fill="var(--paper)"/>' +
+    // the audience, row upon row, the nearest the largest
+    '<path d="M92 500 Q94 482 120 482 Q145 482 148 500" fill="var(--paper)"/><circle cx="120" cy="470" r="14" fill="var(--paper)"/>' +
+    '<path d="M162 503 Q164 485 190 485 Q215 485 218 503" fill="var(--paper)"/><circle cx="190" cy="473" r="14" fill="var(--paper)"/>' +
+    '<path d="M232 500 Q234 482 260 482 Q285 482 288 500" fill="var(--paper)"/><circle cx="260" cy="470" r="14" fill="var(--paper)"/>' +
+    '<path d="M302 503 Q304 485 330 485 Q355 485 358 503" fill="var(--paper)"/><circle cx="330" cy="473" r="14" fill="var(--paper)"/>' +
+    '<path d="M372 500 Q374 482 400 482 Q425 482 428 500" fill="var(--paper)"/><circle cx="400" cy="470" r="14" fill="var(--paper)"/>' +
+    '<path d="M442 503 Q444 485 470 485 Q495 485 498 503" fill="var(--paper)"/><circle cx="470" cy="473" r="14" fill="var(--paper)"/>' +
+    '<path d="M512 500 Q514 482 540 482 Q565 482 568 500" fill="var(--paper)"/><circle cx="540" cy="470" r="14" fill="var(--paper)"/>' +
+    '<path d="M582 503 Q584 485 610 485 Q635 485 638 503" fill="var(--paper)"/><circle cx="610" cy="473" r="14" fill="var(--paper)"/>' +
+    '<path d="M652 500 Q654 482 680 482 Q705 482 708 500" fill="var(--paper)"/><circle cx="680" cy="470" r="14" fill="var(--paper)"/>' +
+    '<path d="M722 503 Q724 485 750 485 Q775 485 778 503" fill="var(--paper)"/><circle cx="750" cy="473" r="14" fill="var(--paper)"/>' +
+    '<path d="M792 500 Q794 482 820 482 Q845 482 848 500" fill="var(--paper)"/><circle cx="820" cy="470" r="14" fill="var(--paper)"/>' +
+    '<path d="M862 503 Q864 485 890 485 Q915 485 918 503" fill="var(--paper)"/><circle cx="890" cy="473" r="14" fill="var(--paper)"/>' +
+    '<path d="M54 554 Q57 531 90 531 Q122 531 126 554" fill="var(--paper)"/><circle cx="90" cy="515" r="18" fill="var(--paper)"/>' +
+    '<path d="M134 557 Q137 534 170 534 Q202 534 206 557" fill="var(--paper)"/><circle cx="170" cy="518" r="18" fill="var(--paper)"/>' +
+    '<path d="M214 554 Q217 531 250 531 Q282 531 286 554" fill="var(--paper)"/><circle cx="250" cy="515" r="18" fill="var(--paper)"/>' +
+    '<path d="M294 557 Q297 534 330 534 Q362 534 366 557" fill="var(--paper)"/><circle cx="330" cy="518" r="18" fill="var(--paper)"/>' +
+    '<path d="M374 554 Q377 531 410 531 Q442 531 446 554" fill="var(--paper)"/><circle cx="410" cy="515" r="18" fill="var(--paper)"/>' +
+    '<path d="M454 557 Q457 534 490 534 Q522 534 526 557" fill="var(--paper)"/><circle cx="490" cy="518" r="18" fill="var(--paper)"/>' +
+    '<path d="M534 554 Q537 531 570 531 Q602 531 606 554" fill="var(--paper)"/><circle cx="570" cy="515" r="18" fill="var(--paper)"/>' +
+    '<path d="M614 557 Q617 534 650 534 Q682 534 686 557" fill="var(--paper)"/><circle cx="650" cy="518" r="18" fill="var(--paper)"/>' +
+    '<path d="M694 554 Q697 531 730 531 Q762 531 766 554" fill="var(--paper)"/><circle cx="730" cy="515" r="18" fill="var(--paper)"/>' +
+    '<path d="M774 557 Q777 534 810 534 Q842 534 846 557" fill="var(--paper)"/><circle cx="810" cy="518" r="18" fill="var(--paper)"/>' +
+    '<path d="M854 554 Q857 531 890 531 Q922 531 926 554" fill="var(--paper)"/><circle cx="890" cy="515" r="18" fill="var(--paper)"/>' +
+    '<path d="M82 620 Q86 589 130 589 Q173 589 178 620" fill="var(--paper)"/><circle cx="130" cy="568" r="24" fill="var(--paper)"/>' +
+    '<path d="M192 623 Q196 592 240 592 Q283 592 288 623" fill="var(--paper)"/><circle cx="240" cy="571" r="24" fill="var(--paper)"/>' +
+    '<path d="M302 620 Q306 589 350 589 Q393 589 398 620" fill="var(--paper)"/><circle cx="350" cy="568" r="24" fill="var(--paper)"/>' +
+    '<path d="M412 623 Q416 592 460 592 Q503 592 508 623" fill="var(--paper)"/><circle cx="460" cy="571" r="24" fill="var(--paper)"/>' +
+    '<path d="M522 620 Q526 589 570 589 Q613 589 618 620" fill="var(--paper)"/><circle cx="570" cy="568" r="24" fill="var(--paper)"/>' +
+    '<path d="M632 623 Q636 592 680 592 Q723 592 728 623" fill="var(--paper)"/><circle cx="680" cy="571" r="24" fill="var(--paper)"/>' +
+    '<path d="M742 620 Q746 589 790 589 Q833 589 838 620" fill="var(--paper)"/><circle cx="790" cy="568" r="24" fill="var(--paper)"/>' +
+    '<path d="M852 623 Q856 592 900 592 Q943 592 948 623" fill="var(--paper)"/><circle cx="900" cy="571" r="24" fill="var(--paper)"/>' +
     "</g></svg>";
   var KN_TIMER = 0;
+  var KN_FEED = 0;
   function keynoteRun(root) {
+    clearInterval(KN_FEED);
+    var feed = root.querySelector(".kn-feed");
+    if (feed && feed.children.length > 4) KN_FEED = setInterval(function () { if (!document.body.contains(feed)) return clearInterval(KN_FEED); if (feed.matches(":hover")) return; feed.appendChild(feed.firstElementChild); }, 2600);
     clearInterval(KN_TIMER);
     var sc = root.querySelector(".kn-screen"); if (!sc) return;
     var sl = sc.querySelectorAll(".kn-slide"); if (sl.length < 2) return;
@@ -1577,25 +1611,29 @@
     },
 
     design: function () {
-      // a launch event: a big screen playing the slides on its own, a little turntable under a spotlight with the thing on
-      // it, a camera filming, the audience's heads in the dark — LIVE and REPLAY lights. Below, the line-up; tap one to put
-      // it on stage. (+ adds a new one: pictures become the slides, the line under them is the talk, plus a video or link.)
+      // a launch event: one wide curved screen playing the slides (with a news line running along its foot and LIVE in its
+      // corner), the thing turning on a small stage, the hall full of seats — and beside it a live chat where visitors can
+      // leave a word. Below, the line-up; tap one to put it on stage.
       var its = (D.design || {}).items || [];
       var at = Math.min(STATE.conceptI || 0, Math.max(0, its.length - 1)), it = its[at] || null, imgs = it ? list(it.images) : [];
       var slides = imgs.length ? imgs.map(function (im, n) { return '<img class="kn-slide' + (n ? "" : " on") + '" src="' + esc(asset(im)) + '" alt="">'; }).join("") : '<span class="kn-blank"></span>';
-      var hero = imgs[0] ? '<img src="' + esc(asset(imgs[0])) + '" alt="">' : "";
-      var lights = '<p class="kn-lights"><span class="kn-live"><i></i>LIVE</span>' + (it && it.video ? '<a class="kn-tag" href="' + esc(it.video) + '" target="_blank" rel="noopener">REPLAY</a>' : '<span class="kn-tag">REPLAY</span>') +
-        '<span class="kn-tag">ON TV</span>' + (it && it.link ? '<a class="kn-tag" href="' + esc(it.link) + '" target="_blank" rel="noopener">MORE ↗</a>' : "") + "</p>";
+      var ticker = it ? [it.title, it.note, it.price].filter(Boolean).join("  ·  ") : ((D.settings || {}).name || "Alyx's Studio") + "  ·  Coming soon";
+      var screen = '<div class="kn-screen">' + slides + '<span class="kn-live"><i></i>LIVE</span>' + (it && it.video ? '<a class="kn-replay" href="' + esc(it.video) + '" target="_blank" rel="noopener">REPLAY</a>' : "") +
+        '<div class="kn-ticker"><span>' + esc(ticker) + "  ·  " + esc(ticker) + "  ·  " + esc(ticker) + "</span></div></div>";
+      var hero = '<div class="kn-hero">' + (imgs[0] ? '<img src="' + esc(asset(imgs[0])) + '" alt="">' : "") + "</div>";
+      var cs = ((D.comments || {}).items || []).filter(function (c) { return !it || !c.item || c.item === it.id; });
+      var chat = '<aside class="kn-chat"><p class="kn-chat-h"><i></i>Live chat</p><div class="kn-feed">' +
+        (cs.length ? cs.map(function (c, n) { return '<p class="kn-c"><b>' + esc(c.name || "Guest") + "</b> " + esc(c.text) + (EDIT ? ' <button type="button" class="kn-x" data-act="item" data-file="comments" data-i="' + ((D.comments.items || []).indexOf(c)) + '" aria-label="Edit">✎</button>' : "") + "</p>"; }).join("")
+          : '<p class="kn-c kn-empty">Say something — your words show up here.</p>') + "</div>" +
+        '<form class="kn-say" data-item="' + esc(it ? it.id : "") + '"><input class="ed-input" name="name" maxlength="40" placeholder="Name"><input class="ed-input" name="text" maxlength="400" placeholder="Say something…" required><button type="submit" class="pill solid">Send</button></form></aside>';
       var lineup = its.map(function (x, n) {
         var im = list(x.images)[0];
         return '<button type="button" class="kn-pick' + (n === at ? " on" : "") + '" data-act="kn-pick" data-i="' + n + '" title="' + esc(x.title || "") + '">' + (im ? '<img src="' + esc(asset(im)) + '" alt="">' : "<span></span>") + "</button>";
       }).join("") + (EDIT ? '<button type="button" class="kn-pick kn-add" data-act="new" data-kind="design" aria-label="New">+</button>' : "");
-      return pageHead("design") + '<div class="kn" data-scene="stage">' + KEYNOTE +
-        '<div class="kn-screen">' + slides + "</div>" + lights +
-        '<div class="kn-hero">' + hero + "</div>" +
+      return pageHead("design") + '<div class="kn-wrap"><div class="kn" data-scene="stage">' + KEYNOTE + screen + hero + "</div>" + chat + "</div>" +
         (it ? '<div class="kn-talk"><p class="kn-title">' + esc(it.title || "") + "</p>" + (it.note ? '<p class="kn-note">' + esc(it.note) + "</p>" : "") +
-          (it.price ? '<p class="kn-price">' + esc(it.price) + "</p>" : "") + (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(it.id) + '">Edit</button></p>' : "") + "</div>" : "") +
-        "</div>" + '<div class="kn-lineup">' + lineup + "</div>";
+          (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(it.id) + '">Edit</button></p>' : "") + "</div>" : "") +
+        '<div class="kn-lineup">' + lineup + "</div>";
     },
     design_old: function () {
       var its = (D.design || {}).items || [];
@@ -2031,6 +2069,16 @@
     var c = f.querySelector(".mail-count"); if (c) c.textContent = e.target.value.length.toLocaleString() + " / 10,000";
   });
   app.addEventListener("submit", function (e) {
+    var k = e.target; if (!k.matches || !k.matches(".kn-say")) return;
+    e.preventDefault();
+    var c = { item: k.getAttribute("data-item"), name: k.name.value.trim() || "Guest", text: k.text.value.trim().slice(0, 400), at: new Date().toISOString() };
+    if (!c.text) return;
+    var feed = app.querySelector(".kn-feed"), p = document.createElement("p"); p.className = "kn-c"; p.innerHTML = "<b>" + esc(c.name) + "</b> " + esc(c.text);
+    var empty = feed.querySelector(".kn-empty"); if (empty) empty.remove(); feed.appendChild(p); feed.scrollTop = feed.scrollHeight; k.text.value = "";
+    if (EDIT) withEditor(function () { window.AlyxEditor.addComment(c, editorCtx()); });
+    else if ((D.settings || {}).message_endpoint) fetch(D.settings.message_endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ kind: "comment", comment: c }) }).catch(function () {});
+  });
+  app.addEventListener("submit", function (e) {
     var f = e.target; if (!f.matches || !f.matches(".mail-form")) return;
     e.preventDefault();
     var s = D.settings || {}, msg = { name: f.name.value.trim(), email: f.email.value.trim(), contact: f.contact.value.trim(), text: f.text.value.slice(0, 10000), page: location.href, at: new Date().toISOString() };
@@ -2169,7 +2217,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=30").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=31").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -2296,7 +2344,7 @@
       var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s);
     });
   }
-  var FILES = ["settings", "theme", "sections", "follow", "books", "store", "traces", "spots", "layout"];
+  var FILES = ["settings", "theme", "sections", "follow", "books", "store", "traces", "spots", "layout", "comments"];
   var GEN = ["daily", "ongoing", "visual", "design", "media"];
 
   /* drafts from the editor's preview (unsaved changes) */
