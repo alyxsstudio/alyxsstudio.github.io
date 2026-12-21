@@ -2071,3 +2071,24 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .page-head h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .page-head { min-height: 0 !important; padding-block: 2px 0 !important; }
 .page-head .head-row:not(:has(.page-tools)) { display: none; }
+/* for you only: room above each picture for its Move · hide button, so it never sits on the page's line */
+body:has(.lay-toggle) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wrap, .rooms) { margin-top: 46px !important; }
+.lay-toggle { top: -36px !important; font-size: calc(var(--u) * 11); padding: 3px 10px; }
+.gs-scene .lay-toggle, .gs-shop .lay-toggle { top: -32px !important; }
+
+/* beside whatever piece you point at (only you): ✥ drag it somewhere else, or Hide it */
+.piece-bar { position: fixed; z-index: 80; display: flex; gap: 4px; transform: translateX(-100%); }
+.piece-bar[hidden] { display: none; }
+.piece-bar button { height: 26px; min-width: 26px; padding: 0 9px; border-radius: 999px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.pb-move { cursor: grab !important; }
+.lay-sel { outline: none; }
+svg.doodle .lay-sel { opacity: .5; }
+.gs-item.lay-sel, .sc-book.lay-sel, .spot.lay-sel { outline: 1px dashed var(--mute); outline-offset: 3px; }
+[data-scene] svg.doodle { pointer-events: auto; }
+[data-scene] svg.doodle [data-lk] { pointer-events: visiblePainted; }
+/* the whole picture's two buttons appear when you point at the picture */
+.lay-whole { opacity: 0; transition: opacity .2s; }
+[data-scene]:hover > .lay-whole { opacity: 1; }
+.lay-whole { left: 0 !important; top: -34px !important; }
+.lay-reset { left: 170px !important; }
+body:has(.lay-whole) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wrap, .rooms) { margin-top: 46px !important; }

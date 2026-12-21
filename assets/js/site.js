@@ -1270,17 +1270,13 @@
       });
       sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
       sc.classList.toggle("lay-off", !!L.__hide);
-      // beside every picture: its own Move · hide button
-      if (EDIT && !sc.querySelector(":scope > .lay-toggle")) {
-        var tg = document.createElement("button"); tg.type = "button"; tg.className = "mini-btn lay-toggle";
-        tg.textContent = STATE.arrange ? "✓ Done" : "✥ Move · hide";
-        tg.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
-        tg.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); STATE.arrange = !STATE.arrange; draw(true); });
-        sc.appendChild(tg);
-      }
-      if (EDIT && STATE.arrange && !sc.querySelector(":scope > .lay-whole")) {
+      if (EDIT && !sc.querySelector(":scope > .lay-whole")) {
         var b = document.createElement("button"); b.type = "button"; b.className = "mini-btn lay-whole";
         b.textContent = L.__hide ? "Show this picture again" : "Hide this whole picture";
+        var rb = document.createElement("button"); rb.type = "button"; rb.className = "mini-btn lay-whole lay-reset"; rb.textContent = "Put it back as it was";
+        rb.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+        rb.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); saveLayout(layKey(sc), {}); draw(true); });
+        sc.appendChild(rb);
         b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
         b.addEventListener("click", function (e) {
           e.preventDefault(); e.stopPropagation();
@@ -1297,7 +1293,40 @@
     clearTimeout(saveLayout.t);
     saveLayout.t = setTimeout(function () { withEditor(function () { window.AlyxEditor.saveLayout(key, L, editorCtx()); }); }, 600);
   }
-  var LAY = null;
+  var LAY = null, PB = null, PBel = null, PBt = 0;
+  function pieceBar() {
+    if (PB) return PB;
+    PB = document.createElement("div"); PB.className = "piece-bar"; PB.hidden = true;
+    PB.innerHTML = '<button type="button" class="pb-move" title="Drag to move">✥</button><button type="button" class="pb-hide" title="Hide this">Hide</button>';
+    document.body.appendChild(PB);
+    PB.addEventListener("mouseenter", function () { clearTimeout(PBt); });
+    PB.addEventListener("mouseleave", function () { PBt = setTimeout(function () { PB.hidden = true; }, 400); });
+    PB.querySelector(".pb-move").addEventListener("pointerdown", function (e) { if (PBel) { e.preventDefault(); startLay(PBel, e); } });
+    PB.querySelector(".pb-hide").addEventListener("click", function () {
+      if (!PBel) return; var sc = PBel.closest("[data-scene]"), key = layKey(sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
+      L[PBel.getAttribute("data-lk")] = { hide: true }; PBel.classList.add("lay-hidden"); saveLayout(key, L); PB.hidden = true;
+    });
+    return PB;
+  }
+  app.addEventListener("mouseover", function (e) {
+    if (!EDIT || LAY) return;
+    var el = e.target.closest && e.target.closest("[data-scene] [data-lk]"); if (!el) return;
+    clearTimeout(PBt); PBel = el; var r = el.getBoundingClientRect(), b = pieceBar();
+    b.hidden = false; b.style.left = Math.max(4, r.right - 6) + "px"; b.style.top = Math.max(4, r.top - 30) + "px";
+    Array.prototype.forEach.call(app.querySelectorAll(".lay-sel"), function (x) { x.classList.remove("lay-sel"); }); el.classList.add("lay-sel");
+  });
+  app.addEventListener("mouseout", function (e) {
+    var el = e.target.closest && e.target.closest("[data-scene] [data-lk]"); if (!el || !PB) return;
+    PBt = setTimeout(function () { PB.hidden = true; el.classList.remove("lay-sel"); }, 500);
+  });
+  window.addEventListener("scroll", function () { if (PB) PB.hidden = true; }, { passive: true });
+  function startLay(el, e) {
+    var sc = el.closest("[data-scene]"), svg = el.ownerSVGElement, r = (svg || sc).getBoundingClientRect(), vb = svg && svg.viewBox.baseVal;
+    var L = (((D.layout || {}).scenes || {})[layKey(sc)]) || {}, o = L[el.getAttribute("data-lk")] || {};
+    LAY = { el: el, sc: sc, x: e.clientX, y: e.clientY, moved: false, svg: svg, kx: svg ? vb.width / r.width : 100 / sc.getBoundingClientRect().width,
+      ky: svg ? vb.height / r.height : 100 / sc.getBoundingClientRect().width, dx0: o.dx || 0, dy0: o.dy || 0 };
+    if (PB) PB.hidden = true;
+  }
   app.addEventListener("pointerdown", function (e) {
     if (!EDIT || !STATE.arrange) return;
     var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc) return;
