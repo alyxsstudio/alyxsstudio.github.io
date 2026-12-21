@@ -1517,11 +1517,11 @@
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
   function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
-  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card")); }
+  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt")); }
   function pieceKey(el, sc) {
     if (el.getAttribute("data-part")) return el.getAttribute("data-part");
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
-    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card"), el);
+    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt"), el);
   }
   // a piece's place and size inside its drawing: moved by dx/dy, scaled about its own middle
   function pieceT(el, o) {
@@ -1571,7 +1571,7 @@
         if (el.namespaceURI === "http://www.w3.org/2000/svg") {
           if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || "");
           el.setAttribute("transform", pieceT(el, o));
-        } else { el.style.marginLeft = (o.dx || 0) + "%"; el.style.marginTop = (o.dy || 0) + "%"; el.style.scale = o.s ? String(o.s) : ""; }   // % of the picture's width, both ways
+        } else { var sw = sc.getBoundingClientRect().width; el.style.translate = ((o.dx || 0) * sw / 100) + "px " + ((o.dy || 0) * sw / 100) + "px"; el.style.scale = o.s ? String(o.s) : ""; }   // % of the picture's width, both ways
       });
       var bx = L.__box; sc.style.transform = bx ? "translate(" + (bx.dx || 0) + "%, " + (bx.dy || 0) + "%) scale(" + (bx.s || 1) + ")" : ""; sc.style.transformOrigin = bx ? "50% 0" : "";
       sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
@@ -1666,6 +1666,7 @@
     PBt = setTimeout(function () { PB.hidden = true; el.classList.remove("lay-sel"); }, 500);
   });
   window.addEventListener("scroll", function () { if (PB) PB.hidden = true; }, { passive: true });
+  app.addEventListener("dragstart", function (e) { if (EDIT && e.target.closest && e.target.closest("[data-scene]")) e.preventDefault(); });
   function startLay(el, e) {
     var sc = el.closest("[data-scene]"), svg = el.ownerSVGElement, r = (svg || sc).getBoundingClientRect(), vb = svg && svg.viewBox.baseVal;
     var L = (((D.layout || {}).scenes || {})[layKey(sc)]) || {}, o = L[el.getAttribute("data-lk")] || {};
@@ -1698,7 +1699,7 @@
     LAY.moved = true; LAY.dx = LAY.dx0 + dx; LAY.dy = LAY.dy0 + dy;
     var el = LAY.el;
     if (LAY.svg) { if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || ""); el.setAttribute("transform", pieceT(el, { dx: LAY.dx, dy: LAY.dy, s: LAY.s })); }
-    else { el.style.marginLeft = LAY.dx + "%"; el.style.marginTop = LAY.dy + "%"; }
+    else { var sw = LAY.sc.getBoundingClientRect().width; el.style.translate = (LAY.dx * sw / 100) + "px " + (LAY.dy * sw / 100) + "px"; }
   });
   // while arranging, tapping a picture's pieces doesn't open anything
   app.addEventListener("click", function (e) { if (EDIT && STATE.arrange && e.target.closest && e.target.closest("[data-scene] [data-lk]")) { e.preventDefault(); e.stopPropagation(); } }, true);
@@ -2260,7 +2261,7 @@
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form></div></div>';
       }
       if (r === "phone") {
-        return '<div class="cs-room">' + phone + '<div class="cs-side"><p class="cs-h">Keep in touch</p><p class="cs-lead">Follow along, subscribe for what’s new, or find the books.</p>' +
+        return '<div class="cs-room">' + phone + '<div class="cs-side" data-scene="keep"><p class="cs-h">Keep in touch</p><p class="cs-lead">Follow along, subscribe for what’s new, or find the books.</p>' +
           (follow.length ? '<p class="cs-sub">Follow &amp; subscribe</p><div class="kt-grid">' + follow.map(tile).join("") + "</div>" : "") +
           (shop.length ? '<p class="cs-sub">Books</p><div class="kt-grid">' + shop.map(tile).join("") + "</div>" : "") +
           (EDIT ? '<p class="owner-tools"><button type="button" class="pill" data-act="item" data-file="follow">+ Add a place</button></p>' : "") + "</div></div>";
