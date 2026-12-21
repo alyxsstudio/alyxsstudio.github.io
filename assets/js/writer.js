@@ -545,18 +545,53 @@
     };
   }
 
-  /* ---------- the list ---------- */
+  /* ---------- the list: a library reading room ---------- */
+  var LIB_G = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#lib-wob)">';
+  var LIB_DEFS = '<defs><filter id="lib-wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>';
+  var LIB_ROOM = '<svg class="lib-room" viewBox="0 0 900 230" aria-hidden="true">' + LIB_DEFS + LIB_G +
+    // the shelves on both sides, books leaning
+    [[16, 0], [770, 1]].map(function (p) {
+      var x = p[0], out = '<rect x="' + x + '" y="40" width="114" height="190" rx="6" fill="var(--paper)"/>';
+      [80, 130, 180].forEach(function (y) { out += '<path d="M' + x + ' ' + y + ' h114"/>'; });
+      [40, 80, 130].forEach(function (y, r) {
+        var bx = x + 10;
+        [12, 9, 14, 10, 8, 13, 11].forEach(function (w, n) { if (bx + w > x + 104) return; var h = 26 + ((n + r + p[1]) % 3) * 6; out += '<rect x="' + bx + '" y="' + (y + 40 - h) + '" width="' + w + '" height="' + h + '" rx="2"' + ((n + r) % 4 === 1 ? ' fill="var(--sun)" fill-opacity=".6"' : "") + "/>"; bx += w + 3; });
+      });
+      out += '<path d="M' + (x + 84) + ' 216 l14 -30"/><rect x="' + (x + 12) + '" y="194" width="40" height="10" rx="2"/><rect x="' + (x + 16) + '" y="184" width="34" height="10" rx="2"/>';
+      return out;
+    }).join("") +
+    // three tall arched windows and, over the middle one, a little dome
+    [230, 390, 550].map(function (x, i) {
+      return '<path d="M' + x + ' 200 V' + (i === 1 ? 92 : 104) + ' Q' + x + ' ' + (i === 1 ? 46 : 58) + ' ' + (x + 60) + ' ' + (i === 1 ? 46 : 58) + ' Q' + (x + 120) + ' ' + (i === 1 ? 46 : 58) + ' ' + (x + 120) + ' ' + (i === 1 ? 92 : 104) + ' V200 Z" fill="var(--paper)"/>' +
+        '<path d="M' + (x + 60) + ' ' + (i === 1 ? 46 : 58) + ' V200 M' + x + ' 140 H' + (x + 120) + '"/>';
+    }).join("") +
+    '<path d="M410 46 Q450 6 490 46"/><path d="M450 16 v-10"/><circle cx="450" cy="5" r="3" fill="var(--sun)"/>' +
+    '<circle cx="300" cy="96" r="8" fill="var(--sun)" fill-opacity=".8"/><path d="M466 108 q8 -6 16 0 M486 100 q6 -4 12 0" stroke-width="1.2"/>' +
+    // the lamp on the desk
+    '<path d="M676 226 h44 M698 226 V176"/><path d="M668 178 Q698 146 728 178 Z" fill="var(--sun)"/><path d="M684 186 l-6 14 M698 188 v16 M712 186 l6 14" stroke-width="1" opacity=".6"/>' +
+    '</g></svg>';
+  var LIB_LEGS = '<svg class="lib-legs" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true">' + LIB_G +
+    '<path d="M70 0 V62 M90 0 V40 M830 0 V62 M810 0 V40 M90 30 H810"/>' +
+    '<path d="M160 6 Q160 44 190 46 H236 Q262 46 262 12" fill="var(--paper)"/><path d="M640 12 Q640 46 666 46 H712 Q742 44 742 6" fill="var(--paper)"/></g></svg>';
+
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
     el.innerHTML = '<div class="page-head"><h1>' + esc(W.ctx.title || "Thesis") + '</h1><p class="intro">Your articles. Only you can see this page; everything is saved privately as you work.</p></div>' +
       '<p class="j-hint wr-cloud" hidden></p>' +
       (W.movedNote ? '<p class="wr-moved">' + esc(W.movedNote) + "</p>" : "") +
       missingMoved().map(function (m) { return '<p class="wr-moved">“' + esc(m.title) + '” from Novel isn\'t here yet' + (W.moveErr ? " (" + esc(W.moveErr) + ")" : "") + '. <button type="button" class="pill solid" data-l="move">Bring “' + esc(m.title) + '” here</button></p>'; }).join("") +
-      '<p class="owner-tools"><button type="button" class="pill solid" data-l="new">+ New article</button></p>' +
-      (list.length ? '<ul class="wr-list">' + list.map(function (x) {
-        return '<li><a href="#p=' + esc(x.id) + '"><span class="wr-l-title">' + esc(x.title || "Untitled") + '</span><span class="wr-l-meta">' + (x.chapters ? x.chapters + (x.chapters === 1 ? " chapter · " : " chapters · ") : "") + fmtN(x.words || 0) + " 字 / words · " +
-          (x.updated ? new Date(x.updated).toLocaleDateString() : "") + '</span></a><button type="button" class="mini-btn" data-l="del" data-id="' + esc(x.id) + '">Remove</button></li>';
-      }).join("") + "</ul>" : "");
+      // a reading room like an old university library: arched windows, shelves, a lamp — and a long desk with your
+      // articles lying on it as sheets of paper; tap one to sit down and work on it
+      '<div class="lib">' + LIB_ROOM +
+        '<div class="lib-desk"><ul class="lib-papers">' + list.map(function (x, i) {
+          return '<li class="lib-paper" style="--tilt:' + [-2.2, 1.4, -0.8, 2, -1.6, 0.9][i % 6] + 'deg"><a href="#p=' + esc(x.id) + '">' +
+            '<span class="lib-title">' + esc(x.title || "Untitled") + '</span>' +
+            '<span class="lib-meta">' + (x.chapters ? x.chapters + (x.chapters === 1 ? " chapter · " : " chapters · ") : "") + fmtN(x.words || 0) + " words" +
+            (x.updated ? "<br>" + new Date(x.updated).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "") + "</span></a>" +
+            '<button type="button" class="lib-x" data-l="del" data-id="' + esc(x.id) + '" aria-label="Remove">×</button></li>';
+        }).join("") +
+        '<li class="lib-paper lib-new" style="--tilt:1.2deg"><button type="button" data-l="new" aria-label="New article"><span>+</span></button></li>' +
+        '</ul></div>' + LIB_LEGS + "</div>";
     syncBar();
     el.onclick = function (e) {
       var b = e.target.closest("[data-l]"); if (!b) return;

@@ -1401,15 +1401,32 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .head-row > h1, .head-row > h2, .head-row > h3 { margin: 0; }
 .head-row > .owner-tools { margin: 0; padding: 0; }
 
-/* every list of pictures, in every section: the same 4 : 5 frame (as on Instagram), the whole picture shown inside,
-   only smaller — nothing cut off. A hairline like the calendar's marks the frame. */
+/* every picture on the site takes up the same 4 : 5 space and is shown whole, only smaller; the hairline hugs the
+   picture itself (no empty band between picture and frame), and pictures stand on the bottom of their space */
 .tiles.framed { align-items: start; }
 .tiles.framed .tile-pic, .post-images:not(.n1) .post-img, .post-images.natural:not(.n1) .post-img, .mini-pic, .m-card-pic, .novel-cover, .ig a {
-  aspect-ratio: 4 / 5; background: var(--paper); border: 1px solid var(--line); box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  aspect-ratio: 4 / 5; background: none; border: 0; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
 .tiles.framed .tile-pic img, .post-images:not(.n1) .post-img img, .post-images.natural:not(.n1) .post-img img, .mini-pic img, .m-card-pic img, .novel-cover img, .ig a img {
-  width: 100%; height: 100%; object-fit: contain; display: block; }
-.tiles.framed .tile-pic .blank, .mini-pic .blank, .m-card-pic .blank, .novel-cover .blank, .ig a .blank { width: 100%; height: 100%; background: var(--tile); }
+  width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; display: block; border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; }
+.tiles.framed .tile-pic .blank, .mini-pic .blank, .m-card-pic .blank, .novel-cover .blank, .ig a .blank { width: 100%; height: 100%; background: none; border: 1px dashed var(--line); border-radius: 4px; }
 .novel-cover.square { aspect-ratio: 4 / 5; }
+
+/* books (Serial, Library, covers): the same hairline, drawn as a little book — a soft spine on the left,
+   rounded fore-edge, a couple of pages peeking out behind */
+.tiles.books .tile-pic img, .novel-cover img, .book-cover img {
+  border-left: 3px double var(--line); border-radius: 2px 9px 9px 2px;
+  box-shadow: 3px 3px 0 -1px var(--paper), 3px 3px 0 0 var(--line), 6px 6px 0 -1px var(--paper), 6px 6px 0 0 var(--line); }
+.tiles.books .tile-pic .blank { border-radius: 2px 9px 9px 2px; }
+
+/* Serial: a bookshelf — the books stand on a soft rounded shelf, one or two leaning a little */
+.owner-tools + .tiles { margin-top: 30px; }
+.tiles.shelf { row-gap: 64px; column-gap: 44px; margin-top: 30px; }
+.tiles.shelf .tile-pic { position: relative; padding: 0 10px; }
+.tiles.shelf .tile-pic::after { content: ""; position: absolute; left: -24px; right: -24px; bottom: -11px; height: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.tiles.shelf .tile:nth-child(3n+2) .tile-pic img { transform: rotate(-2.2deg); transform-origin: bottom left; }
+.tiles.shelf .tile:nth-child(4n+3) .tile-pic img { transform: rotate(1.4deg); transform-origin: bottom right; }
+.tiles.shelf .tile-cap { margin-top: 26px; gap: 4px; }
+.tiles.shelf .tile-link:hover img { opacity: 1; transform: translateY(-6px); transition: transform .2s ease; }
 
 /* the ⋯ menu beside a page's name (only for you) */
 .page-tools { position: relative; align-self: center; }
@@ -1420,10 +1437,75 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .page-tools-list .mini-btn { display: block; width: 100%; text-align: left; margin: 0; padding: 8px 10px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: calc(var(--u) * 13); color: var(--ink); cursor: pointer; }
 .page-tools-list .mini-btn:hover { background: color-mix(in srgb, var(--tile) 60%, var(--paper)); }
 
-/* every uploaded picture shown in the pages (single pictures, covers, pages of a book): the same 4 : 5 frame */
+/* single pictures and a book's cover on its own page: the same 4 : 5 space, the hairline hugging the picture */
 .post-images.n1 .post-img, .post-images.natural.n1 .post-img, .book-cover {
-  aspect-ratio: 4 / 5; background: var(--paper); border: 1px solid var(--line); box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.post-images.n1 .post-img img, .post-images.natural.n1 .post-img img, .book-cover img { width: 100%; height: 100%; object-fit: contain; box-shadow: none; border-radius: 0; }
+  aspect-ratio: 4 / 5; background: none; border: 0; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
+.post-images.n1 .post-img img, .post-images.natural.n1 .post-img img, .book-cover img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border: 1px solid var(--line); border-radius: 4px; box-sizing: border-box; }
+.book-cover img { border-left: 3px double var(--line); border-radius: 2px 9px 9px 2px; }
 .post-images.n1 { max-width: 420px; }
 
 .u-wrap > .u-legend { grid-column: 1; margin-top: -36px; }
+
+/* Video: a phone, a TV and a home cinema standing on one floor — pictures, not words; tap one to go in */
+.rooms { display: grid; grid-template-columns: 0.42fr 1fr 1.2fr; gap: clamp(24px, 5vw, 64px); align-items: end; margin: 40px 0 24px; }
+.room { display: block; color: var(--ink); transition: transform .25s ease; }
+.room:hover { transform: translateY(-6px) rotate(-.6deg); }
+.room-phone .room { transform: rotate(-3deg); } .room-phone .room:hover { transform: rotate(-1deg) translateY(-6px); }
+.room-wrap { position: relative; }
+.room-plus { position: absolute; top: -10px; right: -10px; z-index: 2; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.room-plus:hover { border-color: var(--mute); background: var(--sun); }
+.rooms-audio { grid-template-columns: 0.8fr 0.9fr 1.2fr; }
+.in-stage .room-wrap { width: min(260px, 70vw); } .in-mic .room-wrap { width: min(300px, 75vw); } .in-table .room-wrap { width: min(420px, 100%); }
+.dev { position: relative; display: block; width: 100%; }
+.dev > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dev .scr { position: absolute; overflow: hidden; display: block; background: var(--tile); }
+.dev-phone { aspect-ratio: 120 / 220; } .dev-phone .scr { left: 10%; top: 10.909%; width: 80%; height: 77.727%; border-radius: 6px; }
+.dev-tv { aspect-ratio: 300 / 260; } .dev-tv .scr { left: 6%; top: 18.462%; width: 88%; height: 57.115%; border-radius: 6px; }
+.dev-cinema { aspect-ratio: 360 / 260; } .dev-cinema .scr { left: 14.444%; top: 13.077%; width: 71.111%; height: 55.385%; border-radius: 3px; }
+.scr-thumbs { display: grid; width: 100%; height: 100%; gap: 2px; }
+.scr-thumbs.n2, .scr-thumbs.n4 { grid-template-columns: 1fr 1fr; } .scr-thumbs.n3 { grid-template-columns: 1fr 1fr 1fr; }
+.scr-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
+.scr-empty { display: block; width: 100%; height: 100%; }
+.scr-empty::after { content: ""; position: absolute; left: 50%; top: 50%; margin: -9px 0 0 -6px; border-style: solid; border-width: 9px 0 9px 14px; border-color: transparent transparent transparent var(--line); }
+
+/* inside a room: the drawing, large, with the video playing on its screen; the others in a strip below */
+.in-room { display: grid; justify-items: center; gap: 22px; margin: 18px 0 40px; }
+.in-room .dev { color: var(--ink); }
+.in-phone .room-wrap { width: min(330px, 80vw); } .in-tv .room-wrap { width: min(820px, 100%); } .in-cinema .room-wrap { width: min(980px, 100%); }
+.in-room .scr .mplay { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
+.in-room .scr .mplay > img { object-fit: cover; }
+.in-cap { width: min(620px, 100%); text-align: center; }
+.room-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.room-pick { width: 84px; aspect-ratio: 16 / 9; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--tile); cursor: pointer; }
+.in-phone .room-pick { width: 54px; aspect-ratio: 9 / 16; }
+.room-pick img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.room-pick.on { outline: 2px solid var(--sun); outline-offset: 2px; }
+@media (max-width: 640px) { .rooms { grid-template-columns: 0.5fr 1fr; } .room-cinema { grid-column: 1 / -1; } }
+
+/* Thesis: a library reading room — shelves, arched windows, a lamp — and a long desk with the articles lying on it */
+.lib { margin: 26px 0 40px; color: var(--ink); }
+.lib-room { display: block; width: 100%; height: auto; overflow: visible; }
+.lib-desk { position: relative; margin-top: -4px; padding: 26px clamp(18px, 4vw, 44px) 34px; border: 1px solid var(--line); border-radius: 18px 18px 10px 10px; background: var(--paper); box-shadow: 0 6px 0 -1px var(--paper), 0 6px 0 0 var(--line); }
+.lib-papers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 30px 26px; }
+.lib-paper { position: relative; transform: rotate(var(--tilt, 0deg)); transition: transform .2s ease; }
+.lib-paper:hover { transform: rotate(0deg) translateY(-6px); }
+.lib-paper > a, .lib-paper > button { display: grid; align-content: start; gap: 10px; width: 100%; aspect-ratio: 3 / 4; box-sizing: border-box; padding: 16px 14px 14px; border: 1px solid var(--line); border-radius: 4px 14px 4px 4px; background: var(--paper); color: var(--ink); text-decoration: none; text-align: left;
+  box-shadow: 3px 3px 0 -1px var(--paper), 3px 3px 0 0 var(--line); }
+.lib-paper > a:hover { text-decoration: none; }
+.lib-title { font-family: var(--head); font-size: calc(var(--u) * 15); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.lib-meta { font-size: calc(var(--u) * 12); color: var(--mute); margin-top: auto; }
+.lib-x { position: absolute; top: -10px; right: -10px; width: 26px; height: 26px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--mute); font: inherit; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.lib-paper:hover .lib-x, .lib-x:focus-visible { opacity: 1; }
+.lib-new > button { border-style: dashed; cursor: pointer; place-items: center; align-content: center; box-shadow: none; font: inherit; }
+.lib-new > button span { width: 40px; height: 40px; border-radius: 999px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 22px; color: var(--mute); }
+.lib-new > button:hover span { background: var(--sun); color: var(--ink); }
+.lib-legs { display: block; width: 100%; height: 60px; margin-top: 4px; }
+
+/* Gift Shop: a striped awning over a bookcase and a table of things, like a greeting card */
+.shop { margin: 26px 0 40px; color: var(--ink); }
+.shop-awning { display: block; width: 100%; height: 64px; }
+.rooms-shop { grid-template-columns: 0.85fr 1fr; margin-top: 18px; padding: 0 clamp(10px, 4vw, 60px); }
+.dev-bookcase { aspect-ratio: 260 / 280; } .dev-gifts { aspect-ratio: 300 / 280; }
+.shop-covers { position: absolute; left: 9%; right: 9%; top: 8%; height: 60%; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8% 10%; padding: 4% 6%; box-sizing: border-box; }
+.shop-covers img { width: 100%; height: 100%; object-fit: contain; object-position: bottom center; display: block; min-height: 0; }
+.shop-h { margin: 6px 0 0; }

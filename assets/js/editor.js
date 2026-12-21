@@ -850,10 +850,10 @@
     if (/^(mp3|m4a|aac|wav|ogg|oga|opus|flac|webm|mp4|m4v|mov)$/.test(n)) return n;
     return /video/.test(file.type) ? "mp4" : audioExt(file);
   }
-  function editMedia(id, shelf) {
+  function editMedia(id, shelf, room) {
     var path = id ? BASE + "content/media/" + id + ".json" : "";
     (id ? readJSON(path) : Promise.resolve(null)).then(function (raw) {
-      var x = raw || { date: nowLocal(), url: "", file: "", title: "", note: "", cover: "", shelf: "auto", category: "auto" };
+      var x = raw || { date: nowLocal(), url: "", file: "", title: "", note: "", cover: "", shelf: shelf || "auto", category: "auto", room: room || "auto" };
       var known = ((CTX.D.media || {}).items || []).filter(function (m) { return m.id === id; })[0] || {};
       var mode = x.file && !x.url ? "file" : "link";
       var wrap = sheet(id ? "Edit" : (shelf === "listen" ? "Add music or a podcast" : "Add a video"),
@@ -868,6 +868,7 @@
         '<div data-slot="cover"></div>' +
         '<div class="ed-row2">' + field("When", input("date", x.date, "datetime-local")) +
           field("Show it in", select("shelf", x.shelf || "auto", [["auto", "Automatic"], ["watch", "Watch"], ["listen", "Listen"]])) + "</div>" +
+        field("Where it sits", select("room", x.room || "auto", [["auto", "Automatic"], ["phone", "Video · phone (short, tall)"], ["tv", "Video · TV (YouTube-size)"], ["cinema", "Video · cinema (long)"], ["stage", "Audio · stage mic (our music)"], ["mic", "Audio · podcast mic (one voice)"], ["table", "Audio · round table (two or more)"]])) +
         field("Kind (for Listen)", select("category", x.category || "auto", [["auto", "Automatic"], ["Music", "Music"], ["Podcasts", "Podcasts"], ["Video", "Video"]])) +
         '<label class="ed-check"><input type="checkbox" name="hidden"' + (x.hidden ? " checked" : "") + "> Hide from visitors (you still see it, marked “Hidden”)</label>");
       var cover = imagePicker(x.cover ? [x.cover] : [], "Cover picture (optional — links get one automatically)");
@@ -937,6 +938,7 @@
             }
             var out = { date: f.date.value || nowLocal(), url: mode === "link" ? url : "", file: filePath, title: f.title.value.trim(), note: f.note.value,
                         cover: c.paths[0] || "", shelf: f.shelf.value, category: f.category.value };
+            if (f.room.value !== "auto") out.room = f.room.value;
             if (f.hidden.checked) out.hidden = true;
             return commit(files.concat([{ path: BASE + "content/media/" + mid + ".json", text: JSON.stringify(out, null, 2) + "\n" }]), [],
               (id ? "Update" : "Add") + " media “" + mid + "”").then(function () {
@@ -2148,7 +2150,7 @@
     if (k === "project") return editProject();
     if (k === "design") return editDesign(spec.mode === "edit" ? spec.id : null);
     if (k === "visual") return addVisual(spec.id);
-    if (k === "media") return editMedia(spec.mode === "edit" ? spec.id : null, spec.shelf);
+    if (k === "media") return editMedia(spec.mode === "edit" ? spec.id : null, spec.shelf, spec.room);
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $(".ed-sheet")) close(); });
   window.AlyxEditor = { open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };

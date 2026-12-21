@@ -200,7 +200,7 @@
   function header(current) {
     var s = D.settings || {};
     var items = sections().filter(function (x) { return x.in_menu !== false; }).map(function (x) {
-      var cur = x.key === current || (x.key === "daily" && current === "home") ? ' aria-current="page"' : "";
+      var cur = x.key === current || (x.key === "daily" && current === "home") || (x.key === "store" && current === "books") ? ' aria-current="page"' : "";
       return '<li><a href="' + esc(href(x.key)) + '"' + cur + ">" + esc(x.title || x.key) + "</a></li>";
     }).join("");
     return (
@@ -258,7 +258,9 @@
   function natural() { return (D.theme || {}).image_fit !== "crop"; }
   function tiles(items, ratio, n, extra) {
     var t = Math.min(n, 3);
-    return '<ul class="tiles framed" style="--ratio:4 / 5;--cols:' + n + ";--cols-t:" + t + '">' +
+    // every picture gets the same 4 : 5 space; "ratio" now only names a look: "books", or "books shelf" for a bookshelf
+    var look = /^[a-z ]+$/.test(ratio || "") ? " " + ratio : "";
+    return '<ul class="tiles framed' + look + '" style="--ratio:4 / 5;--cols:' + n + ";--cols-t:" + t + '">' +
       items.map(function (it) {
         var media = '<div class="tile-pic">' + pic(it.image, it.title) + (it.badge ? '<span class="badge">' + esc(it.badge) + "</span>" : "") + "</div>";
         var wrapped = it.act
@@ -760,7 +762,7 @@
       var ps = ((D.ongoing || {}).projects || []).slice(0, num(b.count, 3));
       if (!ps.length) return "";
       return '<section class="block">' + blockHead(b.title || title("ongoing"), href("ongoing"), "See all", bt(b, i)) +
-        tiles(ps.map(projectTile), "4 / 5", 3) + "</section>";
+        tiles(ps.map(projectTile), "books", 3) + "</section>";
     },
     visual: function (b, s, i) {
       var imgs = [];
@@ -789,7 +791,7 @@
       var its = ((D.books || {}).items || []).slice(0, num(b.count, 4));
       if (!its.length) return "";
       return '<section class="block">' + blockHead(b.title || title("books"), href("books"), "See all", bt(b, i)) +
-        tiles(its, shape("books", "2 / 3"), 4, function (it) { return linkPills(it.links); }) + "</section>";
+        tiles(its, "books", 4, function (it) { return linkPills(it.links); }) + "</section>";
     },
     watch: function (b, s, i) {
       var its = mediaOn("watch").slice(0, num(b.count, 3));
@@ -871,6 +873,97 @@
     return '<p class="buy">' + price + (it.url ? a(it.url, (it.category === "Picks" ? "View" : "Buy") + arrow(it.url), "buy-btn") : '<span class="state">Available</span>') + "</p>";
   }
 
+  /* ---------- Video: the phone, the TV and the home cinema ---------- */
+  var ROOM_NAME = { phone: "Short videos", tv: "Videos", cinema: "Long videos", stage: "Our music", mic: "Podcast", table: "Conversations" };
+  function audioRoomOf(i) {
+    var r = (i.item || {}).room;
+    if (r === "stage" || r === "mic" || r === "table") return r;
+    return i.category === "Music" ? "stage" : "mic";
+  }
+  // the little round + on a drawing (only for you): add a file or paste a link, and it lands right there
+  function roomPlus(shelf, k) {
+    return EDIT ? '<button type="button" class="room-plus" data-act="new" data-kind="media" data-shelf="' + shelf + '" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : "";
+  }
+  function roomOf(i) {
+    var r = (i.item || {}).room;
+    if (r === "phone" || r === "tv" || r === "cinema") return r;
+    return i.type === "short" ? "phone" : "tv";
+  }
+  // the gift shop's awning, and my books' covers shrunk onto the bookcase's top shelves
+  var SHOP_AWNING = '<svg class="shop-awning" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    (function () { var o = "", w = 900 / 12; for (var n = 0; n < 12; n++) { var x = n * w; o += '<path d="M' + x + " 6 H" + (x + w) + " V44 Q" + (x + w / 2) + " 66 " + x + ' 44 Z"' + (n % 2 ? ' fill="var(--sun)" fill-opacity=".55"' : ' fill="var(--paper)"') + "/>"; } return o; })() + "</g></svg>";
+  function shopCovers(books) {
+    var pics = books.filter(function (b) { return b.image; }).slice(0, 4);
+    return pics.length ? '<span class="shop-covers">' + pics.map(function (b) { return '<img src="' + esc(asset(b.image)) + '" alt="" loading="lazy">'; }).join("") + "</span>" : "";
+  }
+  function screenThumbs(k, list) {
+    var pics = list.filter(function (i) { return i.cover; }).slice(0, k === "tv" ? 4 : 1);
+    if (!pics.length) return '<span class="scr-empty"></span>';
+    return '<span class="scr-thumbs n' + pics.length + '">' + pics.map(function (i) { return '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">'; }).join("") + "</span>";
+  }
+  // hand-drawn line pictures (a slight wobble on the lines), with the screen left open for the pictures or the player
+  function device(k, inner) {
+    var wob = '<defs><filter id="wob-' + k + '"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="' + (k.length * 7) + '"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>';
+    var g = '<g filter="url(#wob-' + k + ')" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
+    var svg = {
+      phone: '<svg viewBox="0 0 120 220" aria-hidden="true">' + wob + g +
+        '<rect x="4" y="4" width="112" height="212" rx="22" fill="var(--paper)"/><rect x="12" y="24" width="96" height="171" rx="6"/>' +
+        '<rect x="47" y="11" width="26" height="7" rx="3.5" fill="currentColor"/><path d="M48 205 h24"/><path d="M116 60 v18"/><path d="M4 52 v12 M4 70 v20"/></g></svg>',
+      tv: '<svg viewBox="0 0 300 260" aria-hidden="true">' + wob + g +
+        '<path d="M150 36 L122 10 M150 36 L180 12"/><circle cx="121" cy="9" r="3.5" fill="var(--sun)"/><circle cx="181" cy="11" r="3.5" fill="var(--sun)"/>' +
+        '<rect x="6" y="36" width="288" height="174" rx="16" fill="var(--paper)"/><rect x="18" y="48" width="264" height="148.5" rx="5"/>' +
+        '<circle cx="272" cy="203" r="2.2" fill="currentColor"/><path d="M108 210 L94 250 M192 210 L206 250 M80 252 h140"/></g></svg>',
+      cinema: '<svg viewBox="0 0 360 260" aria-hidden="true">' + wob + g +
+        '<rect x="52" y="34" width="256" height="144" rx="3"/>' +
+        '<path d="M4 6 Q4 120 30 196 Q38 200 46 194 Q34 120 46 26 Z" fill="var(--sun)" fill-opacity=".55"/>' +
+        '<path d="M356 6 Q356 120 330 196 Q322 200 314 194 Q326 120 314 26 Z" fill="var(--sun)" fill-opacity=".55"/>' +
+        '<path d="M4 6 H356 V22 Q338 32 320 22 Q302 32 284 22 Q266 32 248 22 Q230 32 212 22 Q194 32 176 22 Q158 32 140 22 Q122 32 104 22 Q86 32 68 22 Q50 32 32 22 Q18 30 4 22 Z" fill="var(--paper)"/>' +
+        [40, 102, 164, 226, 288].map(function (x, n) { return '<path d="M' + x + ' 252 V' + (222 + (n % 2)) + ' Q' + x + ' 206 ' + (x + 16) + ' 206 Q' + (x + 32) + ' 206 ' + (x + 32) + ' ' + (222 + (n % 2)) + ' V252" fill="var(--paper)"/>'; }).join("") +
+        '<path d="M2 252 H358"/></g></svg>',
+      bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
+        '<path d="M14 276 V22 Q14 8 30 8 H230 Q246 8 246 22 V276" fill="var(--paper)"/><path d="M6 276 H254"/>' +
+        '<path d="M14 196 H246"/><path d="M14 236 H246"/>' +
+        [26, 46, 62, 84, 100].map(function (x, n) { var h = 26 + (n % 3) * 5; return '<rect x="' + x + '" y="' + (236 - h) + '" width="' + (n % 2 ? 12 : 16) + '" height="' + h + '" rx="2"' + (n === 2 ? ' fill="var(--sun)" fill-opacity=".6"' : "") + "/>"; }).join("") +
+        '<path d="M124 236 l24 -30 l8 6 l-24 30"/><rect x="170" y="222" width="60" height="14" rx="3"/><rect x="176" y="210" width="50" height="12" rx="3"/>' +
+        '<path d="M60 276 V256 M200 276 V256"/><circle cx="130" cy="256" r="3" fill="currentColor"/>' +
+        '<path d="M222 30 l14 -14 M229 23 a5 5 0 1 1 0.1 0" stroke-width="1.2"/></g></svg>',
+      gifts: '<svg viewBox="0 0 300 280" aria-hidden="true">' + wob + g +
+        '<path d="M30 26 V150 M270 26 V150 M24 26 H276"/>' +
+        '<path d="M70 26 v12 l-20 12 v40 h40 v-40 l-20 -12" fill="var(--paper)"/><path d="M58 50 h24" stroke-width="1"/>' +
+        '<path d="M130 26 v10 M116 58 Q116 40 130 36 Q144 40 144 58 Z" fill="var(--sun)" fill-opacity=".6"/><path d="M110 58 H150"/>' +
+        '<path d="M190 26 v16 M180 46 h24 l4 46 h-32 z" fill="var(--paper)"/><path d="M184 46 q8 -14 16 0"/>' +
+        '<path d="M240 26 v20"/><circle cx="240" cy="54" r="8" fill="var(--paper)"/><path d="M236 52 h1 M243 52 h1 M236 57 q4 3 8 0" stroke-width="1.2"/>' +
+        '<path d="M14 182 H286 L276 196 H24 Z" fill="var(--paper)"/><path d="M40 196 V276 M260 196 V276 M6 276 H294"/>' +
+        '<rect x="40" y="150" width="34" height="32" rx="6" fill="var(--paper)"/><path d="M74 158 q12 0 10 10 q-2 8 -10 8"/>' +
+        '<rect x="96" y="140" width="40" height="42" rx="3" fill="var(--paper)"/><path d="M102 150 l14 12 l14 -12" stroke-width="1.2"/>' +
+        '<path d="M156 182 l6 -34 h30 l6 34 z" fill="var(--paper)"/><path d="M166 148 q11 -14 22 0"/>' +
+        '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--sun)" fill-opacity=".55"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
+      stage: '<svg viewBox="0 0 200 260" aria-hidden="true">' + wob + g +
+        '<path d="M70 4 L130 4 L184 232 L16 232 Z" fill="var(--sun)" fill-opacity=".35" stroke="none"/>' +
+        '<ellipse cx="100" cy="236" rx="82" ry="13" fill="var(--paper)"/>' +
+        '<g transform="rotate(-14 100 140)"><path d="M86 114 L94 212 Q100 220 106 212 L114 114 Z" fill="var(--paper)"/><rect x="81" y="104" width="38" height="12" rx="5" fill="var(--paper)"/>' +
+        '<circle cx="100" cy="78" r="27" fill="var(--paper)"/><path d="M76 68 h48 M73 80 h54 M78 92 h44 M90 53 v50 M110 53 v50"/><path d="M98 160 h4"/></g>' +
+        '<path d="M34 54 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill="var(--sun)"/><path d="M160 28 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 z"/>' +
+        '<path d="M150 112 v-24 l16 -5 v24"/><ellipse cx="146" cy="113" rx="5" ry="4" fill="currentColor"/><ellipse cx="162" cy="108" rx="5" ry="4" fill="currentColor"/>' +
+        '<path d="M44 128 q6 -8 0 -16 M52 132 q10 -12 0 -26"/></g></svg>',
+      mic: '<svg viewBox="0 0 220 260" aria-hidden="true">' + wob + g +
+        '<path d="M6 242 H214"/><rect x="18" y="230" width="22" height="12" rx="3" fill="var(--paper)"/>' +
+        '<path d="M29 230 V196 L64 126 L112 96"/><circle cx="64" cy="126" r="4" fill="var(--paper)"/>' +
+        '<rect x="112" y="34" width="38" height="92" rx="19" fill="var(--paper)"/><path d="M118 56 h26 M116 70 h30 M116 84 h30 M118 98 h26"/><path d="M106 96 h12 M144 96 h12 M106 90 v12 M156 90 v12"/>' +
+        '<path d="M150 72 L168 72"/><circle cx="186" cy="72" r="20" fill="var(--paper)"/><path d="M172 62 l28 20 M172 82 l28 -20 M186 52 v40 M166 72 h40" stroke-width="1"/>' +
+        '<path d="M120 242 Q122 200 152 198 Q182 200 184 242"/><rect x="112" y="226" width="16" height="16" rx="6" fill="var(--paper)"/><rect x="176" y="226" width="16" height="16" rx="6" fill="var(--paper)"/>' +
+        '<circle cx="190" cy="22" r="6" fill="var(--sun)"/></g></svg>',
+      table: '<svg viewBox="0 0 300 260" aria-hidden="true">' + wob + g +
+        '<path d="M34 168 Q30 96 58 92 Q86 94 84 150" fill="var(--paper)"/><path d="M266 168 Q270 96 242 92 Q214 94 216 150" fill="var(--paper)"/><path d="M118 132 Q118 70 150 68 Q182 70 182 132" fill="var(--paper)"/>' +
+        '<path d="M150 204 V244 M118 248 Q150 238 182 248"/>' +
+        '<ellipse cx="150" cy="176" rx="124" ry="34" fill="var(--paper)"/>' +
+        [[96, 172], [150, 160], [204, 172]].map(function (p) { return '<path d="M' + p[0] + ' ' + p[1] + ' v-20"/><path d="M' + (p[0] - 8) + ' ' + p[1] + ' h16"/><rect x="' + (p[0] - 6) + '" y="' + (p[1] - 40) + '" width="12" height="22" rx="6" fill="var(--paper)"/>'; }).join("") +
+        '<path d="M236 166 h14 v10 q-7 6 -14 0 z" fill="var(--paper)"/><path d="M250 168 q6 2 0 6"/><path d="M240 160 q2 -6 0 -10 M246 160 q2 -6 0 -10"/>' +
+        '<circle cx="62" cy="34" r="5" fill="var(--sun)"/><path d="M58 22 q4 -6 8 0"/></g></svg>'
+    }[k];
+    return '<span class="dev dev-' + k + '">' + svg + (inner == null ? "" : '<span class="scr">' + inner + "</span>") + "</span>";
+  }
+
   var render = {
     home: function () {
       var s = D.settings || {};
@@ -940,13 +1033,34 @@
       }
       var all = OWNER ? '<div class="dl-bar"><span class="dl-label">Owner</span><button type="button" class="pill" data-act="export-all">Download everything</button></div>' : "";
       return pageHead("ongoing") + all + addButton("+ New collection", 'data-act="new" data-kind="project"') +
-        (projects.length ? tiles(projects.map(projectTile), "4 / 5", 3, EDIT ? function (it) {
+        (projects.length ? tiles(projects.map(projectTile), "books shelf", 3, EDIT ? function (it) {
           var pr = ((D.ongoing || {}).projects || []).filter(function (x) { return x.id === it.pid; })[0];
           return '<p class="tile-more"><button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(it.pid) + '">Settings</button>' + hiddenBtn("content/projects/" + it.pid + ".json", pr) + "</p>";
         } : null) : emptyNote());
     },
 
     watch: function () {
+      // three little drawings instead of words: a phone (short, tall videos), a TV (YouTube-size), a home cinema (long ones).
+      // Each shows your works shrunk onto its screen; tap one to go in and watch there.
+      var vids = mediaOn("watch"), rooms = { phone: [], tv: [], cinema: [] };
+      vids.forEach(function (i) { rooms[roomOf(i)].push(i); });
+      var r = hash();
+      if (!rooms[r]) {
+        return pageHead("watch") + '<div class="rooms">' + ["phone", "tv", "cinema"].map(function (k) {
+            return '<div class="room-wrap room-' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k, screenThumbs(k, rooms[k])) + "</a>" + roomPlus("watch", k) + "</div>";
+          }).join("") + "</div>";
+      }
+      var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
+      return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +
+        '<div class="in-room in-' + r + '"><div class="room-wrap">' + device(r, cur ? player(cur, { auto: false }) : '<span class="scr-empty"></span>') + roomPlus("watch", r) + "</div>" +
+        (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — add a video and choose where it plays." : "Nothing here yet.")) +
+        (list.length > 1 ? '<div class="room-strip">' + list.map(function (i, k) {
+          return '<button type="button" class="room-pick' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + r + '" data-i="' + k + '" aria-label="' + esc(i.title || "Video " + (k + 1)) + '">' +
+            (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">' : "<span></span>") + "</button>";
+        }).join("") + "</div>" : "") + "</div>";
+    },
+
+    watch_old: function () {
       var all = mediaOn("watch"), plats = [];
       all.forEach(function (i) { if (i.platform && plats.indexOf(i.platform) < 0) plats.push(i.platform); });
       var cur = plats.indexOf(STATE.watchPlat) > -1 ? STATE.watchPlat : "All";
@@ -955,6 +1069,21 @@
     },
 
     listen: function () {
+      // three little scenes, no people: a stage mic (our own music), a podcast mic (one voice), a round table (two or more)
+      var all = mediaOn("listen"), rooms = { stage: [], mic: [], table: [] };
+      all.forEach(function (i) { rooms[audioRoomOf(i)].push(i); });
+      var r = hash();
+      if (!rooms[r]) {
+        return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic", "table"].map(function (k) {
+          return '<div class="room-wrap room-' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
+        }).join("") + "</div>";
+      }
+      return '<p class="reader-back"><a href="#">← ' + esc(title("listen")) + "</a></p>" +
+        '<div class="in-room in-' + r + '"><div class="room-wrap">' + device(r) + roomPlus("listen", r) + "</div></div>" +
+        (rooms[r].length ? listenList(rooms[r], "listen:" + r) : emptyNote(EDIT ? "Nothing here yet — tap + to add a song, an episode or a link." : "Nothing here yet."));
+    },
+
+    listen_old: function () {
       var all = mediaOn("listen"), cats = [];
       all.forEach(function (i) { if (i.category && cats.indexOf(i.category) < 0) cats.push(i.category); });
       var cur = cats.indexOf(STATE.listenCat) > -1 ? STATE.listenCat : "All";
@@ -968,7 +1097,7 @@
       var bm = hash().match(/^b-(\d+)$/), book = bm ? its[+bm[1]] : null;
       if (book) {
         var bi = +bm[1], canPdf = book.pdf && (book.pdf_access !== "private" || OWNER);
-        return '<p class="reader-back"><a href="' + esc(href("books")) + '">← ' + esc(title("books")) + "</a></p>" + savedLine("data/books.json") +
+        return '<p class="reader-back"><a href="' + esc(href("store", "books")) + '">← ' + esc(title("books")) + "</a></p>" + savedLine("data/books.json") +
           '<article class="book-page"><div class="book-cover">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="blank"></span>') + "</div>" +
           '<div class="book-info"><p class="series-meta">' + esc(book.category || "") + "</p><h1>" + esc(book.title || "") + "</h1>" +
             (book.note ? '<p class="intro">' + esc(book.note) + "</p>" : "") +
@@ -981,7 +1110,7 @@
       var cur = STATE.bookCat || "All";
       var shown = its.filter(function (i) { return cur === "All" || i.category === cur; });
       return pageHead("books") + chips(cats, cur, "book-cat", "books") + addButton("+ New book", 'data-act="item" data-file="books"') +
-        (shown.length ? tiles(shown.map(function (it) { return Object.assign({}, it, { url: href("books", "b-" + its.indexOf(it)), _i: its.indexOf(it) }); }), shape("books", "2 / 3"), cols("books", 4), function (it) {
+        (shown.length ? tiles(shown.map(function (it) { return Object.assign({}, it, { url: href("books", "b-" + its.indexOf(it)), _i: its.indexOf(it) }); }), "books", cols("books", 4), function (it) {
           var pdf = it.pdf && (it.pdf_access !== "private" || OWNER) ? '<a class="pill" href="' + esc(asset(it.pdf)) + '" target="_blank" rel="noopener">PDF</a>' : "";
           return (pdf ? '<p class="links">' + pdf + "</p>" : "") + linkPills(it.links) + listTools("books", it._i, its.length);
         }) : emptyNote());
@@ -1038,11 +1167,25 @@
     },
 
     store: function () {
+      // a museum gift shop, drawn like a greeting card: a striped awning, a bookcase with my published books, a table of
+      // things. Tap the bookcase for the books (each opens its own page, as before); tap the table for everything else.
+      var r = hash(), books = (D.books || {}).items || [];
+      if (r !== "books" && r !== "things") {
+        return pageHead("store") + '<div class="shop">' + SHOP_AWNING +
+          '<div class="rooms rooms-shop">' +
+            '<div class="room-wrap room-books"><a class="room" href="#books" aria-label="Published books" title="Published books">' + device("bookcase", shopCovers(books)) + "</a>" + (EDIT ? '<a class="room-plus" href="' + esc(href("books")) + '" aria-label="Books">+</a>' : "") + "</div>" +
+            '<div class="room-wrap room-things"><a class="room" href="#things" aria-label="Things" title="Things">' + device("gifts") + "</a>" + (EDIT ? '<button type="button" class="room-plus" data-act="item" data-file="store" aria-label="New item">+</button>' : "") + "</div>" +
+          "</div></div>";
+      }
+      if (r === "books") {
+        return '<p class="reader-back"><a href="#">← ' + esc(title("store")) + "</a></p>" + '<h2 class="shop-h">' + esc(title("books")) + "</h2>" +
+          (books.length ? tiles(books.map(function (it, i) { return Object.assign({}, it, { url: href("books", "b-" + i) }); }), "books shelf", cols("books", 4)) : emptyNote());
+      }
       var its = (D.store || {}).items || [];
       var cats = []; its.forEach(function (i) { if (i.category && cats.indexOf(i.category) < 0) cats.push(i.category); });
       var cur = STATE.storeCat || "All";
       var shown = its.filter(function (i) { return cur === "All" || i.category === cur; });
-      return pageHead("store") + chips(cats, cur, "store-cat", "store") + addButton("+ New item", 'data-act="item" data-file="store"') +
+      return '<p class="reader-back"><a href="#">← ' + esc(title("store")) + "</a></p>" + chips(cats, cur, "store-cat", "store") + addButton("+ New item", 'data-act="item" data-file="store"') +
         (shown.length ? tiles(shown, shape("store", "4 / 5"), cols("store", 4), function (it) { return storeAction(it) + listTools("store", its.indexOf(it), its.length); }) : emptyNote());
     },
 
@@ -1403,6 +1546,7 @@
       var nd = new Date(+pm[0], +pm[1] - 1 + (+t.getAttribute("data-dir")), 1);
       STATE.uMonth = nd.getFullYear() + "-" + (nd.getMonth() < 9 ? "0" : "") + (nd.getMonth() + 1); STATE.uDay = ""; draw(true);
     }
+    if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
     if (act === "listen-cat") { STATE.listenCat = t.getAttribute("data-val"); draw(true); }
     if (act === "mplay") { e.preventDefault(); if (AUTO.el === t) AUTO.el = null; startVideo(t, false); }
@@ -1433,7 +1577,7 @@
     }
     if (act === "edit" || act === "new") {
       e.preventDefault();
-      openEditor({ mode: act, kind: t.getAttribute("data-kind"), id: t.getAttribute("data-id"), project: t.getAttribute("data-project"), shelf: t.getAttribute("data-shelf"), day: t.getAttribute("data-day") });
+      openEditor({ mode: act, kind: t.getAttribute("data-kind"), id: t.getAttribute("data-id"), project: t.getAttribute("data-project"), shelf: t.getAttribute("data-shelf"), room: t.getAttribute("data-room"), day: t.getAttribute("data-day") });
     }
   });
   app.addEventListener("keydown", function (e) {
@@ -1497,7 +1641,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=23").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=24").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -1515,7 +1659,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=27")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=28")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
