@@ -934,26 +934,17 @@
         '<path d="M14 230 H78 V300 Q46 316 14 300 Z" fill="var(--paper)"/><path d="M14 254 H78" stroke-width=".8"/><path d="M986 230 H922 V300 Q954 316 986 300 Z" fill="var(--paper)"/><path d="M922 254 H986" stroke-width=".8"/>' +
         '<path d="M70 515 V505 Q70 497 82 497 Q95 497 95 505 V515"/><path d="M104 521 V511 Q104 503 116 503 Q129 503 129 511 V521"/><path d="M138 527 V517 Q138 509 150 509 Q163 509 163 517 V527"/><path d="M172 532 V522 Q172 514 184 514 Q197 514 197 522 V532"/><path d="M206 536 V527 Q206 518 218 518 Q231 518 231 527 V536"/><path d="M240 541 V531 Q240 523 252 523 Q265 523 265 531 V541"/><path d="M274 544 V534 Q274 526 286 526 Q299 526 299 534 V544"/><path d="M308 547 V537 Q308 529 320 529 Q333 529 333 537 V547"/><path d="M342 550 V540 Q342 532 354 532 Q367 532 367 540 V550"/><path d="M376 552 V542 Q376 534 388 534 Q401 534 401 542 V552"/><path d="M410 554 V544 Q410 536 422 536 Q435 536 435 544 V554"/><path d="M444 555 V545 Q444 537 456 537 Q469 537 469 545 V555"/><path d="M478 555 V545 Q478 537 490 537 Q503 537 503 545 V555"/><path d="M512 555 V546 Q512 537 524 537 Q537 537 537 546 V555"/><path d="M546 555 V545 Q546 537 558 537 Q571 537 571 545 V555"/><path d="M580 554 V544 Q580 536 592 536 Q605 536 605 544 V554"/><path d="M614 553 V543 Q614 535 626 535 Q639 535 639 543 V553"/><path d="M648 551 V541 Q648 533 660 533 Q673 533 673 541 V551"/><path d="M682 548 V538 Q682 530 694 530 Q707 530 707 538 V548"/><path d="M716 545 V535 Q716 527 728 527 Q741 527 741 535 V545"/><path d="M750 542 V532 Q750 524 762 524 Q775 524 775 532 V542"/><path d="M784 538 V528 Q784 520 796 520 Q809 520 809 528 V538"/><path d="M818 533 V523 Q818 515 830 515 Q843 515 843 523 V533"/><path d="M852 528 V518 Q852 510 864 510 Q877 510 877 518 V528"/><path d="M886 523 V513 Q886 505 898 505 Q911 505 911 513 V523"/><path d="M920 517 V507 Q920 499 932 499 Q945 499 945 507 V517"/><path d="M76 552 V541 Q76 532 90 532 Q104 532 104 541 V552"/><path d="M114 559 V548 Q114 539 128 539 Q142 539 142 548 V559"/><path d="M152 565 V554 Q152 545 166 545 Q180 545 180 554 V565"/><path d="M190 570 V559 Q190 550 204 550 Q218 550 218 559 V570"/><path d="M228 575 V564 Q228 555 242 555 Q256 555 256 564 V575"/><path d="M266 579 V568 Q266 559 280 559 Q294 559 294 568 V579"/><path d="M304 583 V572 Q304 563 318 563 Q332 563 332 572 V583"/><path d="M342 586 V575 Q342 566 356 566 Q370 566 370 575 V586"/><path d="M380 588 V577 Q380 568 394 568 Q408 568 408 577 V588"/><path d="M418 590 V579 Q418 570 432 570 Q446 570 446 579 V590"/><path d="M456 591 V580 Q456 571 470 571 Q484 571 484 580 V591"/><path d="M494 591 V580 Q494 571 508 571 Q522 571 522 580 V591"/><path d="M532 591 V580 Q532 571 546 571 Q560 571 560 580 V591"/><path d="M570 590 V579 Q570 570 584 570 Q598 570 598 579 V590"/><path d="M608 589 V578 Q608 569 622 569 Q636 569 636 578 V589"/><path d="M646 587 V576 Q646 567 660 567 Q674 567 674 576 V587"/><path d="M684 584 V573 Q684 564 698 564 Q712 564 712 573 V584"/><path d="M722 581 V570 Q722 561 736 561 Q750 561 750 570 V581"/><path d="M760 577 V566 Q760 557 774 557 Q788 557 788 566 V577"/><path d="M798 572 V561 Q798 552 812 552 Q826 552 826 561 V572"/><path d="M836 567 V556 Q836 547 850 547 Q864 547 864 556 V567"/><path d="M874 561 V550 Q874 541 888 541 Q902 541 902 550 V561"/><path d="M912 554 V543 Q912 534 926 534 Q940 534 940 543 V554"/><path d="M82 591 V579 Q82 569 97 569 Q113 569 113 579 V591"/><path d="M124 598 V586 Q124 576 139 576 Q155 576 155 586 V598"/><path d="M166 605 V593 Q166 583 181 583 Q197 583 197 593 V605"/><path d="M208 611 V599 Q208 589 223 589 Q239 589 239 599 V611"/><path d="M250 616 V604 Q250 594 265 594 Q281 594 281 604 V616"/><path d="M292 620 V608 Q292 598 307 598 Q323 598 323 608 V620"/><path d="M334 623 V611 Q334 601 349 601 Q365 601 365 611 V623"/><path d="M376 626 V614 Q376 604 391 604 Q407 604 407 614 V626"/><path d="M418 628 V616 Q418 606 433 606 Q449 606 449 616 V628"/><path d="M460 629 V617 Q460 607 475 607 Q491 607 491 617 V629"/><path d="M502 629 V617 Q502 607 517 607 Q533 607 533 617 V629"/><path d="M544 629 V617 Q544 607 559 607 Q575 607 575 617 V629"/><path d="M586 628 V616 Q586 606 601 606 Q617 606 617 616 V628"/><path d="M628 626 V614 Q628 604 643 604 Q659 604 659 614 V626"/><path d="M670 623 V611 Q670 601 685 601 Q701 601 701 611 V623"/><path d="M712 620 V608 Q712 598 727 598 Q743 598 743 608 V620"/><path d="M754 615 V603 Q754 593 769 593 Q785 593 785 603 V615"/><path d="M796 610 V598 Q796 588 811 588 Q827 588 827 598 V610"/><path d="M838 604 V592 Q838 582 853 582 Q869 582 869 592 V604"/><path d="M880 598 V586 Q880 576 895 576 Q911 576 911 586 V598"/><path d="M922 590 V578 Q922 568 937 568 Q953 568 953 578 V590"/>' +
         "</g></svg>",
-      // music: a streaming app's note, big over-ear headphones, a little earbud case, a click-wheel player, wired earphones
-      stage: V('<rect x="26" y="26" width="76" height="76" rx="20" fill="var(--paper)"/><path d="M54 84 V48 L84 42 V76"/><ellipse cx="48" cy="84" rx="7" ry="5.5" fill="currentColor"/><ellipse cx="78" cy="78" rx="7" ry="5.5" fill="currentColor"/>' +
-        '<path d="M140 120 Q140 40 200 40 Q260 40 260 120"/><path d="M152 112 Q154 56 200 56 Q246 56 248 112" stroke-width=".8"/>' +
-        '<rect x="126" y="108" width="30" height="62" rx="13" fill="var(--paper)"/><rect x="244" y="108" width="30" height="62" rx="13" fill="var(--paper)"/>' +
-        '<rect x="28" y="150" width="66" height="54" rx="22" fill="var(--paper)"/><path d="M28 168 H94" stroke-width=".8"/><circle cx="61" cy="184" r="2.2" fill="currentColor"/>' +
-        '<circle cx="110" cy="214" r="7"/><path d="M110 221 V246"/><circle cx="128" cy="206" r="7"/><path d="M128 213 V238"/>' +
-        '<rect x="152" y="176" width="72" height="108" rx="14" fill="var(--paper)"/><rect x="162" y="186" width="52" height="34" rx="5"/><circle cx="188" cy="250" r="20"/><circle cx="188" cy="250" r="6"/>' +
-        '<path d="M224 196 Q262 190 266 226 Q270 262 240 270 Q222 276 230 290"/><path d="M266 226 Q280 214 284 200"/><ellipse cx="286" cy="194" rx="6" ry="8"/><path d="M262 238 Q276 246 278 262"/><ellipse cx="278" cy="270" rx="6" ry="8"/>' +
-        '<path d="M108 30 l4 -10 M118 40 l10 -4" stroke-width=".8"/>'),
-      // podcast: the podcast app's sign, MP3 and MP4 files, a mic on my own desk, a little news desk, two voices overlapping
-      // podcasts: the podcast sign in the middle; around it a car radio, one microphone, and the player — play, skip, the
-      // progress bar, a waveform, a short list of episodes, two faces for a conversation
-      mic: V('<rect x="104" y="92" width="92" height="92" rx="24" fill="var(--paper)"/><circle cx="150" cy="128" r="11"/><path d="M150 139 V164"/><path d="M130 144 Q120 128 130 110 M170 144 Q180 128 170 110 M120 154 Q102 128 120 100 M180 154 Q198 128 180 100" stroke-width=".9"/>' +
-        '<rect x="18" y="30" width="96" height="44" rx="10" fill="var(--paper)"/><rect x="28" y="40" width="40" height="14" rx="3" stroke-width=".9"/><path d="M36 47 h24" stroke-width=".7"/><circle cx="90" cy="52" r="10"/><path d="M90 52 l5 -5" stroke-width=".8"/><path d="M30 64 h6 M42 64 h6 M54 64 h6" stroke-width=".9"/>' +
-        '<rect x="232" y="28" width="26" height="46" rx="13" fill="var(--paper)"/><path d="M238 44 h14 M238 56 h14" stroke-width=".8"/><path d="M224 62 Q226 88 245 88 Q264 88 266 62 M245 88 V104 M232 106 H258"/>' +
-        '<path d="M40 214 H260" stroke-width=".9"/><circle cx="118" cy="214" r="4.5" fill="var(--paper)"/>' +
-        '<circle cx="150" cy="252" r="18"/><path d="M145 243 V261 L160 252 Z"/><path d="M104 244 l-10 8 l10 8 M94 244 l-10 8 l10 8 M196 244 l10 8 l-10 8 M206 244 l10 8 l-10 8" stroke-width=".9"/>' +
-        '<path d="M26 252 v-6 M34 252 v-14 M42 252 v-8 M50 252 v-18 M58 252 v-6" stroke-width=".9"/>' +
-        '<circle cx="246" cy="150" r="9"/><circle cx="266" cy="150" r="9"/><path d="M230 176 Q246 160 256 172 Q266 160 282 176" stroke-width=".9"/>' +
-        '<rect x="22" y="104" width="62" height="16" rx="6" stroke-width=".9"/><rect x="22" y="128" width="62" height="16" rx="6" stroke-width=".9"/><rect x="22" y="152" width="62" height="16" rx="6" stroke-width=".9"/>')
+      // music: a record turning on a turntable, big headphones resting over it, two notes in the air
+      stage: V('<rect x="26" y="152" width="214" height="104" rx="16" fill="var(--paper)"/><circle cx="112" cy="204" r="42" fill="var(--paper)"/><circle cx="112" cy="204" r="30" stroke-width=".8"/><circle cx="112" cy="204" r="18" stroke-width=".8"/><circle cx="112" cy="204" r="6"/>' +
+        '<circle cx="206" cy="172" r="7"/><path d="M206 179 L200 214 L160 226" /><circle cx="210" cy="238" r="5" stroke-width=".9"/>' +
+        '<path d="M150 112 Q150 44 206 44 Q262 44 262 112"/><rect x="136" y="98" width="28" height="46" rx="13" fill="var(--paper)"/><rect x="248" y="98" width="28" height="46" rx="13" fill="var(--paper)"/>' +
+        '<path d="M48 96 V64 L80 56 V88"/><ellipse cx="43" cy="97" rx="6" ry="4.5" fill="currentColor"/><ellipse cx="75" cy="89" rx="6" ry="4.5" fill="currentColor"/>'),
+      // podcast: a studio microphone on its arm, the ON AIR light, a voice's waveform
+      mic: V('<rect x="22" y="30" width="96" height="36" rx="12" fill="var(--paper)"/><text x="70" y="53" text-anchor="middle" class="sk-t">ON AIR</text><path d="M30 22 l-6 -6 M70 18 v-8 M110 22 l6 -6" stroke-width=".9"/>' +
+        '<rect x="150" y="54" width="62" height="110" rx="31" fill="var(--paper)"/><path d="M160 86 h42 M158 104 h46 M158 122 h46 M160 140 h42" stroke-width=".8"/>' +
+        '<path d="M138 118 Q138 186 181 186 Q224 186 224 118"/><path d="M181 186 V204 L242 246 V282 M224 282 H262"/>' +
+        '<path d="M30 156 v-10 M42 166 v-30 M54 172 v-42 M66 162 v-22 M78 170 v-38 M90 158 v-14 M102 164 v-26 M114 156 v-10" stroke-width="1.1"/>')
+
     };
     var svg = {
       bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
@@ -989,8 +980,8 @@
       // screen, round keys, a column of round buttons, a badge with our name
       phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
         '<rect x="56" y="104" width="468" height="404" rx="56" fill="var(--paper)"/>' +
-        '<path d="M488 112 L502 52 Q504 42 512 44 Q520 46 518 56 L506 112" fill="var(--paper)"/>' +
-        '<path d="M98 150 L70 70 Q66 60 74 58 Q82 56 86 66 L114 146" fill="var(--paper)"/>' +
+        '<path d="M506 150 V44 Q506 34 514 34 Q522 34 522 44 V156" fill="var(--paper)"/>' +
+        '<path d="M100 150 V96 Q100 88 107 88 Q114 88 114 96 V146" fill="var(--paper)"/>' +
         '<rect x="80" y="140" width="130" height="346" rx="44" fill="var(--paper)"/><path d="M84 380 Q145 392 206 380" stroke-width=".9"/>' +
         '<path d="M128 178 h34 M124 190 h42 M128 202 h34" stroke-width=".8"/>' +
         '<rect x="244" y="128" width="200" height="66" rx="12"/>' +
@@ -1115,6 +1106,24 @@
     }).join("");
   }
 
+  /* ---------- Video: one room — phone, the sideways screens, the little theatre next door ---------- */
+  var VIDEO_ROOM = '<svg class="doodle vw-draw" viewBox="0 0 1200 520" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    // the phone on a little stand
+    '<rect x="66" y="146" width="108" height="190" rx="18" fill="var(--paper)"/><rect x="78" y="168" width="84" height="144" rx="5"/><rect x="104" y="154" width="32" height="6" rx="3"/>' +
+    '<path d="M96 336 L82 372 H158 L144 336"/>' +
+    // the console with the TV, an iPad on its stand and an open laptop
+    '<rect x="296" y="400" width="530" height="36" rx="8" fill="var(--paper)"/><path d="M322 436 V478 M800 436 V478"/>' +
+    '<rect x="420" y="198" width="280" height="184" rx="14" fill="var(--paper)"/><rect x="432" y="212" width="256" height="144" rx="4"/><path d="M520 382 L510 400 M600 382 L610 400"/>' +
+    '<rect x="314" y="318" width="100" height="74" rx="9" fill="var(--paper)"/><rect x="322" y="326" width="84" height="58" rx="3" stroke-width=".9"/><path d="M380 392 L392 400" stroke-width=".9"/>' +
+    '<rect x="722" y="324" width="92" height="62" rx="6" fill="var(--paper)"/><rect x="729" y="331" width="78" height="48" rx="2" stroke-width=".9"/><path d="M712 392 H824 L830 400 H706 Z" fill="var(--paper)"/>' +
+    // next door: the little theatre — its lit sign, the arch, the curtains drawn back, the rope
+    '<rect x="902" y="84" width="252" height="74" rx="12" fill="var(--paper)"/>' + [920, 950, 980, 1010, 1040, 1070, 1100, 1130].map(function (x) { return '<circle cx="' + x + '" cy="96" r="3.5"/><circle cx="' + x + '" cy="146" r="3.5"/>'; }).join("") +
+    '<text x="1028" y="127" text-anchor="middle" class="sk-t sk-big">NOW SHOWING</text>' +
+    '<path d="M936 436 V236 Q936 176 1028 176 Q1120 176 1120 236 V436"/><path d="M948 436 V240 Q948 190 1028 190 Q1108 190 1108 240 V436" stroke-width=".8"/>' +
+    '<path d="M950 236 Q964 340 952 430 Q976 432 984 414 Q974 330 1000 196" fill="var(--paper)"/><path d="M1106 236 Q1092 340 1104 430 Q1080 432 1072 414 Q1082 330 1056 196" fill="var(--paper)"/>' +
+    '<path d="M924 470 V420 M1132 470 V420"/><circle cx="924" cy="416" r="5"/><circle cx="1132" cy="416" r="5"/><path d="M928 418 Q1028 452 1128 418" stroke-width=".9"/>' +
+    "</g></svg>";
+
   /* ---------- Gift Shop: one shop, end to end ---------- */
   var GS_SHOP = '<svg class="doodle gs-draw" viewBox="20 60 780 540" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the cabinet: a rail of hanging clothes above, folded piles on the shelves below
@@ -1197,7 +1206,7 @@
   /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
      picture fit in the window without scrolling ---------- */
   function fitScreen() {
-    var el = document.querySelector("#main .sc-house, #main .gs-shop, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
+    var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-shop, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
     if (!el) return;
     el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
     if (window.innerWidth < 760) return;
@@ -1236,6 +1245,19 @@
         } else { el.style.marginLeft = (o.dx || 0) + "%"; el.style.marginTop = (o.dy || 0) + "%"; }   // % of the picture's width, both ways
       });
       sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
+      sc.classList.toggle("lay-off", !!L.__hide);
+      if (EDIT && STATE.arrange && !sc.querySelector(":scope > .lay-whole")) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "mini-btn lay-whole";
+        b.textContent = L.__hide ? "Show this picture again" : "Hide this whole picture";
+        b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+        b.addEventListener("click", function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var key = layKey(sc), M = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
+          if (M.__hide) delete M.__hide; else M.__hide = true;
+          saveLayout(key, M); draw(true);
+        });
+        sc.appendChild(b);
+      }
     });
   }
   function saveLayout(key, L) {
@@ -1518,9 +1540,12 @@
       vids.forEach(function (i) { rooms[roomOf(i)].push(i); });
       var r = hash();
       if (!rooms[r]) {
-        return pageHead("watch") + '<div class="rooms">' + ["phone", "tv", "cinema"].map(function (k) {
-            return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k, screenThumbs(k, rooms[k])) + "</a>" + roomPlus("watch", k) + "</div>";
-          }).join("") + "</div>";
+        // one scene: a phone on its stand (tall videos), a low console with a TV, an iPad and a laptop (anything you watch
+        // sideways), and next door a little theatre with its lit sign (long films). Tap any of them to go in.
+        var zone = function (k, l, t, w, h) { return '<a class="vz vz-' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>' + (EDIT ? '<button type="button" class="room-plus" style="left:' + (l + w) + "%;top:" + t + '%;right:auto" data-act="new" data-kind="media" data-shelf="watch" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : ""); };
+        return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
+          '<span class="scr vw-phone">' + screenThumbs("phone", rooms.phone) + '</span><span class="scr vw-tv">' + screenThumbs("tv", rooms.tv) + "</span>" +
+          zone("phone", 4, 24, 13.5, 52) + zone("tv", 24, 34, 46, 52) + zone("cinema", 74, 14, 24, 76) + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +

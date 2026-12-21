@@ -1891,3 +1891,25 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 /* one screen: less space under the page's line so the picture has room */
 .rooms, .gs-shop, .contact-scene, .lv, .sc-house, .lib, .kn-wrap { margin-top: 22px; }
 .ph-big { height: min(80vh, calc(100vh - 240px), 820px); }
+
+/* the phone's keys never overlap: each is as big as its place allows, both ways */
+.keypad { container-type: size; }
+.key, .key-slot { width: min(30cqw, 23cqh) !important; }
+.key svg { width: min(9cqw, 7cqh); height: min(9cqw, 7cqh); }
+.key-n { font-size: clamp(7px, min(4.2cqw, 3.2cqh), 13px); max-width: min(24cqw, 19cqh); }
+.key-a { font-size: clamp(6px, min(3.2cqw, 2.4cqh), 10px); max-width: min(22cqw, 17cqh); }
+/* a whole picture you've hidden: gone for visitors; faint for you while arranging */
+.lay-off:not(.arranging) { display: none !important; }
+.lay-off.arranging { opacity: .3; }
+.lay-whole { position: absolute; left: 0; top: -40px; z-index: 6; }
+
+/* Video: one room seen whole */
+.vw { position: relative; margin-top: 22px; color: var(--draw); }
+.vw-draw { display: block; width: 100%; height: auto; overflow: visible; }
+.vw .scr { position: absolute; overflow: hidden; display: block; background: none; }
+.vw-phone { left: 6.5%; top: 32.3%; width: 7%; height: 27.7%; border-radius: 4px; }
+.vw-tv { left: 36%; top: 40.8%; width: 21.33%; height: 27.7%; border-radius: 3px; }
+.vz { position: absolute; z-index: 2; border-radius: 18px; }
+.vz:hover { background: radial-gradient(ellipse, rgba(0,0,0,.035), transparent 70%); }
+.vw .room-plus { position: absolute; transform: translate(-50%, -50%); z-index: 3; }
+.sk-big { font-size: 20px; letter-spacing: .12em; }
