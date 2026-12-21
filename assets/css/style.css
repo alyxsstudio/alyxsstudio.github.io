@@ -1450,21 +1450,22 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .u-wrap > .u-legend { grid-column: 1; margin-top: -36px; }
 
 /* Video: a phone, a TV and a home cinema standing on one floor — pictures, not words; tap one to go in */
-.rooms { display: grid; grid-template-columns: 0.42fr 1fr 1.2fr; gap: clamp(24px, 5vw, 64px); align-items: end; margin: 40px 0 24px; }
+.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); align-items: end; margin: 40px 0 24px; }
 .room { display: block; color: var(--ink); transition: transform .25s ease; }
 .room:hover { transform: translateY(-6px) rotate(-.6deg); }
-.room-phone .room { transform: rotate(-3deg); } .room-phone .room:hover { transform: rotate(-1deg) translateY(-6px); }
+
 .room-wrap { position: relative; }
 .room-plus { position: absolute; top: -10px; right: -10px; z-index: 2; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
 .room-plus:hover { border-color: var(--mute); }
-.rooms-audio { grid-template-columns: 0.8fr 0.9fr 1.2fr; }
-.in-stage .room-wrap { width: min(260px, 70vw); } .in-mic .room-wrap { width: min(300px, 75vw); } .in-table .room-wrap { width: min(420px, 100%); }
+.rooms-audio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.in-stage .room-wrap, .in-mic .room-wrap, .in-table .room-wrap { width: min(360px, 90vw); }
 .dev { position: relative; display: block; width: 100%; }
 .dev > svg { display: block; width: 100%; height: auto; overflow: visible; }
-.dev .scr { position: absolute; overflow: hidden; display: block; background: var(--tile); }
-.dev-phone { aspect-ratio: 120 / 220; } .dev-phone .scr { left: 10%; top: 10.909%; width: 80%; height: 77.727%; border-radius: 6px; }
-.dev-tv { aspect-ratio: 300 / 260; } .dev-tv .scr { left: 6%; top: 18.462%; width: 88%; height: 57.115%; border-radius: 6px; }
-.dev-cinema { aspect-ratio: 360 / 260; } .dev-cinema .scr { left: 14.444%; top: 13.077%; width: 71.111%; height: 55.385%; border-radius: 3px; }
+.dev .scr { position: absolute; overflow: hidden; display: block; background: none; }
+.dev-phone, .dev-tv, .dev-cinema, .dev-stage, .dev-mic, .dev-table { aspect-ratio: 1; }
+.dev-phone .scr { left: 34%; top: 19.333%; width: 32%; height: 56.9%; border-radius: 6px; }
+.dev-tv .scr { left: 10.667%; top: 28%; width: 78.667%; height: 44.25%; border-radius: 6px; }
+.dev-cinema .scr { left: 13.333%; top: 17.333%; width: 73.333%; height: 41.25%; border-radius: 3px; }
 .scr-thumbs { display: grid; width: 100%; height: 100%; gap: 2px; }
 .scr-thumbs.n2, .scr-thumbs.n4 { grid-template-columns: 1fr 1fr; } .scr-thumbs.n3 { grid-template-columns: 1fr 1fr 1fr; }
 .scr-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 0; }
@@ -1474,7 +1475,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 /* inside a room: the drawing, large, with the video playing on its screen; the others in a strip below */
 .in-room { display: grid; justify-items: center; gap: 22px; margin: 18px 0 40px; }
 .in-room .dev { color: var(--ink); }
-.in-phone .room-wrap { width: min(330px, 80vw); } .in-tv .room-wrap { width: min(820px, 100%); } .in-cinema .room-wrap { width: min(980px, 100%); }
+.in-phone .room-wrap { width: min(560px, 100%); } .in-tv .room-wrap { width: min(760px, 100%); } .in-cinema .room-wrap { width: min(860px, 100%); }
 .in-room .scr .mplay { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; }
 .in-room .scr .mplay > img { object-fit: cover; }
 .in-cap { width: min(620px, 100%); text-align: center; }
@@ -1555,7 +1556,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ph-cell:hover .ph-ed { opacity: 1; }
 
 /* all the drawings (rooms, shop, library, museum, phone, mailbox): soft grey pencil lines like the calendar's, no colour */
-:root { --draw: #b4b3ad; }
+:root { --draw: #c2c1bb; }
 .dev, .room, .lib, .museum, .shop, .contact-scene { color: var(--draw); }
 .lib-desk { border-top-color: var(--draw); border-top-width: 1.3px; }
 .lib-desk::before, .lib-desk::after { border-color: var(--draw); border-width: 1.3px; }
@@ -1604,3 +1605,27 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .tag-k { color: var(--mute); } .tag-p { color: var(--ink); }
 .aisle .goods .mini-btn { position: absolute; top: -8px; right: -8px; }
 .aisle .aisle-board { margin-bottom: 44px; }
+
+/* Thesis: just a bookcase — the articles stand on its shelves as books (thicker = longer), the name runs down the spine */
+.lib-case { position: relative; margin: 10px 0 0; padding: 6px clamp(12px, 3vw, 28px) 0; border: 1px solid var(--line); border-bottom: 0; border-radius: 22px 22px 0 0; }
+.lib-books { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 6px;
+  background: repeating-linear-gradient(to bottom, transparent 0 229px, var(--line) 229px 230px); }
+.lib-book { position: relative; height: 230px; display: flex; align-items: flex-end; padding-bottom: 1px; box-sizing: border-box; }
+.lib-book > a, .lib-book > button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: var(--w, 44px); height: var(--h, 180px); box-sizing: border-box; padding: 14px 0 10px;
+  border: 1px solid var(--line); border-radius: 4px 4px 2px 2px; background: var(--paper); color: var(--ink); text-decoration: none; transform: rotate(var(--tilt, 0deg)); transform-origin: bottom left; transition: transform .2s ease; font: inherit; }
+.lib-book > a:hover { transform: translateY(-10px); text-decoration: none; }
+.lib-spine-t { writing-mode: vertical-rl; font-size: calc(var(--u) * 13); line-height: 1.2; max-height: calc(var(--h, 180px) - 52px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-spine-n { font-size: calc(var(--u) * 10); color: var(--mute); }
+.lib-new > button { border-style: dashed; justify-content: center; color: var(--mute); font-size: 20px; cursor: pointer; }
+.lib-new > button:hover { color: var(--ink); border-color: var(--mute); }
+.lib-book .lib-x { top: 30px; right: -8px; }
+.lib-foot { margin-top: 18px; }
+
+/* Gallery: a plain wall like a museum's — only the framed pictures, each with a soft pool of light over it */
+.wall-frames { padding: 60px 10px 40px; gap: 56px clamp(36px, 6vw, 80px); min-height: 320px; }
+.frame::before { content: none; }
+.frame::after { content: ""; position: absolute; z-index: -1; left: -30%; right: -30%; top: -50px; height: 130%; background: radial-gradient(ellipse at 50% 0, rgba(0,0,0,.035), transparent 70%); pointer-events: none; }
+.frame-in { border-color: var(--line); border-width: 1px; box-shadow: inset 0 0 0 7px var(--paper), inset 0 0 0 8px var(--line), 0 10px 18px -14px rgba(0,0,0,.25); }
+.frame-label { border: 0; padding: 0; font-size: calc(var(--u) * 12); color: var(--mute); background: none; }
+.museum-wrap .mus-prev, .museum-wrap .mus-next { top: 42%; }
+.lib-book:hover .lib-x { opacity: 1; }

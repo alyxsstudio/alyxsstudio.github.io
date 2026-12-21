@@ -545,51 +545,38 @@
     };
   }
 
-  /* ---------- the list: a library reading room ---------- */
-  var LIB_G = '<g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#lib-wob)">';
-  var LIB_DEFS = '<defs><filter id="lib-wob"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter></defs>';
-  var LIB_ROOM = '<svg class="lib-room" viewBox="0 0 900 230" aria-hidden="true">' + LIB_DEFS + LIB_G +
-    // the shelves on both sides, books leaning
-    [[16, 0], [770, 1]].map(function (p) {
-      var x = p[0], out = '<rect x="' + x + '" y="40" width="114" height="190" rx="6" fill="var(--paper)"/>';
-      [80, 130, 180].forEach(function (y) { out += '<path d="M' + x + ' ' + y + ' h114"/>'; });
-      [40, 80, 130].forEach(function (y, r) {
-        var bx = x + 10;
-        [12, 9, 14, 10, 8, 13, 11].forEach(function (w, n) { if (bx + w > x + 104) return; var h = 26 + ((n + r + p[1]) % 3) * 6; out += '<rect x="' + bx + '" y="' + (y + 40 - h) + '" width="' + w + '" height="' + h + '" rx="2"' + ((n + r) % 4 === 1 ? ' fill="var(--paper)"' : "") + "/>"; bx += w + 3; });
-      });
-      out += '<path d="M' + (x + 84) + ' 216 l14 -30"/><rect x="' + (x + 12) + '" y="194" width="40" height="10" rx="2"/><rect x="' + (x + 16) + '" y="184" width="34" height="10" rx="2"/>';
-      return out;
-    }).join("") +
-    // three tall arched windows and, over the middle one, a little dome
-    [230, 390, 550].map(function (x, i) {
-      return '<path d="M' + x + ' 200 V' + (i === 1 ? 92 : 104) + ' Q' + x + ' ' + (i === 1 ? 46 : 58) + ' ' + (x + 60) + ' ' + (i === 1 ? 46 : 58) + ' Q' + (x + 120) + ' ' + (i === 1 ? 46 : 58) + ' ' + (x + 120) + ' ' + (i === 1 ? 92 : 104) + ' V200 Z" fill="var(--paper)"/>' +
-        '<path d="M' + (x + 60) + ' ' + (i === 1 ? 46 : 58) + ' V200 M' + x + ' 140 H' + (x + 120) + '"/>';
-    }).join("") +
-    '<path d="M410 46 Q450 6 490 46"/><path d="M450 16 v-10"/><circle cx="450" cy="5" r="3" fill="var(--paper)"/>' +
-    '<circle cx="300" cy="96" r="8" fill="var(--paper)"/><path d="M466 108 q8 -6 16 0 M486 100 q6 -4 12 0" stroke-width="1.2"/>' +
-    // the lamp on the desk
-    '<path d="M676 226 h44 M698 226 V176"/><path d="M668 178 Q698 146 728 178 Z" fill="var(--paper)"/><path d="M684 186 l-6 14 M698 188 v16 M712 186 l6 14" stroke-width="1" opacity=".6"/>' +
-    '</g></svg>';
+  /* ---------- the list: an old library's stacks — your articles stand on the shelves as books ---------- */
+  function sketch(vb, body, id) {
+    var att = ' fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"';
+    return '<svg viewBox="' + vb + '" aria-hidden="true"><defs><filter id="' + id + 'a"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>' +
+      '<filter id="' + id + 'b"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs>' +
+      '<g filter="url(#' + id + 'a)" stroke-width="1.1"' + att + ">" + body + '</g><g filter="url(#' + id + 'b)" stroke-width=".7" opacity=".5"' + att + ">" + body + "</g></svg>";
+  }
+  function candle(x, y) { return '<path d="M' + x + " " + y + " v18 h8 v-18 z" + '"/><path d="M' + (x + 4) + " " + (y - 2) + " q-4 -6 0 -12 q4 6 0 12" + '"/>'; }
+  // above the shelves: three tall pointed windows, candles floating at different heights, a far-off balcony of more shelves
+  var LIB_ROOM = '<div class="lib-room">' + sketch("0 0 900 200",
+    [250, 400, 550].map(function (x, n) { var top = n === 1 ? 20 : 40; return '<path d="M' + x + ' 196 V' + (top + 70) + ' Q' + x + " " + (top + 20) + " " + (x + 50) + " " + top + " Q" + (x + 100) + " " + (top + 20) + " " + (x + 100) + " " + (top + 70) + ' V196"/><path d="M' + (x + 50) + " " + top + ' V196 M' + x + ' 130 H' + (x + 100) + '"/>' + '<circle cx="' + (x + 50) + '" cy="' + (top + 46) + '" r="12" stroke-width=".8"/>'; }).join("") +
+    candle(120, 60) + candle(190, 100) + candle(720, 70) + candle(790, 40) + candle(680, 120) + candle(210, 30) +
+    '<path d="M0 196 H900"/><path d="M20 196 V150 H200 V196 M20 170 H200"/><path d="M700 196 V150 H880 V196 M700 170 H880"/>' +
+    [30, 40, 52, 60, 74, 86, 96, 110, 122, 136, 150, 162, 176, 186].map(function (x, n) { return '<path d="M' + x + ' 170 V' + (154 + n % 3 * 3) + '"/><path d="M' + (x + 680) + ' 170 V' + (155 + n % 4 * 2) + '"/>'; }).join(""), "libr") + "</div>";
+  // the rolling ladder leaning on the side of the bookcase
+  var LIB_LADDER = '<div class="lib-ladder">' + sketch("0 0 80 600", '<path d="M10 596 L50 4 M40 600 L78 8"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (n) { var y = 40 + n * 40, t = (596 - y) / 592; return '<path d="M' + (10 + 40 * (1 - t)).toFixed(1) + " " + y + " L" + (40 + 38 * (1 - t)).toFixed(1) + " " + (y + 2) + '"/>'; }).join("") + '<circle cx="12" cy="594" r="4"/><circle cx="42" cy="596" r="4"/>', "libl") + "</div>";
   var LIB_LEGS = '';
-
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
-    el.innerHTML = '<div class="page-head"><h1>' + esc(W.ctx.title || "Thesis") + '</h1><p class="intro">Your articles. Only you can see this page; everything is saved privately as you work.</p></div>' +
-      '<p class="j-hint wr-cloud" hidden></p>' +
+    el.innerHTML = '<div class="page-head"><h1>' + esc(W.ctx.title || "Thesis") + "</h1></div>" +
       (W.movedNote ? '<p class="wr-moved">' + esc(W.movedNote) + "</p>" : "") +
       missingMoved().map(function (m) { return '<p class="wr-moved">“' + esc(m.title) + '” from Novel isn\'t here yet' + (W.moveErr ? " (" + esc(W.moveErr) + ")" : "") + '. <button type="button" class="pill solid" data-l="move">Bring “' + esc(m.title) + '” here</button></p>'; }).join("") +
       // a reading room like an old university library: arched windows, shelves, a lamp — and a long desk with your
       // articles lying on it as sheets of paper; tap one to sit down and work on it
-      '<div class="lib">' + LIB_ROOM +
-        '<div class="lib-desk"><ul class="lib-papers">' + list.map(function (x, i) {
-          return '<li class="lib-paper" style="--tilt:' + [-2.2, 1.4, -0.8, 2, -1.6, 0.9][i % 6] + 'deg"><a href="#p=' + esc(x.id) + '">' +
-            '<span class="lib-title">' + esc(x.title || "Untitled") + '</span>' +
-            '<span class="lib-meta">' + (x.chapters ? x.chapters + (x.chapters === 1 ? " chapter · " : " chapters · ") : "") + fmtN(x.words || 0) + " words" +
-            (x.updated ? "<br>" + new Date(x.updated).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "") + "</span></a>" +
+      '<div class="lib"><div class="lib-case"><ul class="lib-books">' + list.map(function (x, i) {
+          var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))), h = [176, 188, 168, 182, 194, 172][i % 6];
+          return '<li class="lib-book" style="--w:' + w + "px;--h:" + h + "px;--tilt:" + [0, 0, -4, 0, 3, 0, 0, -2][i % 8] + 'deg"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
+            '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a>" +
             '<button type="button" class="lib-x" data-l="del" data-id="' + esc(x.id) + '" aria-label="Remove">×</button></li>';
         }).join("") +
-        '<li class="lib-paper lib-new" style="--tilt:1.2deg"><button type="button" data-l="new" aria-label="New article"><span>+</span></button></li>' +
-        '</ul></div>' + LIB_LEGS + "</div>";
+        '<li class="lib-book lib-new" style="--w:44px;--h:170px"><button type="button" data-l="new" aria-label="New article">+</button></li>' +
+        "</ul></div></div>" + '<p class="j-hint wr-cloud lib-foot" hidden></p>';
     syncBar();
     el.onclick = function (e) {
       var b = e.target.closest("[data-l]"); if (!b) return;
