@@ -2168,5 +2168,11 @@
       .then(function (o) { CTX.D.follow = clone(o); rawData().follow = clone(o); toast("Saved. The site updates in about a minute."); })
       .catch(function (e) { toast(explain(e)); });
   }
-  window.AlyxEditor = { saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
+  // where each piece of a picture sits (moved or hidden by you)
+  function saveLayout(key, L) {
+    return changeFile("data/layout.json", function (o) { o.scenes = o.scenes || {}; if (L && Object.keys(L).length) o.scenes[key] = L; else delete o.scenes[key]; return o; }, "Arrange the pictures: " + key)
+      .then(function (o) { CTX.D.layout = clone(o); rawData().layout = clone(o); toast("Saved. The site updates in about a minute."); })
+      .catch(function (err) { toast(explain(err)); });
+  }
+  window.AlyxEditor = { saveLayout: function (key, L, ctx) { if (ctx) CTX = ctx; return saveLayout(key, L); }, saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
 })();

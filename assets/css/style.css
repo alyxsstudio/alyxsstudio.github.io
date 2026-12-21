@@ -1571,7 +1571,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .cs-mailbox:hover .cs-word { color: var(--ink); }
 .cs-phone { position: relative; width: 100%; }
 .dev-phone2 { aspect-ratio: 560 / 520; }
-.dev-phone2 .scr { left: 52.1%; top: 23.5%; width: 25.7%; height: 5.8%; background: none; display: grid; place-items: center; overflow: hidden; }
+.dev-phone2 .scr { left: 52.1%; top: 25%; width: 25.7%; height: 5.4%; background: none; display: grid; place-items: center; overflow: hidden; }
 .ph-screen { font-size: calc(var(--u) * 13); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92%; }
 .keypad { position: absolute; left: 41.5%; width: 47%; top: 33%; height: 60%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); place-items: center; container-type: inline-size; }
 .key { width: 29cqw; aspect-ratio: 1; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 0; cursor: pointer; font: inherit; transition: transform .15s ease, border-color .15s; overflow: hidden; }
@@ -1807,3 +1807,20 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .cs-mailbox { flex: 0 0 auto; grid-template-rows: auto auto; align-content: start; }
 .cs-word { margin: 3% 0 6%; }
 .dev-mailbox { width: 92%; justify-self: center; }
+
+/* arranging the pictures */
+.lay-hidden { display: none !important; }
+.arranging [data-lk] { cursor: move; }
+.arranging svg.doodle [data-lk]:hover { opacity: .55; }
+.arranging .gs-item, .arranging .sc-book, .arranging .spot, .arranging .kn-hero { pointer-events: auto; }
+.arranging .lay-sel { outline: 1px dashed var(--mute); outline-offset: 4px; }
+svg.doodle .lay-sel { outline: none; opacity: .5; }
+.arranging svg.doodle { pointer-events: auto; }
+.arranging svg.doodle [data-lk] { pointer-events: visiblePainted; }
+.lay-bar { position: absolute; right: 0; top: -44px; z-index: 6; display: flex; gap: 6px; }
+.arranging { touch-action: none; }
+/* one line weight for the drawn pieces made with CSS too */
+.kd-screen, .lib-book > a, .lib-book > button, .lib-book > .lib-spine, .frame-in, .key, .gs-item.kd, .sc-book.kd { border-color: var(--draw) !important; }
+
+.cs-word-r { text-align: center; margin: 3% 0 4%; }
+.cs-right { display: flex; flex-direction: column; }

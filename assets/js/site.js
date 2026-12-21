@@ -980,14 +980,13 @@
         '<path d="M100 82 Q118 70 140 74" stroke-width=".7"/></g></svg>',
       // a curvy little telephone (a dome with a soft belly), its handset lifted off and lying beside it
       phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
-        '<path d="M206 500 Q176 472 190 382 Q206 254 248 172 Q278 118 364 118 Q450 118 480 172 Q522 254 538 382 Q552 472 522 500 Q364 522 206 500 Z" fill="var(--paper)"/>' +
-        '<path d="M296 120 Q290 92 314 88 Q336 86 338 106 M390 106 Q392 86 414 88 Q438 92 432 120"/>' +
-        '<rect x="292" y="130" width="144" height="30" rx="15"/>' +
-        '<path d="M358 492 q6 -8 12 -2 q6 -6 12 2 q-6 8 -12 12 q-6 -4 -12 -12 z" stroke-width=".9"/>' +
-        '<ellipse cx="58" cy="470" rx="34" ry="22" fill="var(--paper)"/><ellipse cx="160" cy="470" rx="34" ry="22" fill="var(--paper)"/>' +
-        '<path d="M70 450 Q110 396 148 450" /><path d="M80 456 Q110 416 138 456" stroke-width=".8"/>' +
-        '<ellipse cx="58" cy="468" rx="16" ry="9" stroke-width=".8"/><ellipse cx="160" cy="468" rx="16" ry="9" stroke-width=".8"/>' +
-        '<path d="M192 474 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 " stroke-width=".9"/></g></svg>',
+        '<path d="M216 498 L236 152 Q240 118 274 118 H454 Q488 118 492 152 L512 498 Q512 512 496 512 H232 Q216 512 216 498 Z" fill="var(--paper)"/>' +
+        '<path d="M262 118 Q256 92 280 88 H302 Q318 90 318 106 M410 106 Q410 90 426 88 H448 Q472 92 466 118"/>' +
+        '<path d="M364 104 q-9 -10 -16 -3 q-6 7 4 15 l12 9 l12 -9 q10 -8 4 -15 q-7 -7 -16 3 z" stroke-width=".9"/>' +
+        '<rect x="292" y="130" width="144" height="28" rx="14"/>' +
+        '<path d="M28 482 Q22 452 50 448 L68 446 Q82 444 88 432 Q118 400 148 432 Q154 444 168 446 L186 448 Q214 452 208 482 Q204 498 180 496 L158 494 Q144 492 140 478 Q118 452 96 478 Q92 492 78 494 L56 496 Q32 498 28 482 Z" fill="var(--paper)"/>' +
+        '<ellipse cx="58" cy="474" rx="14" ry="6" stroke-width=".8"/><ellipse cx="178" cy="474" rx="14" ry="6" stroke-width=".8"/>' +
+        '<path d="M206 476 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6 q5 -14 10 -2 q-2 8 4 6  Q232 488 226 470" stroke-width=".9"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
         '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +
@@ -1023,12 +1022,13 @@
           else d = gen.path(el.getAttribute("d"), o);
         } catch (e) { return; }
         var g = document.createElementNS(NS, "g");
+        g.setAttribute("data-k", "e" + k);
         if (el.getAttribute("transform")) g.setAttribute("transform", el.getAttribute("transform"));
         var fill = el.getAttribute("fill");
         if (fill && fill !== "none") { var under = el.cloneNode(); under.removeAttribute("transform"); under.setAttribute("stroke", "none"); g.appendChild(under); }
         gen.toPaths(d).forEach(function (p) {
           var e2 = document.createElementNS(NS, "path"); e2.setAttribute("d", p.d); e2.setAttribute("fill", "none"); e2.setAttribute("stroke", "currentColor");
-          e2.setAttribute("stroke-width", sw < 1 ? 1.05 : 1.45); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
+          e2.setAttribute("stroke-width", 1.4); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
         });
         el.parentNode.replaceChild(g, el);
       });
@@ -1147,6 +1147,84 @@
     var sl = sc.querySelectorAll(".kn-slide"); if (sl.length < 2) return;
     var n = 0;
     KN_TIMER = setInterval(function () { if (!document.body.contains(sc)) return clearInterval(KN_TIMER); sl[n].classList.remove("on"); n = (n + 1) % sl.length; sl[n].classList.add("on"); }, 4200);
+  }
+
+  /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
+     place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
+  function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
+  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot")); }
+  function pieceKey(el, sc) {
+    if (el.getAttribute("data-part")) return el.getAttribute("data-part");
+    if (el.getAttribute("data-k")) return el.getAttribute("data-k");
+    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot"), el);
+  }
+  function applyLayout(root) {
+    var all = ((D.layout || {}).scenes) || {};
+    Array.prototype.forEach.call(root.querySelectorAll("[data-scene]"), function (sc) {
+      var L = all[layKey(sc)] || {};
+      layPieces(sc).forEach(function (el) {
+        var k = pieceKey(el, sc), o = L[k];
+        el.setAttribute("data-lk", k);
+        if (!o) return;
+        if (o.hide) { el.classList.add("lay-hidden"); return; }
+        if (el.namespaceURI === "http://www.w3.org/2000/svg") {
+          if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || "");
+          el.setAttribute("transform", "translate(" + (o.dx || 0) + " " + (o.dy || 0) + ") " + el.getAttribute("data-t0"));
+        } else { el.style.marginLeft = (o.dx || 0) + "%"; el.style.marginTop = (o.dy || 0) + "%"; }   // % of the picture's width, both ways
+      });
+      sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
+    });
+  }
+  function saveLayout(key, L) {
+    D.layout = D.layout || { scenes: {} }; D.layout.scenes = D.layout.scenes || {}; D.layout.scenes[key] = L;
+    clearTimeout(saveLayout.t);
+    saveLayout.t = setTimeout(function () { withEditor(function () { window.AlyxEditor.saveLayout(key, L, editorCtx()); }); }, 600);
+  }
+  var LAY = null;
+  app.addEventListener("pointerdown", function (e) {
+    if (!EDIT || !STATE.arrange) return;
+    var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc) return;
+    var el = e.target.closest("[data-lk]"); if (!el || !sc.contains(el)) return;
+    e.preventDefault();
+    var svg = el.ownerSVGElement, r = (svg || sc).getBoundingClientRect(), vb = svg && svg.viewBox.baseVal;
+    var L = (((D.layout || {}).scenes || {})[layKey(sc)]) || {}, o = L[el.getAttribute("data-lk")] || {};
+    LAY = { el: el, sc: sc, x: e.clientX, y: e.clientY, moved: false, svg: svg, kx: svg ? vb.width / r.width : 100 / sc.getBoundingClientRect().width,
+      ky: svg ? vb.height / r.height : 100 / sc.getBoundingClientRect().width, dx0: o.dx || 0, dy0: o.dy || 0 };
+    Array.prototype.forEach.call(app.querySelectorAll(".lay-sel"), function (x) { x.classList.remove("lay-sel"); });
+    el.classList.add("lay-sel"); layBar(el, sc);
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!LAY) return;
+    var dx = (e.clientX - LAY.x) * LAY.kx, dy = (e.clientY - LAY.y) * LAY.ky;
+    if (!LAY.moved && Math.abs(e.clientX - LAY.x) + Math.abs(e.clientY - LAY.y) < 4) return;
+    LAY.moved = true; LAY.dx = LAY.dx0 + dx; LAY.dy = LAY.dy0 + dy;
+    var el = LAY.el;
+    if (LAY.svg) { if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || ""); el.setAttribute("transform", "translate(" + LAY.dx + " " + LAY.dy + ") " + el.getAttribute("data-t0")); }
+    else { el.style.marginLeft = LAY.dx + "%"; el.style.marginTop = LAY.dy + "%"; }
+  });
+  // while arranging, tapping a picture's pieces doesn't open anything
+  app.addEventListener("click", function (e) { if (EDIT && STATE.arrange && e.target.closest && e.target.closest("[data-scene] [data-lk]")) { e.preventDefault(); e.stopPropagation(); } }, true);
+  window.addEventListener("pointerup", function () {
+    if (!LAY) return; var d = LAY; LAY = null;
+    if (!d.moved) return;
+    var key = layKey(d.sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
+    L[d.el.getAttribute("data-lk")] = { dx: Math.round(d.dx * 10) / 10, dy: Math.round(d.dy * 10) / 10 };
+    saveLayout(key, L);
+  });
+  // a small bar by the piece you picked: hide it, or put everything in this picture back
+  function layBar(el, sc) {
+    var old = document.querySelector(".lay-bar"); if (old) old.remove();
+    var b = document.createElement("div"); b.className = "lay-bar";
+    b.innerHTML = '<button type="button" class="mini-btn" data-lay="hide">Hide this</button><button type="button" class="mini-btn" data-lay="reset">Put this picture back as it was</button>';
+    sc.appendChild(b);
+    b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    b.addEventListener("click", function (e) {
+      var w = e.target.getAttribute("data-lay"), key = layKey(sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
+      if (w === "hide") { L[el.getAttribute("data-lk")] = { hide: true }; el.classList.add("lay-hidden"); }
+      if (w === "reset") { L = {}; }
+      saveLayout(key, L); if (w === "reset") draw(true);
+      b.remove();
+    });
   }
 
   /* ---------- Gift Shop: a train table, a station bench, a canvas tote, the shop's rail ---------- */
@@ -1624,7 +1702,7 @@
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form>' : "";
       return pageHead("follow") + '<div class="contact-scene">' +
         '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a letter"><span class="cs-word">Open · drop me a letter</span>' + device("mailbox") + "</button>" + mail + "</div>" +
-        '<div class="cs-right"><div class="cs-phone" data-scene="phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") +
+        '<div class="cs-right"><p class="cs-word cs-word-r">Ring me · tap a key</p><div class="cs-phone" data-scene="phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") +
           '<div class="keypad">' + keys + "</div></div>" +
           (EDIT ? '<p class="owner-tools cs-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div></div>";
     },
@@ -1988,6 +2066,7 @@
     if (act === "phone-key") { STATE.phoneKey = +t.getAttribute("data-i"); draw(true); }
     if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
     if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
+    if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
@@ -2084,7 +2163,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=29").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=30").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -2160,11 +2239,16 @@
           el.remove();
         }
       });
+      if (app.querySelector("[data-scene]")) {
+        var ar = document.createElement("button"); ar.type = "button"; ar.className = "mini-btn"; ar.setAttribute("data-act", "arrange");
+        ar.textContent = STATE.arrange ? "Done arranging" : "Arrange pictures (move · hide)"; list.appendChild(ar);
+      }
       if (list.children.length) headRow.appendChild(menu);
       if (!window.__alyxToolsClose) { window.__alyxToolsClose = true; document.addEventListener("click", function (e) { var m = document.querySelector(".page-tools[open]"); if (m && !m.contains(e.target)) m.open = false; }); }
     }
     doodle(app);
     drawSpots(app);
+    applyLayout(app);
     keynoteRun(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
       var h = tools.previousElementSibling;
@@ -2206,7 +2290,7 @@
       var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s);
     });
   }
-  var FILES = ["settings", "theme", "sections", "follow", "books", "store", "traces", "spots"];
+  var FILES = ["settings", "theme", "sections", "follow", "books", "store", "traces", "spots", "layout"];
   var GEN = ["daily", "ongoing", "visual", "design", "media"];
 
   /* drafts from the editor's preview (unsaved changes) */
