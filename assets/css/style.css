@@ -1327,7 +1327,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
    Drawn like the calendar beside it: the bar is the height of the month row and its arrows (36px, same hairline),
    the notes box starts where the weekdays start and ends where the calendar ends, with the calendar's light lines. */
 .u-side { display: flex; flex-direction: column; gap: 0; }
-.u-side .ag-box { flex: 1; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: transparent; padding: 14px; }
+.u-side .ag-box { border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: transparent; padding: 14px; }
 .u-side .j-head h3 { font-family: var(--head); font-weight: 500; font-size: calc(var(--size-body) * 1.05); }
 .u-side .pill { border-color: var(--line); }
 .u-side .pill.solid { background: transparent; color: var(--ink); border-color: var(--line); }
@@ -1354,7 +1354,6 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ag-chat-key { padding: 0 18px; }
 .ag-chat-bar { display: flex; align-items: flex-end; gap: 8px; padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); }
 .ag-chat-bar .ag-text { flex: 1; min-height: 44px; max-height: 160px; resize: none; }
-.u-wrap:has(> .u-side) { align-items: stretch; }
 
 /* the writing box: Speak sits in its bottom-right corner */
 .ag-write { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }

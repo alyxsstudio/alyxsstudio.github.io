@@ -222,27 +222,24 @@
 
   /* ---------- the day you picked on the calendar ---------- */
   /* ---------- the day you picked: a little notebook you leaf through ----------
-     Pages, in order, only those the day has: the day written as a diary entry; notes and food; what you asked
-     (keywords — tap one to read it); where you went (the map); work (calendar, email, computer time).
+     Pages, in order, only those the day has, each kind on its own page and in your own words: notes; what you
+     asked (keywords — tap one to read it); where you went (the map); calendar; email; computer time.
      Tap the page (or the arrows) to turn it. */
   var NB = { day: "", page: 0, open: -1, nomap: {} };
   function pagesOf(d) {
     var x = J().day(d) || {}, s = srcDay(d), act = J().activity(d), out = [];
     var hasNotes = (x.log || []).length || (x.food || []).length || (x.health || []).length || x.period || x.mood;
     var hasAsk = (x.hollow || []).length, hasWork = s.events.length || s.mail || act;
-    if (hasNotes || hasAsk || hasWork || x.diary) out.push("diary");
     if (hasNotes) out.push("notes");
     if (hasAsk) out.push("asked");
     if (!NB.nomap[d]) out.push("where");   // dropped once we know the day has no map
-    if (hasWork) out.push("work");
+    if (s.events.length) out.push("calendar");
+    if (s.mail) out.push("email");
+    if (act) out.push("computer");
     return out;
   }
   function pageHTML(d, p) {
     var x = J().day(d) || {}, s = srcDay(d);
-    if (p === "diary") {
-      var dy = x.diary && x.diary.text;
-      return "<h4>The day</h4>" + (dy ? '<div class="nb-diary">' + fmt(dy) + "</div>" : '<p class="j-hint nb-wait">' + (key() ? "Writing the day…" : "Add a Gemini key to have the day written out.") + "</p>");
-    }
     if (p === "notes") {
       var body = (x.health || []).map(function (h) { return esc((h.emoji ? h.emoji + " " : "") + h.label); }).join(" · ");
       return "<h4>Notes</h4>" + (x.period ? '<p class="j-hint">🩸 Period' + (x.pain ? " · cramps " + esc(x.pain) : "") + "</p>" : "") + (body ? '<p class="j-hint">' + body + "</p>" : "") +
@@ -250,16 +247,15 @@
     }
     if (p === "asked") {
       var h = x.hollow || [], keys = (x.asksum && x.asksum.keys) || [];
-      return "<h4>Asked</h4>" + sumHTML(x.asksum) + '<div class="nb-keys">' + h.map(function (m, i) {
+      return "<h4>Asked</h4>" + '<div class="nb-keys">' + h.map(function (m, i) {
         var k = keys[i] || String(m.q || "").slice(0, 14) + (String(m.q || "").length > 14 ? "…" : "");
         return '<button type="button" class="chip' + (NB.open === i ? " on" : "") + '" data-a="nbq" data-i="' + i + '">' + esc(k) + "</button>";
       }).join("") + "</div>" + (NB.open > -1 && h[NB.open] ? '<ul class="j-list ag-thread">' + qaLine(h[NB.open]) + "</ul>" : "");
     }
     if (p === "where") return '<h4>Where</h4><div class="pl-day"></div>';
-    if (p === "work") {
-      var act = J().activity(d);
-      return "<h4>Work</h4>" + srcHTML(d).replace("<h4>Calendar</h4>", "") + (act ? J().activityHTML(act) : "");
-    }
+    if (p === "calendar") return '<h4>Calendar</h4><ul class="j-list">' + s.events.map(eventLine).join("") + "</ul>";
+    if (p === "email") return '<h4>Email</h4><p class="j-hint">' + s.mail.sent + " sent · " + s.mail.received + " received · about " + (s.mail.min >= 60 ? Math.round(s.mail.min / 30) / 2 + " h" : s.mail.min + " min") + "</p>";
+    if (p === "computer") return "<h4>Computer</h4>" + J().activityHTML(J().activity(d));
     return "";
   }
   function sumHTML(s) {
@@ -318,7 +314,6 @@
         c.dayEl.innerHTML = dh; c.dayEl.setAttribute("data-shown", c.day + "|" + dh.length); wire(c.dayEl);
         var pl = c.dayEl.querySelector(".pl-day");
         if (pl && c.day) placesJS().then(function () { window.AlyxPlaces.dayInto(pl, c.day, c.root, function (has) { if (!has) { NB.nomap[c.day] = true; redrawDay(); } }); }).catch(function () {});
-        if (c.day && c.dayEl.querySelector(".nb-wait")) diary(c.day);
         // a day asked before keywords existed: make them when its page is open
         var ax = J().day(c.day) || {};
         if (c.day && c.dayEl.querySelector('.nb[data-p="asked"]') && (ax.hollow || []).length && !(ax.asksum && ax.asksum.keys && ax.asksum.keys.length) && !writing["k" + c.day]) {
