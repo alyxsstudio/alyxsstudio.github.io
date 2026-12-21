@@ -1671,8 +1671,10 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .spot-t { position: absolute; top: 100%; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: calc(var(--u) * 11); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
 .spot:hover .spot-t { opacity: 1; }
 [data-scene] { position: relative; }
-.key.dragging { opacity: .4; }
-.key[draggable] { cursor: grab; }
+.key.dragging { opacity: .85; z-index: 5; position: relative; transition: none; box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.key-slot { width: 29cqw; aspect-ratio: 1; border-radius: 999px; border: 1px dashed var(--line); }
+.key[data-label] { touch-action: none; }
+.key[data-label] { cursor: grab; }
 .cs-word { margin-bottom: 4px; }
 
 /* Video and Audio: two to a row — the phone and the TV, then the cinema on its own below (and the same for Audio) */
@@ -1686,3 +1688,15 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .scr-line { flex: 1; height: 2px; background: var(--line); border-radius: 2px; position: relative; }
 .scr-line span { position: absolute; left: 0; top: -3px; width: 36%; height: 2px; margin-top: 3px; background: var(--draw); border-radius: 2px; }
 .scr-line span::after { content: ""; position: absolute; right: -4px; top: -3px; width: 8px; height: 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--draw); }
+
+.sk-t { font-family: var(--sans); font-size: 12px; fill: currentColor; stroke: none; letter-spacing: .04em; }
+/* the pen: darker, like the logo's marker */
+:root { --draw: #4a4945; }
+/* drawings sit close under the page name */
+.rooms, .gs-grid, .contact-scene, .museum-wrap, .aisles, .shop, .lib { margin-top: 4px; }
+.sc-house { margin-top: 0; }
+/* an e-reader: thin dark-grey edge, a deeper chin with its name on it */
+.sc-book.kindle, .gs-item.kindle { padding: 7% 7% 22%; box-sizing: border-box; }
+.sc-book.kindle img, .sc-book.kindle .sc-blank, .gs-item.kindle img { width: 100%; margin: 0; }
+.sc-book.kindle::before, .gs-item.kindle::before { border: 1.6px solid var(--draw); border-radius: 8px; }
+.sc-book.kindle::after, .gs-item.kindle::after { content: "kindle"; position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; font-family: var(--sans); font-size: clamp(7px, 0.75vw, 11px); letter-spacing: .02em; color: var(--draw); }

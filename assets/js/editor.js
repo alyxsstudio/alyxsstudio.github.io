@@ -2164,7 +2164,7 @@
   // the phone's keys, in the order you dragged them to
   function saveKeyOrder(order) {
     toast("Saving the new order…", true);
-    return changeFile("data/follow.json", function (o) { o.order = order; return o; }, "Reorder the phone's keys")
+    return changeFile("data/follow.json", function (o) { o.slots = order; return o; }, "Move the phone's keys")
       .then(function (o) { CTX.D.follow = clone(o); rawData().follow = clone(o); toast("Saved. The site updates in about a minute."); })
       .catch(function (e) { toast(explain(e)); });
   }

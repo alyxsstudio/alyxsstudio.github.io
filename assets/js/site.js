@@ -874,10 +874,11 @@
   }
 
   /* ---------- Video: the phone, the TV and the home cinema ---------- */
-  var ROOM_NAME = { phone: "Short videos", tv: "Videos", cinema: "Long videos", stage: "Our music", mic: "Podcast", table: "Conversations" };
+  var ROOM_NAME = { phone: "Short videos", tv: "Videos", cinema: "Long videos", stage: "Music", mic: "Podcasts & conversations", table: "Conversations" };
   function audioRoomOf(i) {
     var r = (i.item || {}).room;
-    if (r === "stage" || r === "mic" || r === "table") return r;
+    if (r === "stage" || r === "mic") return r;
+    if (r === "table") return "mic";
     return i.category === "Music" ? "stage" : "mic";
   }
   // the little round + on a drawing (only for you): add a file or paste a link, and it lands right there
@@ -917,43 +918,39 @@
     var V = function (body) { return '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g + body + "</g></svg>"; };
     var NEW = {
       // Video — the same square for all three, standing on the same floor line
-      phone: V('<path d="M40 288 H260"/><rect x="92" y="34" width="116" height="248" rx="24"/><rect x="102" y="58" width="96" height="170.7" rx="6"/>' +
+      phone: V('<rect x="92" y="34" width="116" height="248" rx="24"/><rect x="102" y="58" width="96" height="170.7" rx="6"/>' +
         '<rect x="134" y="43" width="32" height="7" rx="3.5"/><path d="M136 262 h28"/>'),
-      tv: V('<path d="M20 288 H280"/><path d="M150 72 L118 34 M150 72 L184 38"/><circle cx="116" cy="31" r="4"/><circle cx="186" cy="35" r="4"/>' +
+      tv: V('<path d="M150 72 L118 34 M150 72 L184 38"/><circle cx="116" cy="31" r="4"/><circle cx="186" cy="35" r="4"/>' +
         '<rect x="20" y="72" width="260" height="170" rx="18"/><rect x="32" y="84" width="236" height="132.75" rx="6"/><circle cx="262" cy="230" r="2.5"/>' +
         '<path d="M100 242 L86 286 M200 242 L214 286"/>'),
-      cinema: V('<path d="M10 288 H290"/><rect x="40" y="52" width="220" height="123.75" rx="3"/>' +
+      cinema: V('<rect x="40" y="52" width="220" height="123.75" rx="3"/>' +
         '<path d="M14 26 Q12 130 30 200 Q36 204 42 198 Q30 130 40 40"/><path d="M286 26 Q288 130 270 200 Q264 204 258 198 Q270 130 260 40"/>' +
         '<path d="M10 22 H290 M10 22 Q30 40 50 30 Q70 40 90 30 Q110 40 130 30 Q150 40 170 30 Q190 40 210 30 Q230 40 250 30 Q270 40 290 30"/>' +
         [28, 82, 136, 190, 244].map(function (x, n) { return '<path d="M' + x + ' 288 V' + (250 + n % 2) + ' Q' + x + ' 232 ' + (x + 14) + ' 232 Q' + (x + 28) + ' 232 ' + (x + 28) + ' ' + (250 + n % 2) + ' V288"/>'; }).join("")),
       // Audio — music: over-ear headphones, a little click-wheel player, wired earbuds, notes drifting out
-      stage: V('<path d="M20 288 H280"/>' +
-        '<path d="M70 150 Q70 52 150 52 Q230 52 230 150"/><path d="M78 150 Q78 64 150 64 Q222 64 222 150" stroke-width=".8"/>' +
-        '<rect x="56" y="140" width="30" height="58" rx="14"/><rect x="214" y="140" width="30" height="58" rx="14"/><path d="M86 154 v30 M214 154 v30"/>' +
-        '<rect x="124" y="160" width="56" height="100" rx="12"/><rect x="132" y="168" width="40" height="30" rx="4"/><path d="M138 188 v-6 M144 188 v-12 M150 188 v-8 M156 188 v-14 M162 188 v-5 M168 188 v-9" stroke-width=".9"/>' +
-        '<circle cx="152" cy="230" r="19"/><circle cx="152" cy="230" r="6"/><path d="M152 214 v3 M152 243 v3 M136 230 h3 M165 230 h3" stroke-width=".9"/>' +
-        '<path d="M140 260 q-8 20 -36 18 q-26 -2 -34 -22 q-6 -16 -24 -14"/><path d="M104 278 q20 6 38 -4"/><ellipse cx="44" cy="244" rx="7" ry="9"/><path d="M46 252 v10"/><ellipse cx="142" cy="276" rx="7" ry="5"/>' +
-        ''),
-      // podcast, one voice: a studio mic on a desk with signal rings round it, headphones hung on it, the episode on a little screen
-      mic: V('<path d="M20 288 H280"/>' +
-        '<path d="M110 288 h60 M140 288 V226"/><rect x="114" y="66" width="52" height="118" rx="26"/><path d="M122 96 h36 M120 112 h40 M120 128 h40 M122 144 h36" stroke-width=".9"/>' +
-        '<path d="M104 150 Q104 210 140 210 Q176 210 176 150"/><path d="M140 210 v16"/>' +
-        '<path d="M90 92 Q76 126 90 160 M70 80 Q50 126 70 172 M190 92 Q204 126 190 160 M210 80 Q230 126 210 172"/>' +
-        '<path d="M150 226 q30 -4 44 10"/><path d="M178 214 q16 -26 40 -4"/><rect x="172" y="216" width="12" height="20" rx="5"/><rect x="214" y="206" width="12" height="20" rx="5"/>' +
-        '<rect x="214" y="238" width="62" height="50" rx="8"/><path d="M224 252 v6 M230 250 v10 M236 248 v14 M242 251 v8 M248 249 v12 M254 252 v6 M260 250 v10 M266 252 v6" stroke-width=".9"/><path d="M224 276 h42"/><circle cx="238" cy="276" r="2.5"/>'),
-      // a conversation: two mics facing each other across a little table, two empty chairs, a camera filming it
-      table: V('<path d="M10 288 H290"/>' +
-        '<path d="M40 288 V206 Q40 186 60 186 H72 M40 236 H86 V288"/><path d="M260 288 V206 Q260 186 240 186 H228 M260 236 H214 V288"/>' +
-        '<path d="M96 200 H204 M108 200 V288 M192 200 V288"/>' +
-        '<path d="M112 200 V170 L128 142"/><rect x="124" y="118" width="16" height="30" rx="8" transform="rotate(30 132 133)"/>' +
-        '<path d="M188 200 V170 L172 142"/><rect x="160" y="118" width="16" height="30" rx="8" transform="rotate(-30 168 133)"/>' +
-        '' +
-        '<path d="M150 40 V24"/><rect x="128" y="40" width="44" height="30" rx="6"/><circle cx="150" cy="55" r="9"/><circle cx="150" cy="55" r="3"/><path d="M172 48 l14 -6 v26 l-14 -6"/><path d="M150 70 V96 M150 96 L132 112 M150 96 L168 112"/>' +
-        '')
+      // music: a streaming app's note, big over-ear headphones, a little earbud case, a click-wheel player, wired earphones
+      stage: V('<rect x="26" y="26" width="76" height="76" rx="20" fill="var(--paper)"/><path d="M54 84 V48 L84 42 V76"/><ellipse cx="48" cy="84" rx="7" ry="5.5" fill="currentColor"/><ellipse cx="78" cy="78" rx="7" ry="5.5" fill="currentColor"/>' +
+        '<path d="M140 120 Q140 40 200 40 Q260 40 260 120"/><path d="M152 112 Q154 56 200 56 Q246 56 248 112" stroke-width=".8"/>' +
+        '<rect x="126" y="108" width="30" height="62" rx="13" fill="var(--paper)"/><rect x="244" y="108" width="30" height="62" rx="13" fill="var(--paper)"/>' +
+        '<rect x="28" y="150" width="66" height="54" rx="22" fill="var(--paper)"/><path d="M28 168 H94" stroke-width=".8"/><circle cx="61" cy="184" r="2.2" fill="currentColor"/>' +
+        '<circle cx="110" cy="214" r="7"/><path d="M110 221 V246"/><circle cx="128" cy="206" r="7"/><path d="M128 213 V238"/>' +
+        '<rect x="152" y="176" width="72" height="108" rx="14" fill="var(--paper)"/><rect x="162" y="186" width="52" height="34" rx="5"/><circle cx="188" cy="250" r="20"/><circle cx="188" cy="250" r="6"/>' +
+        '<path d="M224 196 Q262 190 266 226 Q270 262 240 270 Q222 276 230 290"/><path d="M266 226 Q280 214 284 200"/><ellipse cx="286" cy="194" rx="6" ry="8"/><path d="M262 238 Q276 246 278 262"/><ellipse cx="278" cy="270" rx="6" ry="8"/>' +
+        '<path d="M108 30 l4 -10 M118 40 l10 -4" stroke-width=".8"/>'),
+      // podcast: the podcast app's sign, MP3 and MP4 files, a mic on my own desk, a little news desk, two voices overlapping
+      mic: V('<rect x="26" y="26" width="76" height="76" rx="20" fill="var(--paper)"/><circle cx="64" cy="58" r="9"/><path d="M64 67 V86"/><path d="M48 70 Q40 58 48 44 M80 70 Q88 58 80 44 M40 78 Q26 58 40 36 M88 78 Q102 58 88 36" stroke-width=".9"/>' +
+        '<path d="M124 30 H156 L168 42 V82 H124 Z" fill="var(--paper)"/><path d="M156 30 V42 H168" stroke-width=".8"/><path d="M178 44 H206 L218 56 V94 H178 Z" fill="var(--paper)"/><path d="M206 44 V56 H218" stroke-width=".8"/>' +
+        '<text x="146" y="66" text-anchor="middle" class="sk-t">MP3</text><text x="198" y="80" text-anchor="middle" class="sk-t">MP4</text>' +
+        '<rect x="242" y="40" width="30" height="54" rx="15" fill="var(--paper)"/><path d="M248 58 h18 M248 70 h18" stroke-width=".8"/><path d="M234 80 Q236 110 257 110 Q278 110 280 80 M257 110 V136 M240 138 H274"/>' +
+        '<path d="M30 270 Q30 226 66 222 H234 Q270 226 270 270 Z" fill="var(--paper)"/><path d="M50 246 H250" stroke-width=".8"/>' +
+        '<path d="M110 222 V200 Q110 186 120 180"/><rect x="116" y="166" width="14" height="20" rx="7" transform="rotate(30 123 176)"/><path d="M190 222 V200 Q190 186 180 180"/><rect x="170" y="166" width="14" height="20" rx="7" transform="rotate(-30 177 176)"/>' +
+        '<path d="M70 120 Q70 104 88 104 H148 Q166 104 166 120 V140 Q166 156 148 156 H104 L88 168 V156 Q70 156 70 140 Z" fill="var(--paper)"/>' +
+        '<path d="M140 132 Q140 116 158 116 H214 Q232 116 232 132 V152 Q232 168 214 168 H200 V180 L186 168 H158 Q140 168 140 152 Z" fill="var(--paper)" fill-opacity=".85"/>' +
+        '<path d="M86 124 h40 M86 136 h28 M160 136 h52 M160 148 h36" stroke-width=".8"/>')
     };
     var svg = {
       bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
-        '<path d="M14 276 V22 Q14 8 30 8 H230 Q246 8 246 22 V276" fill="var(--paper)"/><path d="M6 276 H254"/>' +
+        '<path d="M14 276 V22 Q14 8 30 8 H230 Q246 8 246 22 V276" fill="var(--paper)"/>' +
         '<path d="M14 110 H246"/><path d="M14 196 H246"/><path d="M14 236 H246"/>' +
         [26, 46, 62, 84, 100].map(function (x, n) { var h = 26 + (n % 3) * 5; return '<rect x="' + x + '" y="' + (236 - h) + '" width="' + (n % 2 ? 12 : 16) + '" height="' + h + '" rx="2"' + (n === 2 ? ' fill="var(--paper)"' : "") + "/>"; }).join("") +
         '<path d="M124 236 l24 -30 l8 6 l-24 30"/><rect x="170" y="222" width="60" height="14" rx="3"/><rect x="176" y="210" width="50" height="12" rx="3"/>' +
@@ -972,7 +969,7 @@
         '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--paper)"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
       // a US curbside mailbox, door down and flag up: open, waiting for a letter
       mailbox: '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g +
-        '<path d="M150 292 Q148 236 152 178" stroke-width="1.6"/><path d="M118 292 Q150 284 184 292" stroke-width=".9"/>' +
+        '<path d="M150 292 Q148 236 152 178" stroke-width="1.6"/>' +
         '<path d="M88 178 Q84 120 96 98 Q112 74 150 74 H222 Q240 76 242 98 Q246 140 240 178 Q160 186 88 178 Z" fill="var(--paper)"/>' +
         '<path d="M222 76 Q206 100 208 178" stroke-width=".8"/>' +
         '<path d="M90 176 Q70 200 64 232 Q62 242 72 240 Q88 214 104 180" fill="var(--paper)"/>' +
@@ -1010,7 +1007,7 @@
       var seed = 1 + (n++ * 37) % 900;
       Array.prototype.slice.call(svg.querySelectorAll("path, rect, circle, ellipse, line")).forEach(function (el, k) {
         var sw = parseFloat(el.getAttribute("stroke-width") || (el.closest("[stroke-width]") || svg).getAttribute("stroke-width") || 1.2) || 1.2;
-        var o = { roughness: 0.28, bowing: 0.7, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: true, preserveVertices: true, curveFitting: 0.98 }, d;
+        var o = { roughness: 0.55, bowing: 0.9, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: true, preserveVertices: true, curveFitting: 0.96 }, d;
         try {
           var t = el.tagName.toLowerCase(), A = function (x) { return parseFloat(el.getAttribute(x) || 0); };
           if (t === "rect") {
@@ -1028,7 +1025,7 @@
         if (fill && fill !== "none") { var under = el.cloneNode(); under.removeAttribute("transform"); under.setAttribute("stroke", "none"); g.appendChild(under); }
         gen.toPaths(d).forEach(function (p) {
           var e2 = document.createElementNS(NS, "path"); e2.setAttribute("d", p.d); e2.setAttribute("fill", "none"); e2.setAttribute("stroke", "currentColor");
-          e2.setAttribute("stroke-width", sw); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
+          e2.setAttribute("stroke-width", sw < 1 ? 1.5 : 2.1); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
         });
         el.parentNode.replaceChild(g, el);
       });
@@ -1055,18 +1052,33 @@
       });
     });
   }
-  var dragKey = null;
-  app.addEventListener("dragstart", function (e) { var k = e.target.closest && e.target.closest(".key[draggable]"); if (!k) return; dragKey = k; k.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
-  app.addEventListener("dragover", function (e) {
-    if (!dragKey) return; var k = e.target.closest && e.target.closest(".key[draggable]"); if (!k || k === dragKey) return;
-    e.preventDefault(); var pad = k.parentNode, ks = Array.prototype.slice.call(pad.children);
-    if (ks.indexOf(k) > ks.indexOf(dragKey)) pad.insertBefore(dragKey, k.nextSibling); else pad.insertBefore(dragKey, k);
+  // dragging a phone key (only you): it follows your finger; let go over any of the 12 places and it stays there
+  var KD = null;
+  app.addEventListener("pointerdown", function (e) {
+    if (!EDIT) return; var k = e.target.closest && e.target.closest(".key[data-label]"); if (!k) return;
+    KD = { k: k, x: e.clientX, y: e.clientY, moved: false };
   });
-  app.addEventListener("dragend", function () {
-    if (!dragKey) return; dragKey.classList.remove("dragging");
-    var order = Array.prototype.map.call(dragKey.parentNode.querySelectorAll(".key[data-label]"), function (k) { return k.getAttribute("data-label"); });
-    dragKey = null; D.follow = D.follow || {}; D.follow.order = order;
-    withEditor(function () { window.AlyxEditor.saveKeyOrder(order, editorCtx()); });
+  window.addEventListener("pointermove", function (e) {
+    if (!KD) return;
+    var dx = e.clientX - KD.x, dy = e.clientY - KD.y;
+    if (!KD.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    if (!KD.moved) { KD.moved = true; KD.k.classList.add("dragging"); try { KD.k.setPointerCapture(e.pointerId); } catch (er) {} }
+    KD.k.style.transform = "translate(" + dx + "px," + dy + "px)";
+  });
+  window.addEventListener("pointerup", function (e) {
+    if (!KD) return; var d = KD; KD = null;
+    if (!d.moved) return;
+    var pad = d.k.parentNode, r = pad.getBoundingClientRect();
+    var c = Math.max(0, Math.min(2, Math.floor((e.clientX - r.left) / r.width * 3))), row = Math.max(0, Math.min(3, Math.floor((e.clientY - r.top) / r.height * 4)));
+    var to = row * 3 + c, label = d.k.getAttribute("data-label");
+    var slots = {};
+    Array.prototype.forEach.call(pad.querySelectorAll(".key[data-label]"), function (k) { slots[k.getAttribute("data-label")] = (parseInt(k.style.gridRow, 10) - 1) * 3 + (parseInt(k.style.gridColumn, 10) - 1); });
+    var from = slots[label];
+    Object.keys(slots).forEach(function (l) { if (l !== label && slots[l] === to) slots[l] = from; });   // whoever was there swaps places
+    slots[label] = to;
+    d.k.addEventListener("click", function stop(ev) { ev.stopPropagation(); ev.preventDefault(); d.k.removeEventListener("click", stop, true); }, true);
+    D.follow = D.follow || {}; D.follow.slots = slots; draw(true);
+    withEditor(function () { window.AlyxEditor.saveKeyOrder(slots, editorCtx()); });
   });
   app.addEventListener("dblclick", function (e) {
     if (!EDIT) return;
@@ -1089,14 +1101,14 @@
       // a station: the big arched roof, the clock, a bench
       station: W('<path d="M30 230 Q30 30 300 30 Q570 30 570 230"/><path d="M90 230 Q90 80 300 80 Q510 80 510 230" stroke-width=".8"/>' +
         '<path d="M300 30 V230 M160 52 V230 M440 52 V230" stroke-width=".6"/><path d="M300 92 V110"/><circle cx="300" cy="134" r="24" fill="var(--paper)"/><path d="M300 134 V120 M300 134 L310 140" stroke-width=".9"/>' +
-        '<path d="M90 400 H510" stroke-width=".8"/><path d="M110 300 Q110 290 120 290 H480 Q490 290 490 300 V312 H110 Z" fill="var(--paper)"/><path d="M120 262 H480 V290 H120 Z" fill="var(--paper)"/>' +
+        '<path d="M110 300 Q110 290 120 290 H480 Q490 290 490 300 V312 H110 Z" fill="var(--paper)"/><path d="M120 262 H480 V290 H120 Z" fill="var(--paper)"/>' +
         '<path d="M140 312 V398 M460 312 V398 M300 312 V398" />'),
       // a canvas tote bag
       tote: W('<path d="M150 190 L130 392 Q130 400 140 400 H460 Q470 400 470 392 L450 190 Z" fill="var(--paper)"/>' +
         '<path d="M210 190 Q210 70 300 70 Q390 70 390 190"/><path d="M228 190 Q228 88 300 88 Q372 88 372 190" stroke-width=".8"/>' +
         '<path d="M150 214 H450" stroke-width=".7" stroke-dasharray="4 6"/>'),
       // the shop's rail: hangers, a shelf for hats and bags
-      rail: W('<path d="M60 70 H540 M80 70 V400 M520 70 V400"/><path d="M70 400 H530" stroke-width=".8"/>' +
+      rail: W('<path d="M60 70 H540 M80 70 V400 M520 70 V400"/>' +
         [150, 246, 342, 438].map(function (x) { return '<path d="M' + x + ' 70 q0 -12 8 -12 q8 0 8 8 q0 8 -8 12 l-46 22 h92 l-46 -22"/>'; }).join("") +
         '<path d="M100 330 H500 M100 330 V400 M500 330 V400"/>' +
         '<path d="M140 330 Q140 300 170 300 Q200 300 200 330 M128 330 H212" stroke-width=".9"/><path d="M380 330 l6 -34 h44 l6 34 z M396 296 q12 -18 24 0" stroke-width=".9"/>')
@@ -1106,12 +1118,12 @@
   /* ---------- Serial: the white house — a sunny study on the left, a bedroom at night on the right ---------- */
   var SERIAL_HOUSE = '<svg class="doodle sc-draw" viewBox="0 0 1200 560" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the house: floor, ceiling, and an arched doorway between the two rooms
-    '<path d="M270 512 H600 M690 512 H1180" stroke-width=".8"/><path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
+    '<path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
     // day: a big window onto the garden — a tree, flowers, the sun
     '<rect x="56" y="62" width="380" height="276" rx="10"/><path d="M182 62 V338 M308 62 V338 M56 210 H436" stroke-width=".9"/>' +
-    '<circle cx="372" cy="118" r="18"/><circle cx="366" cy="114" r="1.6" fill="currentColor"/><circle cx="378" cy="114" r="1.6" fill="currentColor"/><path d="M364 122 q8 7 16 0" stroke-width=".9"/><path d="M372 88 v-10 M398 100 l7 -7 M402 124 h10 M346 100 l-7 -7" stroke-width=".9"/>' +
-    '<path d="M128 330 V246"/><circle cx="110" cy="214" r="30"/><circle cx="148" cy="206" r="34"/><circle cx="128" cy="176" r="30"/>' +
-    [[230, 312], [262, 300], [292, 318], [336, 306], [404, 316]].map(function (p) { return '<path d="M' + p[0] + ' 338 V' + p[1] + '"/><circle cx="' + p[0] + '" cy="' + (p[1] - 8) + '" r="5"/><circle cx="' + (p[0] - 8) + '" cy="' + (p[1] - 8) + '" r="4" stroke-width=".8"/><circle cx="' + (p[0] + 8) + '" cy="' + (p[1] - 8) + '" r="4" stroke-width=".8"/><circle cx="' + p[0] + '" cy="' + (p[1] - 16) + '" r="4" stroke-width=".8"/>'; }).join("") +
+    '<circle cx="372" cy="120" r="20"/><circle cx="365" cy="116" r="1.8" fill="currentColor"/><circle cx="379" cy="116" r="1.8" fill="currentColor"/><path d="M363 125 q9 8 18 0" stroke-width=".9"/><path d="M400 120 L410 120 M392 140 L399 147 M372 148 L372 158 M352 140 L345 147 M344 120 L334 120 M352 100 L345 93 M372 92 L372 82 M392 100 L399 93" stroke-width=".9"/>' +
+    '<path d="M128 336 Q126 290 130 250 M129 280 Q112 268 104 254 M130 266 Q146 256 152 242"/><path d="M84 214 Q76 186 100 176 Q104 150 132 152 Q154 140 170 160 Q194 164 188 192 Q200 216 176 228 Q166 250 140 242 Q116 254 100 238 Q78 236 84 214 Z" fill="var(--paper)"/>' +
+    '<path d="M232 338 Q229 325 232 312"/><path d="M224 312 Q222 298 228 292 Q232 300 232 300 Q236 292 242 298 Q240 312 232 314" fill="var(--paper)"/><path d="M232 330 Q242 318 246 312" stroke-width=".8"/><path d="M264 338 Q261 319 264 300"/><path d="M256 300 Q254 286 260 280 Q264 288 264 288 Q268 280 274 286 Q272 300 264 302" fill="var(--paper)"/><path d="M264 330 Q274 318 278 312" stroke-width=".8"/><path d="M296 338 Q293 327 296 316"/><path d="M288 316 Q286 302 292 296 Q296 304 296 304 Q300 296 306 302 Q304 316 296 318" fill="var(--paper)"/><path d="M296 330 Q306 318 310 312" stroke-width=".8"/><path d="M338 338 Q335 322 338 306"/><path d="M330 306 Q328 292 334 286 Q338 294 338 294 Q342 286 348 292 Q346 306 338 308" fill="var(--paper)"/><path d="M338 330 Q348 318 352 312" stroke-width=".8"/><path d="M400 338 Q397 326 400 314"/><path d="M392 314 Q390 300 396 294 Q400 302 400 302 Q404 294 410 300 Q408 314 400 316" fill="var(--paper)"/><path d="M400 330 Q410 318 414 312" stroke-width=".8"/>' +
     // the armchair
     '<path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
     '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/>' +
@@ -1310,11 +1322,11 @@
 
     listen: function () {
       // three little scenes, no people: a stage mic (our own music), a podcast mic (one voice), a round table (two or more)
-      var all = mediaOn("listen"), rooms = { stage: [], mic: [], table: [] };
+      var all = mediaOn("listen"), rooms = { stage: [], mic: [] };
       all.forEach(function (i) { rooms[audioRoomOf(i)].push(i); });
       var r = hash();
       if (!rooms[r]) {
-        return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic", "table"].map(function (k) {
+        return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic"].map(function (k) {
           return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
         }).join("") + "</div>";
       }
@@ -1492,13 +1504,17 @@
       // place I post and my name there; tap a key to go there (or, for you, to edit it)
       var s = D.settings || {}, all = [];
       ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l, li) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, g: g, gi: gi }); }); });
-      // your own order (drag the keys to change it — only you)
-      var order = (D.follow || {}).order || [];
-      all.sort(function (a, b) { var i = order.indexOf(a.l.label), j = order.indexOf(b.l.label); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); });
-      var keys = all.slice(0, 12).map(function (x) {
+      // each key sits where you put it (drag it to any of the 12 places — gaps stay gaps; only you)
+      var slots = (D.follow || {}).slots || {}, taken = {};
+      all = all.slice(0, 12);
+      all.forEach(function (x) { var p = slots[x.l.label]; if (p >= 0 && p < 12 && !taken[p]) { x.slot = p; taken[p] = 1; } });
+      var free = 0; all.forEach(function (x) { if (x.slot == null) { while (taken[free]) free++; x.slot = free; taken[free] = 1; } });
+      var keys = (EDIT ? [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter(function (p) { return !taken[p]; }).map(function (p) { return '<span class="key-slot" style="grid-column:' + (p % 3 + 1) + ";grid-row:" + (Math.floor(p / 3) + 1) + '"></span>'; }).join("") : "") +
+        all.map(function (x) {
+        var at = ' style="grid-column:' + (x.slot % 3 + 1) + ";grid-row:" + (Math.floor(x.slot / 3) + 1) + '"';
         var inner = platformIcon(x.l.label) + '<span class="key-n">' + esc(x.l.label.replace(/\s+[\u3400-\u9fff]+$/, "")) + '</span><span class="key-a">' + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "soon")) + "</span>";
-        if (EDIT) return '<button type="button" class="key" draggable="true" data-label="' + esc(x.l.label) + '" data-act="item" data-file="follow" data-i="' + x.gi + '" title="Edit ' + esc(x.l.label) + ' — or drag to move it">' + inner + "</button>";
-        return x.l.url ? '<a class="key" href="' + esc(x.l.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<span class="key off">' + inner + "</span>";
+        if (EDIT) return '<button type="button" class="key" data-label="' + esc(x.l.label) + '" data-act="item" data-file="follow" data-i="' + x.gi + '" title="Tap to edit · drag to move"' + at + ">" + inner + "</button>";
+        return x.l.url ? '<a class="key" href="' + esc(x.l.url) + '" target="_blank" rel="noopener"' + at + ">" + inner + "</a>" : '<span class="key off"' + at + ">" + inner + "</span>";
       }).join("");
       var mail = STATE.mailOpen ? '<form class="mail-form" data-form="message">' +
           '<label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
@@ -1955,7 +1971,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=27").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=28").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
