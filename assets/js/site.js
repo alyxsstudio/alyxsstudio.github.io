@@ -933,7 +933,7 @@
   }
 
   /* ---------- Video: the phone, the TV and the home cinema ---------- */
-  var ROOM_NAME = { phone: "Short videos", tv: "Videos", cinema: "Long videos", stage: "Music", mic: "Podcasts & conversations", table: "Conversations" };
+  var ROOM_NAME = { phone: "Short videos", tv: "Videos", ipad: "Videos", laptop: "Videos", cinema: "Long videos", stage: "Music", mic: "Podcasts & conversations", table: "Conversations" };
   function audioRoomOf(i) {
     var r = (i.item || {}).room;
     if (r === "stage" || r === "mic") return r;
@@ -946,7 +946,7 @@
   }
   function roomOf(i) {
     var r = (i.item || {}).room;
-    if (r === "phone" || r === "tv" || r === "cinema") return r;
+    if (r === "phone" || r === "tv" || r === "cinema" || r === "ipad" || r === "laptop") return r;
     return i.type === "short" ? "phone" : "tv";
   }
   // the gift shop's awning, and my books' covers shrunk onto the bookcase's top shelves
@@ -1203,7 +1203,7 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
-  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
+  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
@@ -1256,6 +1256,8 @@
     if (e.target.closest(".spot")) return;
     e.preventDefault(); clearTimeout(CLK.t);
     var r = sc.getBoundingClientRect(), key = layKey(sc), piece = e.target.closest("[data-lk]");
+    // a tap zone lying over the drawing (the TV, the phone…) still finds the piece underneath
+    if (!piece) document.elementsFromPoint(e.clientX, e.clientY).some(function (el) { var p = el.closest && el.closest("[data-lk]"); if (p && sc.contains(p)) { piece = p; return true; } });
     var px = Math.round((e.clientX - r.left) / r.width * 1000) / 10, py = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
     var L = function () { return Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); };
     var items = [];
@@ -1270,13 +1272,14 @@
     if (room) items.push(["Add here", function () { openEditor({ mode: "new", kind: "media", shelf: room.getAttribute("data-add-shelf"), room: room.getAttribute("data-add-room") }); }]);
     if (piece && piece.classList.contains("lay-hidden")) items.push(["Show this again", function () { var M = L(); delete M[piece.getAttribute("data-lk")]; piece.classList.remove("lay-hidden"); saveLayout(key, M); }]);
     else if (piece) items.push(["Hide this", function () { var M = L(); M[piece.getAttribute("data-lk")] = { hide: true }; piece.classList.add("lay-hidden"); saveLayout(key, M); }]);
+    if (piece) items.push(["Make this bigger or smaller", function () { pieceSize(piece, sc); }]);
     if (piece) items.push(["Delete", function () { var M = L(); M[piece.getAttribute("data-lk")] = { del: true }; piece.classList.add("lay-deleted"); saveLayout(key, M); }]);
     items.push(["Move or resize the whole picture", function () { boxMode(sc); }]);
     items.push(["Add a link here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
     items.push(["Hide the whole picture", function () { var M = L(); M.__hide = true; saveLayout(key, M); draw(true); }]);
     items.push(["Put this picture back as it was", function () { saveLayout(key, {}); draw(true); }]);
-    if (UNDO.length) items.push(["Undo", function () { var u = UNDO.pop(); REDO.push([u[0], JSON.stringify((((D.layout || {}).scenes || {})[u[0]]) || {})]); saveLayout(u[0], JSON.parse(u[1]), true); draw(true); }]);
-    if (REDO.length) items.push(["Redo", function () { var r = REDO.pop(); UNDO.push([r[0], JSON.stringify((((D.layout || {}).scenes || {})[r[0]]) || {})]); saveLayout(r[0], JSON.parse(r[1]), true); draw(true); }]);
+    items.push(["Undo", function () { if (!UNDO.length) return; var u = UNDO.pop(); REDO.push([u[0], JSON.stringify((((D.layout || {}).scenes || {})[u[0]]) || {})]); saveLayout(u[0], JSON.parse(u[1]), true); draw(true); }]);
+    items.push(["Redo", function () { if (!REDO.length) return; var r = REDO.pop(); UNDO.push([r[0], JSON.stringify((((D.layout || {}).scenes || {})[r[0]]) || {})]); saveLayout(r[0], JSON.parse(r[1]), true); draw(true); }]);
     ownerMenu(e.clientX + 6, e.clientY + 6, items);
   });
   // one click in a picture waits a moment, in case it becomes a double-click (only for you)
@@ -1443,7 +1446,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"]];
   function handBox() {
     if (!window.rough) return;
     var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
@@ -1489,12 +1492,16 @@
       el.style.marginLeft = "auto"; el.style.marginRight = "auto";
     }
     // the first try comes before every font and picture has settled: look again a moment later before showing it
-    if (early === "first") { setTimeout(fitScreen, 350); return; }
     el.classList.add("fitted");
+    if (early === "first") setTimeout(fitScreen, 350);
   }
   window.addEventListener("resize", function () { clearTimeout(fitScreen.t); fitScreen.t = setTimeout(fitScreen, 150); });
   window.addEventListener("load", function () { fitScreen(); });
   window.AlyxFit = fitScreen;
+  document.addEventListener("keydown", function (e) {
+    if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || (e.target.closest && e.target.closest("input, textarea, [contenteditable]"))) return;
+    var b = document.querySelector('.vr-step[data-dir="' + (e.key === "ArrowLeft" ? -1 : 1) + '"]'); if (b) b.click();
+  });
   // the wobble that makes outlines drawn by the page look drawn by hand (used through CSS: filter: url(#wob))
   (function () {
     if (document.getElementById("wob")) return;
@@ -1512,6 +1519,31 @@
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
     return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card"), el);
   }
+  // a piece's place and size inside its drawing: moved by dx/dy, scaled about its own middle
+  function pieceT(el, o) {
+    var t0 = el.getAttribute("data-t0") || "", sc = o.s && o.s !== 1 ? o.s : 0, c = "";
+    if (sc) { if (!el.hasAttribute("data-c")) { var b = el.getBBox(); el.setAttribute("data-c", (b.x + b.width / 2) + " " + (b.y + b.height / 2)); } var cc = el.getAttribute("data-c").split(" "); c = " translate(" + cc[0] + " " + cc[1] + ") scale(" + sc + ") translate(" + (-cc[0]) + " " + (-cc[1]) + ")"; }
+    return "translate(" + (o.dx || 0) + " " + (o.dy || 0) + ")" + c + " " + t0;
+  }
+  // make one piece bigger or smaller: drag the round handle; ✓ or a click outside to finish
+  function pieceSize(el, sc) {
+    var old = document.querySelector(".lay-box"); if (old) old.remove();
+    var key = layKey(sc), k = el.getAttribute("data-lk"), b = document.createElement("div"); b.className = "lay-box lay-box-piece";
+    b.innerHTML = '<span class="lay-grip" title="Drag to resize"></span><button type="button" class="lay-done" title="Done" aria-label="Done"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + MENU_ICON.Done + "</g></svg></button>";
+    document.body.appendChild(b);
+    var place = function () { var r = el.getBoundingClientRect(); b.style.left = r.left + window.scrollX - 6 + "px"; b.style.top = r.top + window.scrollY - 6 + "px"; b.style.width = r.width + 12 + "px"; b.style.height = r.height + 12 + "px"; };
+    place();
+    var M = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}), o = Object.assign({ dx: 0, dy: 0, s: 1 }, M[k] || {}), drag = null, svg = el.namespaceURI === "http://www.w3.org/2000/svg";
+    if (svg && !el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || "");
+    var show = function () { if (svg) el.setAttribute("transform", pieceT(el, o)); else el.style.scale = String(o.s); place(); };
+    b.addEventListener("pointerdown", function (e) { if (e.target.closest(".lay-done")) return; e.preventDefault(); e.stopPropagation(); drag = { x: e.clientX, s0: o.s, w: el.getBoundingClientRect().width / o.s }; b.setPointerCapture(e.pointerId); });
+    b.addEventListener("pointermove", function (e) { if (!drag) return; o.s = Math.max(.3, Math.min(3, Math.round(drag.s0 * (1 + 2 * (e.clientX - drag.x) / Math.max(40, drag.w * drag.s0)) * 100) / 100)); show(); });
+    b.addEventListener("pointerup", function () { drag = null; });
+    var done = function () { document.removeEventListener("pointerdown", outside, true); b.remove(); var N = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); N[k] = o; saveLayout(key, N); };
+    var outside = function (e) { if (!b.contains(e.target)) done(); };
+    b.querySelector(".lay-done").addEventListener("click", function (e) { e.stopPropagation(); done(); });
+    setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
+  }
   function applyLayout(root) {
     var all = ((D.layout || {}).scenes) || {};
     Array.prototype.forEach.call(root.querySelectorAll("[data-scene]"), function (sc) {
@@ -1524,8 +1556,8 @@
         if (o.hide) { el.classList.add("lay-hidden"); return; }
         if (el.namespaceURI === "http://www.w3.org/2000/svg") {
           if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || "");
-          el.setAttribute("transform", "translate(" + (o.dx || 0) + " " + (o.dy || 0) + ") " + el.getAttribute("data-t0"));
-        } else { el.style.marginLeft = (o.dx || 0) + "%"; el.style.marginTop = (o.dy || 0) + "%"; }   // % of the picture's width, both ways
+          el.setAttribute("transform", pieceT(el, o));
+        } else { el.style.marginLeft = (o.dx || 0) + "%"; el.style.marginTop = (o.dy || 0) + "%"; el.style.scale = o.s ? String(o.s) : ""; }   // % of the picture's width, both ways
       });
       var bx = L.__box; sc.style.transform = bx ? "translate(" + (bx.dx || 0) + "%, " + (bx.dy || 0) + "%) scale(" + (bx.s || 1) + ")" : ""; sc.style.transformOrigin = bx ? "50% 0" : "";
       sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
@@ -1623,7 +1655,7 @@
     var sc = el.closest("[data-scene]"), svg = el.ownerSVGElement, r = (svg || sc).getBoundingClientRect(), vb = svg && svg.viewBox.baseVal;
     var L = (((D.layout || {}).scenes || {})[layKey(sc)]) || {}, o = L[el.getAttribute("data-lk")] || {};
     LAY = { el: el, sc: sc, x: e.clientX, y: e.clientY, moved: false, svg: svg, kx: svg ? vb.width / r.width : 100 / sc.getBoundingClientRect().width,
-      ky: svg ? vb.height / r.height : 100 / sc.getBoundingClientRect().width, dx0: o.dx || 0, dy0: o.dy || 0 };
+      ky: svg ? vb.height / r.height : 100 / sc.getBoundingClientRect().width, dx0: o.dx || 0, dy0: o.dy || 0, s: o.s };
     if (PB) PB.hidden = true;
   }
   app.addEventListener("pointerdown", function (e) {
@@ -1649,7 +1681,7 @@
     if (!LAY.moved && Math.abs(e.clientX - LAY.x) + Math.abs(e.clientY - LAY.y) < (LAY.soft ? 7 : 4)) return;
     LAY.moved = true; LAY.dx = LAY.dx0 + dx; LAY.dy = LAY.dy0 + dy;
     var el = LAY.el;
-    if (LAY.svg) { if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || ""); el.setAttribute("transform", "translate(" + LAY.dx + " " + LAY.dy + ") " + el.getAttribute("data-t0")); }
+    if (LAY.svg) { if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || ""); el.setAttribute("transform", pieceT(el, { dx: LAY.dx, dy: LAY.dy, s: LAY.s })); }
     else { el.style.marginLeft = LAY.dx + "%"; el.style.marginTop = LAY.dy + "%"; }
   });
   // while arranging, tapping a picture's pieces doesn't open anything
@@ -1659,7 +1691,7 @@
     if (!d.moved) return;
     CLK.drag = Date.now();
     var key = layKey(d.sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
-    L[d.el.getAttribute("data-lk")] = { dx: Math.round(d.dx * 10) / 10, dy: Math.round(d.dy * 10) / 10 };
+    L[d.el.getAttribute("data-lk")] = { dx: Math.round(d.dx * 10) / 10, dy: Math.round(d.dy * 10) / 10, s: d.s || undefined };
     saveLayout(key, L);
   });
   // a small bar by the piece you picked: hide it, or put everything in this picture back
@@ -1903,14 +1935,14 @@
     watch: function () {
       // three little drawings instead of words: a phone (short, tall videos), a TV (YouTube-size), a home cinema (long ones).
       // Each shows your works shrunk onto its screen; tap one to go in and watch there.
-      var vids = mediaOn("watch"), rooms = { phone: [], tv: [], cinema: [] };
+      var vids = mediaOn("watch"), rooms = { phone: [], tv: [], ipad: [], laptop: [], cinema: [] };
       vids.forEach(function (i) { rooms[roomOf(i)].push(i); });
       var r = hash();
       if (!rooms[r]) {
         // one scene: a phone on its stand (tall videos), a low console with a TV, an iPad and a laptop (anything you watch
         // sideways), and next door a little theatre with its lit sign (long films). Tap any of them to go in.
         var zone = function (k, l, t, w, h) { return '<a class="vz vz-' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>' + (EDIT ? '<button type="button" class="room-plus" style="left:' + (l + w) + "%;top:" + t + '%;right:auto" data-act="new" data-kind="media" data-shelf="watch" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : ""); };
-        var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-add-shelf="watch" data-add-room="' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" href="#' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
+        var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-add-shelf="watch" data-add-room="' + k + '" href="#' + k + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
         var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
           S("vw-tv", 4.5, 28, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 24.83, 68.8, 8.67, 12.8, screenThumbs("ipad", rooms.tv)) +
@@ -1919,16 +1951,36 @@
           Z("tv", 2.5, 8, 24, 54, "Videos") + Z("ipad", 23, 64, 13, 36, "Videos") + Z("laptop", 63.5, 64, 15, 32, "Videos") + Z("phone", 78, 0, 18, 62, "Short videos") + Z("cinema", 31, 2, 38, 62, "Long films") +
           (EDIT ? ["phone", "tv", "cinema"].map(function (k) { return roomPlus("watch", k).replace('class="room-plus"', 'class="room-plus vw-plus vw-plus-' + k + '"'); }).join("") : "") + "</div>";
       }
-      var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
+      // inside: the device itself, as big as the screen allows without scrolling, its own screen and controls; the video
+      // plays in it at its own shape. Beside it, what's playing and the others to pick from. (The iPad and the laptop show
+      // the TV's videos until they have their own.)
+      var list = rooms[r].length || (r !== "ipad" && r !== "laptop") ? rooms[r] : rooms.tv;
+      var at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
+      var scr = cur ? player(cur, { auto: false }) : '<span class="scr-empty"></span>';
+      var I = function (body, vb) { return '<svg class="dv-ico" viewBox="' + (vb || "0 0 24 24") + '" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + body + "</g></svg>"; };
+      var dev = {
+        tv: '<div class="dv-tv"><svg class="doodle dv-ant" viewBox="0 0 200 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M100 58 L58 8 M100 58 L146 12"/><circle cx="56" cy="6" r="4"/><circle cx="148" cy="10" r="4"/></g></svg>' +
+          '<div class="dv-body"><div class="dv-screen">' + scr + '</div><div class="dv-panel"><span class="dv-knob"></span><span class="dv-knob"></span><span class="dv-grille"></span></div></div>' +
+          '<svg class="doodle dv-legs" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M30 0 L20 18 M170 0 L180 18"/></g></svg></div>',
+        ipad: '<div class="dv-ipad"><div class="dv-glass"><div class="dv-status"><span>9:41</span><span>' + I('<path d="M4 10 Q12 3 20 10 M7 13 Q12 9 17 13 M10 16 Q12 14.5 14 16"/>') + I('<rect x="2" y="8" width="17" height="9" rx="2.5"/><path d="M21 11 V14"/><rect x="4" y="10" width="11" height="5" rx="1" fill="currentColor"/>') + "</span></div>" +
+          '<div class="dv-screen">' + scr + '</div><span class="dv-home"></span></div><span class="dv-cam"></span><span class="dv-pencil"></span></div>',
+        laptop: '<div class="dv-laptop"><div class="dv-lid"><span class="dv-notch"></span><div class="dv-glass"><div class="dv-chrome"><i></i><i></i><i></i><span class="dv-url"></span></div><div class="dv-screen">' + scr + "</div></div></div>" +
+          '<div class="dv-base"><span></span></div></div>',
+        phone: '<div class="dv-phone"><div class="dv-glass"><span class="dv-island"></span><div class="dv-screen">' + scr + '</div><div class="dv-side">' +
+          I('<path d="M12 20 Q3 13 4 8 Q5 4 9 4 Q11 4 12 7 Q13 4 15 4 Q19 4 20 8 Q21 13 12 20 Z"/>') + I('<path d="M4 6 H20 V16 H10 L6 20 V16 H4 Z"/>') + I('<path d="M14 5 L20 11 L14 17 M20 11 H10 Q4 11 4 19"/>') +
+          '</div><span class="dv-home"></span></div></div>',
+        cinema: '<div class="dv-cinema"><svg class="doodle dv-curtL" viewBox="0 0 60 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15"><path d="M4 0 Q22 150 6 296 Q34 298 46 276 Q34 150 56 0" fill="var(--paper)"/></g></svg>' +
+          '<div class="dv-screen">' + scr + '</div><svg class="doodle dv-curtR" viewBox="0 0 60 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15"><path d="M56 0 Q38 150 54 296 Q26 298 14 276 Q26 150 4 0" fill="var(--paper)"/></g></svg>' +
+          '<svg class="doodle dv-seats" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15">' +
+          [20, 90, 160, 230, 300, 370, 440, 510].map(function (x) { return '<path d="M' + x + " 40 V20 Q" + x + " 8 " + (x + 25) + " 8 Q" + (x + 50) + " 8 " + (x + 50) + ' 20 V40"/>'; }).join("") + "</g></svg></div>"
+      }[r];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +
-        '<div class="in-room in-' + r + '"><div class="room-wrap" data-scene="in-' + r + '">' +
-          (r === "phone" ? '<div class="ph-big"><div class="ph-big-scr">' + (cur ? player(cur, { auto: false }) : '<span class="scr-empty"></span>') + "</div></div>" : device(r, cur ? player(cur, { auto: false }) : '<span class="scr-empty"></span>')) +
-          roomPlus("watch", r) + "</div>" +
-        (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — add a video and choose where it plays." : "Nothing here yet.")) +
-        (list.length > 1 ? '<div class="room-strip">' + list.map(function (i, k) {
-          return '<button type="button" class="room-pick' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + r + '" data-i="' + k + '" aria-label="' + esc(i.title || "Video " + (k + 1)) + '">' +
-            (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">' : "<span></span>") + "</button>";
-        }).join("") + "</div>" : "") + "</div>";
+        '<div class="in-room in-dv in-' + r + '"><div class="dv" data-scene="in-' + r + '" data-add-shelf="watch" data-add-room="' + r + '">' + dev + roomPlus("watch", r) + "</div>" +
+          '<aside class="dv-aside">' + (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — double-click to add a video." : "Nothing here yet.")) +
+          (list.length > 1 ? '<div class="room-strip">' + list.map(function (i, k) {
+            return '<button type="button" class="room-pick' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + r + '" data-i="' + k + '" aria-label="' + esc(i.title || "Video " + (k + 1)) + '">' +
+              (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">' : "<span></span>") + "</button>";
+          }).join("") + "</div>" : "") + "</aside></div>";
     },
 
     watch_old: function () {
@@ -2030,20 +2082,23 @@
           '<div class="lv-center">' + (main ? frame(main, true) : "") + "</div>" + (main ? '<div class="lv-cardwrap">' + wallLabel(main) + "</div>" : "") +
           "</div>";
       }
-      var html = [album].map(function (s) {
-        var imgs = list(s.images);
-        var can = s.download === "public" || OWNER;
-        var dl = can && imgs.length ? downloadBar("visual:" + s.id, ["zip"], "Download series") : "";
-        var vp = "content/visual/" + s.id + ".json#";
-        return '<section class="series" id="s-' + esc(s.id) + '">' + savedLine("content/visual/" + s.id + ".json") +
-          '<div class="series-head"><h2 class="series-title"' + ed(vp + "title", s, "title", "Series name") + ">" + esc(s.title) + "</h2>" +
-          '<p class="series-meta">' + esc([s.kind, imgs.length + (imgs.length === 1 ? " image" : " images")].filter(Boolean).join(" · ")) + "</p>" +
-          (s.note || EDIT ? '<p class="intro"' + ed(vp + "note", s, "note", "A line about this series (optional)", true) + ">" + esc(s.note || "") + "</p>" : "") + dl +
-          (EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="visual" data-id="' + esc(s.id) + '">+ Add images</button> ' +
-            '<button type="button" class="mini-btn" data-act="sheet" data-sheet="series" data-id="' + esc(s.id) + '">Series settings</button>' + deskBtn("content/visual/" + s.id + ".json", s) + hiddenBtn("content/visual/" + s.id + ".json", s) + "</p>" : "") + "</div>" +
-          photoGrid(s, imgs) + "</section>";
-      }).join("");
-      return back + html;
+      // one series, as in a museum room: the picture in the middle in its frame; on the left, plainly, its name, year, when it
+      // was added and a few words; on the right, its story. ‹ › (or the arrow keys) move through the series. No scrolling
+      var imgs = list(album.images), at = Math.min(STATE.vimg && STATE.vimg.id === album.id ? STATE.vimg.i : 0, Math.max(0, imgs.length - 1)), im = imgs[at] || null;
+      var can = album.download === "public" || OWNER, vp = "content/visual/" + album.id + ".json#";
+      var year = String(album.date || "").slice(0, 4), added = im && im.date ? fmtDay(String(im.date).slice(0, 10)) : album.date ? fmtDay(String(album.date).slice(0, 10)) : "";
+      var left = '<div class="vr-info"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" +
+        '<p class="vr-name">' + esc(album.title || "") + "</p>" + (im && im.title ? '<p class="vr-sub">' + esc(im.title) + "</p>" : "") +
+        '<dl class="vr-facts">' + (year ? "<dt>Year</dt><dd>" + esc(year) + "</dd>" : "") + (album.kind ? "<dt>Kind</dt><dd>" + esc(album.kind) + "</dd>" : "") + (added ? "<dt>Added</dt><dd>" + esc(added) + "</dd>" : "") +
+          (imgs.length > 1 ? "<dt>Picture</dt><dd>" + (at + 1) + " of " + imgs.length + "</dd>" : "") + "</dl>" +
+        (album.note ? '<p class="vr-note">' + esc(album.note) + "</p>" : "") +
+        (can && imgs.length ? '<p class="vr-dl"><button type="button" class="linkish" data-act="export" data-col="visual:' + esc(album.id) + '" data-fmt="zip">Download the series</button></p>' : "") + "</div>";
+      var mid = '<div class="vr-mid">' + (im ? '<button type="button" class="vr-pic" data-act="lightbox" data-src="visual:' + esc(album.id) + '" data-i="' + at + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "vimage", id: album.id, i: String(at) })) + '"' : "") + '><img src="' + esc(asset(im.image)) + '" alt="' + esc(im.title || album.title || "") + '"></button>'
+          : '<div class="vr-pic vr-empty"></div>') +
+        (imgs.length > 1 ? '<div class="vr-nav"><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="-1" aria-label="Previous">‹</button><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="1" aria-label="Next">›</button></div>' : "") + "</div>";
+      var right = '<div class="vr-story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story ? md(album.story) : im && im.note ? "<p>" + esc(im.note) + "</p>" : "") + "</div>";
+      var tools = EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="visual" data-id="' + esc(album.id) + '">+ Add images</button>' + hiddenBtn(vp.replace("#", ""), album) + "</p>" : "";
+      return '<div class="vroom">' + left + mid + right + "</div>" + tools;
     },
 
     design: function () {
@@ -2186,7 +2241,7 @@
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form></div></div>' : "";
       return pageHead("follow") + '<div class="contact-scene cs-grid">' +
         '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Find me here</p>' +
-        '<button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Send me a letter">' + device("mailbox") + "</button>" +
+        '<div class="cs-mailbox-wrap" data-scene="mailbox"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Send me a letter">' + device("mailbox") + "</button></div>" +
         '<div class="cs-phone' + (STATE.phoneOpen ? " lifted" : "") + '" data-scene="phone"><button type="button" class="ph-tap" data-act="phone" aria-label="Find me here"></button>' + device("phone2", '<span class="ph-screen">' + esc(STATE.phoneOpen ? "Hello!" : "") + "</span>") + "</div>" +
         "</div>" + mail + panel;
     },
@@ -2564,9 +2619,22 @@
     if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; STATE.phoneOpen = false; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
     if (act === "phone") { STATE.phoneOpen = !STATE.phoneOpen; STATE.mailOpen = false; draw(true); }
     if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
-    if (act === "lv-pick") { STATE.lvMain = t.getAttribute("data-key"); STATE.lvFrom = t.getAttribute("data-from"); draw(true); STATE.lvFrom = ""; return; }
+    if (act === "lv-pick") {
+      // only the hall changes, in place: the picture you tapped glides to the middle, nothing blinks
+      STATE.lvMain = t.getAttribute("data-key"); STATE.lvFrom = t.getAttribute("data-from");
+      var hall = document.querySelector("#main .lv2"), tmp = document.createElement("div");
+      tmp.innerHTML = render.visual(); var nu = tmp.querySelector(".lv2");
+      if (hall && nu) {
+        var keep = hall.querySelector("svg.lv-hall");
+        Array.prototype.slice.call(hall.children).forEach(function (c) { if (c !== keep) c.remove(); });
+        Array.prototype.slice.call(nu.children).forEach(function (c) { if (!c.matches("svg.lv-hall")) hall.appendChild(c); });
+        applyLayout(document.getElementById("main")); drawSpots(document.getElementById("main")); handBox();
+      } else draw(true);
+      STATE.lvFrom = ""; return;
+    }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
+    if (act === "v-step") { var vid = t.getAttribute("data-id"), vn = +t.getAttribute("data-n"), vc = STATE.vimg && STATE.vimg.id === vid ? STATE.vimg.i : 0; STATE.vimg = { id: vid, i: (vc + +t.getAttribute("data-dir") + vn) % vn }; draw(true); return; }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
     if (act === "listen-cat") { STATE.listenCat = t.getAttribute("data-val"); draw(true); }
@@ -2662,7 +2730,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=33").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=34").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -2919,6 +2987,33 @@
             withEditor(function () { window.AlyxEditor.signIn(function () { location.reload(); }, editorCtx(), "Your sign-in has expired or can't change this site. Sign in again to edit."); });
           }
         }).catch(function () {});
+    }
+    // moving between sections stays on this page: the menu, the logo and every link inside the site change what's drawn
+    // instead of loading a new page, so nothing goes blank in between
+    if (!OFFLINE && /^https?:/.test(location.protocol)) {
+      ROOT = "/";
+      var keyOf = function (u) {
+        var seg = u.pathname.replace(/^\/+|\/+$/g, "").split("/")[0].replace(/index\.html$/, "");
+        var k = seg === "" ? "home" : seg;
+        return render[k] ? k : null;
+      };
+      var go = function (u, push) {
+        var k = keyOf(u); if (!k) return false;
+        var samePage = k === PAGE;
+        PAGE = k; app.setAttribute("data-page", k); app.setAttribute("data-root", "/");
+        if (push) history.pushState(null, "", u.pathname + u.search + u.hash);
+        if (!samePage || push) { window.scrollTo(0, 0); draw(); }
+        return true;
+      };
+      document.addEventListener("click", function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var a = e.target.closest && e.target.closest("a[href]"); if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+        var u = new URL(a.getAttribute("href"), location.href);
+        if (u.origin !== location.origin || /\.(pdf|zip|epub|xml|json|png|jpe?g|webp)$/i.test(u.pathname) || /^\/(admin|assets|content|data)\//.test(u.pathname)) return;
+        if (u.pathname === location.pathname && u.search === location.search) return;   // only the # changes: the page handles that itself
+        if (go(u, true)) e.preventDefault();
+      });
+      window.addEventListener("popstate", function () { var k = keyOf(new URL(location.href)); if (!k) { location.reload(); return; } PAGE = k; app.setAttribute("data-page", k); draw(); });
     }
     window.addEventListener("hashchange", function () {
       if (hash() === "main") return;

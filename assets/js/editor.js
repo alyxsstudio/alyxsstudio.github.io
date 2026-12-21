@@ -869,7 +869,7 @@
         '<div data-slot="cover"></div>' +
         '<div class="ed-row2">' + field("When", input("date", x.date, "datetime-local")) +
           field("Show it in", select("shelf", x.shelf || "auto", [["auto", "Automatic"], ["watch", "Watch"], ["listen", "Listen"]])) + "</div>" +
-        field("Where it sits", select("room", x.room || "auto", [["auto", "Automatic"], ["phone", "Video · phone (short, tall)"], ["tv", "Video · TV (YouTube-size)"], ["cinema", "Video · cinema (long)"], ["stage", "Audio · stage mic (our music)"], ["mic", "Audio · podcast mic (one voice)"], ["table", "Audio · round table (two or more)"]])) +
+        field("Where it sits", select("room", x.room || "auto", [["auto", "Automatic"], ["phone", "Video · phone (short, tall)"], ["tv", "Video · old TV (YouTube-size)"], ["ipad", "Video · iPad"], ["laptop", "Video · laptop"], ["cinema", "Video · cinema (long)"], ["stage", "Audio · stage mic (our music)"], ["mic", "Audio · podcast mic (one voice)"], ["table", "Audio · round table (two or more)"]])) +
         field("Kind (for Listen)", select("category", x.category || "auto", [["auto", "Automatic"], ["Music", "Music"], ["Podcasts", "Podcasts"], ["Video", "Video"]])) +
         '<label class="ed-check"><input type="checkbox" name="hidden"' + (x.hidden ? " checked" : "") + "> Hide from visitors (you still see it, marked “Hidden”)</label>");
       var cover = imagePicker(x.cover ? [x.cover] : [], "Cover picture (optional — links get one automatically)");
@@ -1846,7 +1846,7 @@
     readJSON(BASE + file).then(function (s) {
       s = s || {};
       var wrap = sheet("Series settings",
-        field("Name", input("title", s.title)) + field("One line (optional)", area("note", s.note, 2)) +
+        field("Name", input("title", s.title)) + field("About it — shown on the left (optional)", area("note", s.note, 2)) + field("Its story — shown on the right (optional)", area("story", s.story, 5)) +
         '<div class="ed-row2">' + field("Type (pick or type)", input("kind", s.kind, "text", ' list="vkinds"')) + field("Date", input("date", s.date, "date")) + "</div>" +
         datalist("vkinds", ["Wallpaper", "Avatar", "Cover", "Drawing", "Other"]) +
         field("Who can download", select("download", s.download || "public", [["public", "Everyone"], ["private", "Only me"]])) +
@@ -1857,7 +1857,7 @@
         ev.preventDefault();
         saveFlow(wrap, function () {
           return changeFile(file, function (o) {
-            o.title = f.title.value.trim(); o.note = f.note.value; o.kind = f.kind.value.trim(); o.date = f.date.value; o.download = f.download.value;
+            o.title = f.title.value.trim(); o.note = f.note.value; o.story = f.story.value; o.kind = f.kind.value.trim(); o.date = f.date.value; o.download = f.download.value;
             if (f.hidden.checked) o.hidden = true; else delete o.hidden;
             return o;
           }, "Update series “" + id + "”").then(function (o) { CTX.onSaved("visual", Object.assign({ id: id }, o), !!o.hidden); });
