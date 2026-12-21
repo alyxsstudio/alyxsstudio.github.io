@@ -1995,3 +1995,21 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .cs-mailbox:hover, .cs-phone:hover { background: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.045), transparent 70%); }
 .rooms-audio .room { border-radius: 24px; transition: background .25s ease; }
 .rooms-audio .room:hover { background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,.045), transparent 70%); }
+
+/* Video, from your recliner: the little stage ahead, the TV, the iPad, the laptop, the phone — each lights its own way */
+.vws { position: absolute; overflow: hidden; display: block; }
+.vw-stage { pointer-events: none; }
+.vw:has(.vz-tv:hover) .vw-tv .scr-empty::after, .vw:has(.vz-ipad:hover) .vw-ipad .scr-empty::after, .vw:has(.vz-laptop:hover) .vw-laptop .scr-empty::after { transform: scale(1.5); border-left-color: var(--ink); }
+.vw-boot { transition: opacity .3s ease; }
+.vw:has(.vz-laptop:hover) .vw-boot { opacity: 0; }
+.vw-laptop .scr-empty::after { opacity: 0; transition: opacity .3s ease, transform .25s ease; }
+.vw:has(.vz-laptop:hover) .vw-laptop .scr-empty::after { opacity: 1; }
+.vw:has(.vz-phone:hover) .scr-feed { color: var(--ink); }
+.vw-plus { position: absolute; transform: translate(-50%, -50%); z-index: 3; }
+.vw-plus-phone { left: 85.5%; top: 52%; } .vw-plus-tv { left: 25%; top: 26%; } .vw-plus-cinema { left: 69.5%; top: 6%; }
+
+.lay-toggle { position: absolute; left: 0; top: -40px; z-index: 6; white-space: nowrap; opacity: .7; }
+.lay-toggle:hover { opacity: 1; }
+.arranging > .lay-toggle { opacity: 1; background: var(--ink); color: var(--paper); }
+.lay-whole { left: 120px !important; top: -40px !important; }
+.lay-bar { top: -40px !important; }
