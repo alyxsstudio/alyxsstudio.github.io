@@ -776,9 +776,10 @@
   function editDesign(id) {
     var path = id ? BASE + "content/design/" + id + ".json" : "";
     (id ? readJSON(path) : Promise.resolve(null)).then(function (raw) {
-      var x = raw || { title: "", date: nowLocal().slice(0, 10), images: [], note: "", link: "" };
+      var x = raw || { title: "", date: nowLocal().slice(0, 10), images: [], note: "", link: "", category: "", price: "" };
       var wrap = sheet(id ? "Edit sketch" : "New sketch",
         field("Name", input("title", x.title)) + field("Date", input("date", x.date, "date")) +
+        '<div class="ed-row2">' + field("Shelf (e.g. Tops, Bags, Hats, Charms, Books)", input("category", x.category || "")) + field("Price tag (optional, e.g. $38)", input("price", x.price || "")) + "</div>" +
         '<div data-slot="images"></div>' +
         '<label class="ed-field"><span class="ed-label">One line about it</span><textarea class="ed-input" name="note" rows="2">' + esc(x.note) + "</textarea></label>" +
         field("Related link (optional)", input("link", x.link, "url")));
@@ -794,7 +795,7 @@
         var did = id || (slugify(t) || "sketch") + "-" + stamp().slice(0, 8);
         saveFlow(wrap, function () {
           return collectMedia(imgs, "design-" + did).then(function (r) {
-            var out = { title: t, date: f.date.value, images: r.paths, note: f.note.value, link: f.link.value.trim() };
+            var out = { title: t, date: f.date.value, images: r.paths, note: f.note.value, link: f.link.value.trim(), category: f.category.value.trim(), price: f.price.value.trim() };
             return commit(r.files.concat([{ path: BASE + "content/design/" + did + ".json", text: JSON.stringify(out, null, 2) + "\n" }]), [],
               (id ? "Update" : "Add") + " sketch “" + did + "”").then(function () { CTX.onSaved("design", Object.assign({ id: did }, out)); });
           });

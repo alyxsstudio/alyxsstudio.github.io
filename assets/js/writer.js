@@ -546,8 +546,8 @@
   }
 
   /* ---------- the list: a library reading room ---------- */
-  var LIB_G = '<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#lib-wob)">';
-  var LIB_DEFS = '<defs><filter id="lib-wob"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>';
+  var LIB_G = '<g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" filter="url(#lib-wob)">';
+  var LIB_DEFS = '<defs><filter id="lib-wob"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter></defs>';
   var LIB_ROOM = '<svg class="lib-room" viewBox="0 0 900 230" aria-hidden="true">' + LIB_DEFS + LIB_G +
     // the shelves on both sides, books leaning
     [[16, 0], [770, 1]].map(function (p) {
@@ -555,7 +555,7 @@
       [80, 130, 180].forEach(function (y) { out += '<path d="M' + x + ' ' + y + ' h114"/>'; });
       [40, 80, 130].forEach(function (y, r) {
         var bx = x + 10;
-        [12, 9, 14, 10, 8, 13, 11].forEach(function (w, n) { if (bx + w > x + 104) return; var h = 26 + ((n + r + p[1]) % 3) * 6; out += '<rect x="' + bx + '" y="' + (y + 40 - h) + '" width="' + w + '" height="' + h + '" rx="2"' + ((n + r) % 4 === 1 ? ' fill="var(--sun)" fill-opacity=".6"' : "") + "/>"; bx += w + 3; });
+        [12, 9, 14, 10, 8, 13, 11].forEach(function (w, n) { if (bx + w > x + 104) return; var h = 26 + ((n + r + p[1]) % 3) * 6; out += '<rect x="' + bx + '" y="' + (y + 40 - h) + '" width="' + w + '" height="' + h + '" rx="2"' + ((n + r) % 4 === 1 ? ' fill="var(--paper)"' : "") + "/>"; bx += w + 3; });
       });
       out += '<path d="M' + (x + 84) + ' 216 l14 -30"/><rect x="' + (x + 12) + '" y="194" width="40" height="10" rx="2"/><rect x="' + (x + 16) + '" y="184" width="34" height="10" rx="2"/>';
       return out;
@@ -565,10 +565,10 @@
       return '<path d="M' + x + ' 200 V' + (i === 1 ? 92 : 104) + ' Q' + x + ' ' + (i === 1 ? 46 : 58) + ' ' + (x + 60) + ' ' + (i === 1 ? 46 : 58) + ' Q' + (x + 120) + ' ' + (i === 1 ? 46 : 58) + ' ' + (x + 120) + ' ' + (i === 1 ? 92 : 104) + ' V200 Z" fill="var(--paper)"/>' +
         '<path d="M' + (x + 60) + ' ' + (i === 1 ? 46 : 58) + ' V200 M' + x + ' 140 H' + (x + 120) + '"/>';
     }).join("") +
-    '<path d="M410 46 Q450 6 490 46"/><path d="M450 16 v-10"/><circle cx="450" cy="5" r="3" fill="var(--sun)"/>' +
-    '<circle cx="300" cy="96" r="8" fill="var(--sun)" fill-opacity=".8"/><path d="M466 108 q8 -6 16 0 M486 100 q6 -4 12 0" stroke-width="1.2"/>' +
+    '<path d="M410 46 Q450 6 490 46"/><path d="M450 16 v-10"/><circle cx="450" cy="5" r="3" fill="var(--paper)"/>' +
+    '<circle cx="300" cy="96" r="8" fill="var(--paper)"/><path d="M466 108 q8 -6 16 0 M486 100 q6 -4 12 0" stroke-width="1.2"/>' +
     // the lamp on the desk
-    '<path d="M676 226 h44 M698 226 V176"/><path d="M668 178 Q698 146 728 178 Z" fill="var(--sun)"/><path d="M684 186 l-6 14 M698 188 v16 M712 186 l6 14" stroke-width="1" opacity=".6"/>' +
+    '<path d="M676 226 h44 M698 226 V176"/><path d="M668 178 Q698 146 728 178 Z" fill="var(--paper)"/><path d="M684 186 l-6 14 M698 188 v16 M712 186 l6 14" stroke-width="1" opacity=".6"/>' +
     '</g></svg>';
   var LIB_LEGS = '';
 

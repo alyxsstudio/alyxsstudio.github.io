@@ -890,8 +890,8 @@
     return i.type === "short" ? "phone" : "tv";
   }
   // the gift shop's awning, and my books' covers shrunk onto the bookcase's top shelves
-  var SHOP_AWNING = '<svg class="shop-awning" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
-    (function () { var o = "", w = 900 / 12; for (var n = 0; n < 12; n++) { var x = n * w; o += '<path d="M' + x + " 6 H" + (x + w) + " V44 Q" + (x + w / 2) + " 66 " + x + ' 44 Z"' + (n % 2 ? ' fill="var(--sun)" fill-opacity=".55"' : ' fill="var(--paper)"') + "/>"; } return o; })() + "</g></svg>";
+  var SHOP_AWNING = '<svg class="shop-awning" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+    (function () { var o = "", w = 900 / 12; for (var n = 0; n < 12; n++) { var x = n * w; o += '<path d="M' + x + " 6 H" + (x + w) + " V44 Q" + (x + w / 2) + " 66 " + x + ' 44 Z"' + (n % 2 ? ' fill="var(--paper)"' : ' fill="var(--paper)"') + "/>"; } return o; })() + "</g></svg>";
   function shopCovers(books) {
     var pics = books.filter(function (b) { return b.image; }).slice(0, 4);
     return pics.length ? '<span class="shop-covers">' + pics.map(function (b) { return '<img src="' + esc(asset(b.image)) + '" alt="" loading="lazy">'; }).join("") + "</span>" : "";
@@ -903,53 +903,66 @@
   }
   // hand-drawn line pictures (a slight wobble on the lines), with the screen left open for the pictures or the player
   function device(k, inner) {
-    var wob = '<defs><filter id="wob-' + k + '"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="' + (k.length * 7) + '"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs>';
-    var g = '<g filter="url(#wob-' + k + ')" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">';
+    var wob = '<defs><filter id="wob-' + k + '"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="' + (k.length * 7) + '"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter></defs>';
+    var g = '<g filter="url(#wob-' + k + ')" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">';
     var svg = {
       phone: '<svg viewBox="0 0 120 220" aria-hidden="true">' + wob + g +
         '<rect x="4" y="4" width="112" height="212" rx="22" fill="var(--paper)"/><rect x="12" y="24" width="96" height="171" rx="6"/>' +
         '<rect x="47" y="11" width="26" height="7" rx="3.5" fill="currentColor"/><path d="M48 205 h24"/><path d="M116 60 v18"/><path d="M4 52 v12 M4 70 v20"/></g></svg>',
       tv: '<svg viewBox="0 0 300 260" aria-hidden="true">' + wob + g +
-        '<path d="M150 36 L122 10 M150 36 L180 12"/><circle cx="121" cy="9" r="3.5" fill="var(--sun)"/><circle cx="181" cy="11" r="3.5" fill="var(--sun)"/>' +
+        '<path d="M150 36 L122 10 M150 36 L180 12"/><circle cx="121" cy="9" r="3.5" fill="var(--paper)"/><circle cx="181" cy="11" r="3.5" fill="var(--paper)"/>' +
         '<rect x="6" y="36" width="288" height="174" rx="16" fill="var(--paper)"/><rect x="18" y="48" width="264" height="148.5" rx="5"/>' +
         '<circle cx="272" cy="203" r="2.2" fill="currentColor"/><path d="M108 210 L94 250 M192 210 L206 250 M80 252 h140"/></g></svg>',
       cinema: '<svg viewBox="0 0 360 260" aria-hidden="true">' + wob + g +
         '<rect x="52" y="34" width="256" height="144" rx="3"/>' +
-        '<path d="M4 6 Q4 120 30 196 Q38 200 46 194 Q34 120 46 26 Z" fill="var(--sun)" fill-opacity=".55"/>' +
-        '<path d="M356 6 Q356 120 330 196 Q322 200 314 194 Q326 120 314 26 Z" fill="var(--sun)" fill-opacity=".55"/>' +
+        '<path d="M4 6 Q4 120 30 196 Q38 200 46 194 Q34 120 46 26 Z" fill="var(--paper)"/>' +
+        '<path d="M356 6 Q356 120 330 196 Q322 200 314 194 Q326 120 314 26 Z" fill="var(--paper)"/>' +
         '<path d="M4 6 H356 V22 Q338 32 320 22 Q302 32 284 22 Q266 32 248 22 Q230 32 212 22 Q194 32 176 22 Q158 32 140 22 Q122 32 104 22 Q86 32 68 22 Q50 32 32 22 Q18 30 4 22 Z" fill="var(--paper)"/>' +
         [40, 102, 164, 226, 288].map(function (x, n) { return '<path d="M' + x + ' 252 V' + (222 + (n % 2)) + ' Q' + x + ' 206 ' + (x + 16) + ' 206 Q' + (x + 32) + ' 206 ' + (x + 32) + ' ' + (222 + (n % 2)) + ' V252" fill="var(--paper)"/>'; }).join("") +
         '<path d="M2 252 H358"/></g></svg>',
       bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
         '<path d="M14 276 V22 Q14 8 30 8 H230 Q246 8 246 22 V276" fill="var(--paper)"/><path d="M6 276 H254"/>' +
         '<path d="M14 110 H246"/><path d="M14 196 H246"/><path d="M14 236 H246"/>' +
-        [26, 46, 62, 84, 100].map(function (x, n) { var h = 26 + (n % 3) * 5; return '<rect x="' + x + '" y="' + (236 - h) + '" width="' + (n % 2 ? 12 : 16) + '" height="' + h + '" rx="2"' + (n === 2 ? ' fill="var(--sun)" fill-opacity=".6"' : "") + "/>"; }).join("") +
+        [26, 46, 62, 84, 100].map(function (x, n) { var h = 26 + (n % 3) * 5; return '<rect x="' + x + '" y="' + (236 - h) + '" width="' + (n % 2 ? 12 : 16) + '" height="' + h + '" rx="2"' + (n === 2 ? ' fill="var(--paper)"' : "") + "/>"; }).join("") +
         '<path d="M124 236 l24 -30 l8 6 l-24 30"/><rect x="170" y="222" width="60" height="14" rx="3"/><rect x="176" y="210" width="50" height="12" rx="3"/>' +
         '<path d="M60 276 V256 M200 276 V256"/><circle cx="130" cy="256" r="3" fill="currentColor"/>' +
         '<path d="M222 30 l14 -14 M229 23 a5 5 0 1 1 0.1 0" stroke-width="1.2"/></g></svg>',
       gifts: '<svg viewBox="0 0 300 280" aria-hidden="true">' + wob + g +
         '<path d="M30 26 V150 M270 26 V150 M24 26 H276"/>' +
         '<path d="M70 26 v12 l-20 12 v40 h40 v-40 l-20 -12" fill="var(--paper)"/><path d="M58 50 h24" stroke-width="1"/>' +
-        '<path d="M130 26 v10 M116 58 Q116 40 130 36 Q144 40 144 58 Z" fill="var(--sun)" fill-opacity=".6"/><path d="M110 58 H150"/>' +
+        '<path d="M130 26 v10 M116 58 Q116 40 130 36 Q144 40 144 58 Z" fill="var(--paper)"/><path d="M110 58 H150"/>' +
         '<path d="M190 26 v16 M180 46 h24 l4 46 h-32 z" fill="var(--paper)"/><path d="M184 46 q8 -14 16 0"/>' +
         '<path d="M240 26 v20"/><circle cx="240" cy="54" r="8" fill="var(--paper)"/><path d="M236 52 h1 M243 52 h1 M236 57 q4 3 8 0" stroke-width="1.2"/>' +
         '<path d="M14 182 H286 L276 196 H24 Z" fill="var(--paper)"/><path d="M40 196 V276 M260 196 V276 M6 276 H294"/>' +
         '<rect x="40" y="150" width="34" height="32" rx="6" fill="var(--paper)"/><path d="M74 158 q12 0 10 10 q-2 8 -10 8"/>' +
         '<rect x="96" y="140" width="40" height="42" rx="3" fill="var(--paper)"/><path d="M102 150 l14 12 l14 -12" stroke-width="1.2"/>' +
         '<path d="M156 182 l6 -34 h30 l6 34 z" fill="var(--paper)"/><path d="M166 148 q11 -14 22 0"/>' +
-        '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--sun)" fill-opacity=".55"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
+        '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--paper)"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
+      mailbox: '<svg viewBox="0 0 360 330" aria-hidden="true">' + wob + g +
+        '<path d="M170 150 L250 84 L330 150"/><path d="M184 140 V280 H318 V140" fill="var(--paper)"/><path d="M290 108 V82 H306 V122"/><path d="M298 70 q6 -8 0 -16 q-6 -8 0 -16" stroke-width="1"/>' +
+        '<rect x="234" y="206" width="36" height="74" rx="4" fill="var(--paper)"/><circle cx="262" cy="244" r="2" fill="currentColor"/><rect x="200" y="168" width="34" height="30" rx="4" fill="var(--paper)"/><path d="M217 168 v30 M200 183 h34"/>' +
+        '<path d="M8 300 q40 -10 80 0 q40 10 80 0 q40 -10 80 0 q40 10 104 0"/>' +
+        '<path d="M86 300 V196"/><path d="M40 196 V150 Q40 120 86 120 Q132 120 132 150 V196 Z" fill="var(--paper)"/><path d="M40 150 Q40 132 62 128" stroke-width="1"/>' +
+        '<path d="M132 168 h12 V120 h22 v16 h-22" fill="var(--paper)"/><path d="M64 166 h44" />' +
+        '<g transform="rotate(-12 84 92)"><rect x="62" y="76" width="44" height="30" rx="3" fill="var(--paper)"/><path d="M62 77 l22 16 l22 -16"/></g>' +
+        '<path d="M120 70 q6 -6 12 0 M136 58 q5 -5 10 0" stroke-width="1"/></g></svg>',
+      phone2: '<svg viewBox="0 0 360 400" aria-hidden="true">' + wob + g +
+        '<path d="M36 386 L64 146 Q68 124 92 124 H268 Q292 124 296 146 L324 386 Z" fill="var(--paper)"/>' +
+        '<path d="M44 108 Q30 58 78 52 H282 Q330 58 316 108 Q306 124 288 114 Q282 94 256 92 H104 Q78 94 72 114 Q54 124 44 108 Z" fill="var(--paper)"/>' +
+        '<path d="M52 104 q-24 30 -10 60 q10 20 -6 40 q-14 20 2 44 q14 20 -4 46 q-12 22 4 44" stroke-width="1.1"/>' +
+        '<rect x="104" y="140" width="152" height="40" rx="8"/><path d="M60 386 h240" stroke-width="1"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
-        '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--sun)"/></g>' +
-        '<g transform="rotate(3 152 70)"><rect x="118" y="34" width="76" height="62" rx="3" fill="var(--paper)"/><rect x="126" y="44" width="28" height="24" rx="2" fill="var(--sun)" fill-opacity=".55"/><path d="M160 46 h26 M160 56 h20 M160 66 h24 M126 78 h60 M126 86 h44" stroke-width="1"/><circle cx="156" cy="34" r="4" fill="var(--paper)"/></g>' +
-        '<g transform="rotate(-2 110 160)"><rect x="56" y="130" width="110" height="62" rx="3" fill="var(--paper)"/><path d="M66 144 h90 M66 156 h70 M66 166 h84 M66 176 h50" stroke-width="1"/><circle cx="111" cy="130" r="4" fill="var(--sun)"/></g>' +
+        '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +
+        '<g transform="rotate(3 152 70)"><rect x="118" y="34" width="76" height="62" rx="3" fill="var(--paper)"/><rect x="126" y="44" width="28" height="24" rx="2" fill="var(--paper)"/><path d="M160 46 h26 M160 56 h20 M160 66 h24 M126 78 h60 M126 86 h44" stroke-width="1"/><circle cx="156" cy="34" r="4" fill="var(--paper)"/></g>' +
+        '<g transform="rotate(-2 110 160)"><rect x="56" y="130" width="110" height="62" rx="3" fill="var(--paper)"/><path d="M66 144 h90 M66 156 h70 M66 166 h84 M66 176 h50" stroke-width="1"/><circle cx="111" cy="130" r="4" fill="var(--paper)"/></g>' +
         '<path d="M30 210 V268 M190 210 V268 M6 270 H214"/><path d="M168 240 l18 -6 l2 10 l-18 6 z" fill="var(--paper)"/></g></svg>',
       stage: '<svg viewBox="0 0 200 260" aria-hidden="true">' + wob + g +
-        '<path d="M70 4 L130 4 L184 232 L16 232 Z" fill="var(--sun)" fill-opacity=".35" stroke="none"/>' +
+        '<path d="M70 4 L130 4 L184 232 L16 232 Z" fill="var(--paper)" stroke="none"/>' +
         '<ellipse cx="100" cy="236" rx="82" ry="13" fill="var(--paper)"/>' +
         '<g transform="rotate(-14 100 140)"><path d="M86 114 L94 212 Q100 220 106 212 L114 114 Z" fill="var(--paper)"/><rect x="81" y="104" width="38" height="12" rx="5" fill="var(--paper)"/>' +
         '<circle cx="100" cy="78" r="27" fill="var(--paper)"/><path d="M76 68 h48 M73 80 h54 M78 92 h44 M90 53 v50 M110 53 v50"/><path d="M98 160 h4"/></g>' +
-        '<path d="M34 54 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill="var(--sun)"/><path d="M160 28 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 z"/>' +
+        '<path d="M34 54 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1 z" fill="var(--paper)"/><path d="M160 28 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1 z"/>' +
         '<path d="M150 112 v-24 l16 -5 v24"/><ellipse cx="146" cy="113" rx="5" ry="4" fill="currentColor"/><ellipse cx="162" cy="108" rx="5" ry="4" fill="currentColor"/>' +
         '<path d="M44 128 q6 -8 0 -16 M52 132 q10 -12 0 -26"/></g></svg>',
       mic: '<svg viewBox="0 0 220 260" aria-hidden="true">' + wob + g +
@@ -958,22 +971,42 @@
         '<rect x="112" y="34" width="38" height="92" rx="19" fill="var(--paper)"/><path d="M118 56 h26 M116 70 h30 M116 84 h30 M118 98 h26"/><path d="M106 96 h12 M144 96 h12 M106 90 v12 M156 90 v12"/>' +
         '<path d="M150 72 L168 72"/><circle cx="186" cy="72" r="20" fill="var(--paper)"/><path d="M172 62 l28 20 M172 82 l28 -20 M186 52 v40 M166 72 h40" stroke-width="1"/>' +
         '<path d="M120 242 Q122 200 152 198 Q182 200 184 242"/><rect x="112" y="226" width="16" height="16" rx="6" fill="var(--paper)"/><rect x="176" y="226" width="16" height="16" rx="6" fill="var(--paper)"/>' +
-        '<circle cx="196" cy="24" r="6" fill="var(--sun)"/><path d="M196 10 v-4 M208 14 l3 -3 M184 14 l-3 -3 M212 24 h4 M180 24 h-4" stroke-width="1.2"/></g></svg>',
+        '<circle cx="196" cy="24" r="6" fill="var(--paper)"/><path d="M196 10 v-4 M208 14 l3 -3 M184 14 l-3 -3 M212 24 h4 M180 24 h-4" stroke-width="1.2"/></g></svg>',
       table: '<svg viewBox="0 0 300 260" aria-hidden="true">' + wob + g +
         '<path d="M34 168 Q30 96 58 92 Q86 94 84 150" fill="var(--paper)"/><path d="M266 168 Q270 96 242 92 Q214 94 216 150" fill="var(--paper)"/><path d="M118 132 Q118 70 150 68 Q182 70 182 132" fill="var(--paper)"/>' +
         '<path d="M150 204 V244 M118 248 Q150 238 182 248"/>' +
         '<ellipse cx="150" cy="176" rx="124" ry="34" fill="var(--paper)"/>' +
         [[96, 172], [150, 160], [204, 172]].map(function (p) { return '<path d="M' + p[0] + ' ' + p[1] + ' v-20"/><path d="M' + (p[0] - 8) + ' ' + p[1] + ' h16"/><rect x="' + (p[0] - 6) + '" y="' + (p[1] - 40) + '" width="12" height="22" rx="6" fill="var(--paper)"/>'; }).join("") +
         '<path d="M236 166 h14 v10 q-7 6 -14 0 z" fill="var(--paper)"/><path d="M250 168 q6 2 0 6"/><path d="M240 160 q2 -6 0 -10 M246 160 q2 -6 0 -10"/>' +
-        '<path d="M150 0 V26"/><path d="M130 46 Q150 18 170 46 Z" fill="var(--sun)" fill-opacity=".7"/><path d="M146 50 q4 4 8 0" stroke-width="1.2"/></g></svg>'
+        '<path d="M150 0 V26"/><path d="M130 46 Q150 18 170 46 Z" fill="var(--paper)"/><path d="M146 50 q4 4 8 0" stroke-width="1.2"/></g></svg>'
     }[k];
     return '<span class="dev dev-' + k + '">' + svg + (inner == null ? "" : '<span class="scr">' + inner + "</span>") + "</span>";
   }
 
+  /* ---------- Connect: little drawn signs for each place (my own simple doodles, not the companies' logos) ---------- */
+  function platformIcon(label) {
+    var L = String(label).toLowerCase(), p;
+    if (/insta/.test(L)) p = '<rect x="5" y="7" width="22" height="18" rx="5"/><circle cx="16" cy="16" r="5"/><path d="M21 10 h2"/>';
+    else if (/thread/.test(L)) p = '<path d="M8 22 q0 -12 9 -12 q7 0 7 6 q0 6 -7 6 q-4 0 -4 -3 q0 -3 5 -3 q6 0 6 4"/>';
+    else if (/^x$|twitter/.test(L)) p = '<path d="M9 9 L23 23 M23 9 L9 23"/>';
+    else if (/rednote|小红书/.test(L)) p = '<rect x="8" y="6" width="16" height="20" rx="3"/><path d="M12 12 h8 M12 16 h8 M12 20 h5"/>';
+    else if (/weibo|微博/.test(L)) p = '<ellipse cx="15" cy="19" rx="9" ry="6"/><circle cx="14" cy="19" r="2"/><path d="M21 8 q4 1 4 5 M21 11 q2 0 2 2"/>';
+    else if (/youtube/.test(L)) p = '<rect x="5" y="9" width="22" height="15" rx="5"/><path d="M14 13 v7 l6 -3.5 z"/>';
+    else if (/bili/.test(L)) p = '<rect x="6" y="11" width="20" height="14" rx="4"/><path d="M11 6 l3 5 M21 6 l-3 5 M12 17 v2 M20 17 v2"/>';
+    else if (/spotify|music/.test(L)) p = '<circle cx="16" cy="16" r="10"/><path d="M10 13 q6 -2 12 1 M11 17 q5 -1.5 9 1 M12 20.5 q4 -1 6 .5"/>';
+    else if (/podcast/.test(L)) p = '<rect x="12" y="5" width="8" height="13" rx="4"/><path d="M8 15 q0 7 8 7 q8 0 8 -7 M16 22 v5 M12 27 h8"/>';
+    else if (/宇宙|xiaoyuzhou|universe/.test(L)) p = '<circle cx="16" cy="16" r="6"/><ellipse cx="16" cy="16" rx="12" ry="4" transform="rotate(-20 16 16)"/>';
+    else if (/amazon|shop|store/.test(L)) p = '<path d="M5 8 h4 l3 12 h12 l2 -8 H11"/><circle cx="13" cy="24" r="1.5"/><circle cx="22" cy="24" r="1.5"/>';
+    else if (/book/.test(L)) p = '<path d="M16 10 q-5 -3 -10 -1 v14 q5 -2 10 1 q5 -3 10 -1 V9 q-5 -2 -10 1 v14"/>';
+    else if (/mail|email/.test(L)) p = '<rect x="5" y="9" width="22" height="15" rx="3"/><path d="M6 10 l10 8 l10 -8"/>';
+    else p = '<circle cx="16" cy="16" r="9"/><path d="M7 16 h18 M16 7 q-5 9 0 18 q5 -9 0 -18"/>';
+    return '<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' + p + "</g></svg>";
+  }
+
   /* ---------- Gallery: the museum walls, and inside an album, a photo-app grid by month ---------- */
-  var MUSEUM_TOP = '<svg class="wall-top" viewBox="0 0 900 50" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
-    [180, 450, 720].map(function (x) { return '<path d="M' + x + ' 0 V14"/><path d="M' + (x - 22) + ' 30 Q' + x + ' 6 ' + (x + 22) + ' 30 Z" fill="var(--sun)" fill-opacity=".7"/>'; }).join("") + "</g></svg>";
-  var MUSEUM_FLOOR = '<svg class="wall-floor" viewBox="0 0 900 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+  var MUSEUM_TOP = '<svg class="wall-top" viewBox="0 0 900 50" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">' +
+    [180, 450, 720].map(function (x) { return '<path d="M' + x + ' 0 V14"/><path d="M' + (x - 22) + ' 30 Q' + x + ' 6 ' + (x + 22) + ' 30 Z" fill="var(--paper)"/>'; }).join("") + "</g></svg>";
+  var MUSEUM_FLOOR = '<svg class="wall-floor" viewBox="0 0 900 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M0 60 H900"/><rect x="360" y="22" width="180" height="12" rx="6" fill="var(--paper)"/><path d="M380 34 V60 M520 34 V60"/>' +
     '<path d="M110 60 V30 M790 60 V30"/><circle cx="110" cy="26" r="4" fill="var(--paper)"/><circle cx="790" cy="26" r="4" fill="var(--paper)"/><path d="M114 28 Q200 46 300 30" stroke-width="1.2"/><path d="M786 28 Q700 46 600 30" stroke-width="1.2"/></g></svg>';
   function photoGrid(s, imgs) {
@@ -1191,7 +1224,25 @@
     design: function () {
       var its = (D.design || {}).items || [];
       var dl = OWNER && its.length ? downloadBar("design", ["zip", "pdf"], "Download all") : "";
-      return pageHead("design") + dl + addButton("+ New sketch", 'data-act="new" data-kind="design"') + (its.length ? tiles(its.map(function (x) {
+      // like a shop: one shelf per kind of thing (Tops, Bags, Hats, Books…), a hanging sign over each shelf, and under
+      // each thing only a little price tag (the kind and the price, no name). Books stand at a book's size beside the rest.
+      // Tap a thing to see it, as before.
+      var shelves = [], byShelf = {};
+      its.forEach(function (x, i) { var k = x.category || "New"; if (!byShelf[k]) { byShelf[k] = []; shelves.push(k); } byShelf[k].push(i); });
+      var shop = shelves.map(function (k) {
+        return '<section class="aisle"><p class="aisle-sign"><span>' + esc(k) + '</span></p><div class="aisle-row">' + byShelf[k].map(function (i) {
+          var x = its[i], img = list(x.images)[0], book = /book/i.test(k);
+          return '<div class="goods' + (book ? " is-book" : "") + '"><button type="button" class="goods-pic" data-act="lightbox" data-src="design:' + esc(x.id) + '" data-i="0" aria-label="' + esc(x.title || k) + '">' +
+            (img ? '<img src="' + esc(asset(img)) + '" alt="" loading="lazy">' : '<span class="goods-blank"></span>') + "</button>" +
+            '<span class="tag"><span class="tag-k">' + esc(k) + "</span>" + (x.price ? '<span class="tag-p">' + esc(x.price) + "</span>" : "") + "</span>" +
+            (EDIT ? '<button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(x.id) + '">Edit</button>' : "") + "</div>";
+        }).join("") + '</div><div class="aisle-board" aria-hidden="true"></div></section>';
+      }).join("");
+      return pageHead("design") + dl + addButton("+ New sketch", 'data-act="new" data-kind="design"') + (its.length ? '<div class="aisles">' + shop + "</div>" : emptyNote());
+    },
+    design_old: function () {
+      var its = (D.design || {}).items || [];
+      return pageHead("design") + (its.length ? tiles(its.map(function (x) {
         var n = list(x.images).length;
         return { id: x.id, src: x, title: x.title, note: [fmtDay(x.date), n > 1 ? n + " images" : ""].filter(Boolean).join(" · "), image: list(x.images)[0],
                  act: 'data-act="lightbox" data-src="design:' + esc(x.id) + '" data-i="0"' };
@@ -1246,19 +1297,29 @@
     },
 
     follow: function () {
-      var groups = ((D.follow || {}).groups || []).map(function (g, gi) {
-        var ls = (g.links || []).filter(function (l) { return l && l.label && (l.url || EDIT); });
-        if (!ls.length && !EDIT) return "";
-        return '<section class="follow-group"><h2 class="block-title"' + ed("data/follow.json#groups[" + gi + "].name", g, "name", "Group name") + ">" + esc(g.name || "") + "</h2>" +
-          (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow" data-i="' + gi + '">Edit links</button></p>' : "") + '<ul class="follow-list">' +
-          ls.map(function (l) {
-            if (!l.url) return '<li class="f-off"><span class="f-name">' + esc(l.label) + '</span><span class="f-host">no link yet · not shown to visitors</span></li>';
-            return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener"><span class="f-name">' + esc(l.label) +
-              '</span><span class="f-host">' + esc(l.handle || hostOf(l.url)) + ' ↗</span></a></li>';
-          }).join("") + "</ul></section>";
+      // a little house with a mailbox (tap it to leave a message), and an old desk telephone whose keys are the
+      // places I post — tap a key and its name and my account show under the phone
+      var s = D.settings || {}, all = [];
+      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, g: g, gi: gi }); }); });
+      var pick = all[STATE.phoneKey] ? STATE.phoneKey : -1, cur = all[pick];
+      var keys = all.slice(0, 12).map(function (x, n) {
+        return '<button type="button" class="key' + (n === pick ? " on" : "") + '" data-act="phone-key" data-i="' + n + '" aria-label="' + esc(x.l.label) + '">' + platformIcon(x.l.label) + "</button>";
       }).join("");
-      var s = D.settings || {};
-      return pageHead("follow") + (groups || emptyNote()) + addButton("+ New group", 'data-act="item" data-file="follow"') + (s.email ? '<p class="follow-mail">' + esc(s.email) + "</p>" : "");
+      var below = cur ? '<div class="phone-card"><p class="pc-name">' + esc(cur.l.label) + "</p>" +
+          (cur.l.url ? '<p class="pc-acct"><a href="' + esc(cur.l.url) + '" target="_blank" rel="noopener">' + esc(cur.l.handle || hostOf(cur.l.url)) + " ↗</a></p>" : '<p class="pc-acct j-hint">Account coming soon</p>') +
+          (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow" data-i="' + cur.gi + '">Edit ' + esc(cur.g.name || "links") + "</button></p>" : "") + "</div>"
+        : '<p class="phone-hint j-hint">Tap a key</p>';
+      var mail = STATE.mailOpen ? '<form class="mail-form" data-form="message">' +
+          '<label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
+          '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label>' +
+          '<label class="ed-field"><span class="ed-label">Other ways to reach you (optional)</span><input class="ed-input" name="contact" maxlength="200"></label>' +
+          '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="7" maxlength="10000" required></textarea></label>' +
+          '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form>' : "";
+      return pageHead("follow") + '<div class="contact-scene">' +
+        '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a message" title="Leave a message">' + device("mailbox") + "</button>" + mail + "</div>" +
+        '<div class="cs-right"><div class="room-wrap cs-phone">' + device("phone2", '<span class="ph-screen">' + esc(cur ? cur.l.label : (s.name || "Hello")) + "</span>") +
+          '<div class="keypad">' + keys + "</div></div>" + below +
+          (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div></div>";
     },
 
     write: function () {
@@ -1558,6 +1619,28 @@
     }
     return [];
   }
+  /* the mailbox's message: counted as you type; sent to the studio's message inbox if one is set up
+     (settings: message_endpoint), otherwise it opens your email app with the message ready */
+  app.addEventListener("input", function (e) {
+    var f = e.target.closest && e.target.closest(".mail-form"); if (!f || e.target.name !== "text") return;
+    var c = f.querySelector(".mail-count"); if (c) c.textContent = e.target.value.length.toLocaleString() + " / 10,000";
+  });
+  app.addEventListener("submit", function (e) {
+    var f = e.target; if (!f.matches || !f.matches(".mail-form")) return;
+    e.preventDefault();
+    var s = D.settings || {}, msg = { name: f.name.value.trim(), email: f.email.value.trim(), contact: f.contact.value.trim(), text: f.text.value.slice(0, 10000), page: location.href, at: new Date().toISOString() };
+    var btn = f.querySelector("button[type=submit]");
+    var done = function (txt) { f.innerHTML = '<p class="mail-done">' + esc(txt) + "</p>"; STATE.mailOpen = false; };
+    if (s.message_endpoint) {
+      btn.disabled = true; btn.textContent = "Sending…";
+      fetch(s.message_endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ kind: "message", message: msg }) })
+        .then(function () { done("Thank you — your message is in the mailbox."); })
+        .catch(function () { btn.disabled = false; btn.textContent = "Didn’t go through — try again"; });
+    } else if (s.email) {
+      location.href = "mailto:" + s.email + "?subject=" + encodeURIComponent("Message from " + msg.name) + "&body=" + encodeURIComponent(msg.text + "\n\n— " + msg.name + " · " + msg.email + (msg.contact ? " · " + msg.contact : ""));
+      done("Your email app opened with the message — just press send there.");
+    }
+  });
   app.addEventListener("click", function (e) {
     var t = e.target.closest("[data-act]");
     if (!t) return;
@@ -1581,6 +1664,8 @@
       var nd = new Date(+pm[0], +pm[1] - 1 + (+t.getAttribute("data-dir")), 1);
       STATE.uMonth = nd.getFullYear() + "-" + (nd.getMonth() < 9 ? "0" : "") + (nd.getMonth() + 1); STATE.uDay = ""; draw(true);
     }
+    if (act === "phone-key") { STATE.phoneKey = +t.getAttribute("data-i"); draw(true); }
+    if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
     if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
@@ -1677,7 +1762,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=24").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=25").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -1695,7 +1780,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=29")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=30")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
