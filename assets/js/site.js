@@ -963,19 +963,22 @@
         '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--paper)"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
       // a US curbside mailbox, door down and flag up: open, waiting for a letter
       mailbox: '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g +
-        '<path d="M40 292 H260"/><path d="M146 292 V176 M160 292 V176"/><path d="M122 176 H186"/>' +
-        '<path d="M86 176 V112 Q86 76 122 76 H232 V176 Z" fill="var(--paper)"/><path d="M232 76 V176" stroke-width="1.3"/><path d="M100 176 V114 Q100 92 122 90" stroke-width=".8"/>' +
-        '<path d="M86 176 L62 236 Q60 242 54 240 L50 238 Q40 232 44 222 L66 168" fill="var(--paper)"/>' +
-        '<path d="M70 150 L112 140 L118 164 L76 174 Z" fill="var(--paper)"/><path d="M72 152 L94 160 L114 142" stroke-width=".9"/>' +
-        '<path d="M210 120 V44"/><path d="M210 44 H252 V66 H210" fill="var(--paper)"/><circle cx="210" cy="122" r="3"/></g></svg>',
+        '<path d="M150 292 Q148 236 152 178" stroke-width="1.6"/><path d="M118 292 Q150 284 184 292" stroke-width=".9"/>' +
+        '<path d="M88 178 Q84 120 96 98 Q112 74 150 74 H222 Q240 76 242 98 Q246 140 240 178 Q160 186 88 178 Z" fill="var(--paper)"/>' +
+        '<path d="M222 76 Q206 100 208 178" stroke-width=".8"/>' +
+        '<path d="M90 176 Q70 200 64 232 Q62 242 72 240 Q88 214 104 180" fill="var(--paper)"/>' +
+        '<path d="M80 152 Q98 134 124 140 Q128 158 112 168 Q94 172 80 152 Z" fill="var(--paper)"/><path d="M84 150 Q102 156 122 142" stroke-width=".8"/>' +
+        '<path d="M226 120 Q224 82 230 46"/><path d="M230 46 Q248 40 262 50 Q252 62 232 66" fill="var(--paper)"/>' +
+        '<path d="M64 120 q-10 -6 -12 -16 M54 136 q-12 -2 -18 -10" stroke-width=".8"/></g></svg>',
       // an old desk telephone with its handset lifted off and lying beside it, ready to dial
+      // a curvy little telephone (a dome with a soft belly), its handset lifted off and lying beside it
       phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
-        '<path d="M8 512 H552"/>' +
-        '<path d="M182 506 L214 110 Q218 76 252 76 H476 Q510 76 514 110 L546 506 Z" fill="var(--paper)"/>' +
-        '<path d="M250 76 V58 Q250 46 262 46 H280 M478 76 V58 Q478 46 466 46 H448"/>' +
-        '<rect x="252" y="92" width="224" height="40" rx="10"/>' +
-        '<path d="M24 470 Q18 436 46 430 L72 426 Q86 424 90 410 L96 340 Q98 326 84 322 L66 318 Q40 312 40 286 Q40 262 66 262 L112 264 Q138 268 136 296 L126 470 Q124 500 96 500 L56 500 Q28 500 24 470 Z" fill="var(--paper)"/>' +
-        '<path d="M126 400 q20 10 12 28 q-8 18 12 26 q20 8 10 28 q-8 16 22 22"/></g></svg>',
+        '<path d="M196 504 Q174 330 232 196 Q268 104 364 104 Q460 104 496 196 Q554 330 532 504 Q364 520 196 504 Z" fill="var(--paper)"/>' +
+        '<path d="M300 106 Q296 82 318 80 Q336 80 336 98 M392 98 Q392 80 410 80 Q432 82 428 106" />' +
+        '<rect x="292" y="122" width="144" height="30" rx="15"/>' +
+        '<path d="M34 474 Q18 436 52 424 Q78 416 88 390 Q102 344 94 306 Q90 280 112 272 Q138 264 150 288 Q162 312 142 336 Q124 362 126 420 Q130 470 102 490 Q64 510 34 474 Z" fill="var(--paper)"/>' +
+        '<ellipse cx="122" cy="292" rx="14" ry="10" transform="rotate(-30 122 292)" stroke-width=".9"/><ellipse cx="64" cy="462" rx="16" ry="11" transform="rotate(-20 64 462)" stroke-width=".9"/>' +
+        '<path d="M120 452 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 q6 -16 12 -2 q-2 10 4 6 " stroke-width=".9"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
         '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +
@@ -1024,6 +1027,46 @@
   }
   window.AlyxDoodle = doodle;
 
+  /* ---------- pins: anywhere in a picture you can pin a link — a web page, a thing to buy, anything. Double-click a
+     picture to pin one (only you); visitors see the pin and tap it to open the link. Saved in data/spots.json ---------- */
+  function drawSpots(root) {
+    var list = ((D.spots || {}).items || []);
+    Array.prototype.forEach.call(root.querySelectorAll("[data-scene]"), function (sc) {
+      var key = sc.getAttribute("data-scene");
+      list.forEach(function (p, i) {
+        if (p.page !== PAGE || p.scene !== key) return;
+        var inner = (p.image ? '<img src="' + esc(asset(p.image)) + '" alt="">' : '<span class="spot-dot"></span>') + (p.title ? '<span class="spot-t">' + esc(p.title) + "</span>" : "");
+        var el = document.createElement(EDIT ? "button" : "a");
+        el.className = "spot" + (p.image ? " pic" : "");
+        el.style.left = p.x + "%"; el.style.top = p.y + "%";
+        if (EDIT) { el.type = "button"; el.setAttribute("data-act", "item"); el.setAttribute("data-file", "spots"); el.setAttribute("data-i", i); el.title = "Edit this pin"; }
+        else if (p.url) { el.href = p.url; el.target = "_blank"; el.rel = "noopener"; }
+        el.innerHTML = inner;
+        sc.appendChild(el);
+      });
+    });
+  }
+  var dragKey = null;
+  app.addEventListener("dragstart", function (e) { var k = e.target.closest && e.target.closest(".key[draggable]"); if (!k) return; dragKey = k; k.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; });
+  app.addEventListener("dragover", function (e) {
+    if (!dragKey) return; var k = e.target.closest && e.target.closest(".key[draggable]"); if (!k || k === dragKey) return;
+    e.preventDefault(); var pad = k.parentNode, ks = Array.prototype.slice.call(pad.children);
+    if (ks.indexOf(k) > ks.indexOf(dragKey)) pad.insertBefore(dragKey, k.nextSibling); else pad.insertBefore(dragKey, k);
+  });
+  app.addEventListener("dragend", function () {
+    if (!dragKey) return; dragKey.classList.remove("dragging");
+    var order = Array.prototype.map.call(dragKey.parentNode.querySelectorAll(".key[data-label]"), function (k) { return k.getAttribute("data-label"); });
+    dragKey = null; D.follow = D.follow || {}; D.follow.order = order;
+    withEditor(function () { window.AlyxEditor.saveKeyOrder(order, editorCtx()); });
+  });
+  app.addEventListener("dblclick", function (e) {
+    if (!EDIT) return;
+    var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc || e.target.closest(".spot")) return;
+    e.preventDefault();
+    var r = sc.getBoundingClientRect();
+    openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 } });
+  });
+
   /* ---------- Gift Shop: a train table, a station bench, a canvas tote, the shop's rail ---------- */
   var GS = (function () {
     var W = function (body) { return '<svg class="doodle gs-draw" viewBox="0 0 600 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' + body + "</g></svg>"; };
@@ -1031,20 +1074,20 @@
       // a British train: a big window with hills going by, a little table, a coffee
       train: W('<rect x="90" y="40" width="420" height="190" rx="40"/><path d="M110 190 Q180 140 250 176 Q330 120 420 168 Q460 150 490 170" stroke-width=".9"/>' +
         '<path d="M150 150 V116"/><circle cx="150" cy="104" r="16" stroke-width=".9"/><path d="M380 120 l40 -8 M396 128 l30 -6" stroke-width=".7"/>' +
-        '<path d="M40 40 V380 M560 40 V380" stroke-width=".9"/><path d="M60 280 Q60 250 90 250 H120 V380"/><path d="M540 280 Q540 250 510 250 H480 V380"/>' +
+        '<path d="M60 280 Q60 250 90 250 H120 V380"/><path d="M540 280 Q540 250 510 250 H480 V380"/>' +
         '<path d="M150 292 H450 Q458 292 456 300 L452 306 H148 L144 300 Q142 292 150 292 Z" fill="var(--paper)"/><path d="M300 306 V400 M260 400 H340"/>' +
         '<path d="M188 290 l-3 -26 h22 l-3 26" fill="var(--paper)"/><path d="M207 270 q10 0 8 8 q-2 6 -10 4"/><path d="M190 256 q-4 -8 0 -14 M198 256 q-4 -8 0 -14" stroke-width=".7"/>'),
       // a station: the big arched roof, the clock, a bench
       station: W('<path d="M30 230 Q30 30 300 30 Q570 30 570 230"/><path d="M90 230 Q90 80 300 80 Q510 80 510 230" stroke-width=".8"/>' +
         '<path d="M300 30 V230 M160 52 V230 M440 52 V230" stroke-width=".6"/><path d="M300 92 V110"/><circle cx="300" cy="134" r="24" fill="var(--paper)"/><path d="M300 134 V120 M300 134 L310 140" stroke-width=".9"/>' +
-        '<path d="M20 400 H580"/><path d="M110 300 Q110 290 120 290 H480 Q490 290 490 300 V312 H110 Z" fill="var(--paper)"/><path d="M120 262 H480 V290 H120 Z" fill="var(--paper)"/>' +
+        '<path d="M90 400 H510" stroke-width=".8"/><path d="M110 300 Q110 290 120 290 H480 Q490 290 490 300 V312 H110 Z" fill="var(--paper)"/><path d="M120 262 H480 V290 H120 Z" fill="var(--paper)"/>' +
         '<path d="M140 312 V398 M460 312 V398 M300 312 V398" />'),
       // a canvas tote bag
       tote: W('<path d="M150 190 L130 392 Q130 400 140 400 H460 Q470 400 470 392 L450 190 Z" fill="var(--paper)"/>' +
         '<path d="M210 190 Q210 70 300 70 Q390 70 390 190"/><path d="M228 190 Q228 88 300 88 Q372 88 372 190" stroke-width=".8"/>' +
-        '<path d="M150 214 H450" stroke-width=".7" stroke-dasharray="4 6"/><path d="M20 404 H580" stroke-width=".9"/>'),
+        '<path d="M150 214 H450" stroke-width=".7" stroke-dasharray="4 6"/>'),
       // the shop's rail: hangers, a shelf for hats and bags
-      rail: W('<path d="M60 70 H540 M80 70 V400 M520 70 V400"/><path d="M40 400 H560"/>' +
+      rail: W('<path d="M60 70 H540 M80 70 V400 M520 70 V400"/><path d="M70 400 H530" stroke-width=".8"/>' +
         [150, 246, 342, 438].map(function (x) { return '<path d="M' + x + ' 70 q0 -12 8 -12 q8 0 8 8 q0 8 -8 12 l-46 22 h92 l-46 -22"/>'; }).join("") +
         '<path d="M100 330 H500 M100 330 V400 M500 330 V400"/>' +
         '<path d="M140 330 Q140 300 170 300 Q200 300 200 330 M128 330 H212" stroke-width=".9"/><path d="M380 330 l6 -34 h44 l6 34 z M396 296 q12 -18 24 0" stroke-width=".9"/>')
@@ -1054,7 +1097,7 @@
   /* ---------- Serial: the white house — a sunny study on the left, a bedroom at night on the right ---------- */
   var SERIAL_HOUSE = '<svg class="doodle sc-draw" viewBox="0 0 1200 560" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the house: floor, ceiling, and an arched doorway between the two rooms
-    '<path d="M10 512 H1190"/><path d="M10 24 H1190"/><path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
+    '<path d="M270 512 H600 M690 512 H1180" stroke-width=".8"/><path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
     // day: a big window onto the garden — a tree, flowers, the sun
     '<rect x="56" y="62" width="380" height="276" rx="10"/><path d="M182 62 V338 M308 62 V338 M56 210 H436" stroke-width=".9"/>' +
     '<circle cx="372" cy="118" r="18"/><circle cx="366" cy="114" r="1.6" fill="currentColor"/><circle cx="378" cy="114" r="1.6" fill="currentColor"/><path d="M364 122 q8 7 16 0" stroke-width=".9"/><path d="M372 88 v-10 M398 100 l7 -7 M402 124 h10 M346 100 l-7 -7" stroke-width=".9"/>' +
@@ -1216,7 +1259,7 @@
       var owner = EDIT ? '<p class="owner-tools sc-owner">' + projects.map(function (p) {
         return '<button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(p.id) + '">' + esc(p.title) + " · settings</button>";
       }).join("") + '<button type="button" class="mini-btn" data-act="new" data-kind="project">+ New collection</button></p>' : "";
-      return pageHead("ongoing") + all + '<div class="sc-house">' + SERIAL_HOUSE + covers + "</div>" + owner;
+      return pageHead("ongoing") + all + '<div class="sc-house" data-scene="house">' + SERIAL_HOUSE + covers + "</div>" + owner;
     },
     ongoing_old: function () {
       var projects = (D.ongoing || {}).projects || [];
@@ -1235,12 +1278,12 @@
       var r = hash();
       if (!rooms[r]) {
         return pageHead("watch") + '<div class="rooms">' + ["phone", "tv", "cinema"].map(function (k) {
-            return '<div class="room-wrap room-' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k, screenThumbs(k, rooms[k])) + "</a>" + roomPlus("watch", k) + "</div>";
+            return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k, screenThumbs(k, rooms[k])) + "</a>" + roomPlus("watch", k) + "</div>";
           }).join("") + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +
-        '<div class="in-room in-' + r + '"><div class="room-wrap">' + device(r, cur ? player(cur, { auto: false }) : '<span class="scr-empty"></span>') + roomPlus("watch", r) + "</div>" +
+        '<div class="in-room in-' + r + '"><div class="room-wrap" data-scene="in-' + r + '">' + device(r, cur ? player(cur, { auto: false }) : '<span class="scr-empty"></span>') + roomPlus("watch", r) + "</div>" +
         (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — add a video and choose where it plays." : "Nothing here yet.")) +
         (list.length > 1 ? '<div class="room-strip">' + list.map(function (i, k) {
           return '<button type="button" class="room-pick' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + r + '" data-i="' + k + '" aria-label="' + esc(i.title || "Video " + (k + 1)) + '">' +
@@ -1263,11 +1306,11 @@
       var r = hash();
       if (!rooms[r]) {
         return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic", "table"].map(function (k) {
-          return '<div class="room-wrap room-' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
+          return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
         }).join("") + "</div>";
       }
       return '<p class="reader-back"><a href="#">← ' + esc(title("listen")) + "</a></p>" +
-        '<div class="in-room in-' + r + '"><div class="room-wrap">' + device(r) + roomPlus("listen", r) + "</div></div>" +
+        '<div class="in-room in-' + r + '"><div class="room-wrap" data-scene="in-' + r + '">' + device(r) + roomPlus("listen", r) + "</div></div>" +
         (rooms[r].length ? listenList(rooms[r], "listen:" + r) : emptyNote(EDIT ? "Nothing here yet — tap + to add a song, an episode or a link." : "Nothing here yet."));
     },
 
@@ -1393,7 +1436,7 @@
             (it.image ? '<img src="' + esc(asset(it.image)) + '" alt="">' : "") + "</a>";
         }).join("");
         var scene = function (key, svg, items, plus) {
-          return '<div class="gs-scene gs-' + key + '">' + svg + items + (plus || "") + "</div>";
+          return '<div class="gs-scene gs-' + key + '" data-scene="' + key + '">' + svg + items + (plus || "") + "</div>";
         };
         return pageHead("store") + '<div class="gs-grid">' +
           scene("train", GS.train, put(bk[0], 50, 66, 14, -4, true) + put(bk[1], 66, 67, 11, 6)) +
@@ -1440,9 +1483,12 @@
       // place I post and my name there; tap a key to go there (or, for you, to edit it)
       var s = D.settings || {}, all = [];
       ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l, li) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, g: g, gi: gi }); }); });
+      // your own order (drag the keys to change it — only you)
+      var order = (D.follow || {}).order || [];
+      all.sort(function (a, b) { var i = order.indexOf(a.l.label), j = order.indexOf(b.l.label); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); });
       var keys = all.slice(0, 12).map(function (x) {
         var inner = platformIcon(x.l.label) + '<span class="key-n">' + esc(x.l.label.replace(/\s+[\u3400-\u9fff]+$/, "")) + '</span><span class="key-a">' + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "soon")) + "</span>";
-        if (EDIT) return '<button type="button" class="key" data-act="item" data-file="follow" data-i="' + x.gi + '" title="Edit ' + esc(x.l.label) + '">' + inner + "</button>";
+        if (EDIT) return '<button type="button" class="key" draggable="true" data-label="' + esc(x.l.label) + '" data-act="item" data-file="follow" data-i="' + x.gi + '" title="Edit ' + esc(x.l.label) + ' — or drag to move it">' + inner + "</button>";
         return x.l.url ? '<a class="key" href="' + esc(x.l.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<span class="key off">' + inner + "</span>";
       }).join("");
       var mail = STATE.mailOpen ? '<form class="mail-form" data-form="message">' +
@@ -1452,8 +1498,8 @@
           '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="7" maxlength="10000" required></textarea></label>' +
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form>' : "";
       return pageHead("follow") + '<div class="contact-scene">' +
-        '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a letter">' + device("mailbox") + '<span class="cs-word">Open · drop me a letter</span></button>' + mail + "</div>" +
-        '<div class="cs-right"><div class="cs-phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") +
+        '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a letter"><span class="cs-word">Open · drop me a letter</span>' + device("mailbox") + "</button>" + mail + "</div>" +
+        '<div class="cs-right"><div class="cs-phone" data-scene="phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") +
           '<div class="keypad">' + keys + "</div></div>" +
           (EDIT ? '<p class="owner-tools cs-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div></div>";
     },
@@ -1830,7 +1876,7 @@
     }
     if (["sheet", "item", "item-move", "vimage-move", "rename-cat", "block", "desk", "unhide"].indexOf(act) > -1) {
       e.preventDefault();
-      openEditor({ mode: act, sheet: t.getAttribute("data-sheet"), file: t.getAttribute("data-file"), i: t.getAttribute("data-i"),
+      openEditor({ mode: act, sheet: t.getAttribute("data-sheet"), file: t.getAttribute("data-file"), i: t.getAttribute("data-i"), preset: t.getAttribute("data-preset") ? JSON.parse(t.getAttribute("data-preset")) : null,
                    dir: +t.getAttribute("data-dir") || 0, id: t.getAttribute("data-id"), val: t.getAttribute("data-val") });
       return;
     }
@@ -1900,7 +1946,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=25").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=27").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -1980,6 +2026,7 @@
       if (!window.__alyxToolsClose) { window.__alyxToolsClose = true; document.addEventListener("click", function (e) { var m = document.querySelector(".page-tools[open]"); if (m && !m.contains(e.target)) m.open = false; }); }
     }
     doodle(app);
+    drawSpots(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
       var h = tools.previousElementSibling;
       if (!h || !/^H[1-4]$/.test(h.tagName) || h.parentNode.classList.contains("head-row")) return;
@@ -2020,7 +2067,7 @@
       var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s);
     });
   }
-  var FILES = ["settings", "theme", "sections", "follow", "books", "store", "traces"];
+  var FILES = ["settings", "theme", "sections", "follow", "books", "store", "traces", "spots"];
   var GEN = ["daily", "ongoing", "visual", "design", "media"];
 
   /* drafts from the editor's preview (unsaved changes) */

@@ -1571,9 +1571,9 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .cs-mailbox:hover .cs-word { color: var(--ink); }
 .cs-phone { position: relative; width: 100%; }
 .dev-phone2 { aspect-ratio: 560 / 520; }
-.dev-phone2 .scr { left: 45%; top: 17.7%; width: 40%; height: 7.7%; background: none; display: grid; place-items: center; overflow: hidden; }
+.dev-phone2 .scr { left: 52.1%; top: 23.5%; width: 25.7%; height: 5.8%; background: none; display: grid; place-items: center; overflow: hidden; }
 .ph-screen { font-size: calc(var(--u) * 13); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92%; }
-.keypad { position: absolute; left: 39.5%; width: 52%; top: 29%; height: 64%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); place-items: center; container-type: inline-size; }
+.keypad { position: absolute; left: 41.5%; width: 47%; top: 33%; height: 60%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); place-items: center; container-type: inline-size; }
 .key { width: 29cqw; aspect-ratio: 1; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 0; cursor: pointer; font: inherit; transition: transform .15s ease, border-color .15s; overflow: hidden; }
 .key svg { width: 9cqw; height: 9cqw; display: block; color: var(--mute); }
 .key-n { font-size: clamp(8px, 4.2cqw, 13px); line-height: 1.1; max-width: 24cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1662,3 +1662,15 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .gs-plus { top: 4%; right: 4%; z-index: 3; }
 .lib-press { margin-top: 50px; }
 @media (max-width: 640px) { .gs-grid { grid-template-columns: 1fr; } }
+
+/* pins in the pictures: a small round dot (or a little picture); the name shows when you point at it */
+.spot { position: absolute; z-index: 4; transform: translate(-50%, -50%); display: grid; justify-items: center; padding: 0; border: 0; background: none; cursor: pointer; text-decoration: none; color: var(--ink); font: inherit; }
+.spot-dot { width: 14px; height: 14px; border-radius: 999px; border: 1px solid var(--mute); background: var(--paper); box-shadow: 0 0 0 5px color-mix(in srgb, var(--paper) 70%, transparent); transition: transform .2s ease; }
+.spot:hover .spot-dot { transform: scale(1.25); }
+.spot.pic img { width: 54px; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.spot-t { position: absolute; top: 100%; margin-top: 6px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: calc(var(--u) * 11); white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.spot:hover .spot-t { opacity: 1; }
+[data-scene] { position: relative; }
+.key.dragging { opacity: .4; }
+.key[draggable] { cursor: grab; }
+.cs-word { margin-bottom: 4px; }

@@ -1686,7 +1686,8 @@
     books: { key: "items", name: "book", first: true },
     store: { key: "items", name: "item", first: true },
     traces: { key: "items", name: "trace", first: false },
-    follow: { key: "groups", name: "group", first: false }
+    follow: { key: "groups", name: "group", first: false },
+    spots: { key: "items", name: "pin", first: false }
   };
   var TRACE_KINDS = ["Published", "Shown", "Talks", "Collaborations", "Memberships", "Mentions"];
   function viewList(file) { var d = CTX.D[file] = CTX.D[file] || {}; var k = LISTS[file].key; if (!Array.isArray(d[k])) d[k] = []; return d[k]; }
@@ -1696,12 +1697,12 @@
     if (file === "traces") TRACE_KINDS.forEach(function (k) { if (seen.indexOf(k) < 0) seen.push(k); });
     return seen;
   }
-  function editItem(file, index) {
+  function editItem(file, index, preset) {
     var L = LISTS[file]; if (!L) return;
     readJSON(BASE + "data/" + file + ".json").then(function (obj) {
       obj = obj || {};
       var arr = obj[L.key] || [], isNew = index == null || index === "" || isNaN(+index), i = +index;
-      var it = isNew ? {} : clone(arr[i] || {});
+      var it = isNew ? Object.assign({}, preset || {}) : clone(arr[i] || {});
       var body = "", pic = null, rows = null;
       if (file === "books") {
         if (isNew) it.links = [{ label: "Kindle", url: "" }, { label: "Apple Books", url: "" }, { label: "Amazon", url: "" }];
@@ -1726,11 +1727,17 @@
           datalist("cats-traces", categoriesOf("traces", "kind")) +
           field("What", input("title", it.title)) + field("Where (journal, gallery, event…)", input("where", it.where)) + field("Link (optional)", input("url", it.url, "url"));
       }
+      if (file === "spots") {
+        body = '<p class="ed-hint">A pin in the picture. Visitors tap it to open the link.</p>' + field("Name (optional, shown when you point at it)", input("title", it.title)) +
+          field("Link — a web page, a thing to buy, anything", input("url", it.url, "url")) + '<div data-slot="img"></div>' + field("A line about it (optional)", input("note", it.note)) +
+          '<div class="ed-row2">' + field("Across (%)", input("x", it.x, "number", ' step="0.1"')) + field("Down (%)", input("y", it.y, "number", ' step="0.1"')) + "</div>" +
+          '<input type="hidden" name="page" value="' + esc(it.page || "") + '"><input type="hidden" name="scene" value="' + esc(it.scene || "") + '">';
+      }
       if (file === "follow") {
         body = field("Group name (Social, Watch, Listen, Read…)", input("name", it.name)) + '<div class="ed-field"><span class="ed-label">Platforms (empty link = hidden from visitors)</span><div data-slot="rows"></div></div>';
       }
       var wrap = sheet((isNew ? "New " : "Edit ") + L.name, body);
-      if (file === "books" || file === "store") { pic = imagePicker(it.image ? [it.image] : [], file === "books" ? "Cover" : "Picture"); $("[data-slot=img]", wrap).appendChild(pic.el); wrap.addEventListener("paste", pic.onPaste); }
+      if (file === "books" || file === "store" || file === "spots") { pic = imagePicker(it.image ? [it.image] : [], file === "books" ? "Cover" : file === "spots" ? "A small picture for the pin (optional)" : "Picture"); $("[data-slot=img]", wrap).appendChild(pic.el); wrap.addEventListener("paste", pic.onPaste); }
       if (file === "books") { rows = rowsEditor(it.links, [{ key: "label", label: "Kindle" }, { key: "url", label: "https://…", wide: true }], "+ Add a link"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
       if (file === "follow") { rows = rowsEditor(it.links, [{ key: "label", label: "Platform" }, { key: "url", label: "https://…", wide: true }, { key: "handle", label: "@name (optional)" }], "+ Add a platform"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
       var pdf = { blob: null, path: it.pdf || "" };
@@ -2118,7 +2125,7 @@
         toast("Visible to everyone in about a minute."); CTX.redraw();
       }).catch(function (e) { toast(explain(e)); });
     }
-    if (m === "item") return editItem(spec.file, spec.i);
+    if (m === "item") return editItem(spec.file, spec.i, spec.preset);
     if (m === "item-move") return moveItem(spec.file, +spec.i, spec.dir);
     if (m === "rename-cat") return renameCategory(spec.file, spec.val);
     if (m === "block") return blockSheet(+spec.i);
@@ -2154,5 +2161,12 @@
     if (k === "media") return editMedia(spec.mode === "edit" ? spec.id : null, spec.shelf, spec.room);
   }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $(".ed-sheet")) close(); });
-  window.AlyxEditor = { open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
+  // the phone's keys, in the order you dragged them to
+  function saveKeyOrder(order) {
+    toast("Saving the new order…", true);
+    return changeFile("data/follow.json", function (o) { o.order = order; return o; }, "Reorder the phone's keys")
+      .then(function (o) { CTX.D.follow = clone(o); rawData().follow = clone(o); toast("Saved. The site updates in about a minute."); })
+      .catch(function (e) { toast(explain(e)); });
+  }
+  window.AlyxEditor = { saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
 })();
