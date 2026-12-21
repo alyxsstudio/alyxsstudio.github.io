@@ -944,10 +944,10 @@
         '<path d="M192 210 Q236 206 236 238 Q236 262 262 262"/><path d="M236 238 Q250 226 270 232"/><circle cx="270" cy="226" r="7"/><circle cx="268" cy="262" r="7"/>' +
         '<g class="au-notes"><path d="M222 150 V128 L244 123 V145"/><ellipse cx="218" cy="151" rx="5" ry="4" fill="currentColor"/><ellipse cx="240" cy="146" rx="5" ry="4" fill="currentColor"/><path d="M76 132 V112"/><ellipse cx="72" cy="133" rx="5" ry="4" fill="currentColor"/></g>'),
       // podcasts: the podcast sign with its rings, a microphone, a car radio
-      mic: V('<rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
+      mic: V('<g transform="translate(0 -17)"><rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
         '<g class="au-rings"><path d="M126 102 Q114 80 126 58 M174 102 Q186 80 174 58 M112 114 Q92 80 112 46 M188 114 Q208 80 188 46" stroke-width=".9"/></g>' +
         '<rect x="34" y="190" width="34" height="62" rx="17" fill="var(--paper)"/><path d="M40 210 h22 M40 226 h22" stroke-width=".8"/><path d="M26 240 Q28 270 51 270 Q74 270 76 240 M51 270 V286"/>' +
-        '<rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/><path d="M134 233 h40" stroke-width=".7"/><circle cx="240" cy="242" r="16"/><path d="M240 242 l7 -7" stroke-width=".9"/><path d="M126 258 h10 M144 258 h10 M162 258 h10 M180 258 h10" stroke-width=".9"/>')
+        '<rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/><path d="M134 233 h40" stroke-width=".7"/><circle cx="240" cy="242" r="16"/><path d="M240 242 l7 -7" stroke-width=".9"/><path d="M126 258 h10 M144 258 h10 M162 258 h10 M180 258 h10" stroke-width=".9"/></g>')
 
     };
     var svg = {
@@ -982,7 +982,7 @@
         '<path d="M72 150 V54"/><path d="M72 56 H112 V78 H72" fill="var(--paper)"/><circle cx="72" cy="152" r="3.5"/></g></svg>',
       // a toy cordless phone like the one we grew up with: the handset docked on the left with its little aerial, a small
       // screen, round keys, a column of round buttons, a badge with our name
-      phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
+      phone2: '<svg viewBox="0 0 560 510" aria-hidden="true">' + wob + g +
         '<rect x="56" y="104" width="468" height="404" rx="56" fill="var(--paper)"/>' +
         '<path d="M506 150 V44 Q506 34 514 34 Q522 34 522 44 V156" fill="var(--paper)"/>' +
         '<path d="M100 150 V96 Q100 88 107 88 Q114 88 114 96 V146" fill="var(--paper)"/>' +
@@ -1823,11 +1823,13 @@
           '<label class="ed-field"><span class="ed-label">Other ways to reach you (optional)</span><input class="ed-input" name="contact" maxlength="200"></label>' +
           '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="7" maxlength="10000" required></textarea></label>' +
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form>' : "";
-      return pageHead("follow") + '<div class="contact-scene">' +
-        '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a letter"><span class="cs-word">Open · drop me a letter</span>' + device("mailbox") + "</button>" + mail + "</div>" +
-        '<div class="cs-right"><p class="cs-word cs-word-r">Ring me · tap a key</p><div class="cs-phone" data-scene="phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") +
-          '<div class="keypad">' + keys + "</div></div>" +
-          (EDIT ? '<p class="owner-tools cs-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div></div>";
+      // two columns: the words on one line at the top, the mailbox and the phone standing on the same bottom line
+      return pageHead("follow") + '<div class="contact-scene cs-grid">' +
+        '<p class="cs-word cs-w1">Send me a letter</p><p class="cs-word cs-w2">Find me here</p>' +
+        '<button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Send me a letter">' + device("mailbox") + "</button>" +
+        '<div class="cs-phone" data-scene="phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") + '<div class="keypad">' + keys + "</div></div>" +
+        (mail ? '<div class="cs-mailform">' + mail + "</div>" : "") +
+        (EDIT ? '<p class="owner-tools cs-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div>";
     },
 
     write: function () {

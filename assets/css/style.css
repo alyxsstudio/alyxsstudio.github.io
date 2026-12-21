@@ -1979,3 +1979,19 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .lay-bar { right: 0; left: auto; top: -46px; white-space: nowrap; }
 .lay-bar .mini-btn, .lay-whole { white-space: nowrap; }
 .lay-whole { top: -46px; }
+
+/* Connect: a 2 × 2 grid — the two words on one line, the two drawings on one bottom line */
+.cs-grid { display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-rows: auto auto auto; column-gap: clamp(60px, 10vw, 160px); row-gap: 14px; align-items: end; }
+.cs-grid .cs-w1, .cs-grid .cs-w2 { margin: 0 !important; align-self: end; text-align: center; white-space: nowrap; }
+.cs-grid .cs-mailbox { grid-row: 2; grid-column: 1; align-self: end; display: block; }
+.cs-grid .cs-phone { grid-row: 2; grid-column: 2; align-self: end; }
+.cs-grid .cs-mailform { grid-row: 3; grid-column: 1; }
+.cs-grid .cs-tools { grid-row: 3; grid-column: 2; }
+.dev-phone2 { aspect-ratio: 560 / 510 !important; }
+.dev-phone2 .scr { top: 25.1% !important; height: 12.94% !important; }
+.keypad { top: 40.78% !important; height: 46.9% !important; }
+/* both light up the same way when you point at them */
+.cs-mailbox, .cs-phone { border-radius: 24px; transition: background .25s ease; }
+.cs-mailbox:hover, .cs-phone:hover { background: radial-gradient(ellipse at 50% 60%, rgba(0,0,0,.045), transparent 70%); }
+.rooms-audio .room { border-radius: 24px; transition: background .25s ease; }
+.rooms-audio .room:hover { background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,.045), transparent 70%); }
