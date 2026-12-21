@@ -993,7 +993,17 @@
       var series = (D.visual || {}).series || [];
       var kinds = []; series.forEach(function (s) { if (s.kind && kinds.indexOf(s.kind) < 0) kinds.push(s.kind); });
       var cur = STATE.visualKind || "All";
-      var html = series.filter(function (s) { return cur === "All" || s.kind === cur; }).map(function (s) {
+      // like a photo app: the albums first (cover, name, how many); open one to see its pictures
+      var open = (hash().match(/^s-(.+)$/) || [])[1], album = open && series.filter(function (x) { return x.id === open; })[0];
+      if (!album) {
+        var shown = series.filter(function (s) { return cur === "All" || s.kind === cur; });
+        return pageHead("visual") + tabs + chips(kinds, cur, "visual-kind") + addButton("+ New series", 'data-act="new" data-kind="visual" data-id="__new"') +
+          (shown.length ? tiles(shown.map(function (s) {
+            var imgs = list(s.images);
+            return { title: s.title, note: imgs.length + (imgs.length === 1 ? " picture" : " pictures"), image: (s.cover || (imgs[0] || {}).image), url: "#s-" + s.id };
+          }), "4 / 5", cols("visual", 4)) : emptyNote());
+      }
+      var html = [album].map(function (s) {
         var imgs = list(s.images);
         var can = s.download === "public" || OWNER;
         var dl = can && imgs.length ? downloadBar("visual:" + s.id, ["zip"], "Download series") : "";
@@ -1012,7 +1022,7 @@
               (it.i < imgs.length - 1 ? '<button type="button" class="mini-btn" data-act="vimage-move" data-id="' + esc(s.id) + '" data-i="' + it.i + '" data-dir="1" aria-label="Move later">→</button>' : "") + "</p>";
           } : null) : emptyNote()) + "</section>";
       }).join("");
-      return pageHead("visual") + tabs + chips(kinds, cur, "visual-kind") + addButton("+ New series", 'data-act="new" data-kind="visual" data-id="__new"') + (html || emptyNote());
+      return '<p class="reader-back"><a href="#">← ' + esc(sec("visual").title || "Gallery") + "</a></p>" + html;
     },
 
     design: function () {
