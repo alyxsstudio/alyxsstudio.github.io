@@ -1183,30 +1183,33 @@
 
   /* ---------- Video: one room — phone, the sideways screens, the little theatre next door ---------- */
   var VIDEO_ROOM = '<svg class="doodle vw-draw" viewBox="0 0 1200 500" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    // straight ahead: the little stage, its curtains, the big screen
+    // in the middle: a stage that is a little of everything — a theatre's curtains, a cinema's screen, a comedy club's
+    // microphone in its spotlight
     '<path d="M396 296 V82 Q396 18 600 14 Q804 18 804 82 V296"/><path d="M410 78 Q490 104 556 80 Q600 98 644 80 Q710 104 790 78" stroke-width=".9"/>' +
     '<rect x="440" y="70" width="320" height="180" rx="4"/><g class="vw-glow"><path d="M588 142 L622 160 L588 178 Z" stroke-width="1.1"/></g>' +
     '<g class="vw-curtL"><path d="M410 82 Q424 196 412 292 Q436 294 444 276 Q434 186 456 86 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M790 82 Q776 196 788 292 Q764 294 756 276 Q766 186 744 86 Z" fill="var(--paper)"/></g>' +
-    '<path d="M380 296 Q600 318 820 296" stroke-width=".9"/>' +
-    // far left: an old television — a deep rounded box, a curved screen, two knobs, a speaker grille, rabbit ears
-    '<path d="M150 122 L112 60 M150 122 L192 64"/><circle cx="110" cy="56" r="4"/><circle cx="194" cy="60" r="4"/><g class="vw-signal"><path d="M206 50 q10 10 0 22 M218 42 q18 18 0 38" stroke-width=".9"/></g>' +
-    '<rect x="30" y="122" width="262" height="164" rx="24" fill="var(--paper)"/><rect x="44" y="136" width="188" height="136" rx="20"/>' +
-    '<circle cx="262" cy="160" r="11"/><path d="M262 152 v8" stroke-width=".9"/><circle cx="262" cy="196" r="11"/><path d="M256 196 h8" stroke-width=".9"/><path d="M248 226 h28 M248 238 h28 M248 250 h28 M248 262 h28" stroke-width=".8"/>' +
-    '<path d="M64 286 L54 304 M258 286 L268 304"/>' +
-    // a tablet on its folding stand, its pencil lying beside it
-    '<path d="M396 398 L420 346" stroke-width="1.1"/><rect x="296" y="328" width="104" height="72" rx="10" fill="var(--paper)"/><rect x="304" y="336" width="88" height="56" rx="4" stroke-width=".9"/><circle cx="348" cy="332" r="1.6" fill="currentColor"/>' +
-    '<rect x="408" y="398" width="40" height="5" rx="2.5" transform="rotate(-8 428 400)" stroke-width=".9"/><path d="M270 408 H460 M282 408 V440 M448 408 V440"/>' +
-    // a laptop open, its keyboard and trackpad showing
-    '<rect x="796" y="318" width="108" height="72" rx="6" fill="var(--paper)"/><rect x="803" y="325" width="94" height="58" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="850" cy="354" r="7" stroke-width=".9"/><path d="M850 343 v5" stroke-width=".9"/></g>' +
-    '<path d="M790 390 H910 L928 418 H772 Z" fill="var(--paper)"/><path d="M798 398 H902 M794 404 H906 M790 410 H910" stroke-width=".6" stroke-dasharray="3 3"/><rect x="834" y="411" width="32" height="5" rx="1.5" stroke-width=".7"/>' +
-    '<path d="M760 424 H940 M774 424 V452 M926 424 V452"/>' +
-    // far right: the phone on its stand on a small table
-    '<rect x="1040" y="160" width="90" height="170" rx="15" fill="var(--paper)"/><rect x="1048" y="178" width="74" height="132" rx="4"/><rect x="1075" y="165" width="20" height="5" rx="2.5"/><path d="M1060 330 L1052 346 M1110 330 L1118 346"/><path d="M1010 348 H1160 M1024 348 V400 M1146 348 V400"/>' +
-    // your recliner: its two soft arms, a blanket over your feet up on the footrest; snacks on the left arm
+    '<path d="M380 296 Q600 318 820 296" stroke-width=".9"/><path d="M690 296 V262 M680 296 H700"/><ellipse cx="690" cy="256" rx="5" ry="7"/><ellipse cx="690" cy="300" rx="34" ry="5" stroke-width=".7" stroke-dasharray="3 5"/>' +
+    // left wall: the old television; right side, its mirror: a phone held up on a selfie stick
+    '<path d="M171 122 L133 60 M171 122 L213 64"/><circle cx="131" cy="56" r="4"/><circle cx="215" cy="60" r="4"/><g class="vw-signal"><path d="M227 50 q10 10 0 22 M239 42 q18 18 0 38" stroke-width=".9"/></g>' +
+    '<rect x="40" y="122" width="262" height="164" rx="24" fill="var(--paper)"/><rect x="54" y="136" width="188" height="136" rx="20"/>' +
+    '<circle cx="272" cy="160" r="11"/><path d="M272 152 v8" stroke-width=".9"/><circle cx="272" cy="196" r="11"/><path d="M266 196 h8" stroke-width=".9"/><path d="M258 226 h28 M258 238 h28 M258 250 h28 M258 262 h28" stroke-width=".8"/>' +
+    '<path d="M74 286 L64 304 M268 286 L278 304"/>' +
+    '<rect x="990" y="110" width="78" height="140" rx="13" fill="var(--paper)"/><rect x="997" y="124" width="64" height="112" rx="4"/><rect x="1020" y="114" width="18" height="4" rx="2"/>' +
+    '<path d="M1012 250 H1046 M1029 250 V256"/><rect x="1023" y="256" width="12" height="150" rx="5"/><path d="M1029 406 L1000 452 M1029 406 L1058 452 M1029 406 V454"/>' +
+    // left: a tablet held by a bendy clamp arm; right, its mirror: a laptop up on its stand
+    '<path d="M256 438 h22 v-14 h-22 z" fill="var(--paper)"/><path d="M267 424 Q250 380 300 360 Q326 350 330 342" stroke-width="1.3"/>' +
+    '<rect x="270" y="300" width="120" height="80" rx="11" fill="var(--paper)"/><rect x="278" y="308" width="104" height="64" rx="4" stroke-width=".9"/><circle cx="330" cy="304" r="1.6" fill="currentColor"/>' +
+    '<rect x="810" y="296" width="120" height="78" rx="6" fill="var(--paper)"/><rect x="818" y="304" width="104" height="62" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="870" cy="335" r="7" stroke-width=".9"/><path d="M870 324 v5" stroke-width=".9"/></g>' +
+    '<path d="M804 374 H936 L954 396 H786 Z" fill="var(--paper)"/><path d="M800 384 H940" stroke-width=".6" stroke-dasharray="3 3"/><path d="M810 396 L796 440 M930 396 L944 440 M796 440 H944" />' +
+    // your seat: two soft arms with snacks — popcorn, an ice-cream cone, an ice pop on the left; a takeaway box and a bowl of
+    // fruit on the right — and between them the leg rest stretched out, like a first-class seat
     '<path d="M20 500 V448 Q20 414 56 414 H220 Q256 414 256 448 V500" fill="var(--paper)"/><path d="M1180 500 V448 Q1180 414 1144 414 H980 Q944 414 944 448 V500" fill="var(--paper)"/>' +
-    '<path d="M330 500 Q340 452 420 446 Q520 436 600 442 Q690 436 780 446 Q860 452 870 500" fill="var(--paper)"/><path d="M470 462 Q500 430 534 460 M666 460 Q700 430 730 462" stroke-width=".9"/>' +
     '<path d="M70 414 L62 352 H132 L124 414 Z" fill="var(--paper)"/><path d="M82 414 L78 352 M97 414 V352 M112 414 L116 352" stroke-width=".8"/><path d="M64 352 q4 -14 16 -10 q6 -12 18 -5 q10 -10 20 0 q12 -3 14 12" fill="var(--paper)"/>' +
-    '<rect x="152" y="362" width="22" height="38" rx="10" fill="var(--paper)"/><path d="M163 400 V414"/><path d="M190 414 L195 372 Q208 366 221 372 L226 414 Z" fill="var(--paper)"/>' +
+    '<path d="M150 380 L162 414 L174 380 Z" fill="var(--paper)"/><circle cx="162" cy="372" r="13" fill="var(--paper)"/>' +
+    '<rect x="194" y="364" width="22" height="36" rx="10" fill="var(--paper)"/><path d="M205 400 V414"/>' +
+    '<path d="M980 414 L972 368 H1036 L1028 414 Z" fill="var(--paper)"/><path d="M972 368 L986 352 H1022 L1036 368" stroke-width=".9"/><path d="M996 352 Q1004 338 1012 352" stroke-width=".9"/>' +
+    '<path d="M1060 392 Q1060 414 1100 414 Q1140 414 1140 392 Z" fill="var(--paper)"/><circle cx="1084" cy="384" r="9"/><circle cx="1104" cy="380" r="10"/><circle cx="1122" cy="386" r="8"/><path d="M1104 370 q2 -8 8 -10" stroke-width=".8"/>' +
+    '<path d="M450 500 L486 448 Q600 438 714 448 L750 500" fill="var(--paper)"/><path d="M470 474 Q600 464 730 474" stroke-width=".7"/>' +
     "</g></svg>";
 
   /* ---------- Gift Shop: one shop, end to end ---------- */
@@ -1688,10 +1691,10 @@
         var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-add-shelf="watch" data-add-room="' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" href="#' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
         var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
-          S("vw-tv", 3.67, 27.2, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 25.33, 67.2, 7.33, 11.2, screenThumbs("ipad", rooms.tv)) +
-          S("vw-laptop", 66.92, 65, 7.83, 11.6, '<span class="scr-empty"></span>') + S("vw-phone", 87.33, 35.6, 6.17, 26.4, screenThumbs("phone", rooms.phone)) +
+          S("vw-tv", 4.5, 27.2, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 23.17, 61.6, 8.67, 12.8, screenThumbs("ipad", rooms.tv)) +
+          S("vw-laptop", 68.17, 60.8, 8.67, 12.4, '<span class="scr-empty"></span>') + S("vw-phone", 83.08, 24.8, 5.33, 22.4, screenThumbs("phone", rooms.phone)) +
           S("vw-stage", 36.67, 14, 26.67, 36, "") +
-          Z("tv", 2, 20, 22, 40, "Videos") + Z("ipad", 23, 64, 15, 22, "Videos") + Z("laptop", 63.5, 62, 15, 24, "Videos") + Z("phone", 85, 30, 11, 42, "Short videos") + Z("cinema", 33, 2, 34, 58, "Long films") +
+          Z("tv", 2.5, 20, 24, 40, "Videos") + Z("ipad", 21, 56, 13, 26, "Videos") + Z("laptop", 66, 56, 13, 24, "Videos") + Z("phone", 80, 18, 12, 64, "Short videos") + Z("cinema", 33, 2, 34, 58, "Long films") +
           (EDIT ? ["phone", "tv", "cinema"].map(function (k) { return roomPlus("watch", k).replace('class="room-plus"', 'class="room-plus vw-plus vw-plus-' + k + '"'); }).join("") : "") + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];

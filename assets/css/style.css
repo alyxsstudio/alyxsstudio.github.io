@@ -2156,3 +2156,28 @@ body:has(.lay-whole) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wra
 .mail-card .mail-form textarea { height: clamp(70px, calc(100vh - 400px), 260px); resize: none; }
 .mail-card .ed-field { gap: 4px; margin: 0; }
 .pp-h { margin-bottom: 10px; }
+
+/* the same, roomier distance under the menu on every page */
+:is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wrap, .rooms, .lib, .in-room) { margin-top: 56px !important; }
+body:has(.lay-whole) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wrap, .rooms) { margin-top: 56px !important; }
+
+/* Home: a cartoon wall calendar hanging on a nail, and beside it a diary — compact enough to see whole */
+.updates .block-head { display: none; }
+.updates .blk-bar, .blk[data-type="updates"] > .blk-bar { position: absolute; right: 0; top: -44px; margin: 0; z-index: 4; }
+.u-wrap { gap: clamp(30px, 5vw, 70px); align-items: stretch !important; }
+.u-cal-col { position: relative; border: 1.6px solid var(--draw); border-radius: 20px; padding: 26px 22px 16px; background: var(--paper); margin-top: 22px; }
+.u-cal-col::before { content: ""; position: absolute; left: 50%; top: -42px; width: 120px; height: 42px; transform: translateX(-50%);
+  background: linear-gradient(to bottom right, transparent calc(50% - .9px), var(--draw) 50%, transparent calc(50% + .9px)) left / 50% 100% no-repeat,
+              linear-gradient(to bottom left, transparent calc(50% - .9px), var(--draw) 50%, transparent calc(50% + .9px)) right / 50% 100% no-repeat; }
+.u-cal-col::after { content: ""; position: absolute; left: 22%; right: 22%; top: -9px; height: 16px;
+  background: radial-gradient(circle at 10px 8px, var(--paper) 0 4px, var(--draw) 4.6px 6px, transparent 6.6px) 0 0 / 34px 16px repeat-x; }
+.u-cal-col .cal-head { padding-bottom: 6px; }
+.u-cal { gap: 2px; }
+@media (min-width: 761px) { .u-cell { height: clamp(36px, calc((100vh - 400px) / 6.4), 64px) !important; border-color: transparent !important; border-radius: 12px; } }
+.u-cell.sel { box-shadow: inset 0 0 0 1.4px var(--draw); }
+button.u-cell:hover { border-color: var(--line) !important; }
+.u-side { margin-top: 22px; }
+.u-side .ag-box { position: relative; border: 1.6px solid var(--draw) !important; border-radius: 6px 20px 20px 6px !important; padding: 16px 18px 16px 38px !important;
+  background: radial-gradient(circle at 15px 50%, var(--paper) 0 4px, var(--draw) 4.6px 6px, transparent 6.6px) 0 10px / 30px 30px repeat-y, var(--paper) !important; }
+.u-side .ag-box::after { content: ""; position: absolute; right: 26px; top: -1.6px; width: 14px; height: 40px; border: 1.6px solid var(--draw); border-top: 0; background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
