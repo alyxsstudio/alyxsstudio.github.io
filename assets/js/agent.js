@@ -294,7 +294,8 @@
     if (!facts.notes.length && !facts.asked.length && !facts.calendar.length && !facts.email && !facts.computer) return;
     writing[d] = true;
     var p = "Write Alyx's diary entry for " + d + ", in Chinese, in her own voice (first person), 3 to 6 plain, warm sentences, like a page in a notebook. " +
-      "Use only these facts; invent nothing; don't quote her questions word for word, only what they were about; numbers rounded. No title, no date line.\n" + JSON.stringify(facts);
+      "Use only these facts; invent nothing; don't quote her questions word for word, only what they were about; numbers rounded. " +
+      "The times in front of notes are when she wrote them, not when things happened: don't mention a time unless the note itself says one. Write dates the usual Chinese way (1月31日). No title, no date line.\n" + JSON.stringify(facts);
     gemini(k, { contents: [{ role: "user", parts: [{ text: p }] }], generationConfig: { temperature: 0.6 } }).then(function (j) {
       var t = textOf(j); if (!t) return;
       return J().loadMonth(d.slice(0, 7)).then(function () { J().dayW(d).diary = { sig: sig, text: t.slice(0, 2000) }; J().save(d); NB.day = ""; paint(); });
@@ -318,6 +319,11 @@
         var pl = c.dayEl.querySelector(".pl-day");
         if (pl && c.day) placesJS().then(function () { window.AlyxPlaces.dayInto(pl, c.day, c.root, function (has) { if (!has) { NB.nomap[c.day] = true; redrawDay(); } }); }).catch(function () {});
         if (c.day && c.dayEl.querySelector(".nb-wait")) diary(c.day);
+        // a day asked before keywords existed: make them when its page is open
+        var ax = J().day(c.day) || {};
+        if (c.day && c.dayEl.querySelector('.nb[data-p="asked"]') && (ax.hollow || []).length && !(ax.asksum && ax.asksum.keys && ax.asksum.keys.length) && !writing["k" + c.day]) {
+          writing["k" + c.day] = true; summarize(c.day).then(function () { NB.day = ""; redrawDay(); });
+        }
         if (c.day && !J().activity(c.day)) J().loadActivity(c.day).then(function (a) { if (a) { NB.day = ""; c.dayEl.removeAttribute("data-shown"); paint(); } });
       }
     }
