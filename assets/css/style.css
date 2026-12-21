@@ -1452,7 +1452,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 /* Video: a phone, a TV and a home cinema standing on one floor — pictures, not words; tap one to go in */
 .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 5vw, 64px); align-items: end; margin: 40px 0 24px; }
 .room { display: block; color: var(--ink); transition: transform .25s ease; }
-.room:hover { transform: translateY(-6px) rotate(-.6deg); }
+.room:hover { transform: none; }
 
 .room-wrap { position: relative; }
 .room-plus { position: absolute; top: -10px; right: -10px; z-index: 2; width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 20px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
@@ -1913,3 +1913,25 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .vz:hover { background: radial-gradient(ellipse, rgba(0,0,0,.035), transparent 70%); }
 .vw .room-plus { position: absolute; transform: translate(-50%, -50%); z-index: 3; }
 .sk-big { font-size: 20px; letter-spacing: .12em; }
+
+/* pointing at things does what the thing does — no wobble */
+.room:hover, .room-phone .room:hover { transform: none !important; }
+.scr-empty::after { transition: transform .25s ease, border-left-color .25s ease; }
+.vw:has(.vz-phone:hover) .vw-phone .scr-empty::after, .vw:has(.vz-tv:hover) .vw-tv .scr-empty::after,
+.room:hover .scr-empty::after { transform: scale(1.5); border-left-color: var(--ink); }
+.vw-signal { opacity: 0; transition: opacity .2s ease; }
+.vw:has(.vz-tv:hover) .vw-signal { opacity: 1; animation: vw-blink .9s steps(2) infinite; }
+@keyframes vw-blink { 50% { opacity: .25; } }
+.vw-curtL, .vw-curtR { transition: transform .6s ease; transform-box: fill-box; }
+.vw:has(.vz-cinema:hover) .vw-curtL { transform: translateX(-38%) scaleX(.7); transform-origin: left center; }
+.vw:has(.vz-cinema:hover) .vw-curtR { transform: translateX(38%) scaleX(.7); transform-origin: right center; }
+.vw-glow { opacity: .25; transition: opacity .4s ease; }
+.vw:has(.vz-cinema:hover) .vw-glow { opacity: 1; }
+.au-notes, .au-rings { transition: transform .5s ease, opacity .5s ease; transform-box: fill-box; }
+.au-notes { opacity: .35; }
+.room:hover .au-notes { opacity: 1; transform: translateY(-10px); }
+.room:hover .au-rings { animation: au-pulse 1.2s ease-in-out infinite; transform-origin: center; }
+@keyframes au-pulse { 50% { opacity: .35; transform: scale(1.06); } }
+/* a book slides out and opens; a thing comes up to you */
+.lib-book > a.opening { transform: translateY(-26px) rotateY(-28deg) scale(1.12) !important; transition: transform .4s ease; box-shadow: 8px 10px 0 -2px var(--paper), 8px 10px 0 -1px var(--draw); }
+.gs-item.opening, .sc-book.opening { transition: transform .4s ease, opacity .4s ease; transform: translate(-50%, -100%) scale(1.8) rotate(0deg) !important; z-index: 9; }

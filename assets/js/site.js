@@ -934,16 +934,16 @@
         '<path d="M14 230 H78 V300 Q46 316 14 300 Z" fill="var(--paper)"/><path d="M14 254 H78" stroke-width=".8"/><path d="M986 230 H922 V300 Q954 316 986 300 Z" fill="var(--paper)"/><path d="M922 254 H986" stroke-width=".8"/>' +
         '<path d="M70 515 V505 Q70 497 82 497 Q95 497 95 505 V515"/><path d="M104 521 V511 Q104 503 116 503 Q129 503 129 511 V521"/><path d="M138 527 V517 Q138 509 150 509 Q163 509 163 517 V527"/><path d="M172 532 V522 Q172 514 184 514 Q197 514 197 522 V532"/><path d="M206 536 V527 Q206 518 218 518 Q231 518 231 527 V536"/><path d="M240 541 V531 Q240 523 252 523 Q265 523 265 531 V541"/><path d="M274 544 V534 Q274 526 286 526 Q299 526 299 534 V544"/><path d="M308 547 V537 Q308 529 320 529 Q333 529 333 537 V547"/><path d="M342 550 V540 Q342 532 354 532 Q367 532 367 540 V550"/><path d="M376 552 V542 Q376 534 388 534 Q401 534 401 542 V552"/><path d="M410 554 V544 Q410 536 422 536 Q435 536 435 544 V554"/><path d="M444 555 V545 Q444 537 456 537 Q469 537 469 545 V555"/><path d="M478 555 V545 Q478 537 490 537 Q503 537 503 545 V555"/><path d="M512 555 V546 Q512 537 524 537 Q537 537 537 546 V555"/><path d="M546 555 V545 Q546 537 558 537 Q571 537 571 545 V555"/><path d="M580 554 V544 Q580 536 592 536 Q605 536 605 544 V554"/><path d="M614 553 V543 Q614 535 626 535 Q639 535 639 543 V553"/><path d="M648 551 V541 Q648 533 660 533 Q673 533 673 541 V551"/><path d="M682 548 V538 Q682 530 694 530 Q707 530 707 538 V548"/><path d="M716 545 V535 Q716 527 728 527 Q741 527 741 535 V545"/><path d="M750 542 V532 Q750 524 762 524 Q775 524 775 532 V542"/><path d="M784 538 V528 Q784 520 796 520 Q809 520 809 528 V538"/><path d="M818 533 V523 Q818 515 830 515 Q843 515 843 523 V533"/><path d="M852 528 V518 Q852 510 864 510 Q877 510 877 518 V528"/><path d="M886 523 V513 Q886 505 898 505 Q911 505 911 513 V523"/><path d="M920 517 V507 Q920 499 932 499 Q945 499 945 507 V517"/><path d="M76 552 V541 Q76 532 90 532 Q104 532 104 541 V552"/><path d="M114 559 V548 Q114 539 128 539 Q142 539 142 548 V559"/><path d="M152 565 V554 Q152 545 166 545 Q180 545 180 554 V565"/><path d="M190 570 V559 Q190 550 204 550 Q218 550 218 559 V570"/><path d="M228 575 V564 Q228 555 242 555 Q256 555 256 564 V575"/><path d="M266 579 V568 Q266 559 280 559 Q294 559 294 568 V579"/><path d="M304 583 V572 Q304 563 318 563 Q332 563 332 572 V583"/><path d="M342 586 V575 Q342 566 356 566 Q370 566 370 575 V586"/><path d="M380 588 V577 Q380 568 394 568 Q408 568 408 577 V588"/><path d="M418 590 V579 Q418 570 432 570 Q446 570 446 579 V590"/><path d="M456 591 V580 Q456 571 470 571 Q484 571 484 580 V591"/><path d="M494 591 V580 Q494 571 508 571 Q522 571 522 580 V591"/><path d="M532 591 V580 Q532 571 546 571 Q560 571 560 580 V591"/><path d="M570 590 V579 Q570 570 584 570 Q598 570 598 579 V590"/><path d="M608 589 V578 Q608 569 622 569 Q636 569 636 578 V589"/><path d="M646 587 V576 Q646 567 660 567 Q674 567 674 576 V587"/><path d="M684 584 V573 Q684 564 698 564 Q712 564 712 573 V584"/><path d="M722 581 V570 Q722 561 736 561 Q750 561 750 570 V581"/><path d="M760 577 V566 Q760 557 774 557 Q788 557 788 566 V577"/><path d="M798 572 V561 Q798 552 812 552 Q826 552 826 561 V572"/><path d="M836 567 V556 Q836 547 850 547 Q864 547 864 556 V567"/><path d="M874 561 V550 Q874 541 888 541 Q902 541 902 550 V561"/><path d="M912 554 V543 Q912 534 926 534 Q940 534 940 543 V554"/><path d="M82 591 V579 Q82 569 97 569 Q113 569 113 579 V591"/><path d="M124 598 V586 Q124 576 139 576 Q155 576 155 586 V598"/><path d="M166 605 V593 Q166 583 181 583 Q197 583 197 593 V605"/><path d="M208 611 V599 Q208 589 223 589 Q239 589 239 599 V611"/><path d="M250 616 V604 Q250 594 265 594 Q281 594 281 604 V616"/><path d="M292 620 V608 Q292 598 307 598 Q323 598 323 608 V620"/><path d="M334 623 V611 Q334 601 349 601 Q365 601 365 611 V623"/><path d="M376 626 V614 Q376 604 391 604 Q407 604 407 614 V626"/><path d="M418 628 V616 Q418 606 433 606 Q449 606 449 616 V628"/><path d="M460 629 V617 Q460 607 475 607 Q491 607 491 617 V629"/><path d="M502 629 V617 Q502 607 517 607 Q533 607 533 617 V629"/><path d="M544 629 V617 Q544 607 559 607 Q575 607 575 617 V629"/><path d="M586 628 V616 Q586 606 601 606 Q617 606 617 616 V628"/><path d="M628 626 V614 Q628 604 643 604 Q659 604 659 614 V626"/><path d="M670 623 V611 Q670 601 685 601 Q701 601 701 611 V623"/><path d="M712 620 V608 Q712 598 727 598 Q743 598 743 608 V620"/><path d="M754 615 V603 Q754 593 769 593 Q785 593 785 603 V615"/><path d="M796 610 V598 Q796 588 811 588 Q827 588 827 598 V610"/><path d="M838 604 V592 Q838 582 853 582 Q869 582 869 592 V604"/><path d="M880 598 V586 Q880 576 895 576 Q911 576 911 586 V598"/><path d="M922 590 V578 Q922 568 937 568 Q953 568 953 578 V590"/>' +
         "</g></svg>",
-      // music: a record turning on a turntable, big headphones resting over it, two notes in the air
-      stage: V('<rect x="26" y="152" width="214" height="104" rx="16" fill="var(--paper)"/><circle cx="112" cy="204" r="42" fill="var(--paper)"/><circle cx="112" cy="204" r="30" stroke-width=".8"/><circle cx="112" cy="204" r="18" stroke-width=".8"/><circle cx="112" cy="204" r="6"/>' +
-        '<circle cx="206" cy="172" r="7"/><path d="M206 179 L200 214 L160 226" /><circle cx="210" cy="238" r="5" stroke-width=".9"/>' +
-        '<path d="M150 112 Q150 44 206 44 Q262 44 262 112"/><rect x="136" y="98" width="28" height="46" rx="13" fill="var(--paper)"/><rect x="248" y="98" width="28" height="46" rx="13" fill="var(--paper)"/>' +
-        '<path d="M48 96 V64 L80 56 V88"/><ellipse cx="43" cy="97" rx="6" ry="4.5" fill="currentColor"/><ellipse cx="75" cy="89" rx="6" ry="4.5" fill="currentColor"/>'),
-      // podcast: a studio microphone on its arm, the ON AIR light, a voice's waveform
-      mic: V('<rect x="22" y="30" width="96" height="36" rx="12" fill="var(--paper)"/><text x="70" y="53" text-anchor="middle" class="sk-t">ON AIR</text><path d="M30 22 l-6 -6 M70 18 v-8 M110 22 l6 -6" stroke-width=".9"/>' +
-        '<rect x="150" y="54" width="62" height="110" rx="31" fill="var(--paper)"/><path d="M160 86 h42 M158 104 h46 M158 122 h46 M160 140 h42" stroke-width=".8"/>' +
-        '<path d="M138 118 Q138 186 181 186 Q224 186 224 118"/><path d="M181 186 V204 L242 246 V282 M224 282 H262"/>' +
-        '<path d="M30 156 v-10 M42 166 v-30 M54 172 v-42 M66 162 v-22 M78 170 v-38 M90 158 v-14 M102 164 v-26 M114 156 v-10" stroke-width="1.1"/>')
+      // music: a classic click-wheel player with a big play button, its earbuds, notes that rise when you point at it
+      stage: V('<rect x="96" y="40" width="112" height="190" rx="18" fill="var(--paper)"/><rect x="110" y="54" width="84" height="62" rx="6"/><path d="M120 100 h64" stroke-width=".7"/><path d="M120 92 h40" stroke-width=".7"/>' +
+        '<circle cx="152" cy="172" r="40"/><circle cx="152" cy="172" r="15"/><path d="M147 164 V180 L161 172 Z" fill="currentColor"/><path d="M152 134 v6 M152 204 v6 M114 172 h6 M184 172 h6" stroke-width=".8"/>' +
+        '<path d="M120 230 Q110 270 70 262 Q48 258 46 236"/><path d="M184 230 Q196 268 232 258 Q250 252 252 232"/><circle cx="46" cy="228" r="8"/><circle cx="252" cy="224" r="8"/>' +
+        '<g class="au-notes"><path d="M236 108 V78 L262 72 V102"/><ellipse cx="231" cy="109" rx="6" ry="4.5" fill="currentColor"/><ellipse cx="257" cy="103" rx="6" ry="4.5" fill="currentColor"/><path d="M52 96 V70"/><ellipse cx="47" cy="97" rx="6" ry="4.5" fill="currentColor"/><path d="M52 70 q10 4 12 14" stroke-width=".9"/></g>'),
+      // podcasts: the podcast sign with its rings, a microphone, a car radio
+      mic: V('<rect x="92" y="34" width="116" height="116" rx="30" fill="var(--paper)"/><circle cx="150" cy="80" r="14"/><path d="M150 94 V126"/>' +
+        '<g class="au-rings"><path d="M126 102 Q114 80 126 58 M174 102 Q186 80 174 58 M112 114 Q92 80 112 46 M188 114 Q208 80 188 46" stroke-width=".9"/></g>' +
+        '<rect x="34" y="190" width="34" height="62" rx="17" fill="var(--paper)"/><path d="M40 210 h22 M40 226 h22" stroke-width=".8"/><path d="M26 240 Q28 270 51 270 Q74 270 76 240 M51 270 V286"/>' +
+        '<rect x="112" y="210" width="160" height="64" rx="12" fill="var(--paper)"/><rect x="124" y="222" width="72" height="22" rx="4" stroke-width=".9"/><path d="M134 233 h40" stroke-width=".7"/><circle cx="240" cy="242" r="16"/><path d="M240 242 l7 -7" stroke-width=".9"/><path d="M126 258 h10 M144 258 h10 M162 258 h10 M180 258 h10" stroke-width=".9"/>')
 
     };
     var svg = {
@@ -1085,6 +1085,13 @@
     D.follow = D.follow || {}; D.follow.slots = slots; draw(true);
     withEditor(function () { window.AlyxEditor.saveKeyOrder(slots, editorCtx()); });
   });
+  app.addEventListener("click", function (e) {
+    if (STATE.arrange || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest(".lib-book > a, .gs-item, .sc-book");
+    if (!a || !a.href || a.target === "_blank" || a.classList.contains("opening")) return;
+    e.preventDefault(); a.classList.add("opening");
+    setTimeout(function () { location.href = a.href; }, 420);
+  }, true);
   app.addEventListener("dblclick", function (e) {
     if (!EDIT) return;
     var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc || e.target.closest(".spot")) return;
@@ -1113,6 +1120,8 @@
     '<path d="M96 336 L82 372 H158 L144 336"/>' +
     // the console with the TV, an iPad on its stand and an open laptop
     '<rect x="296" y="400" width="530" height="36" rx="8" fill="var(--paper)"/><path d="M322 436 V478 M800 436 V478"/>' +
+    '<path d="M560 198 L532 150 M560 198 L592 154"/><circle cx="530" cy="146" r="4"/><circle cx="594" cy="150" r="4"/>' +
+    '<g class="vw-signal"><path d="M610 136 q10 10 0 22 M622 128 q18 18 0 38" stroke-width=".9"/></g>' +
     '<rect x="420" y="198" width="280" height="184" rx="14" fill="var(--paper)"/><rect x="432" y="212" width="256" height="144" rx="4"/><path d="M520 382 L510 400 M600 382 L610 400"/>' +
     '<rect x="314" y="318" width="100" height="74" rx="9" fill="var(--paper)"/><rect x="322" y="326" width="84" height="58" rx="3" stroke-width=".9"/><path d="M380 392 L392 400" stroke-width=".9"/>' +
     '<rect x="722" y="324" width="92" height="62" rx="6" fill="var(--paper)"/><rect x="729" y="331" width="78" height="48" rx="2" stroke-width=".9"/><path d="M712 392 H824 L830 400 H706 Z" fill="var(--paper)"/>' +
@@ -1120,7 +1129,8 @@
     '<rect x="902" y="84" width="252" height="74" rx="12" fill="var(--paper)"/>' + [920, 950, 980, 1010, 1040, 1070, 1100, 1130].map(function (x) { return '<circle cx="' + x + '" cy="96" r="3.5"/><circle cx="' + x + '" cy="146" r="3.5"/>'; }).join("") +
     '<text x="1028" y="127" text-anchor="middle" class="sk-t sk-big">NOW SHOWING</text>' +
     '<path d="M936 436 V236 Q936 176 1028 176 Q1120 176 1120 236 V436"/><path d="M948 436 V240 Q948 190 1028 190 Q1108 190 1108 240 V436" stroke-width=".8"/>' +
-    '<path d="M950 236 Q964 340 952 430 Q976 432 984 414 Q974 330 1000 196" fill="var(--paper)"/><path d="M1106 236 Q1092 340 1104 430 Q1080 432 1072 414 Q1082 330 1056 196" fill="var(--paper)"/>' +
+    '<g class="vw-glow"><path d="M1010 260 L1046 284 L1010 308 Z" stroke-width="1.1"/></g>' +
+    '<g class="vw-curtL"><path d="M950 236 Q964 340 952 430 Q976 432 984 414 Q974 330 1000 196 Q1028 300 1028 436 H950 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M1106 236 Q1092 340 1104 430 Q1080 432 1072 414 Q1082 330 1056 196 Q1028 300 1028 436 H1106 Z" fill="var(--paper)"/></g>' +
     '<path d="M924 470 V420 M1132 470 V420"/><circle cx="924" cy="416" r="5"/><circle cx="1132" cy="416" r="5"/><path d="M928 418 Q1028 452 1128 418" stroke-width=".9"/>' +
     "</g></svg>";
 
