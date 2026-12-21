@@ -2339,7 +2339,8 @@
     }
     doodle(app);
     drawSpots(app);
-    fitScreen();
+    fitScreen(); setTimeout(fitScreen, 300); setTimeout(fitScreen, 1200);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
     applyLayout(app);
     keynoteRun(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
