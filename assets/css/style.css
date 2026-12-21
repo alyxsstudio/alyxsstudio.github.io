@@ -2431,3 +2431,7 @@ svg g.lay-hidden { display: inline !important; }
 .lay-grip { position: absolute; right: -9px; bottom: -9px; width: 18px; height: 18px; border-radius: 999px; background: var(--paper); border: 1.5px solid var(--ink); cursor: nwse-resize; }
 .lay-done { position: absolute; right: -14px; top: -14px; width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--paper); display: grid; place-items: center; padding: 0; cursor: pointer; }
 .lay-done svg { width: 18px; height: 18px; }
+
+/* everything is changed by double-click now: the owner's buttons scattered on the pages are put away */
+.editing .page-tools, .editing .owner-tools, .editing .owner-row, .editing .tile-more, .editing .blk-bar, .editing .blk-add, .editing .blk-add-end,
+.editing .room-plus, .editing .gs-plus, .editing .lv-card .mini-btn, .editing .lib-foot, .editing .blk-hint, .editing .frame-new, .editing .lib-new { display: none !important; }

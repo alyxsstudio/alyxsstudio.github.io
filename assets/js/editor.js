@@ -2183,5 +2183,8 @@
       .then(function (o) { CTX.D.comments = clone(o); rawData().comments = clone(o); })
       .catch(function (err) { toast(explain(err)); });
   }
-  window.AlyxEditor = { addComment: function (c, ctx) { if (ctx) CTX = ctx; return addComment(c); }, saveLayout: function (key, L, ctx) { if (ctx) CTX = ctx; return saveLayout(key, L); }, saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
+  // the home page's blocks, for the double-click menu
+  var BLOCKS = { edit: function (i) { blockSheet(i); }, remove: function (i) { if (window.confirm("Remove this block from the home page?")) setBlocks(function (arr) { arr.splice(i, 1); }); },
+    move: function (i, d) { setBlocks(function (arr) { var j = i + d; if (j < 0 || j >= arr.length) return; var x = arr[i]; arr[i] = arr[j]; arr[j] = x; }); }, add: function (at) { addBlockMenu(at); } };
+  window.AlyxEditor = { blocks: BLOCKS, addComment: function (c, ctx) { if (ctx) CTX = ctx; return addComment(c); }, saveLayout: function (key, L, ctx) { if (ctx) CTX = ctx; return saveLayout(key, L); }, saveKeyOrder: function (order, ctx) { if (ctx) CTX = ctx; return saveKeyOrder(order); }, open: open, toMarkdown: toMarkdown, decorate: decorate, signIn: signIn, priv: priv, savedLines: function () { savedLines(); }, toast: function (m) { toast(m); } };
 })();

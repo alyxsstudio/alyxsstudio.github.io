@@ -276,9 +276,11 @@
   }
   function footer() {
     var s = D.settings || {};
-    var links = followLinks().map(function (l) {
-      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>";
-    }).join("");
+    var links = [];
+    ((D.follow || {}).groups || []).forEach(function (g, gi) {
+      (g.links || []).forEach(function (l) { if (l && l.label && l.url) links.push('<a href="' + esc(l.url) + '" target="_blank" rel="noopener"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "follow", i: String(gi) })) + '"' : "") + ">" + esc(l.label) + "</a>"); });
+    });
+    links = links.join("");
     var owner = "";
     return (
       '<footer class="site-foot">' +
@@ -1201,14 +1203,15 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
-  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
+  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
     m.style.left = Math.min(x, window.innerWidth - 44 * items.length - 20) + "px"; m.style.top = Math.min(y, window.innerHeight - 60) + "px";
     items.forEach(function (it) {
       var b = document.createElement("button"); b.type = "button"; b.title = it[0]; b.setAttribute("aria-label", it[0]);
-      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (MENU_ICON[it[0]] || "") + "</g></svg>";
+      var icon = MENU_ICON[it[0]] || MENU_ICON[/^\+|add|new/i.test(it[0]) ? "Add here" : /hid|show/i.test(it[0]) ? "Show this again" : /download|zip/i.test(it[0]) ? "Download" : /→|later|down/i.test(it[0]) ? "Move down" : /←|earlier|up/i.test(it[0]) ? "Move up" : /edit|setting|write|name|change/i.test(it[0]) ? "Edit" : "More"];
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icon + "</g></svg>";
       b.addEventListener("click", function () { m.remove(); it[1](); }); m.appendChild(b);
     });
     document.body.appendChild(m);
@@ -1216,8 +1219,41 @@
   }
   app.addEventListener("dblclick", function (e) {
     if (!EDIT) return;
-    if (e.target.closest && e.target.closest(".site-nav, .brand")) { e.preventDefault(); openEditor({ mode: "sheet", sheet: "menu" }); return; }
-    var sc = e.target.closest && e.target.closest("[data-scene]"); if (!sc || e.target.closest(".spot, .dbl-menu")) return;
+    if (!e.target.closest || e.target.closest(".dbl-menu, .ed-sheet, input, textarea, [contenteditable]")) return;
+    var X = e.clientX + 6, Y = e.clientY + 6, look = ["Text, fonts and sizes", function () { openEditor({ mode: "sheet", sheet: "look" }); }];
+    if (e.target.closest(".brand")) { e.preventDefault(); ownerMenu(X, Y, [["Edit", function () { openEditor({ mode: "sheet", sheet: "site" }); }], look]); return; }
+    if (e.target.closest(".site-nav")) { e.preventDefault(); ownerMenu(X, Y, [["Edit", function () { openEditor({ mode: "sheet", sheet: "menu" }); }], look]); return; }
+    var own = e.target.closest("[data-edit-spec]");
+    if (e.target.closest(".site-foot")) {
+      e.preventDefault();
+      ownerMenu(X, Y, [["Edit", function () { own ? openEditor(JSON.parse(own.getAttribute("data-edit-spec"))) : openEditor({ mode: "sheet", sheet: "site" }); }], look]); return;
+    }
+    var sc = e.target.closest("[data-scene]");
+    if (!sc && !e.target.closest(".spot")) {
+      // not in a picture: the home page's blocks, then whatever this part of the page can do (its hidden owner buttons)
+      var items0 = [], blk = e.target.closest(".blk[data-blk]"), BL = window.AlyxEditor && window.AlyxEditor.blocks;
+      if (own) items0.push(["Edit", function () { openEditor(JSON.parse(own.getAttribute("data-edit-spec"))); }]);
+      if (blk && BL) {
+        var bi = +blk.getAttribute("data-blk"), nb = document.querySelectorAll(".blk[data-blk]").length;
+        items0.push(["Edit", function () { BL.edit(bi); }], ["Add here", function () { BL.add(bi + 1); }]);
+        if (bi > 0) items0.push(["Move up", function () { BL.move(bi, -1); }]);
+        if (bi < nb - 1) items0.push(["Move down", function () { BL.move(bi, 1); }]);
+        items0.push(["Delete", function () { BL.remove(bi); }]);
+      }
+      var zone = e.target.closest(".tile, .row, li, section, article, .series, .shop, #main") || document.getElementById("main");
+      var seen = {};
+      for (var z = zone; z && items0.length < 9; z = z.parentElement && z.parentElement.closest(".tile, .row, li, section, article, .series, #main")) {
+        Array.prototype.forEach.call(z.querySelectorAll(".owner-tools [data-act], .owner-row [data-act], .tile-more [data-act], .mini-btn[data-act], .room-plus"), function (bt) {
+          var lab = (bt.getAttribute("aria-label") || bt.textContent || "").trim(); if (!lab || seen[lab]) return; seen[lab] = 1;
+          items0.push([lab, function () { bt.click(); }]);
+        });
+        if (z.id === "main") break;
+      }
+      if (!items0.length && PAGE === "home" && BL) items0.push(["Add here", function () { BL.add(document.querySelectorAll(".blk[data-blk]").length); }]);
+      if (items0.length) { e.preventDefault(); ownerMenu(X, Y, items0.slice(0, 9)); }
+      return;
+    }
+    if (e.target.closest(".spot")) return;
     e.preventDefault(); clearTimeout(CLK.t);
     var r = sc.getBoundingClientRect(), key = layKey(sc), piece = e.target.closest("[data-lk]");
     var px = Math.round((e.clientX - r.left) / r.width * 1000) / 10, py = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
@@ -1226,6 +1262,10 @@
     // the thing's own edit, where it has one
     var ed = e.target.closest("[data-edit-spec]");
     if (ed) items.push(["Edit", function () { openEditor(JSON.parse(ed.getAttribute("data-edit-spec"))); }]);
+    // the picture's own (hidden) add buttons: a new series, a new article, something to sell…
+    Array.prototype.forEach.call(sc.querySelectorAll(".frame-new, .lib-new [data-l], .gs-plus, .room-plus"), function (bt) {
+      var lab = bt.getAttribute("aria-label") || "Add here"; items.push([lab, function () { bt.click(); }]);
+    });
     var room = e.target.closest("[data-add-room]");
     if (room) items.push(["Add here", function () { openEditor({ mode: "new", kind: "media", shelf: room.getAttribute("data-add-shelf"), room: room.getAttribute("data-add-room") }); }]);
     if (piece && piece.classList.contains("lay-hidden")) items.push(["Show this again", function () { var M = L(); delete M[piece.getAttribute("data-lk")]; piece.classList.remove("lay-hidden"); saveLayout(key, M); }]);
@@ -1972,7 +2012,7 @@
         // the little card beside a picture, as in a museum: its name, who made it and when, and a few lines of its story
         // (you write these in the series' settings: name, date, a line about it)
         var wallLabel = function (x) {
-          return '<div class="lv-card"><p class="lv-t">' + esc(x.title) + '</p><p class="lv-a">' + esc(((D.settings || {}).author || "Alyx") + (x.year ? ", " + x.year : "")) + "</p>" +
+          return '<div class="lv-card"' + (x.id ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: x.id })) + '"' : "") + '><p class="lv-t">' + esc(x.title) + '</p><p class="lv-a">' + esc(((D.settings || {}).author || "Alyx") + (x.year ? ", " + x.year : "")) + "</p>" +
             (x.note ? '<p class="lv-n">' + esc(x.note) + "</p>" : (EDIT && x.id ? '<p class="lv-n"><button type="button" class="mini-btn" data-act="sheet" data-sheet="series" data-id="' + esc(x.id) + '">Write its story</button></p>' : "")) + "</div>";
         };
         // the picture you tapped comes to the middle; the others take their places round the walls
@@ -2622,7 +2662,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=32").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=33").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
