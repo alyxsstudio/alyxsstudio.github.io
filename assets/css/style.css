@@ -1786,3 +1786,8 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .cs-left { display: flex; flex-direction: column; }
 .cs-mailbox { flex: 1; grid-template-rows: auto 1fr; align-items: end; }
 .cs-word { align-self: start; margin: 7% 0 0; }
+
+/* the lamp's light and the fire's warmth: a soft glow, no lines */
+.sc-glow { position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 999px; pointer-events: none;
+  background: radial-gradient(circle, rgba(0,0,0,.06), rgba(0,0,0,.025) 40%, transparent 70%); }
+.sc-glow.fire { width: 12%; }

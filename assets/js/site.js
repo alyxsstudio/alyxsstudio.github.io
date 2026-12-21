@@ -938,15 +938,16 @@
         '<path d="M224 196 Q262 190 266 226 Q270 262 240 270 Q222 276 230 290"/><path d="M266 226 Q280 214 284 200"/><ellipse cx="286" cy="194" rx="6" ry="8"/><path d="M262 238 Q276 246 278 262"/><ellipse cx="278" cy="270" rx="6" ry="8"/>' +
         '<path d="M108 30 l4 -10 M118 40 l10 -4" stroke-width=".8"/>'),
       // podcast: the podcast app's sign, MP3 and MP4 files, a mic on my own desk, a little news desk, two voices overlapping
-      mic: V('<rect x="26" y="26" width="76" height="76" rx="20" fill="var(--paper)"/><circle cx="64" cy="58" r="9"/><path d="M64 67 V86"/><path d="M48 70 Q40 58 48 44 M80 70 Q88 58 80 44 M40 78 Q26 58 40 36 M88 78 Q102 58 88 36" stroke-width=".9"/>' +
-        '<path d="M124 30 H156 L168 42 V82 H124 Z" fill="var(--paper)"/><path d="M156 30 V42 H168" stroke-width=".8"/><path d="M178 44 H206 L218 56 V94 H178 Z" fill="var(--paper)"/><path d="M206 44 V56 H218" stroke-width=".8"/>' +
-        '<text x="146" y="66" text-anchor="middle" class="sk-t">MP3</text><text x="198" y="80" text-anchor="middle" class="sk-t">MP4</text>' +
-        '<rect x="242" y="40" width="30" height="54" rx="15" fill="var(--paper)"/><path d="M248 58 h18 M248 70 h18" stroke-width=".8"/><path d="M234 80 Q236 110 257 110 Q278 110 280 80 M257 110 V136 M240 138 H274"/>' +
-        '<path d="M30 270 Q30 226 66 222 H234 Q270 226 270 270 Z" fill="var(--paper)"/><path d="M50 246 H250" stroke-width=".8"/>' +
-        '<path d="M110 222 V200 Q110 186 120 180"/><rect x="116" y="166" width="14" height="20" rx="7" transform="rotate(30 123 176)"/><path d="M190 222 V200 Q190 186 180 180"/><rect x="170" y="166" width="14" height="20" rx="7" transform="rotate(-30 177 176)"/>' +
-        '<path d="M60 120 Q60 104 78 104 H138 Q156 104 156 120 V140 Q156 156 138 156 H94 L78 168 V156 Q60 156 60 140 Z" fill="var(--paper)"/>' +
-        '<path d="M178 130 Q178 114 196 114 H250 Q268 114 268 130 V150 Q268 166 250 166 H236 V178 L222 166 H196 Q178 166 178 150 Z" fill="var(--paper)"/>' +
-        '<path d="M76 124 h40 M76 136 h28 M196 134 h52 M196 146 h36" stroke-width=".8"/>')
+      // podcasts: the podcast sign in the middle; around it a car radio, one microphone, and the player — play, skip, the
+      // progress bar, a waveform, a short list of episodes, two faces for a conversation
+      mic: V('<rect x="104" y="92" width="92" height="92" rx="24" fill="var(--paper)"/><circle cx="150" cy="128" r="11"/><path d="M150 139 V164"/><path d="M130 144 Q120 128 130 110 M170 144 Q180 128 170 110 M120 154 Q102 128 120 100 M180 154 Q198 128 180 100" stroke-width=".9"/>' +
+        '<rect x="18" y="30" width="96" height="44" rx="10" fill="var(--paper)"/><rect x="28" y="40" width="40" height="14" rx="3" stroke-width=".9"/><path d="M36 47 h24" stroke-width=".7"/><circle cx="90" cy="52" r="10"/><path d="M90 52 l5 -5" stroke-width=".8"/><path d="M30 64 h6 M42 64 h6 M54 64 h6" stroke-width=".9"/>' +
+        '<rect x="232" y="28" width="26" height="46" rx="13" fill="var(--paper)"/><path d="M238 44 h14 M238 56 h14" stroke-width=".8"/><path d="M224 62 Q226 88 245 88 Q264 88 266 62 M245 88 V104 M232 106 H258"/>' +
+        '<path d="M40 214 H260" stroke-width=".9"/><circle cx="118" cy="214" r="4.5" fill="var(--paper)"/>' +
+        '<circle cx="150" cy="252" r="18"/><path d="M145 243 V261 L160 252 Z"/><path d="M104 244 l-10 8 l10 8 M94 244 l-10 8 l10 8 M196 244 l10 8 l-10 8 M206 244 l10 8 l-10 8" stroke-width=".9"/>' +
+        '<path d="M26 252 v-6 M34 252 v-14 M42 252 v-8 M50 252 v-18 M58 252 v-6" stroke-width=".9"/>' +
+        '<circle cx="246" cy="150" r="9"/><circle cx="266" cy="150" r="9"/><path d="M230 176 Q246 160 256 172 Q266 160 282 176" stroke-width=".9"/>' +
+        '<rect x="22" y="104" width="62" height="16" rx="6" stroke-width=".9"/><rect x="22" y="128" width="62" height="16" rx="6" stroke-width=".9"/><rect x="22" y="152" width="62" height="16" rx="6" stroke-width=".9"/>')
     };
     var svg = {
       bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
@@ -1177,7 +1178,7 @@
     '<rect x="40" y="62" width="228" height="276" rx="10"/><path d="M116 62 V338 M192 62 V338 M40 210 H268" stroke-width=".9"/>' +
     '<circle cx="230" cy="120" r="20"/><circle cx="223" cy="116" r="1.8" fill="currentColor"/><circle cx="237" cy="116" r="1.8" fill="currentColor"/><path d="M221 125 q9 8 18 0" stroke-width=".9"/><path d="M258 120 L268 120 M250 140 L257 147 M230 148 L230 158 M210 140 L203 147 M202 120 L192 120 M210 100 L203 93 M230 92 L230 82 M250 100 L257 93" stroke-width=".9"/>' +
     '<path d="M86 336 Q84 290 88 250 M87 280 Q70 268 62 254 M88 266 Q104 256 110 242"/><path d="M50 216 Q44 192 62 182 Q66 158 90 160 Q108 150 122 166 Q142 170 138 194 Q146 214 128 224 Q120 244 98 238 Q78 248 64 236 Q46 234 50 216 Z" fill="var(--paper)"/>' +
-    '<path d="M156 338 Q153 325 156 312"/><path d="M148 312 Q146 298 152 292 Q156 300 156 300 Q160 292 166 298 Q164 312 156 314" fill="var(--paper)"/><path d="M156 330 Q166 318 170 312" stroke-width=".8"/><path d="M180 338 Q177 320 180 302"/><path d="M172 302 Q170 288 176 282 Q180 290 180 290 Q184 282 190 288 Q188 302 180 304" fill="var(--paper)"/><path d="M180 330 Q190 318 194 312" stroke-width=".8"/><path d="M206 338 Q203 327 206 316"/><path d="M198 316 Q196 302 202 296 Q206 304 206 304 Q210 296 216 302 Q214 316 206 318" fill="var(--paper)"/><path d="M206 330 Q216 318 220 312" stroke-width=".8"/><path d="M232 338 Q229 322 232 306"/><path d="M224 306 Q222 292 228 286 Q232 294 232 294 Q236 286 242 292 Q240 306 232 308" fill="var(--paper)"/><path d="M232 330 Q242 318 246 312" stroke-width=".8"/><path d="M252 338 Q249 326 252 314"/><path d="M244 314 Q242 300 248 294 Q252 302 252 302 Q256 294 262 300 Q260 314 252 316" fill="var(--paper)"/><path d="M252 330 Q262 318 266 312" stroke-width=".8"/>' +
+    '<path d="M162 338 Q164 318 166 298"/><path d="M166 298 Q156 292 152 282 Q162 286 166 276 Q172 286 180 282 Q176 292 166 298" fill="var(--paper)"/><path d="M162 326 Q152 318 148 310" stroke-width=".8"/><path d="M196 338 Q194 311 192 284"/><path d="M192 284 Q182 278 178 268 Q188 272 192 262 Q198 272 206 268 Q202 278 192 284" fill="var(--paper)"/><path d="M196 326 Q186 318 182 310" stroke-width=".8"/><path d="M232 338 Q235 320 238 302"/><path d="M238 302 Q228 296 224 286 Q234 290 238 280 Q244 290 252 286 Q248 296 238 302" fill="var(--paper)"/><path d="M232 326 Q222 318 218 310" stroke-width=".8"/>' +
     // the armchair
     '<g transform="translate(24 0)"><path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
     '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/></g>' +
@@ -1189,10 +1190,10 @@
     '<path d="M552 404 l16 -10 l16 6 l-16 8 z" stroke-width=".9"/>' +
     // the floor lamp — no colour, only its light
     '<g transform="translate(48 0)"><path d="M228 506 Q248 500 268 506 M248 504 V218"/><path d="M222 220 L234 182 H262 L274 220 Z" fill="var(--paper)"/>' +
-    '<path d="M222 236 l-22 50 M236 238 l-10 56 M260 238 l10 56 M274 236 l22 50" stroke-width=".7" stroke-dasharray="3 7"/></g>' +
+    '</g>' +
     // night: a small window with the moon and stars
-    '<rect x="716" y="70" width="120" height="140" rx="60" /><path d="M790 120 q-24 10 -14 34 q10 18 32 10 q-26 -4 -18 -44 z"/><path d="M786 140 q3 3 6 0" stroke-width=".8"/><path d="M820 120 q4 -4 8 0 M826 110 q3 -3 6 0" stroke-width=".7"/>' +
-    '<path d="M742 104 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 z" stroke-width=".8"/><circle cx="760" cy="176" r="1.6"/><circle cx="812" cy="96" r="1.6"/>' +
+    '<rect x="716" y="70" width="120" height="140" rx="60"/><path d="M792 110 q-30 12 -18 44 q12 22 40 12 q-32 -6 -22 -56 z"/>' +
+    '<path d="M748 112 l2.5 5 l5 .8 l-3.8 3.4 l1 5 l-4.7 -2.6 l-4.7 2.6 l1 -5 l-3.8 -3.4 l5 -.8 z" stroke-width=".8"/><path d="M812 178 l2 4 l4 .6 l-3 2.7 l.8 4 l-3.8 -2 l-3.8 2 l.8 -4 l-3 -2.7 l4 -.6 z" stroke-width=".8"/>' +
     // the fireplace beside the bed, a little fire
     '<path d="M700 512 V334 H782 V512" fill="var(--paper)"/><path d="M692 334 H790"/><path d="M712 512 V420 Q712 384 741 384 Q770 384 770 420 V512" stroke-width=".9"/>' +
     '<path d="M726 500 q-12 -22 8 -40 q0 14 8 18 q4 -16 -2 -30 q24 16 14 52" /><path d="M722 506 l40 -8 M722 498 l40 8" stroke-width=".9"/>' +
@@ -1201,13 +1202,12 @@
     '<path d="M836 384 V300 Q836 262 930 262 Q1024 262 1024 300 V384" fill="var(--paper)"/>' +
     '<path d="M818 384 H1042 V430 H818 Z" fill="var(--paper)"/><path d="M818 430 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0 q14 14 28 0" />' +
     '<path d="M856 382 q0 -26 36 -26 q36 0 36 26" fill="var(--paper)"/><path d="M826 444 v62 M1034 444 v62"/>' +
-    // the bath with candles, an aroma bottle and bath bombs
-    '<path d="M1050 400 H1186 Q1188 468 1140 476 H1096 Q1050 468 1050 400 Z" fill="var(--paper)"/><path d="M1044 400 H1192"/><path d="M1072 476 l-8 26 M1164 476 l8 26"/>' +
-    '<path d="M1180 400 V360 q0 -10 -12 -10 h-10" stroke-width=".9"/><path d="M1100 400 q-4 -12 6 -16 q4 -10 14 -4 q10 -6 14 6 q10 4 4 14" stroke-width=".8"/>' +
-    [[1056, 380], [1072, 372]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="9" height="' + (400 - p[1]) + '" rx="2" fill="var(--paper)"/><path d="M' + (p[0] + 4.5) + ' ' + (p[1] - 2) + ' q-4 -6 0 -12 q4 6 0 12" stroke-width=".8"/>'; }).join("") +
-    '<path d="M1196 512 h-30 v-44 h30" stroke-width=".9"/><path d="M1172 468 l3 -18 h10 l3 18" stroke-width=".9"/><path d="M1180 450 l-4 -22 M1182 450 l4 -24" stroke-width=".7"/>' +
-    '<circle cx="1084" cy="500" r="8"/><circle cx="1102" cy="504" r="7"/>' +
-    "</g></svg>";
+    // the bath with candles, an aroma bottle on a stool, bath bombs
+    '<path d="M1046 404 H1176 Q1178 470 1132 478 H1090 Q1046 470 1046 404 Z" fill="var(--paper)"/><path d="M1040 404 H1182"/><path d="M1068 478 l-8 26 M1154 478 l8 26"/>' +
+    [[1054, 382], [1068, 374]].map(function (p) { return '<rect x="' + p[0] + '" y="' + p[1] + '" width="9" height="' + (404 - p[1]) + '" rx="2" fill="var(--paper)"/><path d="M' + (p[0] + 4.5) + ' ' + (p[1] - 3) + ' q-4 -6 0 -12 q4 6 0 12" stroke-width=".8"/>'; }).join("") +
+    '<path d="M1166 512 V478 H1196 V512"/><path d="M1172 478 Q1170 456 1181 450 Q1192 456 1190 478" fill="var(--paper)"/><path d="M1178 450 L1172 428 M1184 450 L1190 426" stroke-width=".8"/>' +
+    '<circle cx="1094" cy="502" r="8"/><circle cx="1114" cy="506" r="6.5"/>' +
+"</g></svg>";
 
   /* ---------- Connect: little drawn signs for each place (my own simple doodles, not the companies' logos) ---------- */
   function platformIcon(label) {
@@ -1335,7 +1335,7 @@
       var owner = EDIT ? '<p class="owner-tools sc-owner">' + projects.map(function (p) {
         return '<button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(p.id) + '">' + esc(p.title) + " · settings</button>";
       }).join("") + '<button type="button" class="mini-btn" data-act="new" data-kind="project">+ New collection</button></p>' : "";
-      return pageHead("ongoing") + all + '<div class="sc-house" data-scene="house">' + SERIAL_HOUSE + covers + "</div>" + owner;
+      return pageHead("ongoing") + all + '<div class="sc-house" data-scene="house">' + '<span class="sc-glow" style="left:24.7%;top:43%"></span><span class="sc-glow fire" style="left:61.8%;top:84%"></span>' + SERIAL_HOUSE + covers + "</div>" + owner;
     },
     ongoing_old: function () {
       var projects = (D.ongoing || {}).projects || [];
