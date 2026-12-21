@@ -1422,3 +1422,5 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
   aspect-ratio: 4 / 5; background: var(--paper); border: 1px solid var(--line); box-sizing: border-box; display: flex; align-items: center; justify-content: center; overflow: hidden; }
 .post-images.n1 .post-img img, .post-images.natural.n1 .post-img img, .book-cover img { width: 100%; height: 100%; object-fit: contain; box-shadow: none; border-radius: 0; }
 .post-images.n1 { max-width: 420px; }
+
+.u-wrap > .u-legend { grid-column: 1; margin-top: -36px; }

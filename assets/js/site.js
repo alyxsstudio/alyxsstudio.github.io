@@ -722,11 +722,11 @@
           '<h3 class="cal-title">' + esc(fmtMonth(month)) + "</h3>" +
           '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month">›</button></div>' +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
-          (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
           "</div>" +
           (EDIT ? '<div class="u-side"><div class="cal-head ag-row"><h3 class="cal-title ag-ghost" aria-hidden="true">&#8203;</h3><div id="agent-ask"></div></div><div class="j-day ag-box"><div id="agent-notes"></div></div></div>'
             : '<div class="u-day" aria-live="polite">' + (sel ? '<h3 class="day-head">' + esc(fmtDay(sel)) + '</h3><ul class="u-list">' + list + "</ul>"
               : '<p class="empty">' + (inMonth.length ? "Pick a day to see what was added." : "Nothing new this month yet.") + "</p>") + "</div>") +
+        (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
         (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") +
         "</div></section>";
     },
