@@ -2044,3 +2044,16 @@ body:has(#main [data-scene]) .page-head .intro { margin: 0; }
 .lv-t { font-size: clamp(10px, 1.15cqw, 14px); } .lv-a, .lv-n { font-size: clamp(9px, .95cqw, 12px); }
 .lv .frame-label { font-size: clamp(9px, .95cqw, 12px); }
 .lv-rope { width: 52%; }
+
+/* one pen everywhere: every line drawn in a picture, and every border that belongs to a picture, the same weight and tone
+   as the calendar's month name and dates */
+:root { --draw: #2f2e2b; }
+.key, .key-slot, .kd-screen, .gs-item.kd, .sc-book.kd, .frame-in, .lv-card, .lib-book > a, .lib-book > button, .lib-book > .lib-spine, .ph-big, .ph-big::before,
+.gs-item.gift, .lib-case, .kn-chat, .room-pick, .kn-pick { border-width: 1.4px !important; border-color: var(--draw) !important; }
+.gs-item.gift { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7.4px var(--draw); }
+.lv .frame-in { box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6.4px var(--draw) !important; }
+.lv .frame.big .frame-in { box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9.4px var(--draw) !important; }
+/* the home page too: the calendar sized so the month fits in the window */
+@media (min-width: 761px) {
+  .u-cell { min-height: 0; height: clamp(44px, calc((100vh - 360px) / 6.2), 82px); }
+}

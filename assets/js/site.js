@@ -1222,18 +1222,16 @@
   /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
      picture fit in the window without scrolling ---------- */
   function fitScreen() {
-    // the whole picture is scaled as one piece (so nothing inside it shifts or overlaps), always from its natural size,
-    // so the result is the same every time the page opens
+    // sized by its width (never by squeezing), worked out from its natural size, once — the same every time
     var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-first, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
     if (!el) return;
     el.style.transform = ""; el.style.marginBottom = ""; el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
     if (window.innerWidth < 760) { el.classList.add("fitted"); return; }
     var r = el.getBoundingClientRect(), top = r.top + window.scrollY;
-    var room = window.innerHeight - top - 24, h = r.height;
+    var room = window.innerHeight - top - 16, h = r.height;
     if (h > room && room > 160) {
-      var k = room / h;
-      el.style.transformOrigin = "top center"; el.style.transform = "scale(" + k.toFixed(4) + ")";
-      el.style.marginBottom = (-(h * (1 - k))).toFixed(1) + "px";
+      el.style.maxWidth = Math.floor(r.width * room / h) + "px";
+      el.style.marginLeft = "auto"; el.style.marginRight = "auto";
     }
     el.classList.add("fitted");
   }
