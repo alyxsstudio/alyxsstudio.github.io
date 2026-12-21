@@ -2057,3 +2057,12 @@ body:has(#main [data-scene]) .page-head .intro { margin: 0; }
 @media (min-width: 761px) {
   .u-cell { min-height: 0; height: clamp(44px, calc((100vh - 360px) / 6.2), 82px); }
 }
+
+/* the pen = the menu's letters (Feed, Serial, Library…): the same ink, the same weight */
+:root { --draw: #111111; }
+.key, .key-slot, .kd-screen, .gs-item.kd, .sc-book.kd, .frame-in, .lv-card, .lib-book > a, .lib-book > button, .lib-book > .lib-spine, .ph-big, .ph-big::before,
+.gs-item.gift, .lib-case, .kn-chat, .room-pick, .kn-pick { border-width: 1.6px !important; }
+.gs-item.gift { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7.6px var(--draw); }
+.lv .frame-in { box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6.6px var(--draw) !important; }
+.lv .frame.big .frame-in { box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9.6px var(--draw) !important; }
+.key-slot { opacity: .25; }
