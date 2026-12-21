@@ -200,7 +200,7 @@
   function header(current) {
     var s = D.settings || {};
     var items = sections().filter(function (x) { return x.in_menu !== false; }).map(function (x) {
-      var cur = x.key === current || (x.key === "daily" && current === "home") || (x.key === "store" && (current === "books" || current === "traces")) ? ' aria-current="page"' : "";
+      var cur = x.key === current || (x.key === "daily" && current === "home") || (x.key === "store" && current === "books") || (x.key === "write" && current === "traces") ? ' aria-current="page"' : "";
       return '<li><a href="' + esc(href(x.key)) + '"' + cur + ">" + esc(x.title || x.key) + "</a></li>";
     }).join("");
     return (
@@ -988,8 +988,8 @@
     return '<span class="dev dev-' + k + '">' + svg + (inner == null ? "" : '<span class="scr">' + inner + "</span>") + "</span>";
   }
 
-  /* ---------- the hand-drawn pen: every line, box and circle in a drawing (svg.doodle) is redrawn as a loose, slightly
-     wobbly pencil line (rough.js), like the logo and the picture dictionary — never ruler-straight ---------- */
+  /* ---------- the pen: every line, box and circle in a drawing (svg.doodle) is redrawn by hand (rough.js) — one clean,
+     confident line with only a touch of a living hand, never ruler-stiff and never scratchy ---------- */
   function doodle(root) {
     if (!window.rough || !root) return;
     var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
@@ -998,7 +998,7 @@
       var seed = 1 + (n++ * 37) % 900;
       Array.prototype.slice.call(svg.querySelectorAll("path, rect, circle, ellipse, line")).forEach(function (el, k) {
         var sw = parseFloat(el.getAttribute("stroke-width") || (el.closest("[stroke-width]") || svg).getAttribute("stroke-width") || 1.2) || 1.2;
-        var o = { roughness: 1.15, bowing: 1.4, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: sw < 1, preserveVertices: false }, d;
+        var o = { roughness: 0.28, bowing: 0.7, strokeWidth: sw, stroke: "currentColor", seed: seed + k, disableMultiStroke: true, preserveVertices: true, curveFitting: 0.98 }, d;
         try {
           var t = el.tagName.toLowerCase(), A = function (x) { return parseFloat(el.getAttribute(x) || 0); };
           if (t === "rect") {
@@ -1024,13 +1024,40 @@
   }
   window.AlyxDoodle = doodle;
 
+  /* ---------- Gift Shop: a train table, a station bench, a canvas tote, the shop's rail ---------- */
+  var GS = (function () {
+    var W = function (body) { return '<svg class="doodle gs-draw" viewBox="0 0 600 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' + body + "</g></svg>"; };
+    return {
+      // a British train: a big window with hills going by, a little table, a coffee
+      train: W('<rect x="90" y="40" width="420" height="190" rx="40"/><path d="M110 190 Q180 140 250 176 Q330 120 420 168 Q460 150 490 170" stroke-width=".9"/>' +
+        '<path d="M150 150 V116"/><circle cx="150" cy="104" r="16" stroke-width=".9"/><path d="M380 120 l40 -8 M396 128 l30 -6" stroke-width=".7"/>' +
+        '<path d="M40 40 V380 M560 40 V380" stroke-width=".9"/><path d="M60 280 Q60 250 90 250 H120 V380"/><path d="M540 280 Q540 250 510 250 H480 V380"/>' +
+        '<path d="M150 292 H450 Q458 292 456 300 L452 306 H148 L144 300 Q142 292 150 292 Z" fill="var(--paper)"/><path d="M300 306 V400 M260 400 H340"/>' +
+        '<path d="M188 290 l-3 -26 h22 l-3 26" fill="var(--paper)"/><path d="M207 270 q10 0 8 8 q-2 6 -10 4"/><path d="M190 256 q-4 -8 0 -14 M198 256 q-4 -8 0 -14" stroke-width=".7"/>'),
+      // a station: the big arched roof, the clock, a bench
+      station: W('<path d="M30 230 Q30 30 300 30 Q570 30 570 230"/><path d="M90 230 Q90 80 300 80 Q510 80 510 230" stroke-width=".8"/>' +
+        '<path d="M300 30 V230 M160 52 V230 M440 52 V230" stroke-width=".6"/><path d="M300 92 V110"/><circle cx="300" cy="134" r="24" fill="var(--paper)"/><path d="M300 134 V120 M300 134 L310 140" stroke-width=".9"/>' +
+        '<path d="M20 400 H580"/><path d="M110 300 Q110 290 120 290 H480 Q490 290 490 300 V312 H110 Z" fill="var(--paper)"/><path d="M120 262 H480 V290 H120 Z" fill="var(--paper)"/>' +
+        '<path d="M140 312 V398 M460 312 V398 M300 312 V398" />'),
+      // a canvas tote bag
+      tote: W('<path d="M150 190 L130 392 Q130 400 140 400 H460 Q470 400 470 392 L450 190 Z" fill="var(--paper)"/>' +
+        '<path d="M210 190 Q210 70 300 70 Q390 70 390 190"/><path d="M228 190 Q228 88 300 88 Q372 88 372 190" stroke-width=".8"/>' +
+        '<path d="M150 214 H450" stroke-width=".7" stroke-dasharray="4 6"/><path d="M20 404 H580" stroke-width=".9"/>'),
+      // the shop's rail: hangers, a shelf for hats and bags
+      rail: W('<path d="M60 70 H540 M80 70 V400 M520 70 V400"/><path d="M40 400 H560"/>' +
+        [150, 246, 342, 438].map(function (x) { return '<path d="M' + x + ' 70 q0 -12 8 -12 q8 0 8 8 q0 8 -8 12 l-46 22 h92 l-46 -22"/>'; }).join("") +
+        '<path d="M100 330 H500 M100 330 V400 M500 330 V400"/>' +
+        '<path d="M140 330 Q140 300 170 300 Q200 300 200 330 M128 330 H212" stroke-width=".9"/><path d="M380 330 l6 -34 h44 l6 34 z M396 296 q12 -18 24 0" stroke-width=".9"/>')
+    };
+  })();
+
   /* ---------- Serial: the white house — a sunny study on the left, a bedroom at night on the right ---------- */
   var SERIAL_HOUSE = '<svg class="doodle sc-draw" viewBox="0 0 1200 560" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the house: floor, ceiling, and an arched doorway between the two rooms
     '<path d="M10 512 H1190"/><path d="M10 24 H1190"/><path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
     // day: a big window onto the garden — a tree, flowers, the sun
     '<rect x="56" y="62" width="380" height="276" rx="10"/><path d="M182 62 V338 M308 62 V338 M56 210 H436" stroke-width=".9"/>' +
-    '<circle cx="372" cy="118" r="18"/><path d="M372 88 v-10 M398 100 l7 -7 M402 124 h10 M346 100 l-7 -7" stroke-width=".9"/>' +
+    '<circle cx="372" cy="118" r="18"/><circle cx="366" cy="114" r="1.6" fill="currentColor"/><circle cx="378" cy="114" r="1.6" fill="currentColor"/><path d="M364 122 q8 7 16 0" stroke-width=".9"/><path d="M372 88 v-10 M398 100 l7 -7 M402 124 h10 M346 100 l-7 -7" stroke-width=".9"/>' +
     '<path d="M128 330 V246"/><circle cx="110" cy="214" r="30"/><circle cx="148" cy="206" r="34"/><circle cx="128" cy="176" r="30"/>' +
     [[230, 312], [262, 300], [292, 318], [336, 306], [404, 316]].map(function (p) { return '<path d="M' + p[0] + ' 338 V' + p[1] + '"/><circle cx="' + p[0] + '" cy="' + (p[1] - 8) + '" r="5"/><circle cx="' + (p[0] - 8) + '" cy="' + (p[1] - 8) + '" r="4" stroke-width=".8"/><circle cx="' + (p[0] + 8) + '" cy="' + (p[1] - 8) + '" r="4" stroke-width=".8"/><circle cx="' + p[0] + '" cy="' + (p[1] - 16) + '" r="4" stroke-width=".8"/>'; }).join("") +
     // the armchair
@@ -1046,7 +1073,7 @@
     '<path d="M228 506 Q248 500 268 506 M248 504 V218"/><path d="M222 220 L234 182 H262 L274 220 Z" fill="var(--paper)"/>' +
     '<path d="M222 236 l-22 50 M236 238 l-10 56 M260 238 l10 56 M274 236 l22 50" stroke-width=".7" stroke-dasharray="3 7"/>' +
     // night: a small window with the moon and stars
-    '<rect x="716" y="70" width="120" height="140" rx="60" /><path d="M790 120 q-24 10 -14 34 q10 18 32 10 q-26 -4 -18 -44 z"/>' +
+    '<rect x="716" y="70" width="120" height="140" rx="60" /><path d="M790 120 q-24 10 -14 34 q10 18 32 10 q-26 -4 -18 -44 z"/><path d="M786 140 q3 3 6 0" stroke-width=".8"/><path d="M820 120 q4 -4 8 0 M826 110 q3 -3 6 0" stroke-width=".7"/>' +
     '<path d="M742 104 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 z" stroke-width=".8"/><circle cx="760" cy="176" r="1.6"/><circle cx="812" cy="96" r="1.6"/>' +
     // the fireplace beside the bed, a little fire
     '<path d="M700 512 V334 H782 V512" fill="var(--paper)"/><path d="M692 334 H790"/><path d="M712 512 V420 Q712 384 741 384 Q770 384 770 420 V512" stroke-width=".9"/>' +
@@ -1350,15 +1377,30 @@
       // a museum gift shop, drawn like a greeting card: a striped awning, a bookcase with my published books, a table of
       // things. Tap the bookcase for the books (each opens its own page, as before); tap the table for everything else.
       var r = hash(), books = (D.books || {}).items || [];
-      if (r === "press") { STATE.inShop = true; var pr = render.traces(); STATE.inShop = false;
-        return '<p class="reader-back"><a href="#">← ' + esc(title("store")) + "</a></p>" + '<h2 class="shop-h">' + esc(title("traces")) + "</h2>" + pr; }
       if (r !== "books" && r !== "things") {
-        return pageHead("store") + '<div class="shop">' +
-          '<div class="rooms rooms-shop">' +
-            '<div class="room-wrap room-books"><a class="room" href="#books" aria-label="Published books" title="Published books">' + device("bookcase", shopCovers(books)) + "</a>" + (EDIT ? '<a class="room-plus" href="' + esc(href("books")) + '" aria-label="Books">+</a>' : "") + "</div>" +
-            '<div class="room-wrap room-things"><a class="room" href="#things" aria-label="Things" title="Things">' + device("gifts") + "</a>" + (EDIT ? '<button type="button" class="room-plus" data-act="item" data-file="store" aria-label="New item">+</button>' : "") + "</div>" +
-            '<div class="room-wrap room-press"><a class="room" href="#press" aria-label="Press" title="Press">' + device("press") + "</a>" + (EDIT ? '<a class="room-plus" href="' + esc(href("traces")) + '" aria-label="Press">+</a>' : "") + "</div>" +
-          "</div></div>";
+        // not one shop but a few places where my books really live — on a train table, on a station bench, tucked in a
+        // canvas tote — and the shop's rail of clothes and bags. Two to a row, no boxes round them.
+        var bk = books.map(function (b, i) { return { b: b, i: i }; }).filter(function (x) { return x.b.image; });
+        var put = function (x, left, top, w, tilt, kindle) {
+          if (!x) return "";
+          return '<a class="gs-item' + (kindle ? " kindle" : "") + '" href="' + esc(href("books", "b-" + x.i)) + '" title="' + esc(x.b.title || "") + '" style="left:' + left + "%;top:" + top + "%;width:" + w + "%;--tilt:" + tilt + 'deg"><img src="' + esc(asset(x.b.image)) + '" alt="' + esc(x.b.title || "") + '"></a>';
+        };
+        var its = (D.store || {}).items || [];
+        var rail = [[22, 42], [38, 44], [54, 42], [70, 44]].map(function (p, n) {
+          var it = its[n];
+          if (!it) return "";
+          return '<a class="gs-item gs-hang" href="' + esc(it.url || "#things") + '"' + (it.url ? ' target="_blank" rel="noopener"' : "") + ' title="' + esc(it.title || "") + '" style="left:' + p[0] + "%;top:" + p[1] + '%;width:13%">' +
+            (it.image ? '<img src="' + esc(asset(it.image)) + '" alt="">' : "") + "</a>";
+        }).join("");
+        var scene = function (key, svg, items, plus) {
+          return '<div class="gs-scene gs-' + key + '">' + svg + items + (plus || "") + "</div>";
+        };
+        return pageHead("store") + '<div class="gs-grid">' +
+          scene("train", GS.train, put(bk[0], 50, 66, 14, -4, true) + put(bk[1], 66, 67, 11, 6)) +
+          scene("station", GS.station, put(bk[1] || bk[0], 30, 64, 11, -8) + put(bk[2] || bk[0], 66, 63, 12, 5, true)) +
+          scene("tote", GS.tote, bk.slice(0, 3).map(function (x, n) { return put(x, [40, 52, 63][n], [44, 40, 45][n], 13, [-10, 2, 12][n]); }).join("")) +
+          scene("rail", GS.rail, rail, (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") + '<a class="gs-all" href="#things" aria-label="Everything in the shop"></a>') +
+          "</div>";
       }
       if (r === "books") {
         return '<p class="reader-back"><a href="#">← ' + esc(title("store")) + "</a></p>" + '<h2 class="shop-h">' + esc(title("books")) + "</h2>" +
@@ -1418,7 +1460,9 @@
 
     write: function () {
       if (!EDIT) return '<div class="page-head"><h1>Private</h1><p class="intro">This page is only for the studio\'s owner.</p></div>';
-      return '<div id="writer" class="writer"></div>';
+      // the library: my articles on the bookcase (drawn by writer.js), and below it what has come out — published papers, talks, press
+      STATE.inShop = true; var pr = (D.traces && (D.traces.items || []).length) || EDIT ? render.traces() : ""; STATE.inShop = false;
+      return '<div id="writer" class="writer"></div>' + (pr ? '<section class="lib-press"><h2 class="shop-h">' + esc(title("traces")) + "</h2>" + pr + "</section>" : "");
     },
 
     locked: function () {

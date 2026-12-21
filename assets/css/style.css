@@ -1556,7 +1556,7 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .ph-cell:hover .ph-ed { opacity: 1; }
 
 /* all the drawings (rooms, shop, library, museum, phone, mailbox): soft grey pencil lines like the calendar's, no colour */
-:root { --draw: #c2c1bb; }
+:root { --draw: #a9a8a2; }
 .dev, .room, .lib, .museum, .shop, .contact-scene { color: var(--draw); }
 .lib-desk { border-top-color: var(--draw); border-top-width: 1.3px; }
 .lib-desk::before, .lib-desk::after { border-color: var(--draw); border-width: 1.3px; }
@@ -1635,13 +1635,30 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 /* Serial: the white house — the drawing, with my serials' covers lying about the rooms */
 .sc-house { position: relative; margin: 24px 0 30px; color: var(--draw); }
 .sc-draw { display: block; width: 100%; height: auto; overflow: visible; }
-.sc-book { position: absolute; width: 7.4%; transform: translate(-50%, -100%) rotate(var(--tilt, 0deg)); transition: transform .25s ease; z-index: 2; }
+.sc-book { position: absolute; width: 5.2%; transform: translate(-50%, -100%) rotate(var(--tilt, 0deg)); transition: transform .25s ease; z-index: 2; }
 .sc-book:hover { transform: translate(-50%, -106%) rotate(0deg) scale(1.08); }
 .sc-book img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-left: 3px double var(--line); border-radius: 2px 7px 7px 2px; background: var(--paper);
   box-shadow: 2px 2px 0 -1px var(--paper), 2px 2px 0 0 var(--line); }
 .sc-blank { display: block; aspect-ratio: 3 / 4; border: 1px dashed var(--line); border-radius: 2px 7px 7px 2px; }
 .sc-owner { justify-content: center; }
-.sc-book.kindle { width: 8.2%; padding: 6% 0 0; }
+.sc-book.kindle { width: 5.8%; }
 .sc-book.kindle::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--draw); border-radius: 9px; background: var(--paper); z-index: -1; }
 .sc-book.kindle img, .sc-book.kindle .sc-blank { width: 82%; margin: 0 auto 14%; border: 1px solid var(--line); border-radius: 2px; box-shadow: none; }
 .sc-book.kindle { padding: 9% 0 0; }
+
+/* Gift Shop: places where the books live, and the shop's rail — two to a row, nothing boxed in */
+.gs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 6vw, 80px) clamp(24px, 5vw, 60px); margin: 26px 0 40px; }
+.gs-scene { position: relative; color: var(--draw); }
+.gs-draw { display: block; width: 100%; height: auto; overflow: visible; }
+.gs-item { position: absolute; z-index: 2; transform: translate(-50%, -100%) rotate(var(--tilt, 0deg)); transition: transform .25s ease; }
+.gs-item:hover { transform: translate(-50%, -104%) rotate(0deg) scale(1.06); }
+.gs-item img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-left: 3px double var(--line); border-radius: 2px 7px 7px 2px; background: var(--paper); box-shadow: 2px 2px 0 -1px var(--paper), 2px 2px 0 0 var(--line); }
+.gs-item.kindle { padding: 7% 7% 18%; box-sizing: border-box; }
+.gs-item.kindle::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--draw); border-radius: 10px; background: var(--paper); z-index: -1; }
+.gs-item.kindle img { border: 1px solid var(--line); border-radius: 2px; box-shadow: none; }
+.gs-hang { transform: translate(-50%, 0); } .gs-hang:hover { transform: translate(-50%, -3%); }
+.gs-hang img { border: 0; box-shadow: none; border-radius: 0; background: none; }
+.gs-all { position: absolute; inset: 10% 10% 22%; z-index: 1; }
+.gs-plus { top: 4%; right: 4%; z-index: 3; }
+.lib-press { margin-top: 50px; }
+@media (max-width: 640px) { .gs-grid { grid-template-columns: 1fr; } }
