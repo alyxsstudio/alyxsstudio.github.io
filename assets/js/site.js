@@ -1124,11 +1124,18 @@
     '<rect x="440" y="70" width="320" height="180" rx="4"/><g class="vw-glow"><path d="M588 142 L622 160 L588 178 Z" stroke-width="1.1"/></g>' +
     '<g class="vw-curtL"><path d="M410 82 Q424 196 412 292 Q436 294 444 276 Q434 186 456 86 Z" fill="var(--paper)"/></g><g class="vw-curtR"><path d="M790 82 Q776 196 788 292 Q764 294 756 276 Q766 186 744 86 Z" fill="var(--paper)"/></g>' +
     '<path d="M380 296 Q600 318 820 296" stroke-width=".9"/>' +
-    // far left: the TV on its stand
-    '<rect x="30" y="110" width="260" height="160" rx="12" fill="var(--paper)"/><rect x="42" y="122" width="236" height="133" rx="3"/><path d="M130 270 L120 290 M190 270 L200 290 M104 292 H216"/>' +
-    // a little table with the iPad; another with the laptop
-    '<rect x="300" y="330" width="100" height="70" rx="9" fill="var(--paper)"/><rect x="309" y="338" width="82" height="54" rx="3" stroke-width=".9"/><path d="M286 408 H414 M298 408 V440 M402 408 V440"/>' +
-    '<rect x="800" y="330" width="100" height="58" rx="6" fill="var(--paper)"/><rect x="807" y="337" width="86" height="44" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="850" cy="359" r="7" stroke-width=".9"/><path d="M850 348 v5" stroke-width=".9"/></g><path d="M790 394 H910 L916 402 H784 Z" fill="var(--paper)"/><path d="M790 408 H910 M800 408 V440 M900 408 V440"/>' +
+    // far left: an old television — a deep rounded box, a curved screen, two knobs, a speaker grille, rabbit ears
+    '<path d="M150 122 L112 60 M150 122 L192 64"/><circle cx="110" cy="56" r="4"/><circle cx="194" cy="60" r="4"/><g class="vw-signal"><path d="M206 50 q10 10 0 22 M218 42 q18 18 0 38" stroke-width=".9"/></g>' +
+    '<rect x="30" y="122" width="262" height="164" rx="24" fill="var(--paper)"/><rect x="44" y="136" width="188" height="136" rx="20"/>' +
+    '<circle cx="262" cy="160" r="11"/><path d="M262 152 v8" stroke-width=".9"/><circle cx="262" cy="196" r="11"/><path d="M256 196 h8" stroke-width=".9"/><path d="M248 226 h28 M248 238 h28 M248 250 h28 M248 262 h28" stroke-width=".8"/>' +
+    '<path d="M64 286 L54 304 M258 286 L268 304"/>' +
+    // a tablet on its folding stand, its pencil lying beside it
+    '<path d="M396 398 L420 346" stroke-width="1.1"/><rect x="296" y="328" width="104" height="72" rx="10" fill="var(--paper)"/><rect x="304" y="336" width="88" height="56" rx="4" stroke-width=".9"/><circle cx="348" cy="332" r="1.6" fill="currentColor"/>' +
+    '<rect x="408" y="398" width="40" height="5" rx="2.5" transform="rotate(-8 428 400)" stroke-width=".9"/><path d="M270 408 H460 M282 408 V440 M448 408 V440"/>' +
+    // a laptop open, its keyboard and trackpad showing
+    '<rect x="796" y="318" width="108" height="72" rx="6" fill="var(--paper)"/><rect x="803" y="325" width="94" height="58" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="850" cy="354" r="7" stroke-width=".9"/><path d="M850 343 v5" stroke-width=".9"/></g>' +
+    '<path d="M790 390 H910 L928 418 H772 Z" fill="var(--paper)"/><path d="M798 398 H902 M794 404 H906 M790 410 H910" stroke-width=".6" stroke-dasharray="3 3"/><rect x="834" y="411" width="32" height="5" rx="1.5" stroke-width=".7"/>' +
+    '<path d="M760 424 H940 M774 424 V452 M926 424 V452"/>' +
     // far right: the phone on its stand on a small table
     '<rect x="1040" y="160" width="90" height="170" rx="15" fill="var(--paper)"/><rect x="1048" y="178" width="74" height="132" rx="4"/><rect x="1075" y="165" width="20" height="5" rx="2.5"/><path d="M1060 330 L1052 346 M1110 330 L1118 346"/><path d="M1010 348 H1160 M1024 348 V400 M1146 348 V400"/>' +
     // your recliner: its two soft arms, a blanket over your feet up on the footrest; snacks on the left arm
@@ -1571,10 +1578,10 @@
         var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" href="#' + (k === "ipad" || k === "laptop" ? "tv" : k) + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
         var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
-          S("vw-tv", 3.5, 24.4, 19.67, 26.6, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 25.75, 67.6, 6.83, 10.8, screenThumbs("ipad", rooms.tv)) +
-          S("vw-laptop", 67.25, 67.4, 7.17, 8.8, '<span class="scr-empty"></span>') + S("vw-phone", 87.33, 35.6, 6.17, 26.4, screenThumbs("phone", rooms.phone)) +
+          S("vw-tv", 3.67, 27.2, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 25.33, 67.2, 7.33, 11.2, screenThumbs("ipad", rooms.tv)) +
+          S("vw-laptop", 66.92, 65, 7.83, 11.6, '<span class="scr-empty"></span>') + S("vw-phone", 87.33, 35.6, 6.17, 26.4, screenThumbs("phone", rooms.phone)) +
           S("vw-stage", 36.67, 14, 26.67, 36, "") +
-          Z("tv", 2, 20, 22, 40, "Videos") + Z("ipad", 23.5, 64, 11, 20, "Videos") + Z("laptop", 64.5, 64, 11, 18, "Videos") + Z("phone", 85, 30, 11, 42, "Short videos") + Z("cinema", 33, 2, 34, 58, "Long films") +
+          Z("tv", 2, 20, 22, 40, "Videos") + Z("ipad", 23, 64, 15, 22, "Videos") + Z("laptop", 63.5, 62, 15, 24, "Videos") + Z("phone", 85, 30, 11, 42, "Short videos") + Z("cinema", 33, 2, 34, 58, "Long films") +
           (EDIT ? ["phone", "tv", "cinema"].map(function (k) { return roomPlus("watch", k).replace('class="room-plus"', 'class="room-plus vw-plus vw-plus-' + k + '"'); }).join("") : "") + "</div>";
       }
       var list = rooms[r], at = Math.min(STATE["room_" + r] || 0, Math.max(0, list.length - 1)), cur = list[at];
