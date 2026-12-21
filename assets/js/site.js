@@ -1376,22 +1376,26 @@
       if (EDIT && h === "inspiration") return back + '<h2 class="shop-h">Inspiration · only you</h2><div id="inspo" class="inspo"></div>';
       var open = (h.match(/^s-(.+)$/) || [])[1], album = open && series.filter(function (x) { return x.id === open; })[0];
       if (!album) {
-        var kinds = []; series.forEach(function (s) { var k = s.kind || "Other"; if (kinds.indexOf(k) < 0) kinds.push(k); });
-        var walls = kinds.map(function (k, w) {
-          var ss = series.filter(function (s) { return (s.kind || "Other") === k; });
-          return '<section class="wall" aria-label="' + esc(k) + '"><div class="wall-frames">' + ss.map(function (s, n) {
-            var imgs = list(s.images), cover = s.cover || (imgs[0] || {}).image;
-            return '<a class="frame" href="#s-' + esc(s.id) + '" style="--tilt:' + [-1.4, 1, -0.6, 1.6, -1][n % 5] + 'deg">' +
-              '<span class="frame-in">' + (cover ? '<img src="' + esc(asset(cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + "</span>" +
-              '<span class="frame-label">' + esc(s.title) + (s.hidden ? " · hidden" : "") + "</span></a>";
-          }).join("") + (EDIT && w === 0 ? '<button type="button" class="frame frame-new" data-act="new" data-kind="visual" data-id="__new" aria-label="New series"><span class="frame-in"><span>+</span></span></button>' : "") +
-            "</div></section>";
+        // one hall, like standing before the Mona Lisa: the first series hangs alone on the far wall behind a rope, the
+        // others line the walls to the left and right, all around you. Tap a frame to step into that series.
+        var fr = series.map(function (s) {
+          var imgs = list(s.images);
+          return { href: "#s-" + s.id, cover: s.cover || (imgs[0] || {}).image, title: s.title + (s.hidden ? " · hidden" : "") };
         });
-        if (EDIT) walls.push('<section class="wall" aria-label="Inspiration"><div class="wall-frames"><a class="frame frame-cork" href="#inspiration" style="--tilt:-1deg"><span class="frame-in"><span class="cork-pins"></span></span>' +
-          '<span class="frame-label">Inspiration · only you</span></a></div></section>');
-        return pageHead("visual") + '<div class="museum-wrap">' +
-          (walls.length > 1 ? '<button type="button" class="nb-arrow mus-prev" data-act="wall" data-dir="-1" aria-label="Previous wall">‹</button><button type="button" class="nb-arrow mus-next" data-act="wall" data-dir="1" aria-label="Next wall">›</button>' : "") +
-          '<div class="museum">' + walls.join("") + "</div></div>";
+        if (EDIT) fr.push({ href: "#inspiration", cover: "", title: "Inspiration · only you", cork: true });
+        var frame = function (x, big) {
+          return '<a class="frame' + (big ? " big" : "") + (x.cork ? " frame-cork" : "") + '" href="' + x.href + '"><span class="frame-in">' +
+            (x.cover ? '<img src="' + esc(asset(x.cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + '</span><span class="frame-label">' + esc(x.title) + "</span></a>";
+        };
+        var main = fr[0], rest = fr.slice(1), L = [], R = [], B = [];
+        rest.forEach(function (x, n) { (n % 2 ? R : L).length < 4 && (n % 2 ? R : L).push(x) || B.push(x); });
+        var add = EDIT ? '<button type="button" class="frame frame-new" data-act="new" data-kind="visual" data-id="__new" aria-label="New series"><span class="frame-in"><span>+</span></span></button>' : "";
+        return pageHead("visual") + '<div class="lv" data-scene="hall">' +
+          '<div class="lv-wall lv-left">' + L.map(function (x) { return frame(x); }).join("") + "</div>" +
+          '<div class="lv-wall lv-back"><div class="lv-row">' + B.slice(0, 1).map(function (x) { return frame(x); }).join("") + (main ? frame(main, true) : "") + B.slice(1, 2).map(function (x) { return frame(x); }).join("") + "</div>" +
+            '<svg class="doodle lv-rope" viewBox="0 0 400 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M40 68 V18 M360 68 V18"/><circle cx="40" cy="14" r="5"/><circle cx="360" cy="14" r="5"/><path d="M28 68 H52 M348 68 H372"/><path d="M44 18 Q200 64 356 18"/></g></svg></div>' +
+          '<div class="lv-wall lv-right">' + R.map(function (x) { return frame(x); }).join("") + add + "</div>" +
+          "</div>";
       }
       var html = [album].map(function (s) {
         var imgs = list(s.images);

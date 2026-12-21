@@ -1700,3 +1700,21 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .sc-book.kindle img, .sc-book.kindle .sc-blank, .gs-item.kindle img { width: 100%; margin: 0; }
 .sc-book.kindle::before, .gs-item.kindle::before { border: 1.6px solid var(--draw); border-radius: 8px; }
 .sc-book.kindle::after, .gs-item.kindle::after { content: "kindle"; position: absolute; left: 0; right: 0; bottom: 5%; text-align: center; font-family: var(--sans); font-size: clamp(7px, 0.75vw, 11px); letter-spacing: .02em; color: var(--draw); }
+
+/* Gallery: one hall — the far wall holds the main picture behind a rope, the side walls turn in towards you */
+.lv { position: relative; width: 100%; aspect-ratio: 1000 / 560; perspective: 720px; perspective-origin: 50% 42%; margin-top: 4px; color: var(--draw); overflow: hidden; }
+.lv-wall { position: absolute; top: 6%; height: 70%; box-sizing: border-box; }
+.lv-back { left: 26%; width: 48%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2%; }
+.lv-row { display: flex; align-items: center; justify-content: center; gap: 8%; width: 100%; }
+.lv-rope { width: 70%; height: auto; overflow: visible; }
+.lv-left, .lv-right { width: 30%; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 8% 10%; padding: 2% 6%; align-items: center; justify-items: center; }
+.lv-left { left: -4%; transform-origin: 100% 50%; transform: rotateY(46deg); }
+.lv-right { right: -4%; transform-origin: 0% 50%; transform: rotateY(-46deg); }
+.lv .frame { transform: none; gap: 6px; }
+.lv .frame:hover { transform: translateY(-4px); }
+.lv .frame::after { content: none; }
+.lv .frame-in { width: min(100%, 120px); padding: 8%; }
+.lv .frame.big .frame-in { width: clamp(140px, 18vw, 230px); box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9px var(--line), 0 14px 26px -18px rgba(0,0,0,.35); }
+.lv .frame.big::before { content: ""; position: absolute; left: -60%; right: -60%; top: -30%; bottom: -10%; z-index: -1; background: radial-gradient(ellipse at 50% 20%, rgba(0,0,0,.04), transparent 65%); }
+.lv .frame-label { font-size: calc(var(--u) * 11); }
+.lv-row > .frame:not(.big) .frame-in { width: clamp(70px, 8vw, 110px); }
