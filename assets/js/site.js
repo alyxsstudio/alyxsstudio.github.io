@@ -692,10 +692,8 @@
   var BLOCK = {
     updates: function (b, s, i) {
       var by = activity(), days = Object.keys(by).sort();
-      var months = {}; days.forEach(function (d) { months[d.slice(0, 7)] = 1; }); months[today().slice(0, 7)] = 1;
-      months = Object.keys(months).sort();
-      var month = STATE.uMonth && months.indexOf(STATE.uMonth) > -1 ? STATE.uMonth : months[months.length - 1];
-      var mi = months.indexOf(month);
+      // any month, past or future, one step at a time (empty months are fine)
+      var month = /^\d{4}-\d{2}$/.test(STATE.uMonth || "") ? STATE.uMonth : today().slice(0, 7);
       var inMonth = days.filter(function (d) { return d.slice(0, 7) === month; });
       var sel = STATE.uDay && STATE.uDay.slice(0, 7) === month ? STATE.uDay : "";   // nothing opens until you pick a day
       var parts = month.split("-"), y = +parts[0], m = +parts[1];
@@ -719,9 +717,9 @@
       }).join("") : "";
       return '<section class="block updates">' + blockHead(b.title || "Updates", null, null, bt(b, i)) +
         '<div class="u-wrap"><div class="u-cal-col"><div class="cal-head">' +
-          '<button type="button" class="cal-arrow" data-act="u-month" data-dir="-1" aria-label="Previous month"' + (mi <= 0 ? " disabled" : "") + ">‹</button>" +
+          '<button type="button" class="cal-arrow" data-act="u-month" data-dir="-1" aria-label="Previous month">‹</button>' +
           '<h3 class="cal-title">' + esc(fmtMonth(month)) + "</h3>" +
-          '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month"' + (mi >= months.length - 1 ? " disabled" : "") + ">›</button></div>" +
+          '<button type="button" class="cal-arrow" data-act="u-month" data-dir="1" aria-label="Next month">›</button></div>' +
           '<div class="u-cal">' + ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(function (w) { return '<span class="cal-wd">' + w + "</span>"; }).join("") + cells + "</div>" +
           (legend ? '<p class="u-legend">' + legend + "</p>" : "") +
           (EDIT && sel ? '<div class="u-day u-day-below" aria-live="polite"><h3 class="day-head">' + esc(fmtDay(sel)) + "</h3>" + (list ? '<ul class="u-list">' + list + "</ul>" : "") + '<div id="agent-day"></div></div>' : "") + "</div>" +
@@ -914,9 +912,9 @@
       STATE.month = month;
       var ms = monthsWithPosts(), mi = ms.indexOf(month);
       var nav = '<div class="cal-head">' +
-        '<button type="button" class="cal-arrow" data-act="month" data-dir="-1" aria-label="Previous month"' + (mi <= 0 ? " disabled" : "") + ">‹</button>" +
+        '<button type="button" class="cal-arrow" data-act="month" data-dir="-1" aria-label="Previous month">‹</button>' +
         '<h2 class="cal-title">' + esc(fmtMonth(month)) + "</h2>" +
-        '<button type="button" class="cal-arrow" data-act="month" data-dir="1" aria-label="Next month"' + (mi === -1 || mi >= ms.length - 1 ? " disabled" : "") + ">›</button></div>";
+        '<button type="button" class="cal-arrow" data-act="month" data-dir="1" aria-label="Next month">›</button></div>';
       var dayPosts = byDay[sel] || [];
       var panel = '<section class="day-panel" aria-live="polite"><h2 class="day-head">' + esc(fmtDay(sel)) + "</h2>" +
         (EDIT ? '<div id="journal-day"></div><h3 class="block-title j-pub">Public posts · everyone can see</h3>' : "") +
@@ -1375,19 +1373,21 @@
     if (act === "lightbox") { e.preventDefault(); var items = lightboxItems(t.getAttribute("data-src")); if (items.length) openLightbox(items, +t.getAttribute("data-i") || 0); }
     if (act === "share") { e.preventDefault(); share(t.getAttribute("data-to"), t.getAttribute("data-id"), t); }
     if (act === "month") {
-      var ms = monthsWithPosts(), i = ms.indexOf(STATE.month) + (+t.getAttribute("data-dir"));
-      if (ms[i]) { STATE.month = ms[i]; history.replaceState(null, "", location.pathname + location.search); draw(true); }
+      // any month, past or future
+      var pm2 = String(STATE.month || today().slice(0, 7)).split("-"), nd2 = new Date(+pm2[0], +pm2[1] - 1 + (+t.getAttribute("data-dir")), 1);
+      STATE.month = nd2.getFullYear() + "-" + (nd2.getMonth() < 9 ? "0" : "") + (nd2.getMonth() + 1);
+      history.replaceState(null, "", location.pathname + location.search); draw(true);
     }
     if (act === "more-posts") { STATE.dailyLimit = (STATE.dailyLimit || 30) + 30; draw(true); }
     if (act === "book-cat") { STATE.bookCat = t.getAttribute("data-val"); draw(true); }
     if (act === "store-cat") { STATE.storeCat = t.getAttribute("data-val"); draw(true); }
     if (act === "visual-kind") { STATE.visualKind = t.getAttribute("data-val"); draw(true); }
-    if (act === "u-day") { STATE.uDay = t.getAttribute("data-day"); draw(true); }
-    if (act === "u-month") {
-      var bym = activity(), ms2 = {}; Object.keys(bym).forEach(function (d) { ms2[d.slice(0, 7)] = 1; }); ms2[today().slice(0, 7)] = 1;
-      var ml = Object.keys(ms2).sort(), cur2 = STATE.uMonth && ml.indexOf(STATE.uMonth) > -1 ? STATE.uMonth : ml[ml.length - 1];
-      var nx = ml[ml.indexOf(cur2) + (+t.getAttribute("data-dir"))];
-      if (nx) { STATE.uMonth = nx; STATE.uDay = ""; draw(true); }
+    // a day opens below the calendar; the same day again (or the logo) closes it
+    if (act === "u-day") { var dd = t.getAttribute("data-day"); STATE.uDay = STATE.uDay === dd ? "" : dd; draw(true); }
+    if (act === "u-month") {   // a month back or forward, as far as you like
+      var cur2 = /^\d{4}-\d{2}$/.test(STATE.uMonth || "") ? STATE.uMonth : today().slice(0, 7), pm = cur2.split("-");
+      var nd = new Date(+pm[0], +pm[1] - 1 + (+t.getAttribute("data-dir")), 1);
+      STATE.uMonth = nd.getFullYear() + "-" + (nd.getMonth() < 9 ? "0" : "") + (nd.getMonth() + 1); STATE.uDay = ""; draw(true);
     }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
     if (act === "listen-cat") { STATE.listenCat = t.getAttribute("data-val"); draw(true); }
