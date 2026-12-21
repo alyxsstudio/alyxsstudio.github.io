@@ -171,13 +171,15 @@
       var s = document.createElement("script"); s.src = root + "assets/js/vendor/leaflet/leaflet.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s);
     });
   }
-  function dayInto(el, day, root) {
+  function dayInto(el, day, root, done) {
     if (!el || !day) return;
+    done = done || function () {};
     loadMonth(day.slice(0, 7)).then(function (m) {
       var x = m.days && m.days[day];
       if (!el.isConnected) return;
-      if (!x || (!x.paths.length && !x.visits.length)) { el.innerHTML = ""; return; }
-      el.innerHTML = '<h4>Where you went</h4><p class="j-hint">' + esc(summary(x)) + '</p><div class="pl-map" role="img" aria-label="Map of where you went"></div>';
+      if (!x || (!x.paths.length && !x.visits.length)) { el.innerHTML = ""; done(false); return; }
+      done(true);
+      el.innerHTML = '<p class="j-hint">' + esc(summary(x)) + '</p><div class="pl-map" role="img" aria-label="Map of where you went"></div>';
       return loadLeaflet(root).then(function () {
         var box = el.querySelector(".pl-map"); if (!box) return;
         var map = window.L.map(box, { zoomControl: false, attributionControl: true, scrollWheelZoom: false });

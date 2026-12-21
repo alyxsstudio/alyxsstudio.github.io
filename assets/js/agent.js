@@ -70,6 +70,50 @@
     return J().loadSettings().then(function () { return Promise.all(months(6).map(J().loadMonth)); }).then(borrowKey).then(function () { A.ready = true; });
   }
 
+  /* ---------- what your mail and calendar say (from the mini-program in your Google account) ----------
+     journal/sources/YYYY-MM.json: per day, per account { mail: { received, sent, min }, events: [{ t, title, kind, where }] } */
+  var SRC = {};
+  function loadSources() {
+    var out = [], t = new Date();
+    for (var i = -1; i <= 3; i++) { var d = new Date(t.getFullYear(), t.getMonth() + i, 1); out.push(d.getFullYear() + "-" + pad(d.getMonth() + 1)); }
+    return Promise.all(out.map(function (m) {
+      return window.AlyxEditor.priv.read("journal/sources/" + m + ".json").then(function (r) { SRC[m] = (r && r.data && r.data.days) || {}; }).catch(function () { SRC[m] = {}; });
+    }));
+  }
+  var KIND = { flight: "✈️", stay: "🏨", meeting: "💻", event: "📅" };
+  function srcDay(d) {
+    var x = (SRC[d.slice(0, 7)] || {})[d] || {}, ev = [], mail = { received: 0, sent: 0, min: 0 }, any = false;
+    Object.keys(x).forEach(function (acct) {
+      (x[acct].events || []).forEach(function (e) { ev.push(e); });
+      if (x[acct].mail) { any = true; ["received", "sent", "min"].forEach(function (k) { mail[k] += +x[acct].mail[k] || 0; }); }
+    });
+    ev.sort(function (a, b) { return (a.t || "") < (b.t || "") ? -1 : 1; });
+    return { events: ev, mail: any ? mail : null };
+  }
+  function srcMarks(d) {
+    var seen = {}, out = "";
+    srcDay(d).events.forEach(function (e) { var m = KIND[e.kind] || "📅"; if (!seen[m] && Object.keys(seen).length < 2) { seen[m] = 1; out += '<span class="j-m" title="' + esc(e.title) + '">' + m + "</span>"; } });
+    return out;
+  }
+  function eventLine(e) {
+    return '<li><span class="j-time">' + esc(e.t || "") + "</span><span>" + (KIND[e.kind] || "📅") + " " + esc(e.title) + (e.where ? ' <span class="j-hint">· ' + esc(e.where) + "</span>" : "") + '</span><span class="j-num"></span><span></span></li>';
+  }
+  function srcHTML(d) {
+    var s = srcDay(d), html = "";
+    if (s.events.length) html += '<h4>Calendar</h4><ul class="j-list">' + s.events.map(eventLine).join("") + "</ul>";
+    if (s.mail && (s.mail.sent || s.mail.received)) html += '<p class="j-hint">Email · ' + s.mail.sent + " sent · " + s.mail.received + " received · about " + (s.mail.min >= 60 ? Math.round(s.mail.min / 30) / 2 + " h" : s.mail.min + " min") + "</p>";
+    return html;
+  }
+  // in the notes box: what is coming in the next seven days
+  function comingHTML() {
+    var t = J().today(), rows = [];
+    for (var i = 0; i < 7 && rows.length < 3; i++) {
+      var d = J().addDays(t, i);
+      srcDay(d).events.forEach(function (e) { if (rows.length < 3) rows.push((i === 0 ? "Today" : i === 1 ? "Tomorrow" : WD[new Date(d + "T12:00").getDay()]) + (e.t ? " " + e.t : "") + " · " + (KIND[e.kind] || "📅") + " " + e.title); });
+    }
+    return rows.length ? '<div class="j-row"><span class="j-c-l">Coming up</span><span class="j-hint">' + rows.map(esc).join("<br>") + "</span></div>" : "";
+  }
+
   /* ---------- notes (right of the calendar) ---------- */
   function cycleHTML() {
     var t = J().today(), p = J().periodInfo(t), add = J().addDays;
@@ -98,10 +142,10 @@
     }
     return out.length ? '<div class="j-row"><span class="j-c-l">Body</span><span class="j-hint">' + out.slice(0, 4).join(" · ") + "</span></div>" : "";
   }
-  function noteLine(l, i, canDelete) {
+  function noteLine(l, i, canDelete, d) {
     var pics = (l.emojis || (l.emoji ? [l.emoji] : [])).join("");
     return '<li><span class="j-time">' + esc(l.t || "") + "</span><span>" + esc(l.text || "") + (pics ? " " + esc(pics) : "") +
-      '</span><span class="j-num"></span>' + (canDelete ? '<button type="button" class="j-x" data-a="del" data-i="' + i + '" aria-label="Remove">×</button>' : "<span></span>") + "</li>";
+      '</span><span class="j-num"></span>' + (canDelete ? '<button type="button" class="j-x" data-a="del" data-i="' + i + '"' + (d ? ' data-d="' + d + '"' : "") + ' aria-label="Remove">×</button>' : "<span></span>") + "</li>";
   }
   function micBtn(box) {
     var on = A.mic && A.mic.box === box;
@@ -123,10 +167,9 @@
     var x = J().day(t) || {}, log = x.log || [];
     return '<section class="ag-part" aria-label="Notes">' +
       '<div class="j-head"><h3>' + WD[d.getDay()] + ", " + en(t) + '</h3><span class="j-status" data-st="notes">' + esc(N.status) + "</span></div>" +
-      cycleHTML() + bodyHTML() +
+      comingHTML() + cycleHTML() + bodyHTML() +
       '<div class="ag-write">' + field("notes", 3, "Note…") +
         '<button type="button" class="pill solid" data-a="send" data-box="notes"' + (N.busy ? " disabled" : "") + ">Save</button></div>" +
-      (log.length ? '<ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, true); }).join("") + "</ul>" : "") +
       (A.keyOpen || !key() ? keyHTML() : "") + "</section>";
   }
 
@@ -178,16 +221,84 @@
   }
 
   /* ---------- the day you picked on the calendar ---------- */
+  /* ---------- the day you picked: a little notebook you leaf through ----------
+     Pages, in order, only those the day has: the day written as a diary entry; notes and food; what you asked
+     (keywords — tap one to read it); where you went (the map); work (calendar, email, computer time).
+     Tap the page (or the arrows) to turn it. */
+  var NB = { day: "", page: 0, open: -1, nomap: {} };
+  function pagesOf(d) {
+    var x = J().day(d) || {}, s = srcDay(d), act = J().activity(d), out = [];
+    var hasNotes = (x.log || []).length || (x.food || []).length || (x.health || []).length || x.period || x.mood;
+    var hasAsk = (x.hollow || []).length, hasWork = s.events.length || s.mail || act;
+    if (hasNotes || hasAsk || hasWork || x.diary) out.push("diary");
+    if (hasNotes) out.push("notes");
+    if (hasAsk) out.push("asked");
+    if (!NB.nomap[d]) out.push("where");   // dropped once we know the day has no map
+    if (hasWork) out.push("work");
+    return out;
+  }
+  function pageHTML(d, p) {
+    var x = J().day(d) || {}, s = srcDay(d);
+    if (p === "diary") {
+      var dy = x.diary && x.diary.text;
+      return "<h4>The day</h4>" + (dy ? '<div class="nb-diary">' + fmt(dy) + "</div>" : '<p class="j-hint nb-wait">' + (key() ? "Writing the day…" : "Add a Gemini key to have the day written out.") + "</p>");
+    }
+    if (p === "notes") {
+      var body = (x.health || []).map(function (h) { return esc((h.emoji ? h.emoji + " " : "") + h.label); }).join(" · ");
+      return "<h4>Notes</h4>" + (x.period ? '<p class="j-hint">🩸 Period' + (x.pain ? " · cramps " + esc(x.pain) : "") + "</p>" : "") + (body ? '<p class="j-hint">' + body + "</p>" : "") +
+        ((x.log || []).length ? '<ul class="j-list">' + x.log.map(function (l, i) { return noteLine(l, i, true, d); }).join("") + "</ul>" : "");
+    }
+    if (p === "asked") {
+      var h = x.hollow || [], keys = (x.asksum && x.asksum.keys) || [];
+      return "<h4>Asked</h4>" + sumHTML(x.asksum) + '<div class="nb-keys">' + h.map(function (m, i) {
+        var k = keys[i] || String(m.q || "").slice(0, 14) + (String(m.q || "").length > 14 ? "…" : "");
+        return '<button type="button" class="chip' + (NB.open === i ? " on" : "") + '" data-a="nbq" data-i="' + i + '">' + esc(k) + "</button>";
+      }).join("") + "</div>" + (NB.open > -1 && h[NB.open] ? '<ul class="j-list ag-thread">' + qaLine(h[NB.open]) + "</ul>" : "");
+    }
+    if (p === "where") return '<h4>Where</h4><div class="pl-day"></div>';
+    if (p === "work") {
+      var act = J().activity(d);
+      return "<h4>Work</h4>" + srcHTML(d).replace("<h4>Calendar</h4>", "") + (act ? J().activityHTML(act) : "");
+    }
+    return "";
+  }
   function sumHTML(s) {
     if (!s) return "";
     var row = function (label, list) { return list && list.length ? '<div class="j-row"><span class="j-c-l">' + label + '</span><span class="j-hint">' + esc(list.join(" · ")) + "</span></div>" : ""; };
     return row("Work", s.work) + row("Life", s.life) + row("On your mind", s.mind);
   }
   function dayHTML(d) {
-    var x = J().day(d) || {}, log = x.log || [], h = x.hollow || [];
-    return '<div class="pl-day"></div>' + (log.length ? '<h4>Your notes</h4><ul class="j-list">' + log.map(function (l, i) { return noteLine(l, i, false); }).join("") + "</ul>" : "") +
-      (h.length ? "<h4>What you asked · " + h.length + (h.length === 1 ? " question" : " questions") + "</h4>" + sumHTML(x.asksum) +
-        '<details class="j-more"><summary>Open the questions and answers</summary><ul class="j-list ag-thread">' + h.map(qaLine).join("") + "</ul></details>" : "");
+    var pages = pagesOf(d);
+    if (NB.day !== d) { NB.day = d; NB.page = 0; NB.open = -1; }
+    if (NB.page >= pages.length) NB.page = 0;
+    var p = pages[NB.page];
+    if (!p) return '<div class="nb"><div class="nb-rings" aria-hidden="true"></div><div class="nb-page"><p class="j-hint">Nothing kept on this day.</p></div></div>';
+    return '<div class="nb" data-p="' + p + '"><div class="nb-rings" aria-hidden="true"></div>' +
+      '<div class="nb-page" data-a="nbnext" title="Turn the page">' + pageHTML(d, p) + "</div>" +
+      (pages.length > 1 ? '<div class="nb-turn"><button type="button" class="nb-arrow" data-a="nbprev" aria-label="Previous page">‹</button><button type="button" class="nb-arrow" data-a="nbnext" aria-label="Next page">›</button></div>' : "") + "</div>";
+  }
+  // the day written out, once its notes, questions and places are in (written again only when they change)
+  var writing = {};
+  function diary(d) {
+    var x = J().day(d) || {}, s = srcDay(d), act = J().activity(d), k = key();
+    if (!k || writing[d]) return;
+    var facts = {
+      notes: (x.log || []).map(function (l) { return (l.t ? l.t + " " : "") + l.text; }),
+      food: (x.food || []).map(function (f) { return f.name; }), body: (x.health || []).map(function (h) { return h.label; }),
+      period: x.period || "", mood: x.mood || "", asked: (x.asksum && x.asksum.keys) || (x.hollow || []).map(function (m) { return String(m.q).slice(0, 40); }),
+      calendar: s.events.map(function (e) { return (e.t ? e.t + " " : "") + e.title + (e.where ? " (" + e.where + ")" : ""); }),
+      email: s.mail, computer: act && act.kinds ? { workMin: act.kinds.work, restMin: act.kinds.rest, apps: (act.apps || []).slice(0, 5).map(function (a) { return a.name + " " + a.minutes + "m"; }) } : null
+    };
+    var sig = JSON.stringify(facts).length + ":" + (x.log || []).length + ":" + (x.hollow || []).length + ":" + s.events.length;
+    if (x.diary && x.diary.sig === sig) return;
+    if (!facts.notes.length && !facts.asked.length && !facts.calendar.length && !facts.email && !facts.computer) return;
+    writing[d] = true;
+    var p = "Write Alyx's diary entry for " + d + ", in Chinese, in her own voice (first person), 3 to 6 plain, warm sentences, like a page in a notebook. " +
+      "Use only these facts; invent nothing; don't quote her questions word for word, only what they were about; numbers rounded. No title, no date line.\n" + JSON.stringify(facts);
+    gemini(k, { contents: [{ role: "user", parts: [{ text: p }] }], generationConfig: { temperature: 0.6 } }).then(function (j) {
+      var t = textOf(j); if (!t) return;
+      return J().loadMonth(d.slice(0, 7)).then(function () { J().dayW(d).diary = { sig: sig, text: t.slice(0, 2000) }; J().save(d); NB.day = ""; paint(); });
+    }).catch(function () {}).then(function () { writing[d] = false; });
   }
 
   /* ---------- drawing ---------- */
@@ -203,16 +314,25 @@
     if (c.dayEl && c.dayEl.isConnected && A.ready) {
       var dh = dayHTML(c.day);
       if (c.dayEl.getAttribute("data-shown") !== c.day + "|" + dh.length) {   // draw the day (and its map) only when it changed
-        c.dayEl.innerHTML = dh; c.dayEl.setAttribute("data-shown", c.day + "|" + dh.length);
+        c.dayEl.innerHTML = dh; c.dayEl.setAttribute("data-shown", c.day + "|" + dh.length); wire(c.dayEl);
         var pl = c.dayEl.querySelector(".pl-day");
-        if (pl && c.day) placesJS().then(function () { window.AlyxPlaces.dayInto(pl, c.day, c.root); }).catch(function () {});
+        if (pl && c.day) placesJS().then(function () { window.AlyxPlaces.dayInto(pl, c.day, c.root, function (has) { if (!has) { NB.nomap[c.day] = true; redrawDay(); } }); }).catch(function () {});
+        if (c.day && c.dayEl.querySelector(".nb-wait")) diary(c.day);
+        if (c.day && !J().activity(c.day)) J().loadActivity(c.day).then(function (a) { if (a) { NB.day = ""; c.dayEl.removeAttribute("data-shown"); paint(); } });
       }
     }
     paintChat();
   }
   function placesJS() {
     if (window.AlyxPlaces) return Promise.resolve();
-    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = A.ctx.root + "assets/js/places.js?v=3"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = A.ctx.root + "assets/js/places.js?v=4"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+  function redrawDay() { var c = A.ctx; if (c && c.dayEl) { c.dayEl.removeAttribute("data-shown"); paint(); } }
+  function turn(n) {
+    var c = A.ctx; if (!c || !c.day) return;
+    var pages = pagesOf(c.day); NB.page = (NB.page + n + pages.length) % pages.length; NB.open = -1;
+    var nb = c.dayEl && c.dayEl.querySelector(".nb"); if (nb) nb.classList.add(n > 0 ? "turn-next" : "turn-prev");
+    setTimeout(redrawDay, 160);
   }
   function status(box, t) { A[box].status = t; var s = document.querySelector('[data-st="' + box + '"]'); if (s) s.textContent = t; }
   function redrawCalendar() { if (A.ctx && A.ctx.redraw) A.ctx.redraw(); }
@@ -239,7 +359,9 @@
         if (!v.trim()) return;
         J().settings().gemini_key = v.trim(); J().saveSettings(); A.keyOpen = false; status("notes", "✓ Key saved"); paint();
       }
-      if (k === "del") { var x = J().dayW(J().today()); (x.log || []).splice(+b.getAttribute("data-i"), 1); J().save(J().today()); paint(); redrawCalendar(); }
+      if (k === "nbnext" || k === "nbprev") { e.stopPropagation(); turn(k === "nbnext" ? 1 : -1); return; }
+      if (k === "nbq") { e.stopPropagation(); var qi = +b.getAttribute("data-i"); NB.open = NB.open === qi ? -1 : qi; redrawDay(); return; }
+      if (k === "del") { e.stopPropagation(); var dd = b.getAttribute("data-d") || J().today(), x = J().dayW(dd); (x.log || []).splice(+b.getAttribute("data-i"), 1); J().save(dd); NB.day = ""; redrawDay(); redrawCalendar(); }
     };
   }
 
@@ -343,11 +465,12 @@
     if (!h.length || !key()) return Promise.resolve();
     var p = "These are the questions Alyx asked an assistant on " + d + ". Group what they are about into keywords (2–6 words each, in the language of the questions), " +
       "without repeating the questions: work (her research, writing, academic or professional tasks), life (practical daily matters), mind (what she worries about or cares about). " +
-      'Leave a group empty if nothing fits. JSON only: {"work": [], "life": [], "mind": []}\n\n' + h.map(function (m) { return "- " + m.q; }).join("\n");
+      "Also give keys: one short keyword (2–6 words) for each question, in the same order. " +
+      'Leave a group empty if nothing fits. JSON only: {"work": [], "life": [], "mind": [], "keys": []}\n\n' + h.map(function (m) { return "- " + m.q; }).join("\n");
     return gemini(key(), { contents: [{ role: "user", parts: [{ text: p }] }], generationConfig: { temperature: 0.2, responseMimeType: "application/json" } })
       .then(function (j) {
         var s = jsonOf(j), clean = function (l) { return (l || []).filter(function (v) { return typeof v === "string" && v.trim(); }).map(function (v) { return v.trim().slice(0, 60); }).slice(0, 6); };
-        J().dayW(d).asksum = { work: clean(s.work), life: clean(s.life), mind: clean(s.mind) };
+        J().dayW(d).asksum = { work: clean(s.work), life: clean(s.life), mind: clean(s.mind), keys: (s.keys || []).map(function (v) { return String(v || "").trim().slice(0, 40); }) };
         J().save(d); paint();
       }).catch(function () {});
   }
@@ -398,7 +521,7 @@
     if (A.ready) return paint();
     if (ctx.notesEl) ctx.notesEl.innerHTML = notesHTML();
     // once your notes are loaded, the calendar is drawn again so their little pictures show on it
-    load().then(function () { paint(); redrawCalendar(); }).catch(function () { A.ready = true; paint(); });
+    load().then(loadSources).then(function () { paint(); redrawCalendar(); }).catch(function () { A.ready = true; paint(); });
   }
-  window.AlyxAgent = { mount: mount };
+  window.AlyxAgent = { mount: mount, marks: function (d) { return A.ready ? srcMarks(d) : ""; } };
 })();

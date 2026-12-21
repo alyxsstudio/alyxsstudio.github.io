@@ -1276,7 +1276,7 @@
     var wrap = sheet("Places", '<div class="pl-import"><p class="ed-text">Opening…</p></div>');
     var go = function () { window.AlyxPlaces.importInto(wrap.querySelector(".pl-import"), function () { if (CTX.redraw) CTX.redraw(); }); };
     if (window.AlyxPlaces) go();
-    else { var s = document.createElement("script"); s.src = CTX.root + "assets/js/places.js?v=3"; s.onload = go; document.head.appendChild(s); }
+    else { var s = document.createElement("script"); s.src = CTX.root + "assets/js/places.js?v=4"; s.onload = go; document.head.appendChild(s); }
     actions(wrap, [{ label: "Close", run: close }]);
   }
 

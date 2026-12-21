@@ -398,7 +398,8 @@
   var api = {
     loadSettings: loadSettings, loadMonth: loadMonth, day: day, dayW: dayW, save: function (d) { saveMonth(monthOf(d)); },
     saveSettings: saveSettings, settings: function () { return S.settings; }, periodInfo: periodInfo, status: setStatus,
-    MOODS: MOODS, failed: function () { return S.failed; }, today: today, addDays: addDays, diffDays: diffDays, nice: nice
+    MOODS: MOODS, failed: function () { return S.failed; }, today: today, addDays: addDays, diffDays: diffDays, nice: nice,
+    loadActivity: loadActivity, activity: function (d) { return S.activity[d] || null; }, activityHTML: activityHTML
   };
   window.AlyxJournal = { mount: mount, marks: marks, api: api, _test: { totals: totals, periodInfo: periodInfo, S: S, FOODS: FOODS } };
 })();

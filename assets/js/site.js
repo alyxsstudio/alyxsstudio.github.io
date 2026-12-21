@@ -704,7 +704,7 @@
         var key = month + "-" + pad(d), ups = by[key] || [];
         var secs = []; ups.forEach(function (u) { if (secs.indexOf(u.key) < 0) secs.push(u.key); used[u.key] = 1; });
         // for you: your private notes' little pictures (🩸, 🥩, 🤧…) sit on the day too
-        var jm = EDIT && window.AlyxJournal ? window.AlyxJournal.marks(key) : "";
+        var jm = EDIT && window.AlyxJournal ? window.AlyxJournal.marks(key) + (window.AlyxAgent ? window.AlyxAgent.marks(key) : "") : "";
         var cls = "u-cell" + (ups.length ? " has" : "") + (key === sel ? " sel" : "") + (key === today() ? " today" : "");
         cells += ups.length || jm || EDIT
           ? '<button type="button" class="' + cls + '" data-act="u-day" data-day="' + key + '" aria-label="' + esc(fmtDay(key) + (secs.length ? ": " + secs.map(title).join(", ") : "")) + '">' +
@@ -1483,19 +1483,19 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=22").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=23").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
       if (window.AlyxJournal) return fn();
-      loadScript(ROOT + "assets/js/journal.js?v=5").then(function () { if (window.AlyxJournal) fn(); });
+      loadScript(ROOT + "assets/js/journal.js?v=6").then(function () { if (window.AlyxJournal) fn(); });
     });
   }
   // the AI notebook at the top of your home page (only for you)
   function withAgent(fn) {
     withJournal(function () {
       if (window.AlyxAgent) return fn();
-      loadScript(ROOT + "assets/js/agent.js?v=15").then(function () { if (window.AlyxAgent) fn(); });
+      loadScript(ROOT + "assets/js/agent.js?v=16").then(function () { if (window.AlyxAgent) fn(); });
     });
   }
   function withWriter(fn) {
