@@ -1383,8 +1383,32 @@
 
   /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
      picture fit in the window without scrolling ---------- */
+
+  // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
+  // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"]];
+  function handBox() {
+    if (!window.rough) return;
+    var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
+    HAND.forEach(function (h) {
+      Array.prototype.forEach.call(document.querySelectorAll("#main " + h[0]), function (el) {
+        var key = "hb" + HAND.indexOf(h), old = el.querySelector(":scope > svg." + key); if (old) old.remove();
+        var w = el.offsetWidth, ht = el.offsetHeight; if (!w || !ht) return;
+        var cw = (el.closest(".lv2") || el).offsetWidth, pad = h[1] < 0 ? -h[1] * cw : h[1], r = h[2], x = -pad, y = -pad, W2 = w + 2 * pad, H2 = ht + 2 * pad;
+        var o = { roughness: 0.55, bowing: 0.8, strokeWidth: h[3] === "thin" ? 1.1 : 1.6, seed: 11 + (n++ * 17) % 500, disableMultiStroke: true, preserveVertices: true };
+        var d = "M" + (x + r) + " " + y + " H" + (x + W2 - r) + " Q" + (x + W2) + " " + y + " " + (x + W2) + " " + (y + r) + " V" + (y + H2 - r) + " Q" + (x + W2) + " " + (y + H2) + " " + (x + W2 - r) + " " + (y + H2) +
+          " H" + (x + r) + " Q" + x + " " + (y + H2) + " " + x + " " + (y + H2 - r) + " V" + (y + r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Z";
+        var paths = gen.toPaths(gen.path(d, o));
+        if (h[3] === "page") paths = paths.concat(gen.toPaths(gen.path("M" + 3 + " " + (ht - 4) + " V" + (ht + 9) + " H" + (w - 3) + " V" + (ht - 4), o)));
+        var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "hand-box " + key); svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("viewBox", "0 0 " + w + " " + ht);
+        paths.forEach(function (p) { var e = document.createElementNS(NS, "path"); e.setAttribute("d", p.d); e.setAttribute("fill", "none"); e.setAttribute("stroke", "currentColor"); e.setAttribute("stroke-width", o.strokeWidth); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round"); svg.appendChild(e); });
+        el.appendChild(svg);
+      });
+    });
+  }
   function fitScreen(early) {
-    deskStand();
+    deskStand(); handBox();
     // sized by its width (never by squeezing), worked out from its natural size, once — the same every time
     var el = document.querySelector("#main .sc-house, #main .vw, #main .gs-first, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
     if (!el) return;
@@ -2560,7 +2584,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=35")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=36")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {

@@ -569,45 +569,40 @@
   var LIB_LADDER = '<div class="lib-ladder">' + sketch("0 0 80 600", '<path d="M10 596 L50 4 M40 600 L78 8"/>' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (n) { var y = 40 + n * 40, t = (596 - y) / 592; return '<path d="M' + (10 + 40 * (1 - t)).toFixed(1) + " " + y + " L" + (40 + 38 * (1 - t)).toFixed(1) + " " + (y + 2) + '"/>'; }).join("") + '<circle cx="12" cy="594" r="4"/><circle cx="42" cy="596" r="4"/>', "libl") + "</div>";
   var LIB_LEGS = '';
 
-  // the library: four carved bookcases side by side, like an old university reading room — pediments and rosettes on top,
-  // pilasters at the sides, two shelves and a panelled plinth. Your articles stand on the upper shelves, the published
-  // pieces on the lower ones; the rest of each shelf is filled with plain books, a few lying flat
-  var CASE_X = [6, 312, 618, 924];
-  var LIB_CASES = sketch("0 0 1200 440", CASE_X.map(function (x0, n) {
-    var x1 = x0 + 270, cx = x0 + 135, top = n === 0 || n === 3
-      ? '<path d="M' + (x0 + 10) + ' 56 L' + cx + ' 14 L' + (x1 - 10) + ' 56"/><circle cx="' + cx + '" cy="42" r="6" stroke-width=".9"/>'
-      : '<path d="M' + (x0 + 30) + ' 56 Q' + (x0 + 30) + " 12 " + cx + " 12 Q" + (x1 - 30) + " 12 " + (x1 - 30) + ' 56"/><circle cx="' + cx + '" cy="38" r="7" stroke-width=".9"/>';
-    return '<g data-obj="case' + (n + 1) + '">' + top +
-      '<rect x="' + x0 + '" y="56" width="270" height="14"/><rect x="' + (x0 + 6) + '" y="70" width="258" height="10"/>' +
-      '<rect x="' + (x0 + 8) + '" y="80" width="18" height="300"/><rect x="' + (x1 - 26) + '" y="80" width="18" height="300"/>' +
-      '<path d="M' + (x0 + 8) + " 94 H" + (x0 + 26) + " M" + (x1 - 26) + " 94 H" + (x1 - 8) + " M" + (x0 + 8) + " 366 H" + (x0 + 26) + " M" + (x1 - 26) + " 366 H" + (x1 - 8) + '" stroke-width=".8"/>' +
-      '<rect x="' + (x0 + 26) + '" y="224" width="218" height="8"/><rect x="' + (x0 + 26) + '" y="368" width="218" height="12"/>' +
-      '<rect x="' + x0 + '" y="380" width="270" height="52"/><rect x="' + (x0 + 16) + '" y="390" width="112" height="32" rx="3" stroke-width=".8"/><rect x="' + (x0 + 142) + '" y="390" width="112" height="32" rx="3" stroke-width=".8"/>' +
-      "</g>";
-  }).join(""));
+  // the library, like a quiet reading room: one carved bookcase in the middle holds your articles — only them, a few
+  // proud spines — between two tall arched windows; empty shelves run away along both side walls; in front, a reading
+  // table with two banker's lamps and an open book. Everything apart, nothing stacked
+  function OBj(k, s) { return '<g data-obj="' + k + '">' + s + "</g>"; }
+  var LIB_ROOM2 = sketch("0 0 1200 470",
+    OBj("case", '<path d="M440 60 Q440 22 600 20 Q760 22 760 60"/><circle cx="600" cy="42" r="7" stroke-width=".9"/>' +
+      '<rect x="404" y="60" width="392" height="14"/><rect x="410" y="74" width="18" height="276"/><rect x="772" y="74" width="18" height="276"/>' +
+      '<path d="M410 88 H428 M772 88 H790 M410 336 H428 M772 336 H790" stroke-width=".8"/>' +
+      '<rect x="428" y="254" width="344" height="8"/><rect x="428" y="338" width="344" height="12"/><rect x="404" y="350" width="392" height="12"/>') +
+    OBj("winL", '<path d="M270 340 V140 Q270 90 320 90 Q370 90 370 140 V340 Z"/><path d="M320 90 V340 M270 190 H370 M270 265 H370" stroke-width=".7"/>') +
+    OBj("winR", '<path d="M830 340 V140 Q830 90 880 90 Q930 90 930 140 V340 Z"/><path d="M880 90 V340 M830 190 H930 M830 265 H930" stroke-width=".7"/>') +
+    OBj("wallL", '<path d="M18 30 L236 112 V372 L18 452 Z"/>' + [114, 198, 282, 366].map(function (y, k) { var y2 = 112 + (k + 1) * 52; return '<path d="M18 ' + y + " L236 " + y2 + '" stroke-width=".8"/>'; }).join("") + '<path d="M127 71 V412" stroke-width=".7"/>') +
+    OBj("wallR", '<path d="M1182 30 L964 112 V372 L1182 452 Z"/>' + [114, 198, 282, 366].map(function (y, k) { var y2 = 112 + (k + 1) * 52; return '<path d="M1182 ' + y + " L964 " + y2 + '" stroke-width=".8"/>'; }).join("") + '<path d="M1073 71 V412" stroke-width=".7"/>') +
+    OBj("table", '<rect x="360" y="420" width="480" height="10" rx="2"/><path d="M380 430 V470 M820 430 V470"/>') +
+    OBj("lampL", '<path d="M426 394 L436 376 H476 L486 394 Z"/><path d="M456 394 V416"/><ellipse cx="456" cy="418" rx="16" ry="2.5"/>') +
+    OBj("lampR", '<path d="M714 394 L724 376 H764 L774 394 Z"/><path d="M744 394 V416"/><ellipse cx="744" cy="418" rx="16" ry="2.5"/>') +
+    OBj("openbook", '<path d="M556 420 Q578 404 600 412 Q622 404 644 420"/><path d="M600 412 V420" stroke-width=".8"/><path d="M566 414 Q580 408 594 412 M606 412 Q620 408 634 414" stroke-width=".6"/>'));
   function libHall(list) {
     var arts = list.map(function (x, i) {
-      var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))), h = [176, 188, 168, 182, 194, 172][i % 6];
-      return { u: Math.round(w * 0.8), html: '<li class="lib-book" style="--w:' + (w * 0.8 / 12).toFixed(2) + "cqw;--h:" + Math.round(h / 2) + "%;--tilt:" + [0, 0, -4, 0, 3, 0, 0, -2][i % 8] + 'deg"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
+      var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))) * 0.9, h = [86, 92, 82, 90, 95, 84][i % 6];
+      return { u: Math.round(w), html: '<li class="lib-book" style="--w:' + (w / 12).toFixed(2) + "cqw;--h:" + h + '%"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
         '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a></li>" };
     });
     var press = String(W.ctx.moreBooks ? W.ctx.moreBooks() : "").split(/(?=<li )/).filter(Boolean).map(function (li) {
-      var m = /--w:(\d+)px;--h:(\d+)px/.exec(li) || [0, 44, 180], w = +m[1] * 0.8;
+      var m = /--w:(\d+)px;--h:(\d+)px/.exec(li) || [0, 44, 180], w = +m[1] * 0.62;
       return { u: Math.round(w), html: li.replace(m[0], "--w:" + (w / 12).toFixed(2) + "cqw;--h:" + Math.round(+m[2] / 2) + "%") };
     });
-    var plus = { u: 24, html: '<li class="lib-book lib-new" style="--w:2cqw;--h:80%"><button type="button" data-l="new" aria-label="New article">+</button></li>' };
-    var share = function (arr, k, n) { return arr.slice(Math.floor(k * arr.length / n), Math.floor((k + 1) * arr.length / n)); };
-    var DW = [18, 24, 14, 22, 28, 16, 20, 26, 15, 23], DH = [78, 88, 70, 92, 84, 74, 90, 80, 86, 72], seed = 0;
-    var shelf = function (items, x0, top, hgt, flatAt) {
-      var used = 6, inner = items.map(function (b) { used += b.u + 3; return b.html; }).join(""), deco = "", cap = items.length ? Math.min(used + 70, 206) : 170, kept = 0;
-      while (cap - used >= 14) { var w = DW[seed % 10], h = DH[(seed * 3) % 10]; seed++; if (used + w + 3 > cap) break; used += w + 3; deco += '<li class="lib-deco" style="--w:' + (w / 12).toFixed(2) + "cqw;--h:" + h + '%"></li>'; }
-      if (flatAt) deco += '<li class="lib-flat"><span style="width:3.4cqw"></span><span style="width:3cqw"></span><span style="width:3.6cqw"></span></li>';
-      return '<ul class="lib-shelf" style="left:' + ((x0 + 26) / 12).toFixed(3) + "%;top:" + (top / 4.4).toFixed(3) + "%;width:" + (218 / 12).toFixed(3) + "%;height:" + (hgt / 4.4).toFixed(3) + '%">' + inner + deco + "</ul>";
-    };
-    return '<div class="lib lib-hall" data-scene="lib">' + LIB_CASES + CASE_X.map(function (x0, k) {
-      var up = share(arts, k, 4); if (k === 3) up = up.concat([plus]);
-      return shelf(up, x0, 80, 144, k === 1) + shelf(share(press, k, 4), x0, 232, 136, k === 2);
-    }).join("") + "</div>";
+    var plus = '<li class="lib-book lib-new" style="--w:1.7cqw;--h:70%"><button type="button" data-l="new" aria-label="New article">+</button></li>';
+    // what doesn't fit on the top shelf goes down to the one below
+    var top = [], low = [], used = 0;
+    arts.forEach(function (b) { if (used + b.u + 6 <= 320) { top.push(b.html); used += b.u + 4; } else low.push(b.html); });
+    press.forEach(function (b) { low.push(b.html); });
+    var shelf = function (items, y, h, cls) { return '<ul class="lib-shelf ' + cls + '" style="left:' + (430 / 12).toFixed(3) + "%;top:" + (y / 4.7).toFixed(3) + "%;width:" + (340 / 12).toFixed(3) + "%;height:" + (h / 4.7).toFixed(3) + '%">' + items.join("") + "</ul>"; };
+    return '<div class="lib lib-hall lib-room2" data-scene="lib">' + LIB_ROOM2 + shelf(top.concat([plus]), 84, 170, "lib-top") + shelf(low, 262, 76, "lib-low") + "</div>";
   }
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
