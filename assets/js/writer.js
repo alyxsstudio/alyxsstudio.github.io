@@ -573,6 +573,7 @@
             '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a>" +
             '<button type="button" class="lib-x" data-l="del" data-id="' + esc(x.id) + '" aria-label="Remove">×</button></li>';
         }).join("") +
+        (W.ctx.moreBooks ? W.ctx.moreBooks() : "") +
         '<li class="lib-book lib-new" style="--w:44px;--h:170px"><button type="button" data-l="new" aria-label="New article">+</button></li>' +
         "</ul></div></div>" + '<p class="j-hint wr-cloud lib-foot" hidden></p>';
     syncBar();

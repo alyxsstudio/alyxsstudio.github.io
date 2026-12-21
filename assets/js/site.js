@@ -1088,6 +1088,19 @@
     openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: Math.round((e.clientX - r.left) / r.width * 1000) / 10, y: Math.round((e.clientY - r.top) / r.height * 1000) / 10 } });
   });
 
+  // what has come out (published papers, talks, press) stands on the Library's one bookcase with the articles
+  function pressBooks() {
+    var tr = ((D.traces || {}).items || []).map(function (t, i) { return { t: t, i: i }; })
+      .sort(function (a, b) { return String(b.t.year || "").localeCompare(String(a.t.year || "")); });
+    return tr.map(function (x, n) {
+      var t = x.t, h = [176, 188, 168, 182, 194, 172][n % 6], w = 40 + (String(t.title || "").length % 4) * 6;
+      var inner = '<span class="lib-spine-t">' + esc(t.title || t.where || "") + '</span><span class="lib-spine-n">' + esc(t.year || "") + "</span>";
+      var st = ' style="--w:' + w + "px;--h:" + h + 'px"', tip = ' title="' + esc([t.kind, t.title, t.where, t.year].filter(Boolean).join(" · ")) + '"';
+      return '<li class="lib-book"' + st + ">" + (EDIT ? '<button type="button" class="lib-spine" data-act="item" data-file="traces" data-i="' + x.i + '"' + tip + ">" + inner + "</button>"
+        : t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener"' + tip + ">" + inner + "</a>" : '<span class="lib-spine"' + tip + ">" + inner + "</span>") + "</li>";
+    }).join("");
+  }
+
   /* ---------- Gift Shop: one shop, end to end ---------- */
   var GS_SHOP = '<svg class="doodle gs-draw" viewBox="0 0 1200 600" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the cabinet: a rail of hanging clothes above, folded piles on the shelves below
@@ -1159,13 +1172,13 @@
     // the house: floor, ceiling, and an arched doorway between the two rooms
     '<path d="M592 512 V150 Q600 96 640 96 Q680 96 688 150 V512" stroke-width=".9"/>' +
     // day: a big window onto the garden — a tree, flowers, the sun
-    '<rect x="56" y="62" width="380" height="276" rx="10"/><path d="M182 62 V338 M308 62 V338 M56 210 H436" stroke-width=".9"/>' +
-    '<circle cx="372" cy="120" r="20"/><circle cx="365" cy="116" r="1.8" fill="currentColor"/><circle cx="379" cy="116" r="1.8" fill="currentColor"/><path d="M363 125 q9 8 18 0" stroke-width=".9"/><path d="M400 120 L410 120 M392 140 L399 147 M372 148 L372 158 M352 140 L345 147 M344 120 L334 120 M352 100 L345 93 M372 92 L372 82 M392 100 L399 93" stroke-width=".9"/>' +
-    '<path d="M128 336 Q126 290 130 250 M129 280 Q112 268 104 254 M130 266 Q146 256 152 242"/><path d="M84 214 Q76 186 100 176 Q104 150 132 152 Q154 140 170 160 Q194 164 188 192 Q200 216 176 228 Q166 250 140 242 Q116 254 100 238 Q78 236 84 214 Z" fill="var(--paper)"/>' +
-    '<path d="M232 338 Q229 325 232 312"/><path d="M224 312 Q222 298 228 292 Q232 300 232 300 Q236 292 242 298 Q240 312 232 314" fill="var(--paper)"/><path d="M232 330 Q242 318 246 312" stroke-width=".8"/><path d="M264 338 Q261 319 264 300"/><path d="M256 300 Q254 286 260 280 Q264 288 264 288 Q268 280 274 286 Q272 300 264 302" fill="var(--paper)"/><path d="M264 330 Q274 318 278 312" stroke-width=".8"/><path d="M296 338 Q293 327 296 316"/><path d="M288 316 Q286 302 292 296 Q296 304 296 304 Q300 296 306 302 Q304 316 296 318" fill="var(--paper)"/><path d="M296 330 Q306 318 310 312" stroke-width=".8"/><path d="M338 338 Q335 322 338 306"/><path d="M330 306 Q328 292 334 286 Q338 294 338 294 Q342 286 348 292 Q346 306 338 308" fill="var(--paper)"/><path d="M338 330 Q348 318 352 312" stroke-width=".8"/><path d="M400 338 Q397 326 400 314"/><path d="M392 314 Q390 300 396 294 Q400 302 400 302 Q404 294 410 300 Q408 314 400 316" fill="var(--paper)"/><path d="M400 330 Q410 318 414 312" stroke-width=".8"/>' +
+    '<rect x="40" y="62" width="228" height="276" rx="10"/><path d="M116 62 V338 M192 62 V338 M40 210 H268" stroke-width=".9"/>' +
+    '<circle cx="230" cy="120" r="20"/><circle cx="223" cy="116" r="1.8" fill="currentColor"/><circle cx="237" cy="116" r="1.8" fill="currentColor"/><path d="M221 125 q9 8 18 0" stroke-width=".9"/><path d="M258 120 L268 120 M250 140 L257 147 M230 148 L230 158 M210 140 L203 147 M202 120 L192 120 M210 100 L203 93 M230 92 L230 82 M250 100 L257 93" stroke-width=".9"/>' +
+    '<path d="M86 336 Q84 290 88 250 M87 280 Q70 268 62 254 M88 266 Q104 256 110 242"/><path d="M50 216 Q44 192 62 182 Q66 158 90 160 Q108 150 122 166 Q142 170 138 194 Q146 214 128 224 Q120 244 98 238 Q78 248 64 236 Q46 234 50 216 Z" fill="var(--paper)"/>' +
+    '<path d="M156 338 Q153 325 156 312"/><path d="M148 312 Q146 298 152 292 Q156 300 156 300 Q160 292 166 298 Q164 312 156 314" fill="var(--paper)"/><path d="M156 330 Q166 318 170 312" stroke-width=".8"/><path d="M180 338 Q177 320 180 302"/><path d="M172 302 Q170 288 176 282 Q180 290 180 290 Q184 282 190 288 Q188 302 180 304" fill="var(--paper)"/><path d="M180 330 Q190 318 194 312" stroke-width=".8"/><path d="M206 338 Q203 327 206 316"/><path d="M198 316 Q196 302 202 296 Q206 304 206 304 Q210 296 216 302 Q214 316 206 318" fill="var(--paper)"/><path d="M206 330 Q216 318 220 312" stroke-width=".8"/><path d="M232 338 Q229 322 232 306"/><path d="M224 306 Q222 292 228 286 Q232 294 232 294 Q236 286 242 292 Q240 306 232 308" fill="var(--paper)"/><path d="M232 330 Q242 318 246 312" stroke-width=".8"/><path d="M252 338 Q249 326 252 314"/><path d="M244 314 Q242 300 248 294 Q252 302 252 302 Q256 294 262 300 Q260 314 252 316" fill="var(--paper)"/><path d="M252 330 Q262 318 266 312" stroke-width=".8"/>' +
     // the armchair
-    '<path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
-    '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/>' +
+    '<g transform="translate(24 0)"><path d="M316 452 Q306 340 336 330 H432 Q462 340 452 452" fill="var(--paper)"/><path d="M300 470 Q290 420 318 420 Q336 420 336 446 V470 Z" fill="var(--paper)"/><path d="M468 470 Q478 420 450 420 Q432 420 432 446 V470 Z" fill="var(--paper)"/>' +
+    '<path d="M300 470 H468 Q474 490 460 492 H308 Q294 490 300 470 Z" fill="var(--paper)"/><path d="M318 492 l-4 20 M450 492 l4 20"/></g>' +
     // the little round table: milk tea, coffee, lemon tea, a slice of cake
     '<ellipse cx="540" cy="404" rx="54" ry="11" fill="var(--paper)"/><path d="M540 415 V506 M512 510 Q540 498 568 510"/>' +
     '<path d="M500 398 l3 -26 h16 l3 26 z" fill="var(--paper)"/><path d="M513 372 l6 -16" stroke-width=".9"/><circle cx="507" cy="392" r="1.5"/><circle cx="514" cy="389" r="1.5"/><circle cx="511" cy="395" r="1.5"/>' +
@@ -1173,8 +1186,8 @@
     '<path d="M562 400 l2 -24 h14 l2 24 z" fill="var(--paper)"/><circle cx="578" cy="378" r="6" stroke-width=".9"/>' +
     '<path d="M552 404 l16 -10 l16 6 l-16 8 z" stroke-width=".9"/>' +
     // the floor lamp — no colour, only its light
-    '<path d="M228 506 Q248 500 268 506 M248 504 V218"/><path d="M222 220 L234 182 H262 L274 220 Z" fill="var(--paper)"/>' +
-    '<path d="M222 236 l-22 50 M236 238 l-10 56 M260 238 l10 56 M274 236 l22 50" stroke-width=".7" stroke-dasharray="3 7"/>' +
+    '<g transform="translate(48 0)"><path d="M228 506 Q248 500 268 506 M248 504 V218"/><path d="M222 220 L234 182 H262 L274 220 Z" fill="var(--paper)"/>' +
+    '<path d="M222 236 l-22 50 M236 238 l-10 56 M260 238 l10 56 M274 236 l22 50" stroke-width=".7" stroke-dasharray="3 7"/></g>' +
     // night: a small window with the moon and stars
     '<rect x="716" y="70" width="120" height="140" rx="60" /><path d="M790 120 q-24 10 -14 34 q10 18 32 10 q-26 -4 -18 -44 z"/><path d="M786 140 q3 3 6 0" stroke-width=".8"/><path d="M820 120 q4 -4 8 0 M826 110 q3 -3 6 0" stroke-width=".7"/>' +
     '<path d="M742 104 l3 6 l6 1 l-5 4 l1 6 l-5 -3 l-5 3 l1 -6 l-5 -4 l6 -1 z" stroke-width=".8"/><circle cx="760" cy="176" r="1.6"/><circle cx="812" cy="96" r="1.6"/>' +
@@ -1309,7 +1322,7 @@
       var all = OWNER ? '<div class="dl-bar"><span class="dl-label">Owner</span><button type="button" class="pill" data-act="export-all">Download everything</button></div>' : "";
       // a white house: on the left a sunny afternoon study, on the right a little bedroom late at night. My serials lie
       // about the rooms — on the armchair, on the bed, by the bath — as small covers; tap one to open it.
-      var spots = [[384, 416, -8], [880, 372, 6], [1100, 398, -5], [262, 470, 4], [968, 392, -3], [520, 350, 8]];
+      var spots = [[408, 416, -8], [880, 372, 6], [1100, 398, -5], [262, 470, 4], [968, 392, -3], [520, 350, 8]];
       var covers = projects.slice(0, spots.length).map(function (p, i) {
         var sp = spots[i];
         // some lie there as paper books, some on an e-reader showing the cover — both live side by side
@@ -1579,6 +1592,9 @@
     write: function () {
       if (!EDIT) return '<div class="page-head"><h1>Private</h1><p class="intro">This page is only for the studio\'s owner.</p></div>';
       // the library: my articles on the bookcase (drawn by writer.js), and below it what has come out — published papers, talks, press
+      return '<div id="writer" class="writer"></div>';
+    },
+    _unused_press: function () {
       // ...on the same kind of bookcase: each published paper, talk or mention a book standing on the shelf
       var tr = ((D.traces || {}).items || []).map(function (t, i) { return { t: t, i: i }; })
         .sort(function (a, b) { return String(b.t.year || "").localeCompare(String(a.t.year || "")); });
@@ -1589,7 +1605,7 @@
         return '<li class="lib-book"' + st + ">" + (EDIT ? '<button type="button" class="lib-spine" data-act="item" data-file="traces" data-i="' + x.i + '"' + tip + ">" + inner + "</button>"
           : t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener"' + tip + ">" + inner + "</a>" : '<span class="lib-spine"' + tip + ">" + inner + "</span>") + "</li>";
       }).join("") + (EDIT ? '<li class="lib-book lib-new" style="--w:44px;--h:170px"><button type="button" data-act="item" data-file="traces" aria-label="Add">+</button></li>' : "");
-      return '<div id="writer" class="writer"></div>' + (spines ? '<section class="lib-press"><h2 class="shop-h">' + esc(title("traces")) + '</h2><div class="lib"><div class="lib-case"><ul class="lib-books">' + spines + "</ul></div></div></section>" : "");
+      return spines;
     },
 
     locked: function () {
@@ -2046,7 +2062,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=32")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=33")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
@@ -2121,7 +2137,7 @@
     });
     if (EDIT) withEditor(function () { window.AlyxEditor.decorate(editorCtx()); });
     if (EDIT && page === "write") withWriter(function () {
-      window.AlyxWriter.mount({ el: app.querySelector("#writer"), hash: hash(), title: title("write"), root: ROOT, setHash: function (h) { location.hash = h; } });
+      window.AlyxWriter.mount({ el: app.querySelector("#writer"), hash: hash(), title: title("write"), root: ROOT, setHash: function (h) { location.hash = h; }, moreBooks: pressBooks });
     });
     if (EDIT && page === "visual" && app.querySelector("#inspo")) withInspo(function () {
       window.AlyxInspo.mount({ el: app.querySelector("#inspo"), root: ROOT });
