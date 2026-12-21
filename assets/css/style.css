@@ -2146,3 +2146,13 @@ body:has(.lay-whole) :is(.vw, .sc-house, .gs-first, .contact-scene, .lv, .kn-wra
 .dbl-menu { display: flex !important; gap: 2px; min-width: 0 !important; padding: 4px !important; border-radius: 12px !important; }
 .dbl-menu button { width: 36px; height: 36px; padding: 0 !important; display: grid; place-items: center; }
 .dbl-menu svg { width: 20px; height: 20px; }
+/* the two windows, fitted to the screen */
+.mail-card { max-height: calc(100vh - 40px); overflow: hidden; padding: 20px 24px; }
+.pp-card .pp-row { grid-template-columns: 34px 1fr auto auto; }
+.pp-add { display: flex !important; justify-content: center; }
+.mail-card .mail-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.mail-card .mail-form .ed-field:nth-child(n+3), .mail-card .mail-form .mail-row { grid-column: 1 / -1; }
+.mail-card .mail-form .ed-input { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; width: 100%; box-sizing: border-box; background: var(--paper); }
+.mail-card .mail-form textarea { height: clamp(70px, calc(100vh - 400px), 260px); resize: none; }
+.mail-card .ed-field { gap: 4px; margin: 0; }
+.pp-h { margin-bottom: 10px; }
