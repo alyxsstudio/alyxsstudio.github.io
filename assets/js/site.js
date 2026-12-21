@@ -1532,8 +1532,17 @@
     write: function () {
       if (!EDIT) return '<div class="page-head"><h1>Private</h1><p class="intro">This page is only for the studio\'s owner.</p></div>';
       // the library: my articles on the bookcase (drawn by writer.js), and below it what has come out — published papers, talks, press
-      STATE.inShop = true; var pr = (D.traces && (D.traces.items || []).length) || EDIT ? render.traces() : ""; STATE.inShop = false;
-      return '<div id="writer" class="writer"></div>' + (pr ? '<section class="lib-press"><h2 class="shop-h">' + esc(title("traces")) + "</h2>" + pr + "</section>" : "");
+      // ...on the same kind of bookcase: each published paper, talk or mention a book standing on the shelf
+      var tr = ((D.traces || {}).items || []).map(function (t, i) { return { t: t, i: i }; })
+        .sort(function (a, b) { return String(b.t.year || "").localeCompare(String(a.t.year || "")); });
+      var spines = tr.map(function (x, n) {
+        var t = x.t, h = [176, 188, 168, 182, 194, 172][n % 6], w = 40 + (String(t.title || "").length % 4) * 6;
+        var inner = '<span class="lib-spine-t">' + esc(t.title || t.where || "") + '</span><span class="lib-spine-n">' + esc(t.year || "") + "</span>";
+        var st = ' style="--w:' + w + "px;--h:" + h + 'px"', tip = ' title="' + esc([t.kind, t.title, t.where, t.year].filter(Boolean).join(" · ")) + '"';
+        return '<li class="lib-book"' + st + ">" + (EDIT ? '<button type="button" class="lib-spine" data-act="item" data-file="traces" data-i="' + x.i + '"' + tip + ">" + inner + "</button>"
+          : t.url ? '<a href="' + esc(t.url) + '" target="_blank" rel="noopener"' + tip + ">" + inner + "</a>" : '<span class="lib-spine"' + tip + ">" + inner + "</span>") + "</li>";
+      }).join("") + (EDIT ? '<li class="lib-book lib-new" style="--w:44px;--h:170px"><button type="button" data-act="item" data-file="traces" aria-label="Add">+</button></li>' : "");
+      return '<div id="writer" class="writer"></div>' + (spines ? '<section class="lib-press"><h2 class="shop-h">' + esc(title("traces")) + '</h2><div class="lib"><div class="lib-case"><ul class="lib-books">' + spines + "</ul></div></div></section>" : "");
     },
 
     locked: function () {

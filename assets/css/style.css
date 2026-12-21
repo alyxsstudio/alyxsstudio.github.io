@@ -1613,7 +1613,7 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .lib-books { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0 6px;
   background: repeating-linear-gradient(to bottom, transparent 0 229px, var(--line) 229px 230px); }
 .lib-book { position: relative; height: 230px; display: flex; align-items: flex-end; padding-bottom: 1px; box-sizing: border-box; }
-.lib-book > a, .lib-book > button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: var(--w, 44px); height: var(--h, 180px); box-sizing: border-box; padding: 14px 0 10px;
+.lib-book > a, .lib-book > button, .lib-book > .lib-spine { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: var(--w, 44px); height: var(--h, 180px); box-sizing: border-box; padding: 14px 0 10px;
   border: 1px solid var(--line); border-radius: 4px 4px 2px 2px; background: var(--paper); color: var(--ink); text-decoration: none; transform: rotate(var(--tilt, 0deg)); transform-origin: bottom left; transition: transform .2s ease; font: inherit; }
 .lib-book > a:hover { transform: translateY(-10px); text-decoration: none; }
 .lib-spine-t { writing-mode: vertical-rl; font-size: calc(var(--u) * 13); line-height: 1.2; max-height: calc(var(--h, 180px) - 52px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
