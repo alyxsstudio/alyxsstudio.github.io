@@ -1317,8 +1317,6 @@
 
   // the gallery's hall, drawn once: far arch on two columns, a small arched door, half-moon windows along both walls, benches
   var LV_HALL = '<svg class="doodle lv-hall" viewBox="0 0 1000 440" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
-    OB("bench1", '<path d="M352 382 Q420 368 488 382"/><path d="M352 382 V390 Q420 376 488 390 V382" stroke-width=".9"/><path d="M364 388 V414 M476 388 V414 M420 381 V408" stroke-width=".9"/>') +
-    OB("bench2", '<path d="M512 382 Q580 368 648 382"/><path d="M512 382 V390 Q580 376 648 390 V382" stroke-width=".9"/><path d="M524 388 V414 M636 388 V414 M580 381 V408" stroke-width=".9"/>') +
     "</g></svg>";
   /* ---------- Concept: the launch hall — screen, turntable and spotlight, a camera, the audience ---------- */
   var KEYNOTE = '<svg class="doodle kn-draw" viewBox="0 0 1000 624" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +

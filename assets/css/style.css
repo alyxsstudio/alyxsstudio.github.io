@@ -2384,3 +2384,10 @@ svg.hand-box { position: absolute; left: 0; top: 0; width: 100%; height: 100%; o
 .lv2 .lv-wall2 { top: 13% !important; }
 .lv.lv2 .lv-center { top: 13% !important; }
 .lv.lv2 .lv-cardwrap { bottom: 44% !important; }
+
+/* Gallery: the main picture and its card balanced together in the middle, the walls either side, nothing on the floor */
+.lv.lv2 { aspect-ratio: 1000 / 380 !important; }
+.lv2 .lv-wall2 { top: 14% !important; height: 64% !important; }
+.lv.lv2 .lv-center { top: 22% !important; left: calc(50% - 13.5cqw) !important; transform: none !important; }
+.lv.lv2 .lv-center .frame.big .frame-in { width: 15cqw !important; }
+.lv.lv2 .lv-cardwrap { left: calc(50% + 4.6cqw) !important; right: auto !important; bottom: 23% !important; transform: none !important; width: 9cqw !important; }
