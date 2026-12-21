@@ -1748,7 +1748,7 @@ a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(-
 .gs-shop .gs-item { position: absolute; }
 .gs-more { display: flex; justify-content: center; gap: 10px; margin: 18px 0 40px; }
 /* an e-reader: a thin frame, the cover on its screen, its name on the chin */
-.gs-item.kd { box-sizing: border-box; padding: 6% 6% 0; border: 1.6px solid var(--draw); border-radius: 8px; background: var(--paper); }
+.gs-item.kd { box-sizing: border-box; padding: 4px 4px 0; border: 1.6px solid var(--draw); border-radius: 8px; background: var(--paper); }
 .gs-item.kd::before { content: none; }
 .kd-screen { display: block; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); border-radius: 2px; }
 .kd-screen img { width: 100%; height: 100%; object-fit: cover; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
