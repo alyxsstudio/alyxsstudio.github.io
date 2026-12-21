@@ -961,18 +961,21 @@
         '<rect x="96" y="140" width="40" height="42" rx="3" fill="var(--paper)"/><path d="M102 150 l14 12 l14 -12" stroke-width="1.2"/>' +
         '<path d="M156 182 l6 -34 h30 l6 34 z" fill="var(--paper)"/><path d="M166 148 q11 -14 22 0"/>' +
         '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--paper)"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
-      mailbox: '<svg viewBox="0 0 360 330" aria-hidden="true">' + wob + g +
-        '<path d="M170 150 L250 84 L330 150"/><path d="M184 140 V280 H318 V140" fill="var(--paper)"/><path d="M290 108 V82 H306 V122"/>' +
-        '<rect x="234" y="206" width="36" height="74" rx="4" fill="var(--paper)"/><circle cx="262" cy="244" r="2" fill="currentColor"/><rect x="200" y="168" width="34" height="30" rx="4" fill="var(--paper)"/><path d="M217 168 v30 M200 183 h34"/>' +
-        '<path d="M8 300 q40 -10 80 0 q40 10 80 0 q40 -10 80 0 q40 10 104 0"/>' +
-        '<path d="M86 300 V196"/><path d="M40 196 V150 Q40 120 86 120 Q132 120 132 150 V196 Z" fill="var(--paper)"/><path d="M40 150 Q40 132 62 128" stroke-width="1"/>' +
-        '<path d="M132 168 h12 V120 h22 v16 h-22" fill="var(--paper)"/><path d="M64 166 h44" />' +
-        '</g></svg>',
-      phone2: '<svg viewBox="0 0 360 400" aria-hidden="true">' + wob + g +
-        '<path d="M36 386 L64 146 Q68 124 92 124 H268 Q292 124 296 146 L324 386 Z" fill="var(--paper)"/>' +
-        '<path d="M44 108 Q30 58 78 52 H282 Q330 58 316 108 Q306 124 288 114 Q282 94 256 92 H104 Q78 94 72 114 Q54 124 44 108 Z" fill="var(--paper)"/>' +
-        '<path d="M52 104 q-24 30 -10 60 q10 20 -6 40 q-14 20 2 44 q14 20 -4 46 q-12 22 4 44" stroke-width="1.1"/>' +
-        '<rect x="104" y="140" width="152" height="40" rx="8"/><path d="M60 386 h240" stroke-width="1"/></g></svg>',
+      // a US curbside mailbox, door down and flag up: open, waiting for a letter
+      mailbox: '<svg viewBox="0 0 300 300" aria-hidden="true">' + wob + g +
+        '<path d="M40 292 H260"/><path d="M146 292 V176 M160 292 V176"/><path d="M122 176 H186"/>' +
+        '<path d="M86 176 V112 Q86 76 122 76 H232 V176 Z" fill="var(--paper)"/><path d="M232 76 V176" stroke-width="1.3"/><path d="M100 176 V114 Q100 92 122 90" stroke-width=".8"/>' +
+        '<path d="M86 176 L62 236 Q60 242 54 240 L50 238 Q40 232 44 222 L66 168" fill="var(--paper)"/>' +
+        '<path d="M70 150 L112 140 L118 164 L76 174 Z" fill="var(--paper)"/><path d="M72 152 L94 160 L114 142" stroke-width=".9"/>' +
+        '<path d="M210 120 V44"/><path d="M210 44 H252 V66 H210" fill="var(--paper)"/><circle cx="210" cy="122" r="3"/></g></svg>',
+      // an old desk telephone with its handset lifted off and lying beside it, ready to dial
+      phone2: '<svg viewBox="0 0 560 520" aria-hidden="true">' + wob + g +
+        '<path d="M8 512 H552"/>' +
+        '<path d="M182 506 L214 110 Q218 76 252 76 H476 Q510 76 514 110 L546 506 Z" fill="var(--paper)"/>' +
+        '<path d="M250 76 V58 Q250 46 262 46 H280 M478 76 V58 Q478 46 466 46 H448"/>' +
+        '<rect x="252" y="92" width="224" height="40" rx="10"/>' +
+        '<path d="M24 470 Q18 436 46 430 L72 426 Q86 424 90 410 L96 340 Q98 326 84 322 L66 318 Q40 312 40 286 Q40 262 66 262 L112 264 Q138 268 136 296 L126 470 Q124 500 96 500 L56 500 Q28 500 24 470 Z" fill="var(--paper)"/>' +
+        '<path d="M126 400 q20 10 12 28 q-8 18 12 26 q20 8 10 28 q-8 16 22 22"/></g></svg>',
       press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
         '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
         '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--paper)"/></g>' +
@@ -1303,18 +1306,15 @@
     },
 
     follow: function () {
-      // a little house with a mailbox (tap it to leave a message), and an old desk telephone whose keys are the
-      // places I post — tap a key and its name and my account show under the phone
+      // a mailbox standing open (tap it to leave a letter), and an old telephone off the hook: each round key holds a
+      // place I post and my name there; tap a key to go there (or, for you, to edit it)
       var s = D.settings || {}, all = [];
-      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, g: g, gi: gi }); }); });
-      var pick = all[STATE.phoneKey] ? STATE.phoneKey : -1, cur = all[pick];
-      var keys = all.slice(0, 12).map(function (x, n) {
-        return '<button type="button" class="key' + (n === pick ? " on" : "") + '" data-act="phone-key" data-i="' + n + '" aria-label="' + esc(x.l.label) + '">' + platformIcon(x.l.label) + "</button>";
+      ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l, li) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, g: g, gi: gi }); }); });
+      var keys = all.slice(0, 12).map(function (x) {
+        var inner = platformIcon(x.l.label) + '<span class="key-n">' + esc(x.l.label.replace(/\s+[\u3400-\u9fff]+$/, "")) + '</span><span class="key-a">' + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "soon")) + "</span>";
+        if (EDIT) return '<button type="button" class="key" data-act="item" data-file="follow" data-i="' + x.gi + '" title="Edit ' + esc(x.l.label) + '">' + inner + "</button>";
+        return x.l.url ? '<a class="key" href="' + esc(x.l.url) + '" target="_blank" rel="noopener">' + inner + "</a>" : '<span class="key off">' + inner + "</span>";
       }).join("");
-      var below = cur ? '<div class="phone-card"><p class="pc-name">' + esc(cur.l.label) + "</p>" +
-          (cur.l.url ? '<p class="pc-acct"><a href="' + esc(cur.l.url) + '" target="_blank" rel="noopener">' + esc(cur.l.handle || hostOf(cur.l.url)) + " ↗</a></p>" : '<p class="pc-acct j-hint">Account coming soon</p>') +
-          (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow" data-i="' + cur.gi + '">Edit ' + esc(cur.g.name || "links") + "</button></p>" : "") + "</div>"
-        : '<p class="phone-hint j-hint">Tap a key</p>';
       var mail = STATE.mailOpen ? '<form class="mail-form" data-form="message">' +
           '<label class="ed-field"><span class="ed-label">Name</span><input class="ed-input" name="name" maxlength="120" required></label>' +
           '<label class="ed-field"><span class="ed-label">Email</span><input class="ed-input" name="email" type="email" maxlength="200" required></label>' +
@@ -1322,10 +1322,10 @@
           '<label class="ed-field"><span class="ed-label">Message</span><textarea class="ed-input" name="text" rows="7" maxlength="10000" required></textarea></label>' +
           '<p class="mail-row"><span class="j-hint mail-count">0 / 10,000</span><button type="submit" class="pill solid">Send</button></p></form>' : "";
       return pageHead("follow") + '<div class="contact-scene">' +
-        '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a message" title="Leave a message">' + device("mailbox") + "</button>" + mail + "</div>" +
-        '<div class="cs-right"><div class="room-wrap cs-phone">' + device("phone2", '<span class="ph-screen">' + esc(cur ? cur.l.label : (s.name || "Hello")) + "</span>") +
-          '<div class="keypad">' + keys + "</div></div>" + below +
-          (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div></div>";
+        '<div class="cs-left"><button type="button" class="room cs-mailbox" data-act="mailbox" aria-label="Leave a letter">' + device("mailbox") + '<span class="cs-word">Open · drop me a letter</span></button>' + mail + "</div>" +
+        '<div class="cs-right"><div class="cs-phone">' + device("phone2", '<span class="ph-screen">' + esc(s.name || "Hello") + "</span>") +
+          '<div class="keypad">' + keys + "</div></div>" +
+          (EDIT ? '<p class="owner-tools cs-tools"><button type="button" class="mini-btn" data-act="item" data-file="follow">+ New group</button></p>' : "") + "</div></div>";
     },
 
     write: function () {

@@ -1563,23 +1563,25 @@ mark.ck:hover { background: color-mix(in srgb, var(--sun) 40%, transparent); }
 .frame-in { border-color: var(--draw); border-width: 1.3px; }
 .frame::before { opacity: .45; }
 
-/* Connect: a little house with a mailbox, and an old desk telephone whose keys are the places I post */
-.contact-scene { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(24px, 6vw, 80px); align-items: start; margin: 30px 0 40px; }
-.cs-mailbox { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
-.dev-mailbox { aspect-ratio: 360 / 330; }
-.dev-phone2 { aspect-ratio: 360 / 400; }
-.cs-phone { width: min(520px, 100%); margin: 0 auto; }
-.dev-phone2 .scr { left: 28.9%; top: 35%; width: 42.2%; height: 10%; background: none; display: grid; place-items: center; overflow: hidden; }
-.ph-screen { font-size: calc(var(--u) * 14); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92%; }
-.keypad { position: absolute; left: 25%; top: 50%; width: 50%; height: 41%; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 1fr; gap: 6%; place-items: center; }
-.key { width: min(100%, 64px); aspect-ratio: 1; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--mute); display: grid; place-items: center; padding: 18%; cursor: pointer; transition: transform .15s ease, border-color .15s; }
-.key svg { width: 100%; height: 100%; display: block; }
-.key:hover { transform: translateY(-2px); border-color: var(--mute); color: var(--ink); }
-.key.on { border-color: var(--mute); color: var(--ink); transform: translateY(1px); }
-.phone-card, .phone-hint { text-align: center; margin: 18px 0 0; }
-.pc-name { margin: 0; font-size: calc(var(--u) * 16); }
-.pc-acct { margin: 4px 0 0; }
-.mail-form { display: grid; gap: 12px; margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; }
+/* Connect: an open mailbox, and an old telephone off the hook whose round keys are the places I post */
+.contact-scene { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(24px, 5vw, 70px); align-items: end; margin: 30px 0 40px; }
+.cs-mailbox { display: grid; justify-items: center; gap: 6px; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; }
+.dev-mailbox { aspect-ratio: 1; }
+.cs-word { font-size: calc(var(--u) * 14); color: var(--mute); }
+.cs-mailbox:hover .cs-word { color: var(--ink); }
+.cs-phone { position: relative; width: 100%; }
+.dev-phone2 { aspect-ratio: 560 / 520; }
+.dev-phone2 .scr { left: 45%; top: 17.7%; width: 40%; height: 7.7%; background: none; display: grid; place-items: center; overflow: hidden; }
+.ph-screen { font-size: calc(var(--u) * 13); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92%; }
+.keypad { position: absolute; left: 39.5%; width: 52%; top: 29%; height: 64%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); place-items: center; container-type: inline-size; }
+.key { width: 29cqw; aspect-ratio: 1; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); text-decoration: none; display: grid; place-content: center; justify-items: center; gap: 1px; padding: 0; cursor: pointer; font: inherit; transition: transform .15s ease, border-color .15s; overflow: hidden; }
+.key svg { width: 9cqw; height: 9cqw; display: block; color: var(--mute); }
+.key-n { font-size: clamp(8px, 4.2cqw, 13px); line-height: 1.1; max-width: 24cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.key-a { font-size: clamp(7px, 3.2cqw, 10px); color: var(--mute); max-width: 22cqw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.key:hover, button.key:hover { transform: translateY(-2px); border-color: var(--mute); text-decoration: none; }
+.key.off { opacity: .6; cursor: default; }
+.cs-tools { justify-content: flex-end; }
+.mail-form { display: grid; gap: 12px; margin-top: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; text-align: left; }
 .mail-row { display: flex; justify-content: space-between; align-items: center; margin: 0; }
 .mail-done { margin: 18px 0 0; text-align: center; }
 @media (max-width: 720px) { .contact-scene { grid-template-columns: 1fr; } }
