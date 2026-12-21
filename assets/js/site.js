@@ -1575,7 +1575,8 @@
       });
       var bx = L.__box; sc.style.transform = bx ? "translate(" + (bx.dx || 0) + "%, " + (bx.dy || 0) + "%) scale(" + (bx.s || 1) + ")" : ""; sc.style.transformOrigin = bx ? "50% 0" : "";
       sc.classList.toggle("arranging", !!STATE.arrange && EDIT);
-      sc.classList.toggle("lay-off", !!L.__hide);
+      // a page's main picture is never hidden whole (only the old extra scenes can be)
+      sc.classList.toggle("lay-off", !!L.__hide && !sc.matches(".gs-first, .lib-hall, .lv2, .vw, .sc-house, .kn-wrap, .desk-cal, .bubble, .cs-mailbox-wrap, .cs-phone, .room-wrap"));
       if (EDIT && !sc.querySelector(":scope > .lay-whole")) {
         var b = document.createElement("button"); b.type = "button"; b.className = "mini-btn lay-whole";
         b.textContent = L.__hide ? "Show this picture again" : "Hide this whole picture";
