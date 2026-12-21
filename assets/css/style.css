@@ -1953,3 +1953,11 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .rooms-audio .room { position: relative; }
 .rooms-audio .room::after { content: attr(title); position: absolute; left: 50%; bottom: -4px; transform: translate(-50%, 100%); padding: 3px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-size: calc(var(--u) * 12); color: var(--ink); white-space: nowrap; opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .rooms-audio .room:hover::after { opacity: 1; }
+
+/* the button by the owner bar: move or hide any piece of a picture */
+.own-arrange { position: fixed; left: 244px; bottom: 14px; z-index: 60; height: 50px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--ink); background: var(--paper); color: var(--ink); font: inherit; font-size: calc(var(--u) * 15); cursor: pointer; }
+.own-arrange.on { background: var(--ink); color: var(--paper); }
+/* Concept: the live chat ends level with the last row of the audience */
+.kn-wrap { align-items: stretch; }
+.kn-wrap > .kn-chat { contain: size; min-height: 0; height: auto; max-height: none; overflow: hidden; }
+.kn-chat .kn-feed { min-height: 0; max-height: none; }

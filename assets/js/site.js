@@ -1130,7 +1130,6 @@
     '<rect x="374" y="346" width="86" height="64" rx="8" fill="var(--paper)"/><rect x="381" y="353" width="72" height="50" rx="2" stroke-width=".9"/><path d="M430 410 L440 416" stroke-width=".9"/>' +
     '<rect x="806" y="364" width="64" height="44" rx="5" fill="var(--paper)"/><rect x="811" y="369" width="54" height="34" rx="2" stroke-width=".9"/><path d="M798 410 H878 L882 416 H794 Z" fill="var(--paper)"/>' +
     // through an arch, the little theatre next door: its plaque, curtains tied back, the screen, the projector's beam, two seats
-    '<rect x="1000" y="82" width="140" height="30" rx="10" fill="var(--paper)"/><text x="1070" y="102" text-anchor="middle" class="sk-t">NOW SHOWING</text>' +
     '<path d="M930 500 V190 Q930 122 1050 122 Q1170 122 1170 190 V500"/>' +
     '<rect x="990" y="176" width="160" height="92" rx="3"/><g class="vw-glow"><path d="M1060 206 L1086 222 L1060 238 Z" stroke-width="1.1"/></g>' +
     '<path d="M960 160 L990 178 M960 160 L990 266" stroke-width=".7" stroke-dasharray="3 7"/><rect x="946" y="150" width="18" height="14" rx="3"/>' +
@@ -1693,7 +1692,7 @@
       var its = (D.design || {}).items || [];
       var at = Math.min(STATE.conceptI || 0, Math.max(0, its.length - 1)), it = its[at] || null, imgs = it ? list(it.images) : [];
       var slides = imgs.length ? imgs.map(function (im, n) { return '<img class="kn-slide' + (n ? "" : " on") + '" src="' + esc(asset(im)) + '" alt="">'; }).join("") : '<span class="kn-blank"></span>';
-      var ticker = it ? [it.title, it.note, it.price].filter(Boolean).join("  ·  ") : ((D.settings || {}).name || "Alyx's Studio") + "  ·  Coming soon";
+      var ticker = it ? [it.title, it.note, it.price].filter(Boolean).join("  ·  ") : "Coming soon";
       var screen = '<div class="kn-screen">' + slides + '<span class="kn-live"><i></i>LIVE</span>' + (it && it.video ? '<a class="kn-replay" href="' + esc(it.video) + '" target="_blank" rel="noopener">REPLAY</a>' : "") +
         '<div class="kn-ticker"><span>' + esc(ticker) + "  ·  " + esc(ticker) + "  ·  " + esc(ticker) + "</span></div></div>";
       var hero = '<div class="kn-hero">' + (imgs[0] ? '<img src="' + esc(asset(imgs[0])) + '" alt="">' : "") + "</div>";
@@ -2379,6 +2378,13 @@
     }
     doodle(app);
     drawSpots(app);
+    var ab = document.querySelector(".own-arrange"), hasPics = EDIT && app.querySelector("[data-scene]");
+    if (hasPics && !ab) {
+      ab = document.createElement("button"); ab.type = "button"; ab.className = "own-arrange";
+      ab.addEventListener("click", function () { STATE.arrange = !STATE.arrange; draw(true); });
+      document.body.appendChild(ab);
+    }
+    if (ab) { ab.hidden = !hasPics; ab.textContent = STATE.arrange ? "✓ Done" : "✥ Move · hide"; ab.classList.toggle("on", !!STATE.arrange); }
     fitScreen(); setTimeout(fitScreen, 300); setTimeout(fitScreen, 1200);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitScreen);
     applyLayout(app);
