@@ -43,6 +43,77 @@
     return days;
   }
 
+  /* ---------- a GPX file (一生足迹 and most tracking apps export one): its points, day by day ---------- */
+  // Alyx's Studio — turning a day of location points into what the calendar shows (shared by the relay and places.js).
+  // points: [{ lat, lon, t (seconds), acc (metres) }] in time order, local clock given by hm(t) → "HH:MM".
+  // Returns { paths: [[[lat, lng], …], …], visits: [{ at, from, to, min, kind }], moves: [{ type, km, min }] }.
+  function alyxSummarize(points, hm) {
+    var R = 6371000, rad = Math.PI / 180;
+    function dist(a, b) {
+      var dl = (b.lat - a.lat) * rad, dn = (b.lon - a.lon) * rad;
+      var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dn / 2) * Math.sin(dn / 2);
+      return 2 * R * Math.asin(Math.sqrt(x));
+    }
+    var r4 = function (v) { return Math.round(v * 1e4) / 1e4; };
+    var pts = points.filter(function (p) { return p && isFinite(p.lat) && isFinite(p.lon) && isFinite(p.t) && (!p.acc || p.acc <= 150); })
+      .sort(function (a, b) { return a.t - b.t; });
+    var out = { paths: [], visits: [], moves: [] };
+    if (!pts.length) return out;
+    // stays: points that keep within 120 m of where they started for 10 minutes or more
+    var stays = [], i = 0;
+    while (i < pts.length) {
+      var j = i + 1;
+      while (j < pts.length && dist(pts[i], pts[j]) < 120) j++;
+      if (pts[j - 1].t - pts[i].t >= 600) {
+        var la = 0, lo = 0; for (var k = i; k < j; k++) { la += pts[k].lat; lo += pts[k].lon; }
+        stays.push({ i: i, j: j - 1, at: [r4(la / (j - i)), r4(lo / (j - i))], t0: pts[i].t, t1: pts[j - 1].t });
+        i = j;
+      } else i++;
+    }
+    // the lines travelled (a new line after an hour with no points), thinned to one point every 25 m or so
+    var line = [];
+    pts.forEach(function (p, n) {
+      if (n && p.t - pts[n - 1].t > 3600 && line.length) { if (line.length > 1) out.paths.push(line); line = []; }
+      var last = line[line.length - 1];
+      if (!last || dist({ lat: last[0], lon: last[1] }, p) > 25) line.push([r4(p.lat), r4(p.lon)]);
+    });
+    if (line.length > 1) out.paths.push(line);
+    // how you moved between stays: by the speed of the way
+    var legs = [];
+    for (var s = 0; s <= stays.length; s++) {
+      var a = s ? stays[s - 1].j : 0, b = s < stays.length ? stays[s].i : pts.length - 1;
+      if (b - a < 1) continue;
+      var m = 0; for (var q = a + 1; q <= b; q++) m += dist(pts[q - 1], pts[q]);
+      var sec = pts[b].t - pts[a].t;
+      if (m < 150 || sec < 60) continue;
+      var kmh = m / 1000 / (sec / 3600);
+      legs.push({ type: kmh > 200 ? "flying" : kmh < 7 ? "walking" : "passenger_vehicle", km: Math.round(m / 100) / 10, min: Math.round(sec / 60) });
+    }
+    out.moves = legs;
+    // home: where the day begins in the early morning or ends at night
+    out.visits = stays.map(function (v, n) {
+      var from = hm(v.t0), to = hm(v.t1);
+      var home = (n === 0 && from < "07:00") || (n === stays.length - 1 && to > "21:00");
+      return { at: v.at, from: from, to: to, min: Math.round((v.t1 - v.t0) / 60), kind: home ? "home" : "" };
+    });
+    return out;
+  }
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function localDay(t) { var d = new Date(t * 1000); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function localHM(t) { var d = new Date(t * 1000); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
+  function parseGPX(text) {
+    var doc = new DOMParser().parseFromString(text, "application/xml"), byDay = {}, days = {};
+    Array.prototype.forEach.call(doc.querySelectorAll("trkpt, rtept, wpt"), function (p) {
+      var tm = p.querySelector("time"), t = tm ? Date.parse(tm.textContent) / 1000 : NaN;
+      var pt = { lat: +p.getAttribute("lat"), lon: +p.getAttribute("lon"), t: t, acc: 0 };
+      if (!isFinite(pt.lat) || !isFinite(pt.lon) || !isFinite(t)) return;
+      (byDay[localDay(t)] = byDay[localDay(t)] || []).push(pt);
+    });
+    Object.keys(byDay).forEach(function (d) { days[d] = alyxSummarize(byDay[d], localHM); days[d].source = "gpx"; });
+    return days;
+  }
+
   /* ---------- keeping it: one file per month in the private repository ---------- */
   function path(m) { return "journal/places/" + m + ".json"; }
   function loadMonth(m) {
@@ -65,15 +136,15 @@
 
   /* ---------- the import sheet (Owner tools → Places) ---------- */
   function importInto(el, onDone) {
-    el.innerHTML = '<p class="ed-text">On your iPhone: Google Maps → your profile picture → Settings → Personal content → <b>Export Timeline data</b>. Save the file (it is called location-history.json or Timeline.json) to iCloud Drive or AirDrop it to this computer, then choose it here. It is read on this computer and kept only in your private repository; doing it again later simply adds the newer days.</p>' +
-      '<p><input type="file" accept=".json,application/json" class="pl-file"></p><p class="ed-text pl-say"></p>';
+    el.innerHTML = '<p class="ed-text">Days come in by themselves from OwnTracks. To add others: a Google Maps Timeline export (Google Maps → your profile picture → Settings → Personal content → <b>Export Timeline data</b>) or a GPX file from another tracking app such as 一生足迹. Choose the file here; it is read on this computer and kept only in your private repository. A newer file replaces the same days.</p>' +
+      '<p><input type="file" accept=".json,.gpx,application/json,application/gpx+xml" class="pl-file"></p><p class="ed-text pl-say"></p>';
     var say = function (t) { el.querySelector(".pl-say").textContent = t; };
     el.querySelector(".pl-file").onchange = function (e) {
       var f = e.target.files && e.target.files[0]; if (!f) return;
       say("Reading " + f.name + "…");
       f.text().then(function (t) {
-        var days = parse(JSON.parse(t)), n = Object.keys(days).length;
-        if (!n) { say("That file has no days of Timeline in it. Check that it is the exported Timeline file."); return; }
+        var days = /^\s*</.test(t) ? parseGPX(t) : parse(JSON.parse(t)), n = Object.keys(days).length;
+        if (!n) { say("That file has no days of travel in it. Check that it is a Timeline export or a GPX file."); return; }
         say("Found " + n + " days. Saving…");
         return save(days, say).then(function (r) { say("✓ " + r.days + " days kept privately. Pick a day on the home calendar to see its map."); if (onDone) onDone(); });
       }).catch(function (er) { console.error(er); say("That file couldn't be read: " + (er && er.message || "") ); });
@@ -123,5 +194,5 @@
     }).catch(function () {});
   }
 
-  window.AlyxPlaces = { importInto: importInto, dayInto: dayInto, parse: parse, summary: summary };
+  window.AlyxPlaces = { importInto: importInto, dayInto: dayInto, parse: parse, parseGPX: parseGPX, summary: summary };
 })();
