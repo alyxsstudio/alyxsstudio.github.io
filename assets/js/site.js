@@ -944,9 +944,9 @@
         '<rect x="242" y="40" width="30" height="54" rx="15" fill="var(--paper)"/><path d="M248 58 h18 M248 70 h18" stroke-width=".8"/><path d="M234 80 Q236 110 257 110 Q278 110 280 80 M257 110 V136 M240 138 H274"/>' +
         '<path d="M30 270 Q30 226 66 222 H234 Q270 226 270 270 Z" fill="var(--paper)"/><path d="M50 246 H250" stroke-width=".8"/>' +
         '<path d="M110 222 V200 Q110 186 120 180"/><rect x="116" y="166" width="14" height="20" rx="7" transform="rotate(30 123 176)"/><path d="M190 222 V200 Q190 186 180 180"/><rect x="170" y="166" width="14" height="20" rx="7" transform="rotate(-30 177 176)"/>' +
-        '<path d="M70 120 Q70 104 88 104 H148 Q166 104 166 120 V140 Q166 156 148 156 H104 L88 168 V156 Q70 156 70 140 Z" fill="var(--paper)"/>' +
-        '<path d="M140 132 Q140 116 158 116 H214 Q232 116 232 132 V152 Q232 168 214 168 H200 V180 L186 168 H158 Q140 168 140 152 Z" fill="var(--paper)" fill-opacity=".85"/>' +
-        '<path d="M86 124 h40 M86 136 h28 M160 136 h52 M160 148 h36" stroke-width=".8"/>')
+        '<path d="M60 120 Q60 104 78 104 H138 Q156 104 156 120 V140 Q156 156 138 156 H94 L78 168 V156 Q60 156 60 140 Z" fill="var(--paper)"/>' +
+        '<path d="M178 130 Q178 114 196 114 H250 Q268 114 268 130 V150 Q268 166 250 166 H236 V178 L222 166 H196 Q178 166 178 150 Z" fill="var(--paper)"/>' +
+        '<path d="M76 124 h40 M76 136 h28 M196 134 h52 M196 146 h36" stroke-width=".8"/>')
     };
     var svg = {
       bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
@@ -1025,7 +1025,7 @@
         if (fill && fill !== "none") { var under = el.cloneNode(); under.removeAttribute("transform"); under.setAttribute("stroke", "none"); g.appendChild(under); }
         gen.toPaths(d).forEach(function (p) {
           var e2 = document.createElementNS(NS, "path"); e2.setAttribute("d", p.d); e2.setAttribute("fill", "none"); e2.setAttribute("stroke", "currentColor");
-          e2.setAttribute("stroke-width", sw < 1 ? 1.5 : 2.1); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
+          e2.setAttribute("stroke-width", sw < 1 ? 1.1 : 1.6); e2.setAttribute("vector-effect", "non-scaling-stroke"); e2.setAttribute("stroke-linecap", "round"); e2.setAttribute("stroke-linejoin", "round"); g.appendChild(e2);
         });
         el.parentNode.replaceChild(g, el);
       });
