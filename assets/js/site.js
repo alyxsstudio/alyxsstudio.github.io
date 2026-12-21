@@ -200,7 +200,7 @@
   function header(current) {
     var s = D.settings || {};
     var items = sections().filter(function (x) { return x.in_menu !== false; }).map(function (x) {
-      var cur = x.key === current || (x.key === "daily" && current === "home") || (x.key === "store" && current === "books") ? ' aria-current="page"' : "";
+      var cur = x.key === current || (x.key === "daily" && current === "home") || (x.key === "store" && (current === "books" || current === "traces")) ? ' aria-current="page"' : "";
       return '<li><a href="' + esc(href(x.key)) + '"' + cur + ">" + esc(x.title || x.key) + "</a></li>";
     }).join("");
     return (
@@ -922,7 +922,7 @@
         '<path d="M2 252 H358"/></g></svg>',
       bookcase: '<svg viewBox="0 0 260 280" aria-hidden="true">' + wob + g +
         '<path d="M14 276 V22 Q14 8 30 8 H230 Q246 8 246 22 V276" fill="var(--paper)"/><path d="M6 276 H254"/>' +
-        '<path d="M14 196 H246"/><path d="M14 236 H246"/>' +
+        '<path d="M14 110 H246"/><path d="M14 196 H246"/><path d="M14 236 H246"/>' +
         [26, 46, 62, 84, 100].map(function (x, n) { var h = 26 + (n % 3) * 5; return '<rect x="' + x + '" y="' + (236 - h) + '" width="' + (n % 2 ? 12 : 16) + '" height="' + h + '" rx="2"' + (n === 2 ? ' fill="var(--sun)" fill-opacity=".6"' : "") + "/>"; }).join("") +
         '<path d="M124 236 l24 -30 l8 6 l-24 30"/><rect x="170" y="222" width="60" height="14" rx="3"/><rect x="176" y="210" width="50" height="12" rx="3"/>' +
         '<path d="M60 276 V256 M200 276 V256"/><circle cx="130" cy="256" r="3" fill="currentColor"/>' +
@@ -938,6 +938,12 @@
         '<rect x="96" y="140" width="40" height="42" rx="3" fill="var(--paper)"/><path d="M102 150 l14 12 l14 -12" stroke-width="1.2"/>' +
         '<path d="M156 182 l6 -34 h30 l6 34 z" fill="var(--paper)"/><path d="M166 148 q11 -14 22 0"/>' +
         '<rect x="214" y="160" width="46" height="22" rx="4" fill="var(--sun)" fill-opacity=".55"/><path d="M237 160 v22 M214 171 h46"/><path d="M237 160 q-10 -12 -14 -2 q8 2 14 2 q6 0 14 -2 q-4 -10 -14 2"/></g></svg>',
+      press: '<svg viewBox="0 0 220 280" aria-hidden="true">' + wob + g +
+        '<rect x="10" y="20" width="200" height="190" rx="10" fill="var(--paper)"/>' +
+        '<g transform="rotate(-4 60 74)"><rect x="26" y="36" width="72" height="84" rx="3" fill="var(--paper)"/><path d="M34 50 h56 M34 60 h40 M34 70 h50 M34 80 h30 M34 92 h52 M34 102 h44" stroke-width="1"/><circle cx="62" cy="36" r="4" fill="var(--sun)"/></g>' +
+        '<g transform="rotate(3 152 70)"><rect x="118" y="34" width="76" height="62" rx="3" fill="var(--paper)"/><rect x="126" y="44" width="28" height="24" rx="2" fill="var(--sun)" fill-opacity=".55"/><path d="M160 46 h26 M160 56 h20 M160 66 h24 M126 78 h60 M126 86 h44" stroke-width="1"/><circle cx="156" cy="34" r="4" fill="var(--paper)"/></g>' +
+        '<g transform="rotate(-2 110 160)"><rect x="56" y="130" width="110" height="62" rx="3" fill="var(--paper)"/><path d="M66 144 h90 M66 156 h70 M66 166 h84 M66 176 h50" stroke-width="1"/><circle cx="111" cy="130" r="4" fill="var(--sun)"/></g>' +
+        '<path d="M30 210 V268 M190 210 V268 M6 270 H214"/><path d="M168 240 l18 -6 l2 10 l-18 6 z" fill="var(--paper)"/></g></svg>',
       stage: '<svg viewBox="0 0 200 260" aria-hidden="true">' + wob + g +
         '<path d="M70 4 L130 4 L184 232 L16 232 Z" fill="var(--sun)" fill-opacity=".35" stroke="none"/>' +
         '<ellipse cx="100" cy="236" rx="82" ry="13" fill="var(--paper)"/>' +
@@ -952,16 +958,41 @@
         '<rect x="112" y="34" width="38" height="92" rx="19" fill="var(--paper)"/><path d="M118 56 h26 M116 70 h30 M116 84 h30 M118 98 h26"/><path d="M106 96 h12 M144 96 h12 M106 90 v12 M156 90 v12"/>' +
         '<path d="M150 72 L168 72"/><circle cx="186" cy="72" r="20" fill="var(--paper)"/><path d="M172 62 l28 20 M172 82 l28 -20 M186 52 v40 M166 72 h40" stroke-width="1"/>' +
         '<path d="M120 242 Q122 200 152 198 Q182 200 184 242"/><rect x="112" y="226" width="16" height="16" rx="6" fill="var(--paper)"/><rect x="176" y="226" width="16" height="16" rx="6" fill="var(--paper)"/>' +
-        '<circle cx="190" cy="22" r="6" fill="var(--sun)"/></g></svg>',
+        '<circle cx="196" cy="24" r="6" fill="var(--sun)"/><path d="M196 10 v-4 M208 14 l3 -3 M184 14 l-3 -3 M212 24 h4 M180 24 h-4" stroke-width="1.2"/></g></svg>',
       table: '<svg viewBox="0 0 300 260" aria-hidden="true">' + wob + g +
         '<path d="M34 168 Q30 96 58 92 Q86 94 84 150" fill="var(--paper)"/><path d="M266 168 Q270 96 242 92 Q214 94 216 150" fill="var(--paper)"/><path d="M118 132 Q118 70 150 68 Q182 70 182 132" fill="var(--paper)"/>' +
         '<path d="M150 204 V244 M118 248 Q150 238 182 248"/>' +
         '<ellipse cx="150" cy="176" rx="124" ry="34" fill="var(--paper)"/>' +
         [[96, 172], [150, 160], [204, 172]].map(function (p) { return '<path d="M' + p[0] + ' ' + p[1] + ' v-20"/><path d="M' + (p[0] - 8) + ' ' + p[1] + ' h16"/><rect x="' + (p[0] - 6) + '" y="' + (p[1] - 40) + '" width="12" height="22" rx="6" fill="var(--paper)"/>'; }).join("") +
         '<path d="M236 166 h14 v10 q-7 6 -14 0 z" fill="var(--paper)"/><path d="M250 168 q6 2 0 6"/><path d="M240 160 q2 -6 0 -10 M246 160 q2 -6 0 -10"/>' +
-        '<circle cx="62" cy="34" r="5" fill="var(--sun)"/><path d="M58 22 q4 -6 8 0"/></g></svg>'
+        '<path d="M150 0 V26"/><path d="M130 46 Q150 18 170 46 Z" fill="var(--sun)" fill-opacity=".7"/><path d="M146 50 q4 4 8 0" stroke-width="1.2"/></g></svg>'
     }[k];
     return '<span class="dev dev-' + k + '">' + svg + (inner == null ? "" : '<span class="scr">' + inner + "</span>") + "</span>";
+  }
+
+  /* ---------- Gallery: the museum walls, and inside an album, a photo-app grid by month ---------- */
+  var MUSEUM_TOP = '<svg class="wall-top" viewBox="0 0 900 50" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">' +
+    [180, 450, 720].map(function (x) { return '<path d="M' + x + ' 0 V14"/><path d="M' + (x - 22) + ' 30 Q' + x + ' 6 ' + (x + 22) + ' 30 Z" fill="var(--sun)" fill-opacity=".7"/>'; }).join("") + "</g></svg>";
+  var MUSEUM_FLOOR = '<svg class="wall-floor" viewBox="0 0 900 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M0 60 H900"/><rect x="360" y="22" width="180" height="12" rx="6" fill="var(--paper)"/><path d="M380 34 V60 M520 34 V60"/>' +
+    '<path d="M110 60 V30 M790 60 V30"/><circle cx="110" cy="26" r="4" fill="var(--paper)"/><circle cx="790" cy="26" r="4" fill="var(--paper)"/><path d="M114 28 Q200 46 300 30" stroke-width="1.2"/><path d="M786 28 Q700 46 600 30" stroke-width="1.2"/></g></svg>';
+  function photoGrid(s, imgs) {
+    if (!imgs.length) return emptyNote(EDIT ? "Tap + Add images to hang the first pictures." : "");
+    var groups = [], by = {};
+    imgs.forEach(function (im, i) {
+      var d = String(im.date || s.date || "").slice(0, 7), k = /^\d{4}-\d{2}$/.test(d) ? d : "";
+      if (!by[k]) { by[k] = []; groups.push(k); }
+      by[k].push(i);
+    });
+    groups.sort().reverse();
+    return groups.map(function (k) {
+      return (k ? '<h3 class="ph-month">' + esc(fmtMonth(k)) + "</h3>" : "") + '<div class="ph-grid">' + by[k].map(function (i) {
+        var im = imgs[i];
+        return '<div class="ph-cell"><button type="button" class="ph" data-act="lightbox" data-src="visual:' + esc(s.id) + '" data-i="' + i + '" aria-label="' + esc(im.title || "Picture " + (i + 1)) + '">' +
+          '<img src="' + esc(asset(im.image)) + '" alt="" loading="lazy"></button>' +
+          (EDIT ? '<button type="button" class="ph-ed" data-act="sheet" data-sheet="vimage" data-id="' + esc(s.id) + '" data-i="' + i + '" aria-label="Edit">✎</button>' : "") + "</div>";
+      }).join("") + "</div>";
+    }).join("");
   }
 
   var render = {
@@ -1117,22 +1148,29 @@
     },
 
     visual: function () {
-      // the inspiration board: only for you, saved privately (assets/js/inspo.js)
-      var insp = EDIT && hash() === "inspiration";
-      var tabs = EDIT ? '<div class="chips in-tabs"><a class="chip' + (insp ? "" : " on") + '" href="#">Series</a><a class="chip' + (insp ? " on" : "") + '" href="#inspiration">Inspiration · only you</a></div>' : "";
-      if (insp) return pageHead("visual") + tabs + '<div id="inspo" class="inspo"></div>';
-      var series = (D.visual || {}).series || [];
-      var kinds = []; series.forEach(function (s) { if (s.kind && kinds.indexOf(s.kind) < 0) kinds.push(s.kind); });
-      var cur = STATE.visualKind || "All";
-      // like a photo app: the albums first (cover, name, how many); open one to see its pictures
-      var open = (hash().match(/^s-(.+)$/) || [])[1], album = open && series.filter(function (x) { return x.id === open; })[0];
+      // a museum: each kind of picture is a wall (scroll from wall to wall); each series hangs there as a framed picture.
+      // The inspiration board (only you) hangs on its own wall. Tap a frame to step in — then it opens like a photo app.
+      var series = (D.visual || {}).series || [], h = hash();
+      var back = '<p class="reader-back"><a href="#">← ' + esc(sec("visual").title || "Gallery") + "</a></p>";
+      if (EDIT && h === "inspiration") return back + '<h2 class="shop-h">Inspiration · only you</h2><div id="inspo" class="inspo"></div>';
+      var open = (h.match(/^s-(.+)$/) || [])[1], album = open && series.filter(function (x) { return x.id === open; })[0];
       if (!album) {
-        var shown = series.filter(function (s) { return cur === "All" || s.kind === cur; });
-        return pageHead("visual") + tabs + chips(kinds, cur, "visual-kind") + addButton("+ New series", 'data-act="new" data-kind="visual" data-id="__new"') +
-          (shown.length ? tiles(shown.map(function (s) {
-            var imgs = list(s.images);
-            return { title: s.title, note: imgs.length + (imgs.length === 1 ? " picture" : " pictures"), image: (s.cover || (imgs[0] || {}).image), url: "#s-" + s.id };
-          }), "4 / 5", cols("visual", 4)) : emptyNote());
+        var kinds = []; series.forEach(function (s) { var k = s.kind || "Other"; if (kinds.indexOf(k) < 0) kinds.push(k); });
+        var walls = kinds.map(function (k, w) {
+          var ss = series.filter(function (s) { return (s.kind || "Other") === k; });
+          return '<section class="wall" aria-label="' + esc(k) + '">' + MUSEUM_TOP + '<div class="wall-frames">' + ss.map(function (s, n) {
+            var imgs = list(s.images), cover = s.cover || (imgs[0] || {}).image;
+            return '<a class="frame" href="#s-' + esc(s.id) + '" style="--tilt:' + [-1.4, 1, -0.6, 1.6, -1][n % 5] + 'deg">' +
+              '<span class="frame-in">' + (cover ? '<img src="' + esc(asset(cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + "</span>" +
+              '<span class="frame-label">' + esc(s.title) + (s.hidden ? " · hidden" : "") + "<small>" + imgs.length + "</small></span></a>";
+          }).join("") + (EDIT && w === 0 ? '<button type="button" class="frame frame-new" data-act="new" data-kind="visual" data-id="__new" aria-label="New series"><span class="frame-in"><span>+</span></span></button>' : "") +
+            "</div>" + MUSEUM_FLOOR + '<p class="wall-plate">' + esc(k) + "</p></section>";
+        });
+        if (EDIT) walls.push('<section class="wall" aria-label="Inspiration">' + MUSEUM_TOP + '<div class="wall-frames"><a class="frame frame-cork" href="#inspiration" style="--tilt:-1deg"><span class="frame-in"><span class="cork-pins"></span></span>' +
+          '<span class="frame-label">Inspiration<small>only you</small></span></a></div>' + MUSEUM_FLOOR + '<p class="wall-plate">Only you</p></section>');
+        return pageHead("visual") + '<div class="museum-wrap">' +
+          (walls.length > 1 ? '<button type="button" class="nb-arrow mus-prev" data-act="wall" data-dir="-1" aria-label="Previous wall">‹</button><button type="button" class="nb-arrow mus-next" data-act="wall" data-dir="1" aria-label="Next wall">›</button>' : "") +
+          '<div class="museum">' + walls.join("") + "</div></div>";
       }
       var html = [album].map(function (s) {
         var imgs = list(s.images);
@@ -1145,15 +1183,9 @@
           (s.note || EDIT ? '<p class="intro"' + ed(vp + "note", s, "note", "A line about this series (optional)", true) + ">" + esc(s.note || "") + "</p>" : "") + dl +
           (EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="visual" data-id="' + esc(s.id) + '">+ Add images</button> ' +
             '<button type="button" class="mini-btn" data-act="sheet" data-sheet="series" data-id="' + esc(s.id) + '">Series settings</button>' + deskBtn("content/visual/" + s.id + ".json", s) + hiddenBtn("content/visual/" + s.id + ".json", s) + "</p>" : "") + "</div>" +
-          (imgs.length ? tiles(imgs.map(function (im, i) {
-            return { title: im.title, image: im.image, i: i, act: 'data-act="lightbox" data-src="visual:' + esc(s.id) + '" data-i="' + i + '"' };
-          }), shape("visual", "3 / 4"), cols("visual", 4), EDIT ? function (it) {
-            return '<p class="tile-more owner-row"><button type="button" class="mini-btn" data-act="sheet" data-sheet="vimage" data-id="' + esc(s.id) + '" data-i="' + it.i + '">Edit</button>' +
-              (it.i > 0 ? '<button type="button" class="mini-btn" data-act="vimage-move" data-id="' + esc(s.id) + '" data-i="' + it.i + '" data-dir="-1" aria-label="Move earlier">←</button>' : "") +
-              (it.i < imgs.length - 1 ? '<button type="button" class="mini-btn" data-act="vimage-move" data-id="' + esc(s.id) + '" data-i="' + it.i + '" data-dir="1" aria-label="Move later">→</button>' : "") + "</p>";
-          } : null) : emptyNote()) + "</section>";
+          photoGrid(s, imgs) + "</section>";
       }).join("");
-      return '<p class="reader-back"><a href="#">← ' + esc(sec("visual").title || "Gallery") + "</a></p>" + html;
+      return back + html;
     },
 
     design: function () {
@@ -1170,11 +1202,14 @@
       // a museum gift shop, drawn like a greeting card: a striped awning, a bookcase with my published books, a table of
       // things. Tap the bookcase for the books (each opens its own page, as before); tap the table for everything else.
       var r = hash(), books = (D.books || {}).items || [];
+      if (r === "press") { STATE.inShop = true; var pr = render.traces(); STATE.inShop = false;
+        return '<p class="reader-back"><a href="#">← ' + esc(title("store")) + "</a></p>" + '<h2 class="shop-h">' + esc(title("traces")) + "</h2>" + pr; }
       if (r !== "books" && r !== "things") {
         return pageHead("store") + '<div class="shop">' + SHOP_AWNING +
           '<div class="rooms rooms-shop">' +
             '<div class="room-wrap room-books"><a class="room" href="#books" aria-label="Published books" title="Published books">' + device("bookcase", shopCovers(books)) + "</a>" + (EDIT ? '<a class="room-plus" href="' + esc(href("books")) + '" aria-label="Books">+</a>' : "") + "</div>" +
             '<div class="room-wrap room-things"><a class="room" href="#things" aria-label="Things" title="Things">' + device("gifts") + "</a>" + (EDIT ? '<button type="button" class="room-plus" data-act="item" data-file="store" aria-label="New item">+</button>' : "") + "</div>" +
+            '<div class="room-wrap room-press"><a class="room" href="#press" aria-label="Press" title="Press">' + device("press") + "</a>" + (EDIT ? '<a class="room-plus" href="' + esc(href("traces")) + '" aria-label="Press">+</a>' : "") + "</div>" +
           "</div></div>";
       }
       if (r === "books") {
@@ -1204,7 +1239,7 @@
             (EDIT ? '<span class="row-end"><button type="button" class="mini-btn" data-act="item" data-file="traces" data-i="' + its.indexOf(r) + '">Edit</button></span>' : "") + "</li>";
         }).join("") + "</ol></section>";
       }).join("");
-      return pageHead("traces") +
+      return (STATE.inShop ? "" : pageHead("traces")) +
         (t.note ? '<div class="prose trace-note"' + (EDIT ? ' data-act="sheet" data-sheet="traces-note" title="Click to edit"' : "") + ">" + md(t.note) + "</div>"
           : EDIT ? '<p class="blk-hint" data-act="sheet" data-sheet="traces-note">Click to write a few lines at the top (optional)</p>' : "") +
         addButton("+ Add a trace", 'data-act="item" data-file="traces"') + summary + (body || emptyNote());
@@ -1546,6 +1581,7 @@
       var nd = new Date(+pm[0], +pm[1] - 1 + (+t.getAttribute("data-dir")), 1);
       STATE.uMonth = nd.getFullYear() + "-" + (nd.getMonth() < 9 ? "0" : "") + (nd.getMonth() + 1); STATE.uDay = ""; draw(true);
     }
+    if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
     if (act === "listen-cat") { STATE.listenCat = t.getAttribute("data-val"); draw(true); }
@@ -1659,7 +1695,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=28")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=29")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {

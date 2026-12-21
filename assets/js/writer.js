@@ -570,9 +570,7 @@
     // the lamp on the desk
     '<path d="M676 226 h44 M698 226 V176"/><path d="M668 178 Q698 146 728 178 Z" fill="var(--sun)"/><path d="M684 186 l-6 14 M698 188 v16 M712 186 l6 14" stroke-width="1" opacity=".6"/>' +
     '</g></svg>';
-  var LIB_LEGS = '<svg class="lib-legs" viewBox="0 0 900 70" preserveAspectRatio="none" aria-hidden="true">' + LIB_G +
-    '<path d="M70 0 V62 M90 0 V40 M830 0 V62 M810 0 V40 M90 30 H810"/>' +
-    '<path d="M160 6 Q160 44 190 46 H236 Q262 46 262 12" fill="var(--paper)"/><path d="M640 12 Q640 46 666 46 H712 Q742 44 742 6" fill="var(--paper)"/></g></svg>';
+  var LIB_LEGS = '';
 
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
