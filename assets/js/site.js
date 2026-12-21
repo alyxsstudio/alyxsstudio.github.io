@@ -706,7 +706,7 @@
         // for you: your private notes' little pictures (🩸, 🥩, 🤧…) sit on the day too
         var jm = EDIT && window.AlyxJournal ? window.AlyxJournal.marks(key) : "";
         var cls = "u-cell" + (ups.length ? " has" : "") + (key === sel ? " sel" : "") + (key === today() ? " today" : "");
-        cells += ups.length || jm
+        cells += ups.length || jm || EDIT
           ? '<button type="button" class="' + cls + '" data-act="u-day" data-day="' + key + '" aria-label="' + esc(fmtDay(key) + (secs.length ? ": " + secs.map(title).join(", ") : "")) + '">' +
               '<span class="u-num">' + d + '</span><span class="u-marks">' + secs.map(function (x) { return '<span class="u-mark" title="' + esc(title(x)) + '">' + esc(mark(x)) + "</span>"; }).join("") + "</span>" + jm + "</button>"
           : '<span class="' + cls + '"><span class="u-num">' + d + "</span></span>";
