@@ -1544,6 +1544,26 @@
       nav.classList.toggle("open", !open);
     });
     wireMedia(); markTracks();
+    // for you: the page's own tools (name, downloads, "+ New …") gathered in one ⋯ menu beside the page name
+    var main = app.querySelector("#main"), headRow = main && main.querySelector(".page-head .head-row");
+    if (EDIT && headRow && !headRow.querySelector(".page-tools")) {
+      var menu = document.createElement("details"); menu.className = "page-tools";
+      menu.innerHTML = '<summary aria-label="Page tools">⋯</summary><div class="page-tools-list"></div>';
+      var list = menu.querySelector(".page-tools-list");
+      Array.prototype.forEach.call(headRow.querySelectorAll(".mini-btn"), function (b) { list.appendChild(b); });
+      Array.prototype.forEach.call(main.children, function (el) {
+        if (el.classList.contains("dl-bar")) {
+          var label = (el.querySelector(".dl-label") || {}).textContent || "Download";
+          Array.prototype.forEach.call(el.querySelectorAll("button, a"), function (b) { b.className = "mini-btn"; b.textContent = label + " · " + b.textContent; list.appendChild(b); });
+          el.remove();
+        } else if (el.classList.contains("owner-tools") && el.querySelector(".pill")) {
+          Array.prototype.forEach.call(el.querySelectorAll("button, a"), function (b) { b.className = "mini-btn"; list.appendChild(b); });
+          el.remove();
+        }
+      });
+      if (list.children.length) headRow.appendChild(menu);
+      if (!window.__alyxToolsClose) { window.__alyxToolsClose = true; document.addEventListener("click", function (e) { var m = document.querySelector(".page-tools[open]"); if (m && !m.contains(e.target)) m.open = false; }); }
+    }
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {
       var h = tools.previousElementSibling;
       if (!h || !/^H[1-4]$/.test(h.tagName) || h.parentNode.classList.contains("head-row")) return;
