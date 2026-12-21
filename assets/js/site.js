@@ -1169,6 +1169,14 @@
     "</g></svg>";
 
   /* ---------- Gift Shop: one shop, end to end ---------- */
+  // the till: a counter with the register, a card reader, and paper shopping bags with handles waiting to be filled
+  var GS_TILL = '<svg class="doodle gs-draw" viewBox="0 0 300 420" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M20 250 H280 V400 H20 Z" fill="var(--paper)"/><path d="M14 244 H286 V256 H14 Z" fill="var(--paper)"/>' +
+    '<path d="M70 244 L78 196 H160 L168 244 Z" fill="var(--paper)"/><rect x="92" y="152" width="58" height="40" rx="6" fill="var(--paper)"/><path d="M121 192 V196" /><path d="M100 164 h42 M100 174 h30" stroke-width=".8"/>' +
+    '<rect x="188" y="214" width="34" height="28" rx="6" fill="var(--paper)"/><path d="M194 222 h22" stroke-width=".8"/>' +
+    '<path d="M40 400 L46 300 H118 L124 400 Z" fill="var(--paper)"/><path d="M64 300 Q64 276 82 276 Q100 276 100 300"/>' +
+    '<path d="M150 400 L156 318 H230 L236 400 Z" fill="var(--paper)"/><path d="M176 318 Q176 296 193 296 Q210 296 210 318"/><path d="M168 318 l6 -14 l8 14 M196 318 l10 -16 l6 16" stroke-width=".8"/>' +
+    "</g></svg>";
   var GS_SHOP = '<svg class="doodle gs-draw" viewBox="20 60 780 540" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' +
     // the cabinet: a rail of hanging clothes above, folded piles on the shelves below
     '<path d="M40 560 V120 Q40 100 60 100 H250 Q270 100 270 120 V560"/><path d="M40 330 H270 M40 446 H270" stroke-width=".9"/><path d="M60 140 H250" stroke-width=".9"/>' +
@@ -1831,7 +1839,7 @@
           thing(clothes[0], 45.9, 50.0, 10) + thing(clothes[1], 19.2, 36.1, 9) +
           book(bk[0], 75.1, 68.5, 6.6, -3, true) + book(bk[1], 84.4, 68.5, 6.2, 4) + book(bk[2], 69.2, 68.5, 6, -6) +
           (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") +
-          '</div>' + sc("mirror", GS_SHOP2, thing(bags[0], 28, 66.5, 30) + thing(charms[0], 76, 52.5, 16)) + '</div><div class="gs-grid">' +
+          '</div>' + sc("mirror", GS_SHOP2, thing(bags[0], 28, 66.5, 30) + thing(charms[0], 76, 52.5, 16)) + sc("till", GS_TILL, "") + '</div><div class="gs-grid">' +
             sc("tote", GS.tote, bk.slice(0, 3).map(function (x, n) { return put(x, [40, 52, 63][n], [44, 40, 45][n], 12, [-10, 2, 12][n]); }).join("")) +
             sc("train", GS.train, put(bk[0], 46, 69, 9, -4, true) + put(bk[1], 62, 70, 9, 6)) +
             sc("airport", GS.airport, put(bk[1] || bk[0], 41, 71, 8, -8)) +
