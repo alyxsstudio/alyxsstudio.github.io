@@ -1974,3 +1974,8 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 /* Concept: the picture now ends at the last row's shoulders, so the chat ends there too */
 .kn-screen { top: 4.04% !important; height: 44.2% !important; }
 .kn-hero { top: 63.1% !important; }
+/* moving pieces: tidy buttons, no text selection while dragging */
+.arranging, .arranging * { user-select: none; -webkit-user-select: none; }
+.lay-bar { right: 0; left: auto; top: -46px; white-space: nowrap; }
+.lay-bar .mini-btn, .lay-whole { white-space: nowrap; }
+.lay-whole { top: -46px; }
