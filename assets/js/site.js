@@ -1203,7 +1203,7 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
-  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 20 L20 4\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
+  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 10 Q12 18 21 10\"/><path d=\"M6.5 13.5 L5 16 M12 15.5 V18.5 M17.5 13.5 L19 16\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize the whole picture": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
@@ -1258,6 +1258,7 @@
     var r = sc.getBoundingClientRect(), key = layKey(sc), piece = e.target.closest("[data-lk]");
     // a tap zone lying over the drawing (the TV, the phone…) still finds the piece underneath
     if (!piece) document.elementsFromPoint(e.clientX, e.clientY).some(function (el) { var p = el.closest && el.closest("[data-lk]"); if (p && sc.contains(p)) { piece = p; return true; } });
+    if (!piece) piece = pieceAt(sc, e.clientX, e.clientY);
     var px = Math.round((e.clientX - r.left) / r.width * 1000) / 10, py = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
     var L = function () { return Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); };
     var items = [];
@@ -1500,6 +1501,7 @@
   window.addEventListener("resize", function () { clearTimeout(fitScreen.t); fitScreen.t = setTimeout(fitScreen, 150); });
   window.addEventListener("load", function () { fitScreen(); });
   window.AlyxFit = fitScreen;
+  window.AlyxLayout = function (root) { applyLayout(root || document.getElementById("main")); drawSpots(root || document.getElementById("main")); };
   document.addEventListener("keydown", function (e) {
     if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || (e.target.closest && e.target.closest("input, textarea, [contenteditable]"))) return;
     var b = document.querySelector('.vr-step[data-dir="' + (e.key === "ArrowLeft" ? -1 : 1) + '"]'); if (b) b.click();
@@ -1545,6 +1547,16 @@
     var outside = function (e) { if (!b.contains(e.target)) done(); };
     b.querySelector(".lay-done").addEventListener("click", function (e) { e.stopPropagation(); done(); });
     setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
+  }
+  // the piece whose outline holds this point (the smallest one), for drawings that are mostly empty inside
+  function pieceAt(sc, x, y) {
+    var best = null, area = Infinity;
+    Array.prototype.forEach.call(sc.querySelectorAll("[data-lk]"), function (p) {
+      if (p.classList.contains("lay-hidden") || p.classList.contains("lay-deleted")) return;
+      var r = p.getBoundingClientRect(); if (x < r.left || x > r.right || y < r.top || y > r.bottom) return;
+      var a = r.width * r.height; if (a < area) { area = a; best = p; }
+    });
+    return best;
   }
   function applyLayout(root) {
     var all = ((D.layout || {}).scenes) || {};
@@ -1663,6 +1675,7 @@
   app.addEventListener("pointerdown", function (e) {
     if (!EDIT || e.button !== 0) return;
     var pc = e.target.closest && e.target.closest("[data-scene] [data-lk]");
+    if (!pc && e.target.closest) { var sc0 = e.target.closest("[data-scene]"); if (sc0 && !e.target.closest("a[href], button, input, textarea, .lib-shelf, .dv-screen, iframe")) pc = pieceAt(sc0, e.clientX, e.clientY); }
     if (pc && !e.target.closest(".dbl-menu")) { startLay(pc, e); LAY.soft = true; }
   });
   app.addEventListener("pointerdown", function (e) {
@@ -2750,7 +2763,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=36")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=37")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {

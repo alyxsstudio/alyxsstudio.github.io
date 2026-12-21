@@ -614,6 +614,7 @@
       libHall(list) + '<p class="j-hint wr-cloud lib-foot" hidden></p>';
     syncBar();
     if (window.AlyxDoodle) window.AlyxDoodle(el);
+    if (window.AlyxLayout) window.AlyxLayout(el);
     if (window.AlyxFit) window.AlyxFit();
     el.onclick = function (e) {
       var b = e.target.closest("[data-l]"); if (!b) return;
