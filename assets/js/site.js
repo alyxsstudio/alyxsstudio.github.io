@@ -1194,6 +1194,24 @@
     KN_TIMER = setInterval(function () { if (!document.body.contains(sc)) return clearInterval(KN_TIMER); sl[n].classList.remove("on"); n = (n + 1) % sl.length; sl[n].classList.add("on"); }, 4200);
   }
 
+  /* ---------- one screen: on a computer, a page's first picture is sized so the logo, the page name and the whole
+     picture fit in the window without scrolling ---------- */
+  function fitScreen() {
+    var el = document.querySelector("#main .sc-house, #main .gs-shop, #main .contact-scene, #main .lv, #main .kn-wrap, #main .lib, #main .rooms, #main .in-room");
+    if (!el) return;
+    el.style.maxWidth = ""; el.style.marginLeft = ""; el.style.marginRight = "";
+    if (window.innerWidth < 760) return;
+    var row = el.classList.contains("rooms") ? el.firstElementChild : el;   // for two-row pages, the first row
+    var top = el.getBoundingClientRect().top + window.scrollY, h = row.getBoundingClientRect().bottom + window.scrollY - top;
+    var room = window.innerHeight - top - 24;
+    if (h > room && room > 200) {
+      el.style.maxWidth = Math.floor(el.getBoundingClientRect().width * room / h) + "px";
+      el.style.marginLeft = "auto"; el.style.marginRight = "auto";
+    }
+  }
+  window.addEventListener("resize", function () { clearTimeout(fitScreen.t); fitScreen.t = setTimeout(fitScreen, 150); });
+  window.addEventListener("load", function () { fitScreen(); });
+
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
   function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
@@ -1587,9 +1605,11 @@
           return { href: "#s-" + s.id, cover: s.cover || (imgs[0] || {}).image, title: s.title + (s.hidden ? " · hidden" : ""), year: String(s.date || "").slice(0, 4), note: s.note || "", id: s.id };
         });
         if (EDIT) fr.push({ href: "#inspiration", cover: "", title: "Inspiration · only you", cork: true });
-        var frame = function (x, big) {
-          return '<a class="frame' + (big ? " big" : "") + (x.cork ? " frame-cork" : "") + '" href="' + x.href + '"><span class="frame-in">' +
-            (x.cover ? '<img src="' + esc(asset(x.cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + '</span><span class="frame-label">' + esc(x.title) + "</span></a>";
+        var frame = function (x, big, side) {
+          var open = big ? '<a class="frame big' + (x.cork ? " frame-cork" : "") + (STATE.lvFrom ? " lv-in-" + STATE.lvFrom : "") + '" href="' + x.href + '">'
+            : '<button type="button" class="frame' + (x.cork ? " frame-cork" : "") + '" data-act="lv-pick" data-key="' + esc(x.href) + '" data-from="' + (side || "back") + '" title="' + esc(x.title) + '">';
+          return open + '<span class="frame-in">' +
+            (x.cover ? '<img src="' + esc(asset(x.cover)) + '" alt="" loading="lazy">' : '<span class="frame-blank"></span>') + '</span><span class="frame-label">' + esc(x.title) + "</span>" + (big ? "</a>" : "</button>");
         };
         // the little card beside a picture, as in a museum: its name, who made it and when, and a few lines of its story
         // (you write these in the series' settings: name, date, a line about it)
@@ -1597,14 +1617,17 @@
           return '<div class="lv-card"><p class="lv-t">' + esc(x.title) + '</p><p class="lv-a">' + esc(((D.settings || {}).author || "Alyx") + (x.year ? ", " + x.year : "")) + "</p>" +
             (x.note ? '<p class="lv-n">' + esc(x.note) + "</p>" : (EDIT && x.id ? '<p class="lv-n"><button type="button" class="mini-btn" data-act="sheet" data-sheet="series" data-id="' + esc(x.id) + '">Write its story</button></p>' : "")) + "</div>";
         };
+        // the picture you tapped comes to the middle; the others take their places round the walls
+        var pick = fr.filter(function (x) { return x.href === STATE.lvMain; })[0];
+        if (pick) fr = [pick].concat(fr.filter(function (x) { return x !== pick; }));
         var main = fr[0], rest = fr.slice(1), L = [], R = [], B = [];
         rest.forEach(function (x, n) { (n % 2 ? R : L).length < 4 && (n % 2 ? R : L).push(x) || B.push(x); });
         var add = EDIT ? '<button type="button" class="frame frame-new" data-act="new" data-kind="visual" data-id="__new" aria-label="New series"><span class="frame-in"><span>+</span></span></button>' : "";
         return pageHead("visual") + '<div class="lv" data-scene="hall">' +
-          '<div class="lv-wall lv-left">' + L.map(function (x) { return frame(x); }).join("") + "</div>" +
+          '<div class="lv-wall lv-left">' + L.map(function (x) { return frame(x, false, "left"); }).join("") + "</div>" +
           '<div class="lv-wall lv-back"><div class="lv-row">' + B.slice(0, 1).map(function (x) { return frame(x); }).join("") + (main ? frame(main, true) + wallLabel(main) : "") + B.slice(1, 2).map(function (x) { return frame(x); }).join("") + "</div>" +
             '<svg class="doodle lv-rope" viewBox="0 0 400 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"><path d="M40 68 V18 M360 68 V18"/><circle cx="40" cy="14" r="5"/><circle cx="360" cy="14" r="5"/><path d="M28 68 H52 M348 68 H372"/><path d="M44 18 Q200 64 356 18"/></g></svg></div>' +
-          '<div class="lv-wall lv-right">' + R.map(function (x) { return frame(x); }).join("") + add + "</div>" +
+          '<div class="lv-wall lv-right">' + R.map(function (x) { return frame(x, false, "right"); }).join("") + add + "</div>" +
           "</div>";
       }
       var html = [album].map(function (s) {
@@ -2133,6 +2156,7 @@
     if (act === "phone-key") { STATE.phoneKey = +t.getAttribute("data-i"); draw(true); }
     if (act === "mailbox") { STATE.mailOpen = !STATE.mailOpen; draw(true); var mf = document.querySelector(".mail-form input"); if (mf) mf.focus(); }
     if (act === "wall") { var mu = document.querySelector(".museum"); if (mu) mu.scrollBy({ left: (+t.getAttribute("data-dir")) * mu.clientWidth, behavior: "smooth" }); }
+    if (act === "lv-pick") { STATE.lvMain = t.getAttribute("data-key"); STATE.lvFrom = t.getAttribute("data-from"); draw(true); STATE.lvFrom = ""; return; }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
@@ -2315,6 +2339,7 @@
     }
     doodle(app);
     drawSpots(app);
+    fitScreen();
     applyLayout(app);
     keynoteRun(app);
     if (EDIT) Array.prototype.forEach.call(app.querySelectorAll(".owner-tools"), function (tools) {

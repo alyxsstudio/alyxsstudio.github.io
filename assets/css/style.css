@@ -1825,9 +1825,14 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .cs-word-r { text-align: center; margin: 3% 0 4%; }
 .cs-right { display: flex; flex-direction: column; }
 
-/* Gallery: a carved frame like the old masters' (drawn, no gilt), and a museum card beside the main picture */
-.lv .frame-in { border: 20px solid transparent; border-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20150%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%233d3c39%22%20stroke-width%3D%221.3%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%22116%22%20height%3D%22146%22%20rx%3D%223%22/%3E%3Crect%20x%3D%229%22%20y%3D%229%22%20width%3D%22102%22%20height%3D%22132%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2217%22%20y%3D%2217%22%20width%3D%2286%22%20height%3D%22116%22%20rx%3D%221.5%22%20stroke-width%3D%22.9%22/%3E%3Cpath%20d%3D%22M2%2020%20Q12%2012%2020%202%20M118%2020%20Q108%2012%20100%202%20M2%20130%20Q12%20138%2020%20148%20M118%20130%20Q108%20138%20100%20148%22%20stroke-width%3D%22.9%22/%3E%3Cpath%20d%3D%22M9%2030%20q5%20-4%204%20-10%20q-2%20-6%20-8%20-4%20M111%2030%20q-5%20-4%20-4%20-10%20q2%20-6%208%20-4%20M9%20120%20q5%204%204%2010%20q-2%206%20-8%204%20M111%20120%20q-5%204%20-4%2010%20q2%206%208%204%22%20stroke-width%3D%22.9%22/%3E%3Cpath%20d%3D%22M50%205.5%20q10%20-4%2020%200%20M50%20144.5%20q10%204%2020%200%20M5.5%2065%20q-4%2010%200%2020%20M114.5%2065%20q4%2010%200%2020%22%20stroke-width%3D%22.9%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2213%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%22137%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2275%22%20r%3D%221.6%22/%3E%3Ccircle%20cx%3D%22107%22%20cy%3D%2275%22%20r%3D%221.6%22/%3E%3C/g%3E%3C/svg%3E") 22 stretch; padding: 4px; box-shadow: none !important; background: var(--paper); border-radius: 0; }
-.lv .frame.big .frame-in { border-width: 30px; }
+/* Gallery: a simple frame — an outer line and an inner line, the same pen as every other drawing */
+.lv .frame-in { border: 1.4px solid var(--draw) !important; border-image: none; padding: 7%; box-shadow: inset 0 0 0 5px var(--paper), inset 0 0 0 6.4px var(--draw) !important; background: var(--paper); border-radius: 3px; }
+.lv .frame.big .frame-in { padding: 6%; box-shadow: inset 0 0 0 8px var(--paper), inset 0 0 0 9.4px var(--draw) !important; }
+.lv button.frame { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; }
+.lv-in-left .frame-in { animation: lv-from-left .55s ease both; } .lv-in-right .frame-in { animation: lv-from-right .55s ease both; } .lv-in-back .frame-in { animation: lv-from-back .45s ease both; }
+@keyframes lv-from-left { from { transform: translateX(-60%) scale(.6); opacity: .2; } }
+@keyframes lv-from-right { from { transform: translateX(60%) scale(.6); opacity: .2; } }
+@keyframes lv-from-back { from { transform: scale(.7); opacity: .2; } }
 .lv-row { align-items: center; }
 .lv-card { width: clamp(120px, 14vw, 180px); padding: 10px 12px; border: 1px solid var(--draw); border-radius: 4px; background: var(--paper); text-align: left; color: var(--ink); align-self: center; }
 .lv-t { margin: 0; font-size: calc(var(--u) * 13); }
@@ -1882,3 +1887,7 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .in-phone .room-wrap { width: auto !important; }
 .in-tv .room-wrap { width: min(980px, 100%) !important; }
 .in-cinema .room-wrap { width: 100% !important; }
+
+/* one screen: less space under the page's line so the picture has room */
+.rooms, .gs-shop, .contact-scene, .lv, .sc-house, .lib, .kn-wrap { margin-top: 22px; }
+.ph-big { height: min(80vh, calc(100vh - 240px), 820px); }
