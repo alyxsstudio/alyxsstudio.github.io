@@ -2907,3 +2907,8 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .vr-pic { width: min(46vw, calc((100vh - 290px) * .8)); height: calc(100vh - 290px); box-sizing: content-box; display: flex !important; align-items: center; justify-content: center; }
 .vr-pic img { max-width: 100% !important; max-height: 100% !important; width: auto; height: auto; object-fit: contain; transition: opacity .16s ease; }
 .vr-pic img.swap { opacity: 0; }
+
+/* arranging: links and pictures inside a drawing never start the browser's own drag */
+.editing [data-scene] a, .editing [data-scene] img, .editing [data-scene] svg { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
+.lay-box-piece { cursor: move; }
+.lay-box-piece .lay-grip { cursor: nwse-resize; }

@@ -1213,6 +1213,7 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
+  var MENU_ICON_ALIAS = { "Move this, or make it bigger or smaller": "Make this bigger or smaller", "Move or resize the whole picture": "Move or resize" };
   var MENU_ICON = { "Make this bigger": '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 L20 20 M8.5 11 H13.5 M11 8.5 V13.5"/>', "Make this smaller": '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 L20 20 M8.5 11 H13.5"/>', "Open the workbench": '<path d="M5 4 H15 V20 H5 Z"/><path d="M8 8 H12 M8 11 H12"/><path d="M19 6 L20.5 7.5 L14 14 L12 14.5 L12.5 12.5 Z"/>',"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 10 Q12 18 21 10\"/><path d=\"M6.5 13.5 L5 16 M12 15.5 V18.5 M17.5 13.5 L19 16\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Put words, a link, a picture or a player here": "<path d=\"M12 5 V19 M5 12 H19\"/><path d=\"M4 4 H8 M4 4 V8 M20 20 H16 M20 20 V16\" stroke-width=\"1.2\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
@@ -1220,7 +1221,7 @@
     m.style.left = Math.min(x, window.innerWidth - 44 * items.length - 20) + "px"; m.style.top = Math.min(y, window.innerHeight - 60) + "px";
     items.forEach(function (it) {
       var b = document.createElement("button"); b.type = "button"; b.title = it[0]; b.setAttribute("aria-label", it[0]);
-      var icon = MENU_ICON[it[0]] || MENU_ICON[/^\+|add|new/i.test(it[0]) ? "Add here" : /hid|show/i.test(it[0]) ? "Show this again" : /download|zip/i.test(it[0]) ? "Download" : /→|later|down/i.test(it[0]) ? "Move down" : /←|earlier|up/i.test(it[0]) ? "Move up" : /edit|setting|write|name|change/i.test(it[0]) ? "Edit" : "More"];
+      var icon = MENU_ICON[it[0]] || MENU_ICON[MENU_ICON_ALIAS[it[0]]] || MENU_ICON[/^\+|add|new/i.test(it[0]) ? "Add here" : /hid|show/i.test(it[0]) ? "Show this again" : /download|zip/i.test(it[0]) ? "Download" : /→|later|down/i.test(it[0]) ? "Move down" : /←|earlier|up/i.test(it[0]) ? "Move up" : /edit|setting|write|name|change/i.test(it[0]) ? "Edit" : "More"];
       b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + icon + "</g></svg>";
       b.addEventListener("click", function () { m.remove(); it[1](); }); m.appendChild(b);
     });
@@ -1290,9 +1291,9 @@
     if (room) items.push(["Add here", function () { openEditor({ mode: "new", kind: "media", shelf: room.getAttribute("data-add-shelf"), room: room.getAttribute("data-add-room") }); }]);
     if (piece && piece.classList.contains("lay-hidden")) items.push(["Show this again", function () { var M = L(); delete M[piece.getAttribute("data-lk")]; piece.classList.remove("lay-hidden"); saveLayout(key, M); }]);
     else if (piece) items.push(["Hide this", function () { var M = L(); M[piece.getAttribute("data-lk")] = { hide: true }; piece.classList.add("lay-hidden"); saveLayout(key, M); }]);
-    if (piece) items.push(["Make this bigger or smaller", function () { pieceSize(piece, sc); }]);
+    if (piece) items.push(["Move this, or make it bigger or smaller", function () { pieceSize(piece, sc); }]);
     if (piece) items.push(["Delete", function () { var M = L(); M[piece.getAttribute("data-lk")] = { del: true }; piece.classList.add("lay-deleted"); saveLayout(key, M); }]);
-    items.push(["Move or resize", function () { boxMode(sc); }]);
+    items.push(["Move or resize the whole picture", function () { boxMode(sc); }]);
     // what you hid stays out of sight; this brings all of it back in this picture (deleted things stay gone)
     if (sc.querySelector(".lay-hidden")) items.push(["Show this again", function () { var M = L(); Object.keys(M).forEach(function (k) { if (M[k] && M[k].hide) delete M[k]; }); saveLayout(key, M); draw(true); }]);
     items.push(["Put words, a link, a picture or a player here", function () { openEditor({ mode: "item", file: "spots", i: null, preset: { page: PAGE, scene: sc.getAttribute("data-scene"), x: px, y: py } }); }]);
@@ -1577,8 +1578,25 @@
     var M = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}), o = Object.assign({ dx: 0, dy: 0, s: 1 }, M[k] || {}), drag = null, svg = el.namespaceURI === "http://www.w3.org/2000/svg";
     if (svg && !el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || "");
     var show = function () { if (svg) el.setAttribute("transform", pieceT(el, o)); else el.style.scale = String(o.s); place(); };
-    b.addEventListener("pointerdown", function (e) { if (e.target.closest(".lay-done")) return; e.preventDefault(); e.stopPropagation(); drag = { x: e.clientX, s0: o.s, w: el.getBoundingClientRect().width / o.s }; b.setPointerCapture(e.pointerId); });
-    b.addEventListener("pointermove", function (e) { if (!drag) return; o.s = Math.max(.3, Math.min(3, Math.round(drag.s0 * (1 + 2 * (e.clientX - drag.x) / Math.max(40, drag.w * drag.s0)) * 100) / 100)); show(); });
+    // drag the round handle to make it bigger or smaller; drag anywhere else in the box to move it
+    var unit = function () {
+      if (svg) { var sv = el.ownerSVGElement, vb = sv.viewBox.baseVal, rr = sv.getBoundingClientRect(); return [vb.width / rr.width, vb.height / rr.height]; }
+      var sw = sc.getBoundingClientRect().width; return [100 / sw, 100 / sw];
+    };
+    b.addEventListener("pointerdown", function (e) {
+      if (e.target.closest(".lay-done")) return; e.preventDefault(); e.stopPropagation();
+      drag = { x: e.clientX, y: e.clientY, s0: o.s, w: el.getBoundingClientRect().width / o.s, move: !e.target.closest(".lay-grip"), dx0: o.dx || 0, dy0: o.dy || 0, u: unit() };
+      b.setPointerCapture(e.pointerId);
+    });
+    b.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (drag.move) {
+        o.dx = Math.round((drag.dx0 + (e.clientX - drag.x) * drag.u[0]) * 10) / 10; o.dy = Math.round((drag.dy0 + (e.clientY - drag.y) * drag.u[1]) * 10) / 10;
+        if (svg) el.setAttribute("transform", pieceT(el, o)); else { var sw = sc.getBoundingClientRect().width; el.style.translate = (o.dx * sw / 100) + "px " + (o.dy * sw / 100) + "px"; }
+        place(); return;
+      }
+      o.s = Math.max(.3, Math.min(3, Math.round(drag.s0 * (1 + 2 * (e.clientX - drag.x) / Math.max(40, drag.w * drag.s0)) * 100) / 100)); show();
+    });
     b.addEventListener("pointerup", function () { drag = null; });
     var done = function () { document.removeEventListener("pointerdown", outside, true); b.remove(); var N = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); N[k] = o; saveLayout(key, N); };
     var outside = function (e) { if (!b.contains(e.target)) done(); };
