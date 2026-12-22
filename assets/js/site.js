@@ -1771,6 +1771,7 @@
   function layPendSet(p) { try { localStorage.setItem("alyx-lay-pending", JSON.stringify(p)); } catch (e) {} }
   function saveLayout(key, L, noHist) {
     var before = (((D.layout || {}).scenes || {})[key]) || {};
+    if (JSON.stringify(L || {}) === JSON.stringify(before)) return;   // nothing really changed: no save button
     if (!noHist) { UNDO.push([key, JSON.stringify(before)]); REDO = []; }
     D.layout = D.layout || { scenes: {} }; D.layout.scenes = D.layout.scenes || {}; D.layout.scenes[key] = L;
     var p = layPend(), cur = p[key];
@@ -1779,7 +1780,8 @@
     layPendSet(p); saveBar.touched = true; saveBar();
   }
   function saveBar() {
-    var p = layPend(), keys = Object.keys(p).filter(function (k) { return !p[k].sent; });
+    // only on the page you changed (and only after you changed something in this visit)
+    var p = layPend(), keys = Object.keys(p).filter(function (k) { return !p[k].sent && (k.indexOf(PAGE + "/") === 0 || k === "site/back") && JSON.stringify(p[k].L || {}) !== JSON.stringify(p[k].base || {}); });
     var bar = document.querySelector(".lay-save");
     if (!EDIT || !keys.length || !saveBar.touched) { if (bar) bar.remove(); return; }
     if (!bar) {
