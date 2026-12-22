@@ -3158,3 +3158,22 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .lv5-row { gap: 3.6cqw !important; }
 .lv.lv2.lv5 .lv5-main .lv-card { left: 0 !important; right: 0 !important; width: auto !important; top: calc(100% + 2.8cqw) !important; bottom: auto !important; text-align: center; }
 .lv.lv2.lv5 { padding-top: 3cqw !important; }
+
+/* space from placement alone, as in the V&A photos: the chosen work on the far wall in the middle, the others on the side
+   walls turned toward it — the nearer they are to you (the outer ones) the bigger they hang. No arch, no lines but frames */
+.lv6 .lv5-row { gap: 0 !important; justify-content: space-between; align-items: center; padding: 0 1cqw; box-sizing: border-box; }
+.lv6 .lv5-side { gap: 2.2cqw !important; align-items: center; }
+.lv6 .lv5-main { padding: 0 !important; }
+.lv6 .lv5-lab { display: none; }
+.lv6 .lv5-h .frame { transform: none !important; }
+.lv6 .lv5-left .frame-in { transform: perspective(70cqw) rotateY(34deg); transform-origin: 100% 50%; }
+.lv6 .lv5-right .frame-in { transform: perspective(70cqw) rotateY(-34deg); transform-origin: 0% 50%; }
+.lv.lv2.lv6 .lv5-h0 .frame-in { width: 11cqw !important; padding: 1cqw !important; }
+.lv.lv2.lv6 .lv5-h1 .frame-in { width: 16cqw !important; padding: 1.3cqw !important; }
+.lv.lv2.lv6 .frame.big .frame-in { width: 18cqw !important; padding: 1.5cqw !important; }
+.lv.lv2.lv6 .lv5-main .lv-card { top: calc(100% + 1.6cqw) !important; }
+.lv.lv2.lv6 .frame:hover .frame-in { transform: perspective(70cqw) rotateY(0deg); }
+.lv.lv2.lv6 .lv5-main .frame:hover .frame-in { transform: translateY(-.5cqw); }
+.lv.lv2.lv6 .frame-in { transition: transform .45s ease; }
+.lv.lv2.lv6 { padding-top: 2cqw !important; }
+.lv.lv2.lv6 { padding-top: 0 !important; padding-bottom: 3cqw !important; }

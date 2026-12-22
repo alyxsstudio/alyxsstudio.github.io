@@ -2390,11 +2390,8 @@
         var label = function (x) { return x.title ? '<p class="lv5-lab"><span>' + esc(x.title) + "</span>" + (x.year ? "<br>" + esc(String(x.year)) : "") + "</p>" : ""; };
         var side = function (arr, k) { return '<div class="lv5-side lv5-' + k + '">' + arr.slice(0, 2).map(function (x, n) { return '<div class="lv5-h lv5-h' + n + '">' + frame(x, false, k, n) + label(x) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
         var Ls = L.concat(B.filter(function (x, n) { return n % 2 === 0; })), Rs = R.concat(B.filter(function (x, n) { return n % 2 === 1; }));
-        return pageHead("visual") + '<div class="lv lv2 lv5" data-scene="hall"><div class="lv5-row">' +
+        return pageHead("visual") + '<div class="lv lv2 lv5 lv6" data-scene="hall"><div class="lv5-row">' +
           side(Ls, "left") + '<div class="lv5-main">' +
-            // the V&A's great arch at the end of the hall, in one easy line, with the chosen work hung under it
-            (main ? '<svg class="doodle lv5-arch" viewBox="0 0 280 360" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">' +
-              OB("arch", '<path d="M14 358 L14 140 C14 -22 266 -22 266 140 L266 358"/><path d="M4 140 L28 140 M252 140 L276 140"/>') + "</g></svg>" : "") +
             (main ? frame(main, true) + wallLabel(main) : "") + "</div>" + side(Rs, "right") +
           "</div></div>";
       }
