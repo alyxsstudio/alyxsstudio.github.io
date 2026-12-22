@@ -2912,3 +2912,7 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .editing [data-scene] a, .editing [data-scene] img, .editing [data-scene] svg { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }
 .lay-box-piece { cursor: move; }
 .lay-box-piece .lay-grip { cursor: nwse-resize; }
+
+/* frames: one simple hand-drawn line, like everything else on the site (no double lines, no line round the picture) */
+.lv.lv2.lv3 .frame-in img { outline: 0 !important; }
+.lv.lv2.lv3 .frame-in { box-shadow: none !important; }

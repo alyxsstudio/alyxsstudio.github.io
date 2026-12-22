@@ -1469,7 +1469,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 3], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
@@ -1541,7 +1541,10 @@
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
   function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
-  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt, .lib-draft")); }
+  // a drawing that holds words or dates inside it (the home page's speech bubble, the desk calendar) moves and sizes as one
+  // piece, so what's written in it always goes with it
+  var WHOLE = ".bubble, .desk-cal";
+  function layPieces(sc) { if (sc.matches(WHOLE)) return []; return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt, .lib-draft")); }
   function pieceKey(el, sc) {
     if (el.getAttribute("data-part")) return el.getAttribute("data-part");
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
@@ -1848,6 +1851,27 @@
       ky: svg ? vb.height / r.height : 100 / sc.getBoundingClientRect().width, dx0: o.dx || 0, dy0: o.dy || 0, s: o.s };
     if (PB) PB.hidden = true;
   }
+  var WD = null;
+  app.addEventListener("pointerdown", function (e) {
+    if (!EDIT || e.button !== 0 || !e.target.closest) return;
+    var wsc = e.target.closest(WHOLE);
+    if (!wsc || !wsc.hasAttribute("data-scene") || e.target.closest("input, textarea, button, a, select, [contenteditable], .dbl-menu")) return;
+    var bx = ((((D.layout || {}).scenes || {})[layKey(wsc)]) || {}).__box || {}, r = wsc.getBoundingClientRect(), s0 = bx.s || 1;
+    WD = { sc: wsc, x: e.clientX, y: e.clientY, dx0: bx.dx || 0, dy0: bx.dy || 0, s: s0, w: r.width / s0, h: r.height / s0, go: false };
+  });
+  window.addEventListener("pointermove", function (e) {
+    if (!WD) return;
+    var mx = e.clientX - WD.x, my = e.clientY - WD.y;
+    if (!WD.go && Math.abs(mx) + Math.abs(my) < 7) return; WD.go = true;
+    WD.dx = Math.round((WD.dx0 + mx / WD.w * 100) * 10) / 10; WD.dy = Math.round((WD.dy0 + my / WD.h * 100) * 10) / 10;
+    WD.sc.style.transform = "translate(" + WD.dx + "%, " + WD.dy + "%) scale(" + WD.s + ")"; WD.sc.style.transformOrigin = "50% 0";
+  });
+  window.addEventListener("pointerup", function () {
+    if (!WD) return; var d = WD; WD = null; if (!d.go) return;
+    CLK.drag = Date.now();
+    var key = layKey(d.sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
+    L.__box = { dx: d.dx, dy: d.dy, s: d.s }; saveLayout(key, L);
+  });
   app.addEventListener("pointerdown", function (e) {
     if (!EDIT || e.button !== 0) return;
     var pc = e.target.closest && e.target.closest("[data-scene] [data-lk]");
