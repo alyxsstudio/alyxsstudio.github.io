@@ -1703,7 +1703,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("#main [data-scene]"), function (sc) { try { if (tidyScene(sc)) follow && Array.prototype.forEach.call(sc.querySelectorAll("[data-lk]"), function () {}); } catch (e) {} });
   }
   var TIDY_T = 0;
-  function tidySoon(ms) { clearTimeout(TIDY_T); TIDY_T = setTimeout(tidyAll, ms || 900); }
+  function tidySoon() { /* no automatic tidying: you arrange things yourself, then press ✓ */ }
   // move or resize a whole picture (or a block on the home page): drag inside the dashed box to move it, drag its corner
   // to make it bigger or smaller; ✓ or a click outside to finish. Kept in layout.json as __box
   function boxMode(sc) {
