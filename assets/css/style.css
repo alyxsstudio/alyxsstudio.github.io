@@ -2916,3 +2916,21 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 /* frames: one simple hand-drawn line, like everything else on the site (no double lines, no line round the picture) */
 .lv.lv2.lv3 .frame-in img { outline: 0 !important; }
 .lv.lv2.lv3 .frame-in { box-shadow: none !important; }
+/* the hall, hung like a real gallery: every work's middle on one eye-level line, the chosen one large in the centre with
+   its label beside it, two quieter works each side, and a lot of calm wall between them */
+.lv.lv2.lv3 { display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 0; gap: 0; padding: 2cqw 2cqw; min-height: calc(100vh - 210px); }
+.lv3-left { grid-column: 1; justify-self: end; margin-right: 12cqw; gap: 4.2cqw; }
+.lv3-main { grid-column: 2; position: relative; display: block; }
+.lv3-right { grid-column: 3; justify-self: start; margin-left: 12cqw; gap: 4.2cqw; }
+.lv3-h1, .lv3-h2 { transform: none !important; }
+.lv.lv2.lv3 .frame.big .frame-in { width: 20cqw !important; padding: 1.1cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in { width: 9cqw !important; padding: .7cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { width: 7cqw !important; padding: .6cqw !important; }
+.lv.lv2.lv3 .lv3-main .lv-card { position: absolute; left: calc(100% + 2.4cqw); bottom: 6%; width: 9cqw; margin: 0; }
+
+/* frames read as frames: square corners, a moulding with mitred corners, a wide pale mat round the picture */
+.lv.lv2.lv3 .frame-in { border-radius: 0 !important; }
+.lv.lv2.lv3 .frame.big .frame-in { padding: 2.3cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in { padding: 1.35cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { padding: 1.1cqw !important; }
+.lv.lv2.lv3 .frame-in img, .lv.lv2.lv3 .frame-blank { border-radius: 0 !important; }

@@ -1469,7 +1469,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 3], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 1.5, "frame"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
@@ -1483,6 +1483,12 @@
         var d = "M" + (x + r) + " " + y + " H" + (x + W2 - r) + " Q" + (x + W2) + " " + y + " " + (x + W2) + " " + (y + r) + " V" + (y + H2 - r) + " Q" + (x + W2) + " " + (y + H2) + " " + (x + W2 - r) + " " + (y + H2) +
           " H" + (x + r) + " Q" + x + " " + (y + H2) + " " + x + " " + (y + H2 - r) + " V" + (y + r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Z";
         var paths = gen.toPaths(gen.path(d, o));
+        // a picture frame: the moulding's outer and inner edge, joined at the corners by the mitre cuts
+        if (h[3] === "frame") {
+          var m = Math.max(5, Math.min(W2, H2) * 0.05), t = Object.assign({}, o, { strokeWidth: 1.05 });
+          paths = paths.concat(gen.toPaths(gen.path("M" + m + " " + m + " H" + (w - m) + " V" + (ht - m) + " H" + m + " Z", t)));
+          [[0, 0, m, m], [w, 0, w - m, m], [w, ht, w - m, ht - m], [0, ht, m, ht - m]].forEach(function (q) { paths = paths.concat(gen.toPaths(gen.path("M" + q[0] + " " + q[1] + " L" + q[2] + " " + q[3], t))); });
+        }
         if (h[3] === "page") paths = paths.concat(gen.toPaths(gen.path("M" + 3 + " " + (ht - 4) + " V" + (ht + 9) + " H" + (w - 3) + " V" + (ht - 4), o)));
         var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "hand-box " + key); svg.setAttribute("aria-hidden", "true");
         svg.setAttribute("viewBox", "0 0 " + w + " " + ht); svg.style.width = w + "px"; svg.style.height = ht + "px";
@@ -2336,7 +2342,7 @@
         // a long hall seen from its middle, like the Raphael court at the V&A: the main picture under the far arch with its
         // card beside it, the others hung along the two side walls running away from you, half-moon windows high up, a door
         // at the back, two curved benches on the floor. Only lines, nothing touching
-        var side = function (arr, k) { return '<div class="lv3-side lv3-' + k + '">' + arr.slice(0, 3).map(function (x, n) { return '<div class="lv3-hang lv3-h' + n + '">' + frame(x, false, k, n) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
+        var side = function (arr, k) { return '<div class="lv3-side lv3-' + k + '">' + arr.slice(0, 2).map(function (x, n) { return '<div class="lv3-hang lv3-h' + n + '">' + frame(x, false, k, n) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
         var Ls = L.concat(B.filter(function (x, n) { return n % 2 === 0; })), Rs = R.concat(B.filter(function (x, n) { return n % 2 === 1; }));
         return pageHead("visual") + '<div class="lv lv2 lv3" data-scene="hall">' +
           side(Ls, "left") + '<div class="lv3-main">' + (main ? frame(main, true) : "") + (main ? wallLabel(main) : "") + "</div>" + side(Rs, "right") +
