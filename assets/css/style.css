@@ -2665,7 +2665,7 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .rdv-dev { grid-column: 2; position: relative; border: 1.6px solid var(--draw); border-radius: 26px; color: var(--draw); }
 .rdv-kindle .rdv-dev { padding: 22px 22px 44px; border-radius: 22px; }
 .rdv-ipad .rdv-dev { padding: 16px 20px; border-radius: 28px; }
-.rdv-glass { height: calc(100vh - 290px); border: 1px solid var(--line); border-radius: 8px; overflow: auto; background: var(--paper); }
+.rdv-glass { height: calc(100vh - 215px); border: 1px solid var(--line); border-radius: 8px; overflow: auto; background: var(--paper); }
 .rdv-kindle .rdv-glass { aspect-ratio: 3 / 4; border-radius: 4px; }
 .rdv-ipad .rdv-glass { aspect-ratio: 1488 / 2266; border-radius: 12px; }
 .rdv-text { padding: 18px 20px; max-width: none !important; margin: 0 !important; font-size: 15px; }
@@ -2683,3 +2683,38 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .lib-stack { list-style: none; margin: 0; padding: 0; flex: 0 1 6cqw; display: flex; flex-direction: column-reverse; }
 .lib-draft a { height: 1.2cqw !important; }
 .lib-draft a span { font-size: .8cqw !important; }
+
+/* a chapter: only the words on the screen; the way back, the pages and the device switch sit beside it */
+.rdv { margin-top: 0; min-height: 0; }
+.rdv-text .reader-head { margin-bottom: 10px; }
+.rdv-text .reader-kicker, .rdv-text .reader-meta { font-size: 12px; margin: 0; }
+.rdv-side .reader-back { margin: 0 0 6px; }
+.rdv-side .saved-line { font-size: 12px; margin: 6px 0 0; }
+/* a collection's contents: a Kindle and an iPad side by side, each showing the chapters */
+.rdv-pick { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: center; }
+.rdv-info h1 { font-size: 26px; margin: 4px 0 8px; font-weight: 400; }
+.rdv-info .intro { font-size: 14px; margin: 0 0 8px; }
+.rdv-info .reader-back { margin: 0 0 6px; }
+.rdv-pair { grid-column: 2; display: flex; gap: clamp(20px, 3vw, 40px); align-items: flex-end; }
+.rdv-mini { grid-column: auto; }
+.rdv-mini .rdv-glass { height: calc(100vh - 250px); padding: 14px 16px; }
+.rdv-toc-h { margin: 0 0 10px; font-size: 15px; }
+.rdv-toc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.rdv-toc a { display: block; text-decoration: none; color: var(--ink); border-bottom: 1px dashed var(--line); padding-bottom: 6px; }
+.rdv-toc a:hover { text-decoration: underline; }
+.rdv-no { display: block; font-size: 11px; color: var(--mute); }
+.rdv-dl { justify-self: start; }
+.rdv-dl .saved-line { font-size: 12px; }
+.rdv-text .prose, .rdv-text .prose p { font-size: 15px; line-height: 1.75; }
+.rdv-text .prose { margin: 0; }
+.rdv-text .prose > :first-child { margin-top: 0; }
+.rdv-text .reader-head { margin: 0 0 12px; padding: 0; }
+.rdv-text .reader-head h1 { margin: 4px 0; }
+.rdv-pick { margin-top: 26px; }
+.rdv-mini .rdv-glass { height: calc(100vh - 290px); }
+.rdv-mini.rdv-kindle { padding: 18px 18px 38px; border-radius: 20px; }
+.rdv-mini.rdv-ipad { padding: 18px 16px; border-radius: 26px; }
+.rdv-mini.rdv-kindle .rdv-glass { aspect-ratio: 3 / 4; border-radius: 4px; }
+.rdv-mini.rdv-ipad .rdv-glass { aspect-ratio: 1488 / 2266; border-radius: 12px; }
+.rdv-mini.rdv-ipad .dv-cam { left: 50%; top: 7px; transform: translateX(-50%); }
+.rdv-mini .rdv-brand { bottom: 11px; }

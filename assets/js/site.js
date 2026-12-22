@@ -2420,17 +2420,35 @@
         var next = es[idx + 1] ? '<a href="#' + esc(p.id + "/" + es[idx + 1].id) + '">' + esc(es[idx + 1].title || entryLabel(es[idx + 1], idx + 1)) + " →</a>" : "<span></span>";
         var dvk = STATE.readDev === "ipad" ? "ipad" : "kindle";
         var swap = '<p class="rdv-swap"><button type="button" class="rdv-b' + (dvk === "kindle" ? " on" : "") + '" data-act="read-dev" data-dev="kindle">Kindle</button><button type="button" class="rdv-b' + (dvk === "ipad" ? " on" : "") + '" data-act="read-dev" data-dev="ipad">iPad</button></p>';
-        return '<div class="rdv rdv-' + dvk + '" data-scene="reader"><div class="rdv-dev"><div class="rdv-glass"><article class="reader rdv-text"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" + savedLine("content/entries/" + e.id + ".json") +
+        return '<div class="rdv rdv-' + dvk + '" data-scene="reader"><div class="rdv-dev lay-txt" data-pk="dev"><div class="rdv-glass"><article class="reader rdv-text">' +
           '<header class="reader-head"><p class="reader-kicker">' + esc(entryLabel(e, idx)) + "</p><h1>" + esc(e.title || "") + "</h1>" +
           (STATE.readMode === "both" && e.title_zh && e.title_zh !== e.title ? '<p class="reader-alt">' + esc(LANG === "zh" ? e.title_en || "" : e.title_zh) + "</p>" : "") +
           '<p class="reader-meta">' + esc(fmtDay(e.date)) + "</p>" + readerTools(e) + "</header>" +
           list(e.images).map(function (src) { return '<figure class="reader-fig">' + pic(src, e.title) + "</figure>"; }).join("") +
           (e.audio ? '<audio class="player" controls preload="none" src="' + esc(asset(e.audio)) + '"></audio>' : "") +
           readerBody(e) + "</article></div>" + (dvk === "kindle" ? '<span class="rdv-brand">kindle</span>' : '<span class="dv-cam"></span>') + "</div>" +
-          '<div class="rdv-side"><nav class="pager" aria-label="Entries">' + prev + next + "</nav>" + swap + "</div></div>";
+          '<div class="rdv-side lay-txt" data-pk="side"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" +
+          '<nav class="pager" aria-label="Entries">' + prev + next + "</nav>" + swap + savedLine("content/entries/" + e.id + ".json") + "</div></div>";
       }
     }
     if (!es.length) return head + emptyNote("First entry soon.");
+    if (kind !== "image") {
+      var toc = function (dev) {
+        return '<div class="rdv-dev rdv-mini rdv-' + dev + ' lay-txt" data-pk="' + dev + '"><div class="rdv-glass"><p class="rdv-toc-h">' + esc(p.title) + "</p>" +
+          '<ol class="rdv-toc">' + es.map(function (e, i) {
+            return '<li><a href="#' + esc(p.id + "/" + e.id) + '" data-act="read-in" data-dev="' + dev + '"><span class="rdv-no">' + esc(entryLabel(e, i)) + "</span>" + esc(e.title || "") + "</a></li>";
+          }).join("") + "</ol></div>" + (dev === "kindle" ? '<span class="rdv-brand">kindle</span>' : '<span class="dv-cam"></span>') + "</div>";
+      };
+      return '<div class="rdv-pick" data-scene="contents">' +
+        '<div class="rdv-info lay-txt" data-pk="info"><p class="reader-back"><a href="' + esc(href("ongoing")) + '">← ' + esc(title("ongoing")) + "</a></p>" +
+          "<h1" + ed("content/projects/" + p.id + ".json#title", p, "title", "Collection name") + ">" + esc(p.title) + "</h1>" +
+          (p.note || EDIT ? '<p class="intro"' + ed("content/projects/" + p.id + ".json#note", p, "note", "A line about this collection (optional)", true) + ">" + esc(p.note || "") + "</p>" : "") +
+          '<p class="series-meta">' + esc([es.length + (es.length === 1 ? " entry" : " entries"), p.status === "finished" ? "Finished" : "Ongoing"].join(" · ")) + "</p>" +
+          (EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="entry" data-project="' + esc(p.id) + '">+ New entry</button> ' +
+            '<button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(p.id) + '">Collection settings</button>' + deskBtn("content/projects/" + p.id + ".json", p) + hiddenBtn("content/projects/" + p.id + ".json", p) + "</p>" : "") + "</div>" +
+        '<div class="rdv-pair">' + toc("kindle") + toc("ipad") + "</div>" +
+        '<div class="rdv-dl lay-txt" data-pk="dl">' + (can ? downloadBar("project:" + p.id, formats, "Download") : "") + savedLine("content/projects/" + p.id + ".json") + "</div></div>";
+    }
     if (kind === "text") {
       return head + '<ol class="rows">' + es.map(function (e, i) {
         return '<li class="row"><span class="row-date">' + esc(fmtDay(e.date)) + '</span><span class="row-main">' +
@@ -2715,6 +2733,7 @@
     }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
+    if (act === "read-in") STATE.readDev = t.getAttribute("data-dev");
     if (act === "read-dev") { STATE.readDev = t.getAttribute("data-dev"); draw(true); return; }
     if (act === "v-step") { var vid = t.getAttribute("data-id"), vn = +t.getAttribute("data-n"), vc = STATE.vimg && STATE.vimg.id === vid ? STATE.vimg.i : 0; STATE.vimg = { id: vid, i: (vc + +t.getAttribute("data-dir") + vn) % vn }; draw(true); return; }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
