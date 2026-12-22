@@ -2800,3 +2800,11 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .go-back { left: 0; top: calc(100% + 4px); }
 .rdv-back { display: none; }
 .rdv-top { justify-content: flex-end; }
+
+/* unsaved arranging: ✓ saves everything on the page together, ✕ puts it back */
+.lay-save { position: fixed; top: 10px; right: 12px; z-index: 9999; display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 14px; background: var(--paper, #fff); border: 1.2px solid var(--ink); border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.08); font-size: 13px; }
+.lay-save button { width: 32px; height: 32px; border-radius: 50%; border: 1.2px solid var(--line); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.lay-save .lay-save-ok { background: var(--ink); color: var(--paper, #fff); border-color: var(--ink); }
+.lay-save svg { width: 18px; height: 18px; }
+.lay-save.busy { opacity: .6; pointer-events: none; }
+.lay-save { top: 96px; }

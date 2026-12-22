@@ -1704,7 +1704,6 @@
   }
   var TIDY_T = 0;
   function tidySoon(ms) { clearTimeout(TIDY_T); TIDY_T = setTimeout(tidyAll, ms || 900); }
-  setInterval(function () { if (EDIT) tidyAll(); }, 60000);
   // move or resize a whole picture (or a block on the home page): drag inside the dashed box to move it, drag its corner
   // to make it bigger or smaller; ✓ or a click outside to finish. Kept in layout.json as __box
   function boxMode(sc) {
@@ -1743,12 +1742,50 @@
     setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
   }
   var UNDO = [], REDO = [];
+  // arranging is kept on this computer only until you press ✓ at the top right: then everything is saved together.
+  // ✕ puts the page back as it was before. A refresh never loses what you haven't saved yet
+  function layPend() { try { return JSON.parse(localStorage.getItem("alyx-lay-pending") || "{}"); } catch (e) { return {}; } }
+  function layPendSet(p) { try { localStorage.setItem("alyx-lay-pending", JSON.stringify(p)); } catch (e) {} }
   function saveLayout(key, L, noHist) {
-    if (!noHist) { UNDO.push([key, JSON.stringify((((D.layout || {}).scenes || {})[key]) || {})]); REDO = []; }
+    var before = (((D.layout || {}).scenes || {})[key]) || {};
+    if (!noHist) { UNDO.push([key, JSON.stringify(before)]); REDO = []; }
     D.layout = D.layout || { scenes: {} }; D.layout.scenes = D.layout.scenes || {}; D.layout.scenes[key] = L;
-    try { var pend = JSON.parse(localStorage.getItem("alyx-lay-pending") || "{}"); pend[key] = { L: L, t: Date.now() }; localStorage.setItem("alyx-lay-pending", JSON.stringify(pend)); } catch (e) {}
-    clearTimeout(saveLayout.t);
-    saveLayout.t = setTimeout(function () { withEditor(function () { window.AlyxEditor.saveLayout(key, L, editorCtx()); }); }, 600);
+    var p = layPend(), cur = p[key];
+    if (!cur || cur.sent) p[key] = { L: L, t: Date.now(), base: before, prevSent: cur && cur.sent ? cur.L : null };
+    else { cur.L = L; cur.t = Date.now(); }
+    layPendSet(p); saveBar();
+  }
+  function saveBar() {
+    var p = layPend(), keys = Object.keys(p).filter(function (k) { return !p[k].sent; });
+    var bar = document.querySelector(".lay-save");
+    if (!EDIT || !keys.length) { if (bar) bar.remove(); return; }
+    if (!bar) {
+      bar = document.createElement("div"); bar.className = "lay-save";
+      bar.innerHTML = '<span class="lay-save-n"></span>' +
+        '<button type="button" class="lay-save-no" title="Undo all unsaved changes" aria-label="Undo all unsaved changes"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"/></g></svg></button>' +
+        '<button type="button" class="lay-save-ok" title="Save everything" aria-label="Save everything"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 L10 17 L19 7"/></g></svg></button>';
+      document.body.appendChild(bar);
+      bar.querySelector(".lay-save-ok").addEventListener("click", function () {
+        var q = layPend(), map = {}; Object.keys(q).forEach(function (k) { if (!q[k].sent) map[k] = q[k].L; });
+        bar.classList.add("busy");
+        withEditor(function () {
+          window.AlyxEditor.saveLayouts(map, editorCtx()).then(function () {
+            var r = layPend(); Object.keys(map).forEach(function (k) { if (r[k] && JSON.stringify(r[k].L) === JSON.stringify(map[k])) r[k].sent = true; });
+            layPendSet(r); bar.classList.remove("busy"); saveBar();
+          }).catch(function () { bar.classList.remove("busy"); toast("Couldn't save just now — nothing is lost; press ✓ again in a moment."); });
+        });
+      });
+      bar.querySelector(".lay-save-no").addEventListener("click", function () {
+        var q = layPend();
+        Object.keys(q).forEach(function (k) {
+          if (q[k].sent) return;
+          if (q[k].prevSent) { D.layout.scenes[k] = q[k].prevSent; q[k] = { L: q[k].prevSent, t: Date.now(), sent: true }; }
+          else { D.layout.scenes[k] = q[k].base || {}; delete q[k]; }
+        });
+        layPendSet(q); UNDO = []; REDO = []; draw(true);
+      });
+    }
+    bar.querySelector(".lay-save-n").textContent = "Not saved yet";
   }
   var LAY = null, PB = null, PBel = null, PBt = 0;
   function pieceBar() {
@@ -3040,7 +3077,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=36").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=37").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -3098,7 +3135,7 @@
       btn.textContent = open ? "Menu" : "Close";
       nav.classList.toggle("open", !open);
     });
-    wireMedia(); markTracks(); backArrow(page);
+    wireMedia(); markTracks(); backArrow(page); saveBar();
     // for you: the page's own tools (name, downloads, "+ New …") gathered in one ⋯ menu beside the page name
     var main = app.querySelector("#main"), headRow = main && main.querySelector(".page-head .head-row");
     if (EDIT && headRow && !headRow.querySelector(".page-tools")) {
@@ -3275,14 +3312,13 @@
     if (OWNER) {
       // arrangements you made that the published site doesn't show yet (saved less than a minute ago, or not saved at all)
       try {
-        var pend = JSON.parse(localStorage.getItem("alyx-lay-pending") || "{}"), sc0 = ((D.layout = D.layout || {}).scenes = D.layout.scenes || {}), resend = [];
+        var pend = layPend(), sc0 = ((D.layout = D.layout || {}).scenes = D.layout.scenes || {});
         Object.keys(pend).forEach(function (k) {
           var mine = JSON.stringify(pend[k].L || {}), there = JSON.stringify(sc0[k] || {});
-          if (mine === there || Date.now() - pend[k].t > 3 * 864e5) { delete pend[k]; return; }
-          sc0[k] = pend[k].L; if (Date.now() - pend[k].t > 120000) resend.push(k);
+          if ((pend[k].sent && mine === there) || Date.now() - pend[k].t > 14 * 864e5) { delete pend[k]; return; }
+          sc0[k] = pend[k].L;
         });
-        localStorage.setItem("alyx-lay-pending", JSON.stringify(pend));
-        if (resend.length) setTimeout(function () { resend.forEach(function (k) { withEditor(function () { window.AlyxEditor.saveLayout(k, sc0[k], editorCtx()); }); }); }, 3000);
+        layPendSet(pend);
       } catch (e) {}
     }
     if (!OWNER && !OFFLINE) dropHidden();
