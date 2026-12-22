@@ -224,7 +224,8 @@
     var entry = (W.list || []).filter(function (x) { return x.id === id; })[0];
     if (!entry) { entry = { id: id }; (W.list = W.list || []).unshift(entry); }
     var words = A().count(text(p.blocks.filter(function (b) { return !isRef(b); }))).total;
-    var nch = chapters(p).length;
+    var nch = chapters(p).length, ready = !!(p.meta && p.meta.ready);
+    if (entry.ready !== ready) { entry.ready = ready; entry.updated = 0; }
     if (entry.title !== p.title || entry.words !== words || entry.chapters !== nch || Date.now() - (entry.updated || 0) > 6e4) { entry.title = p.title; entry.words = words; entry.chapters = nch; entry.updated = Date.now(); saveList(); }
     clearTimeout(W.timers[key]);
     var run = function () {
@@ -505,23 +506,26 @@
   /* ---------- mounting ---------- */
   function mount(ctx) {
     W.ctx = ctx;
-    var id = (ctx.hash.match(/^p=(.+)$/) || [])[1];
+    var em = ctx.hash.match(/^e=(.+)$/), id = em ? em[1] : (ctx.hash.match(/^p=(.+)$/) || [])[1];
     if (W.list == null) { ctx.el.innerHTML = '<p class="empty">Opening…</p>'; loadList().then(loadAI).then(function () { return moveFromNovel(); }).then(function () { mount(ctx); }); return; }
-    if (id && (!W.paper || W.paper.id !== id)) return openPaper(id);
+    if (id && (!W.paper || W.paper.id !== id)) { W.mode = em ? "edit" : "read"; return openPaper(id); }
+    if (id && em) W.mode = "edit";
     if (!id) { closeWriter(true); W.paper = null; }
     render();
   }
   function render() {
     var el = W.ctx && W.ctx.el; if (!el) return;
     if (!W.paper) return renderList(el);
+    if (W.mode !== "edit") return renderRead(el);
     if (W.writer && W.writer._ch && !chapterById(W.writer._ch)) closeWriter(true);
     var p = W.paper, c = A().count(text(p.blocks.filter(function (b) { return !isRef(b); })));
     var steps = [[1, "Write"], [2, "Translate"], [3, "Sources & checks"], [4, "Format"]];
     el.innerHTML =
-      '<div class="wr-top"><a class="wr-back" href="#">← All</a>' +
+      '<div class="wr-top"><a class="wr-back" href="#">← Read</a>' +
         '<input class="wr-title" value="' + esc(p.title) + '" aria-label="Title">' +
         '<span class="wr-count">' + fmtN(c.total) + " 字 / words</span>" +
         '<span class="wr-status">' + esc(statusLabel(W.status)) + "</span>" +
+        '<button type="button" class="mini-btn" data-w="ready">' + (p.meta && p.meta.ready ? "Finished — on the shelf" : "Draft — mark finished") + "</button>" +
         '<button type="button" class="mini-btn" data-w="settings" title="Thesis, readers, style, Gemini">Thesis & style</button>' +
         '<button type="button" class="mini-btn wr-remove">Take off the shelf</button></div>' +
       '<nav class="wr-steps">' + steps.map(function (s) {
@@ -534,7 +538,7 @@
     syncBar();
     var t = $(".wr-title", el);
     t.addEventListener("input", function () { W.paper.title = t.value; save(); });
-    $(".wr-back", el).addEventListener("click", function (e) { e.preventDefault(); flush(); saveNow(); W.ctx.setHash(""); });
+    $(".wr-back", el).addEventListener("click", function (e) { e.preventDefault(); flush(); saveNow(); W.mode = "read"; render(); });
     // taking an article off the shelf (it is kept in the cloud's history, just no longer on the shelf)
     $(".wr-remove", el).addEventListener("click", function (e) {
       var b = e.currentTarget; if (!twice(b, "Click again to take it off")) return;
@@ -547,10 +551,40 @@
       var k = b.getAttribute("data-w");
       if (k === "step") { W.gone = null; flush(); closePop(); if (!W.job) W.note = null; W.step = +b.getAttribute("data-v"); render(); }
       if (k === "settings") settings();
+      if (k === "ready") { W.paper.meta = W.paper.meta || {}; W.paper.meta.ready = !W.paper.meta.ready; save(); render(); }
       if (k === "stop" && W.job) { W.job.stop = true; W.job.label = "Stopping after this part…"; progress(); }
       if (k === "close") { W.note = null; progress(); }
       if (k === "undo" && W.history.length) { W.note = null; undo(); }
     };
+  }
+
+
+  /* ---------- reading: the laptop shows the paper's card (title, author, year, where it appeared, DOI, a few lines
+     about it); the text itself sits beside it. A single click on a book opens this; double-click the text or the laptop
+     to go to the workbench and keep writing. A paper is a Draft until you mark it Ready. ---------- */
+  function renderRead(el) {
+    var p = W.paper, m = p.meta = p.meta || {}, plain = function (t) { return esc(String(t || "").replace(/^#+\s*/, "")); };
+    var body = p.blocks.filter(function (b) { return !isRef(b); }).map(function (b) { return isHead(b.text) ? "<h3>" + plain(b.text) + "</h3>" : "<p>" + esc(b.text) + "</p>"; }).join("");
+    var year = m.year || (p.updated ? new Date(p.updated).getFullYear() : "");
+    var line = function (k, v, ph) { return '<p class="rd-' + k + '" contenteditable="true" spellcheck="false" data-meta="' + k + '" data-ph="' + esc(ph) + '">' + esc(v || "") + "</p>"; };
+    el.innerHTML = '<div class="rd" data-scene="read">' +
+      '<div class="rd-laptop" title="Double-click to write"><div class="dv-laptop"><div class="dv-lid"><span class="dv-notch"></span><div class="dv-glass"><div class="rd-card">' +
+        '<p class="rd-state' + (m.ready ? " ready" : "") + '" data-w="ready">' + (m.ready ? "Ready" : "Draft") + "</p>" +
+        '<p class="rd-title">' + esc(p.title || "Untitled") + "</p>" + line("author", m.author, "Author") +
+        '<p class="rd-row">' + line("year", year, "Year").replace("<p ", "<span ").replace("</p>", "</span>") + " · " + line("venue", m.venue, "Journal / publisher").replace("<p ", "<span ").replace("</p>", "</span>") + "</p>" +
+        line("doi", m.doi, "DOI") + line("abstract", m.abstract, "A few lines about it") +
+      '</div></div></div><div class="dv-base"><span></span></div></div></div>' +
+      '<article class="rd-text" title="Double-click to write">' + (body || '<p class="empty">Nothing written yet.</p>') + "</article></div>";
+    Array.prototype.forEach.call(el.querySelectorAll("[data-meta]"), function (n) {
+      n.addEventListener("input", function () { m[n.getAttribute("data-meta")] = n.textContent.trim(); save(); });
+      n.addEventListener("dblclick", function (e) { e.stopPropagation(); });
+    });
+    el.querySelector(".rd-state").addEventListener("click", function () { m.ready = !m.ready; save(); renderRead(el); });
+    var toEdit = function (e) { if (e.target.closest("[data-meta], .rd-state")) return; e.preventDefault(); e.stopPropagation(); W.mode = "edit"; render(); };
+    el.querySelector(".rd-text").addEventListener("dblclick", toEdit);
+    el.querySelector(".rd-laptop").addEventListener("dblclick", toEdit);
+    el.onclick = null;
+    if (window.AlyxDoodle) window.AlyxDoodle(el); if (window.AlyxLayout) window.AlyxLayout(el); if (window.AlyxFit) window.AlyxFit();
   }
 
   /* ---------- the list: an old library's stacks — your articles stand on the shelves as books ---------- */
@@ -585,12 +619,12 @@
     OBj("table", '<rect x="360" y="420" width="480" height="10" rx="2"/><path d="M380 430 V470 M820 430 V470"/>') +
     OBj("lampL", '<path d="M426 394 L436 376 H476 L486 394 Z"/><path d="M456 394 V416"/><ellipse cx="456" cy="418" rx="16" ry="2.5"/>') +
     OBj("lampR", '<path d="M714 394 L724 376 H764 L774 394 Z"/><path d="M744 394 V416"/><ellipse cx="744" cy="418" rx="16" ry="2.5"/>') +
-    OBj("openbook", '<path d="M556 420 Q578 404 600 412 Q622 404 644 420"/><path d="M600 412 V420" stroke-width=".8"/><path d="M566 414 Q580 408 594 412 M606 412 Q620 408 634 414" stroke-width=".6"/>'));
+    "");
   function libHall(list) {
     var arts = list.map(function (x, i) {
       var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))) * 0.9, h = [86, 92, 82, 90, 95, 84][i % 6];
       return { u: Math.round(w), html: '<li class="lib-book" style="--w:' + (w / 12).toFixed(2) + "cqw;--h:" + h + '%"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
-        '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + fmtN(x.words || 0) + "</span></a></li>" };
+        '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + (x.ready ? "" : "draft · ") + fmtN(x.words || 0) + "</span></a></li>" };
     });
     var press = String(W.ctx.moreBooks ? W.ctx.moreBooks() : "").split(/(?=<li )/).filter(Boolean).map(function (li) {
       var m = /--w:(\d+)px;--h:(\d+)px/.exec(li) || [0, 44, 180], w = +m[1] * 0.62;
@@ -598,15 +632,19 @@
     });
     var plus = '<li class="lib-book lib-new" style="--w:1.7cqw;--h:70%"><button type="button" data-l="new" aria-label="New article">+</button></li>';
     // what doesn't fit on the top shelf goes down to the one below
-    var top = [], low = [], used = 0;
-    arts.forEach(function (b) { if (used + b.u + 6 <= 320) { top.push(b.html); used += b.u + 4; } else low.push(b.html); });
+    var top = [], low = [], used = 0, drafts = [];
+    arts.forEach(function (b, k) { if (!list[k].ready) { drafts.push(list[k]); return; } if (used + b.u + 6 <= 320) { top.push(b.html); used += b.u + 6; } else low.push(b.html); });
     press.forEach(function (b) { low.push(b.html); });
     var shelf = function (items, y, h, cls) { return '<ul class="lib-shelf ' + cls + '" style="left:' + (430 / 12).toFixed(3) + "%;top:" + (y / 4.7).toFixed(3) + "%;width:" + (340 / 12).toFixed(3) + "%;height:" + (h / 4.7).toFixed(3) + '%">' + items.join("") + "</ul>"; };
-    return '<div class="lib lib-hall lib-room2" data-scene="lib">' + LIB_ROOM2 + shelf(top.concat([plus]), 84, 170, "lib-top") + shelf(low, 262, 76, "lib-low") + "</div>";
+    // the drafts: lying in a stack on the reading table — a click opens the workbench; finished papers stand on the shelf
+    var stacks = []; drafts.forEach(function (x, k) { (stacks[Math.floor(k / 3)] = stacks[Math.floor(k / 3)] || []).push(x); });
+    var desk = '<div class="lib-drafts" style="left:' + (492 / 12).toFixed(3) + "%;top:" + (372 / 4.7).toFixed(3) + "%;width:" + (216 / 12).toFixed(3) + "%;height:" + (48 / 4.7).toFixed(3) + '%">' +
+      stacks.map(function (st) { return '<ul class="lib-stack">' + st.map(function (x) { return '<li class="lib-draft"><a href="#e=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '"><span>' + esc(x.title || "Untitled") + "</span></a></li>"; }).join("") + "</ul>"; }).join("") + "</div>";
+    return '<div class="lib lib-hall lib-room2" data-scene="lib">' + LIB_ROOM2 + shelf(top.concat([plus]), 84, 170, "lib-top") + shelf(low, 262, 76, "lib-low") + desk + "</div>";
   }
   function renderList(el) {
     var list = (W.list || []).slice().sort(function (a, b) { return (b.updated || 0) - (a.updated || 0); });
-    el.innerHTML = '<div class="page-head"><h1>' + esc(W.ctx.title || "Thesis") + "</h1></div>" +
+    el.innerHTML = '<div class="page-head sec-head"><h1>' + esc(W.ctx.title || "Thesis") + "</h1></div>" +
       (W.movedNote ? '<p class="wr-moved">' + esc(W.movedNote) + "</p>" : "") +
       missingMoved().map(function (m) { return '<p class="wr-moved">“' + esc(m.title) + '” from Novel isn\'t here yet' + (W.moveErr ? " (" + esc(W.moveErr) + ")" : "") + '. <button type="button" class="pill solid" data-l="move">Bring “' + esc(m.title) + '” here</button></p>'; }).join("") +
       // a reading room like an old university library: arched windows, shelves, a lamp — and a long desk with your

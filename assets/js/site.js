@@ -299,7 +299,7 @@
   function pageHead(key, extra) {
     var s = sec(key);
     // for you, the page's own button sits beside its name
-    return '<div class="page-head"><div class="head-row"><h1' + ed(secPath(key, "title"), s, "title", "Page name") + ">" + esc(s.title) + "</h1>" +
+    return '<div class="page-head sec-head"><div class="head-row"><h1' + ed(secPath(key, "title"), s, "title", "Page name") + ">" + esc(s.title) + "</h1>" +
       (EDIT ? '<button type="button" class="mini-btn" data-act="sheet" data-sheet="menu">Menu & page names</button>' : "") + "</div>" +
       (s.intro || EDIT ? '<p class="intro sec-intro"' + ed(secPath(key, "intro"), s, "intro", "Add a line about this page…", true) + ">" + esc(s.intro || "") + "</p>" : "") +
       (extra || "") + "</div>";
@@ -1204,7 +1204,7 @@
   });
   app.addEventListener("click", function (e) {
     if (STATE.arrange || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var a = e.target.closest && e.target.closest(".lib-book > a, .gs-item, .sc-book");
+    var a = e.target.closest && e.target.closest(".lib-book > a, .lib-draft > a, .gs-item, .sc-book");
     if (!a || !a.href || a.target === "_blank" || a.classList.contains("opening")) return;
     // just let go after dragging it somewhere: it stays where you put it and doesn't open
     if (typeof CLK !== "undefined" && CLK.drag && Date.now() - CLK.drag < 500) { e.preventDefault(); e.stopPropagation(); return; }
@@ -1337,25 +1337,28 @@
     OB("phone", '<g class="vw-ring"><circle cx="1039" cy="118" r="104"/><circle cx="1039" cy="118" r="90" stroke-width=".7" stroke-dasharray="2 7"/></g>' +
       '<rect x="1000" y="44" width="78" height="140" rx="13" fill="var(--paper)"/><rect x="1007" y="58" width="64" height="112" rx="4"/><rect x="1030" y="49" width="18" height="4" rx="2"/>' +
       '<path d="M1039 222 V280"/><path d="M1039 280 L1006 304 M1039 280 L1072 304 M1039 280 V304"/>') +
-    // your seat: two soft arms, and between them the leg rest stretched out like a first-class seat, your slippers on it
-    OB("armL", '<path d="M20 500 V452 Q20 418 56 418 H218 Q254 418 254 452 V500" fill="var(--paper)"/>') +
-    OB("armR", '<path d="M1180 500 V452 Q1180 418 1144 418 H982 Q946 418 946 452 V500" fill="var(--paper)"/>') +
+    // your seat: two long soft arms and between them the leg rest, stretched out like a first-class seat, slippers on it
+    OB("armL", '<path d="M60 500 V452 Q60 418 96 418 H384 Q420 418 420 452 V500" fill="var(--paper)"/>') +
+    OB("armR", '<path d="M1140 500 V452 Q1140 418 1104 418 H816 Q780 418 780 452 V500" fill="var(--paper)"/>') +
     OB("legrest", '<path d="M470 500 L496 460 H704 L730 500" fill="var(--paper)"/><path d="M488 482 H712" stroke-width=".7"/>') +
     OB("slippers", '<path d="M546 460 V428 Q546 404 568 404 Q590 404 590 428 V460" fill="var(--paper)"/><path d="M546 432 Q568 442 590 432" stroke-width=".8"/><circle cx="568" cy="420" r="6" stroke-width=".8"/>' +
       '<path d="M610 460 V428 Q610 404 632 404 Q654 404 654 428 V460" fill="var(--paper)"/><path d="M610 432 Q632 442 654 432" stroke-width=".8"/><circle cx="632" cy="420" r="6" stroke-width=".8"/>') +
-    // left: a tablet held by a clamp arm gripping the seat's arm, its pencil on top; right, its mirror: a laptop on a stand
-    OB("ipad", '<rect x="290" y="338" width="120" height="80" rx="11" fill="var(--paper)"/><rect x="298" y="346" width="104" height="64" rx="4" stroke-width=".9"/>' +
-      '<rect x="318" y="330" width="64" height="8" rx="4"/><path d="M382 334 L392 334" stroke-width=".9"/>' +
-      '<path d="M254 440 H272 V466 H254"/><path d="M272 452 Q322 452 338 432 Q346 422 350 418"/>') +
-    OB("laptop", '<rect x="790" y="328" width="120" height="76" rx="6" fill="var(--paper)"/><rect x="798" y="336" width="104" height="60" rx="2" stroke-width=".9"/><g class="vw-boot"><circle cx="850" cy="366" r="7" stroke-width=".9"/><path d="M850 355 v5" stroke-width=".9"/></g>' +
-      '<path d="M786 404 H914 L930 424 H770 Z" fill="var(--paper)"/><path d="M792 411 H908 M790 417 H910" stroke-width=".6" stroke-dasharray="3 3"/><path d="M836 420 H864" stroke-width=".7"/>' +
-      '<path d="M790 424 L800 476 M910 424 L900 476 M786 476 H914"/>') +
-    // snacks on the left arm — popcorn, an ice-cream cone, an ice pop; on the right — a takeaway box, a bowl of fruit
-    OB("popcorn", '<path d="M64 418 L56 356 H126 L118 418 Z" fill="var(--paper)"/><path d="M76 418 L72 356 M91 418 V356 M106 418 L110 356" stroke-width=".8"/><path d="M58 356 q4 -14 16 -10 q6 -12 18 -5 q10 -10 20 0 q12 -3 14 12"/>') +
-    OB("cone", '<path d="M148 384 Q148 358 162 358 Q176 358 176 384 q-3.5 4 -7 0 q-3.5 4 -7 0 q-3.5 4 -7 0 q-3.5 4 -7 0"/><path d="M151 388 L162 418 L173 388"/>') +
-    OB("icepop", '<rect x="194" y="366" width="22" height="36" rx="10"/><path d="M205 402 V418"/>') +
-    OB("takeaway", '<path d="M982 418 L974 372 H1038 L1030 418 Z" fill="var(--paper)"/><path d="M974 372 L988 356 H1024 L1038 372" stroke-width=".9"/><path d="M998 356 Q1006 342 1014 356" stroke-width=".9"/>') +
-    OB("fruit", '<path d="M1066 396 Q1066 418 1104 418 Q1142 418 1142 396 Z" fill="var(--paper)"/><circle cx="1084" cy="384" r="9"/><circle cx="1105" cy="379" r="10"/><circle cx="1125" cy="385" r="8"/><path d="M1105 369 q2 -8 8 -10" stroke-width=".8"/>') +
+    // on the left arm: popcorn, an ice-cream cone, an ice pop, a puffy bag of crisps, a bowl of fruit
+    OB("popcorn", '<path d="M94 418 L86 356 H156 L148 418 Z" fill="var(--paper)"/><path d="M106 418 L102 356 M121 418 V356 M136 418 L140 356" stroke-width=".8"/><path d="M88 356 q4 -14 16 -10 q6 -12 18 -5 q10 -10 20 0 q12 -3 14 12"/>') +
+    OB("cone", '<path d="M178 384 Q178 358 192 358 Q206 358 206 384 q-3.5 4 -7 0 q-3.5 4 -7 0 q-3.5 4 -7 0 q-3.5 4 -7 0"/><path d="M181 388 L192 418 L203 388"/>') +
+    OB("icepop", '<rect x="226" y="366" width="22" height="36" rx="10"/><path d="M237 402 V418"/>') +
+    OB("crisps", '<path d="M270 366 Q296 358 322 366 Q330 392 322 418 H270 Q262 392 270 366 Z" fill="var(--paper)"/><path d="M270 366 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 6" stroke-width=".8"/><circle cx="296" cy="392" r="9" stroke-width=".8"/>') +
+    OB("fruit", '<path d="M340 396 Q340 418 376 418 Q412 418 412 396 Z" fill="var(--paper)"/><circle cx="358" cy="384" r="9"/><circle cx="378" cy="379" r="10"/><circle cx="397" cy="385" r="8"/><path d="M378 369 q2 -8 8 -10" stroke-width=".8"/>') +
+    // on the right arm, the Brazilian takeaway: the lid open behind, picanha in fanned slices, rice, fried banana; little
+    // cups of vinagrete and couve; a can of guaraná
+    OB("lid", '<rect x="806" y="328" width="164" height="32" rx="9" fill="var(--paper)"/><path d="M818 340 H958" stroke-width=".6"/>') +
+    OB("tray", '<rect x="800" y="368" width="176" height="50" rx="9" fill="var(--paper)"/><path d="M858 374 V412 M916 374 V412" stroke-width=".8"/>') +
+    OB("rice", '<path d="M808 410 Q808 384 829 383 Q850 384 850 410 Z"/><path d="M820 396 h2 M830 391 h2 M838 400 h2 M826 404 h2" stroke-width="1.2"/>') +
+    OB("picanha", '<path d="M866 410 Q866 386 878 384 L884 410 Z" fill="var(--paper)"/><path d="M882 410 Q884 382 896 382 L900 410 Z" fill="var(--paper)"/><path d="M866 389 Q872 384 878 384 M884 386 Q890 381 896 382" stroke-width=".7"/>') +
+    OB("banana", '<path d="M924 404 Q940 390 966 396 Q944 400 926 410 Z" fill="var(--paper)"/><path d="M926 392 Q942 380 966 386 Q944 390 928 398 Z" fill="var(--paper)"/>') +
+    OB("vinagrete", '<path d="M988 392 L992 418 H1018 L1022 392 Z" fill="var(--paper)"/><ellipse cx="1005" cy="392" rx="17" ry="4"/><path d="M998 402 h3 M1008 400 h3 M1003 408 h3 M1012 410 h3" stroke-width="1.1"/>') +
+    OB("couve", '<path d="M1036 392 L1040 418 H1066 L1070 392 Z" fill="var(--paper)"/><ellipse cx="1053" cy="392" rx="17" ry="4"/><path d="M1042 386 q6 -8 11 0 q5 -8 11 0" stroke-width=".8"/>') +
+    OB("guarana", '<rect x="1088" y="370" width="26" height="48" rx="5" fill="var(--paper)"/><path d="M1088 378 H1114 M1094 392 Q1101 386 1108 392 Q1101 404 1094 392" stroke-width=".8"/>') +
     "</g></svg>";
 
   /* ---------- Gift Shop: one shop, end to end ---------- */
@@ -1460,7 +1463,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   function handBox() {
     if (!window.rough) return;
     var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
@@ -1528,11 +1531,11 @@
   /* ---------- arranging the pictures (only you): every piece of a drawing, every cover and pin can be dragged to a new
      place or hidden; what you change is kept in data/layout.json, per page and picture ---------- */
   function layKey(sc) { return PAGE + "/" + sc.getAttribute("data-scene"); }
-  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt")); }
+  function layPieces(sc) { return Array.prototype.slice.call(sc.querySelectorAll("svg.doodle [data-part], svg.doodle [data-k]:not([data-part] [data-k]), .gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt, .lib-draft")); }
   function pieceKey(el, sc) {
     if (el.getAttribute("data-part")) return el.getAttribute("data-part");
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
-    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt"), el);
+    return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt, .lib-draft"), el);
   }
   // a piece's place and size inside its drawing: moved by dx/dy, scaled about its own middle
   function follow(el, o) {
@@ -1998,10 +2001,9 @@
         var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-follow="' + FOL[k] + '" data-add-shelf="watch" data-add-room="' + k + '" href="#' + k + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
         var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" data-follow="' + FOL[cls] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
-          S("vw-tv", 4.5, 28, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 24.83, 68.8, 8.67, 12.8, screenThumbs("ipad", rooms.tv)) +
-          S("vw-laptop", 66.5, 67.2, 8.67, 12, '<span class="scr-empty"></span>') + S("vw-phone", 83.92, 11.6, 5.33, 22.4, screenThumbs("phone", rooms.phone)) +
+          S("vw-tv", 4.5, 28, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-phone", 83.92, 11.6, 5.33, 22.4, screenThumbs("phone", rooms.phone)) +
           S("vw-stage", 38.5, 22.4, 23, 28, "") +
-          Z("tv", 2.5, 8, 24, 54, "Videos") + Z("ipad", 23, 64, 13, 36, "Videos") + Z("laptop", 63.5, 64, 15, 32, "Videos") + Z("phone", 78, 0, 18, 62, "Short videos") + Z("cinema", 31, 2, 38, 62, "Long films") +
+          Z("tv", 2.5, 8, 24, 54, "Videos") + Z("phone", 78, 0, 18, 62, "Short videos") + Z("cinema", 31, 2, 38, 62, "Long films") +
           (EDIT ? ["phone", "tv", "cinema"].map(function (k) { return roomPlus("watch", k).replace('class="room-plus"', 'class="room-plus vw-plus vw-plus-' + k + '"'); }).join("") : "") + "</div>";
       }
       // inside: the device itself, as big as the screen allows without scrolling, its own screen and controls; the video
@@ -2415,14 +2417,16 @@
         var e = es[idx];
         var prev = es[idx - 1] ? '<a href="#' + esc(p.id + "/" + es[idx - 1].id) + '">← ' + esc(es[idx - 1].title || entryLabel(es[idx - 1], idx - 1)) + "</a>" : "<span></span>";
         var next = es[idx + 1] ? '<a href="#' + esc(p.id + "/" + es[idx + 1].id) + '">' + esc(es[idx + 1].title || entryLabel(es[idx + 1], idx + 1)) + " →</a>" : "<span></span>";
-        return '<article class="reader"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" + savedLine("content/entries/" + e.id + ".json") +
+        var dvk = STATE.readDev === "ipad" ? "ipad" : "kindle";
+        var swap = '<p class="rdv-swap"><button type="button" class="rdv-b' + (dvk === "kindle" ? " on" : "") + '" data-act="read-dev" data-dev="kindle">Kindle</button><button type="button" class="rdv-b' + (dvk === "ipad" ? " on" : "") + '" data-act="read-dev" data-dev="ipad">iPad</button></p>';
+        return '<div class="rdv rdv-' + dvk + '" data-scene="reader"><div class="rdv-dev"><div class="rdv-glass"><article class="reader rdv-text"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" + savedLine("content/entries/" + e.id + ".json") +
           '<header class="reader-head"><p class="reader-kicker">' + esc(entryLabel(e, idx)) + "</p><h1>" + esc(e.title || "") + "</h1>" +
           (STATE.readMode === "both" && e.title_zh && e.title_zh !== e.title ? '<p class="reader-alt">' + esc(LANG === "zh" ? e.title_en || "" : e.title_zh) + "</p>" : "") +
           '<p class="reader-meta">' + esc(fmtDay(e.date)) + "</p>" + readerTools(e) + "</header>" +
           list(e.images).map(function (src) { return '<figure class="reader-fig">' + pic(src, e.title) + "</figure>"; }).join("") +
           (e.audio ? '<audio class="player" controls preload="none" src="' + esc(asset(e.audio)) + '"></audio>' : "") +
-          readerBody(e) +
-          '<nav class="pager" aria-label="Entries">' + prev + next + "</nav></article>";
+          readerBody(e) + "</article></div>" + (dvk === "kindle" ? '<span class="rdv-brand">kindle</span>' : '<span class="dv-cam"></span>') + "</div>" +
+          '<div class="rdv-side"><nav class="pager" aria-label="Entries">' + prev + next + "</nav>" + swap + "</div></div>";
       }
     }
     if (!es.length) return head + emptyNote("First entry soon.");
@@ -2710,6 +2714,7 @@
     }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
+    if (act === "read-dev") { STATE.readDev = t.getAttribute("data-dev"); draw(true); return; }
     if (act === "v-step") { var vid = t.getAttribute("data-id"), vn = +t.getAttribute("data-n"), vc = STATE.vimg && STATE.vimg.id === vid ? STATE.vimg.i : 0; STATE.vimg = { id: vid, i: (vc + +t.getAttribute("data-dir") + vn) % vn }; draw(true); return; }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
@@ -2824,7 +2829,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=37")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=38")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {

@@ -2068,7 +2068,7 @@ svg.doodle .lay-sel { outline: none; opacity: .5; }
 .key-slot { opacity: .25; }
 .vw-tv { border-radius: 14px !important; }
 /* the menu already says which page you're on: no page name under the logo (kept for screen readers) */
-.page-head h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sec-head h1 { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .page-head { min-height: 0 !important; padding-block: 2px 0 !important; }
 .page-head .head-row:not(:has(.page-tools)) { display: none; }
 /* for you only: room above each picture for its Move · hide button, so it never sits on the page's line */
@@ -2242,7 +2242,7 @@ section.updates { padding-bottom: 0 !important; }
 /* the page's own row (hidden title, the owner's ⋯) takes no room, so every picture starts the same distance under the menu */
 @media (min-width: 761px) {
   #main { position: relative; }
-  #main > .page-head { position: absolute; left: 0; top: 0; margin: 0; z-index: 5; }
+  #main > .sec-head { position: absolute; left: 0; top: 0; margin: 0; z-index: 5; }
 }
 
 /* ===== Home: a desk calendar standing on its easel, and one speech bubble for the day's note and your question ===== */
@@ -2517,7 +2517,7 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .vr-step { border: 0; background: none; font: inherit; font-size: 26px; line-height: 1; padding: 2px 10px; cursor: pointer; color: var(--ink); }
 .vr-step:hover { transform: translateY(-1px); }
 /* the inner pages look like the sections now: no titles or lines of introduction in the corner, no "back" link */
-.reader-back, .series-head, .shop-h, #main > .page-head .intro { display: none !important; }
+.reader-back, .series-head, .shop-h { display: none !important; }
 
 /* single things inside sit in the middle of the screen; what goes with them sits to the side */
 .in-dv { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important; }
@@ -2637,3 +2637,49 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .au-dev-big { width: 100% !important; }
 .au-dev-big svg { max-width: 100%; }
 .vz::after, .rooms-audio .room::after { display: none !important; content: none !important; }
+
+/* Library: drafts lie in a stack on the reading table; finished papers stand on the shelf */
+.lib-drafts { position: absolute; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 0; }
+.lib-draft { width: 100%; display: flex; justify-content: center; }
+.lib-draft a { position: relative; display: block; width: 92%; height: 1.55cqw; color: var(--ink); text-decoration: none; }
+.lib-draft:nth-child(2n) a { width: 84%; margin-left: 5%; } .lib-draft:nth-child(3n) a { width: 88%; margin-left: -4%; }
+.lib-draft a span { position: absolute; left: 6%; right: 6%; top: 50%; transform: translateY(-50%); font-size: .95cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+.lib-draft a:hover { transform: translateX(.6cqw); transition: transform .2s ease; }
+/* reading a paper: the laptop with its card beside the text */
+.rd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 64px); align-items: center; margin-top: 40px; min-height: calc(100vh - 230px); color: var(--ink); }
+.rd-laptop { justify-self: center; cursor: default; color: var(--draw); --H: min(calc(100vh - 330px), 300px); }
+.rd-laptop .dv-glass { aspect-ratio: 2560 / 1664; height: var(--H); }
+.rd-card { height: 100%; box-sizing: border-box; padding: 26px 22px 16px; display: flex; flex-direction: column; gap: 5px; overflow: hidden; font-size: 13px; color: var(--ink); }
+.rd-card p, .rd-card span { outline: none; } .rd-card p { margin: 0; }
+.rd-card [data-meta]:empty::before { content: attr(data-ph); color: var(--mute); }
+.rd-state { align-self: flex-start; font-size: 11px; padding: 1px 9px; border: 1px dashed var(--line); border-radius: 999px; cursor: pointer; color: var(--mute); }
+.rd-state.ready { border-style: solid; color: var(--ink); }
+.rd-title { font-size: 17px; line-height: 1.25; }
+.rd-author, .rd-row, .rd-doi { color: var(--mute); font-size: 12px; }
+.rd-abstract { margin-top: 6px !important; font-size: 12.5px; line-height: 1.45; overflow: hidden; }
+.rd-text { max-height: calc(100vh - 220px); overflow: auto; font-size: 16px; line-height: 1.75; padding-right: 10px; }
+.rd-text h3 { font-size: 18px; margin: 18px 0 8px; } .rd-text p { margin: 0 0 12px; }
+
+/* Serial: read on a Kindle or an iPad — the device in the middle, its page scrolling inside the screen */
+.rdv { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: 30px; min-height: calc(100vh - 220px); }
+.rdv-dev { grid-column: 2; position: relative; border: 1.6px solid var(--draw); border-radius: 26px; color: var(--draw); }
+.rdv-kindle .rdv-dev { padding: 22px 22px 44px; border-radius: 22px; }
+.rdv-ipad .rdv-dev { padding: 16px 20px; border-radius: 28px; }
+.rdv-glass { height: calc(100vh - 290px); border: 1px solid var(--line); border-radius: 8px; overflow: auto; background: var(--paper); }
+.rdv-kindle .rdv-glass { aspect-ratio: 3 / 4; border-radius: 4px; }
+.rdv-ipad .rdv-glass { aspect-ratio: 1488 / 2266; border-radius: 12px; }
+.rdv-text { padding: 18px 20px; max-width: none !important; margin: 0 !important; font-size: 15px; }
+.rdv-text .reader-head h1 { font-size: 20px; }
+.rdv-brand { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 12px; color: var(--mute); }
+.rdv-ipad .dv-cam { left: 50%; top: 7px; transform: translateX(-50%); }
+.rdv-side { grid-column: 3; display: flex; flex-direction: column; gap: 14px; align-self: center; }
+.rdv-side .pager { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; }
+.rdv-swap { display: flex; gap: 8px; margin: 0; }
+.rdv-b { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 3px 12px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
+.rdv-b.on { border-color: var(--ink); }
+.dv-pencil { display: none !important; }
+
+.lib-drafts { flex-direction: row !important; align-items: flex-end !important; justify-content: center !important; gap: 1cqw !important; }
+.lib-stack { list-style: none; margin: 0; padding: 0; flex: 0 1 6cqw; display: flex; flex-direction: column-reverse; }
+.lib-draft a { height: 1.2cqw !important; }
+.lib-draft a span { font-size: .8cqw !important; }
