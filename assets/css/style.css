@@ -2878,3 +2878,8 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .lib-drafts .lib-draft a { width: var(--bw, 90%) !important; height: 2.5cqw !important; margin-left: var(--sh, 0) !important; }
 .lib-drafts .lib-draft a span { font-size: 1.25cqw !important; left: 7%; right: 7%; }
 .lib-drafts .lib-stack { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%); mask-image: linear-gradient(180deg, transparent 0, #000 14%); }
+.lib-drafts .lib-draft a { height: 1.9cqw !important; } .lib-drafts .lib-draft a span { font-size: 1.1cqw !important; }
+/* audio: nothing bobs or sways when you point at a device on the main page (the Music app's note stays still) */
+.room:hover .au-notes, .rooms-audio .room:hover .au-notes { animation: none !important; transform: none !important; opacity: .35; }
+.room:hover .au-rings { animation: none !important; transform: none !important; }
+.au-dev, .au-dev:hover { transform: none !important; }
