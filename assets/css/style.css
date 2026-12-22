@@ -2854,3 +2854,18 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .saved-line.bad:not(:empty) { display: block !important; position: fixed; left: 12px; bottom: 52px; z-index: 50; margin: 0; padding: 4px 10px; background: var(--paper, #fff); border: 1px solid #e3b7b3; border-radius: 999px; font-size: 12px; max-width: 46vw; }
 .saved-line.bad:not(:empty) ~ .saved-line.bad { display: none !important; }
 .bk2-more { position: absolute; left: 0; right: 0; top: calc(100% + 30px); text-align: center; white-space: nowrap; }
+/* audio devices do what the real thing does — no swaying, no floating notes:
+   a light that comes on white and turns green, a case lid that opens and stays open, an iPod's song moving along,
+   a radio dial clicking forward station by station, a podcast mark sending out its rings, a mini mic's red recording light */
+.au-dev-big .au-notes, .au-live .au-notes, .au-only-ipod .au-notes, .au-only-app .au-notes, .au-only-headphones .au-notes { display: none !important; animation: none !important; }
+.au-live .fx-glow, .au-dev:hover .fx-glow { filter: none !important; }
+@keyframes au-led-on { 0%, 35% { fill: #fff; stroke: currentColor; filter: none; } 100% { fill: #34c759; stroke: #2a9d4a; filter: drop-shadow(0 0 3px #34c759); } }
+.au-live .fx-led, .au-live .fx-led *, .au-dev:hover .fx-led, .au-dev:hover .fx-led * { animation: au-led-on 1.4s ease forwards !important; }
+.au-only-minimic .fx-led, .au-only-minimic .fx-led *, g[data-obj="minimic"]:hover .fx-led, g[data-obj="minimic"]:hover .fx-led * { fill: #e5483d !important; stroke: #b3261e !important; filter: drop-shadow(0 0 3px #e5483d) !important; animation: au-blink 1.2s steps(2) infinite !important; }
+@keyframes au-lid-open { from { transform: none; } to { transform: rotate(-24deg) translate(-2px, -3px); } }
+.au-live .fx-lid { transform: none; animation: au-lid-open .6s ease .2s forwards; }
+@keyframes au-rings-out { 0% { opacity: .15; } 50% { opacity: 1; } 100% { opacity: .15; } }
+.au-live .au-rings, g[data-obj="sign"]:hover .au-rings { animation: au-rings-out 1.6s ease-in-out infinite !important; transform: none !important; }
+@keyframes au-knob-step { 0% { transform: rotate(0deg); } 25% { transform: rotate(45deg); } 50% { transform: rotate(90deg); } 75% { transform: rotate(135deg); } 100% { transform: rotate(180deg); } }
+.au-live .fx-knob, g[data-obj="radio"]:hover .fx-knob { animation: au-knob-step 3.2s steps(4, jump-none) infinite !important; }
+.au-live .fx-waves, .au-dev:hover .fx-waves { animation: au-wave 1.4s ease-in-out infinite; }
