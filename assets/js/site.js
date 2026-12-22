@@ -1535,7 +1535,20 @@
     return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt"), el);
   }
   // a piece's place and size inside its drawing: moved by dx/dy, scaled about its own middle
+  function follow(el, o) {
+    var sc = el.closest("[data-scene]"), name = el.getAttribute("data-part"), svg = el.ownerSVGElement; if (!sc || !name || !svg) return;
+    var fs = sc.querySelectorAll('[data-follow="' + name + '"]'); if (!fs.length) return;
+    var vb = svg.viewBox.baseVal, sr = svg.getBoundingClientRect(), kx = sr.width / vb.width, ky = sr.height / vb.height, scR = sc.getBoundingClientRect();
+    var s = o.s && o.s !== 1 ? o.s : 1, cc = (el.getAttribute("data-c") || "").split(" ");
+    if (s !== 1 && cc.length < 2) { var b = el.getBBox(); cc = [b.x + b.width / 2, b.y + b.height / 2]; el.setAttribute("data-c", cc.join(" ")); }
+    Array.prototype.forEach.call(fs, function (f) {
+      f.style.translate = ((o.dx || 0) * kx) + "px " + ((o.dy || 0) * ky) + "px";
+      if (s !== 1) { var fl = f.offsetLeft, ft = f.offsetTop; f.style.transformOrigin = (sr.left - scR.left + cc[0] * kx - fl) + "px " + (sr.top - scR.top + cc[1] * ky - ft) + "px"; f.style.scale = String(s); }
+      else f.style.scale = "";
+    });
+  }
   function pieceT(el, o) {
+    setTimeout(function () { follow(el, o); }, 0);
     var t0 = el.getAttribute("data-t0") || "", sc = o.s && o.s !== 1 ? o.s : 0, c = "";
     if (sc) { if (!el.hasAttribute("data-c")) { var b = el.getBBox(); el.setAttribute("data-c", (b.x + b.width / 2) + " " + (b.y + b.height / 2)); } var cc = el.getAttribute("data-c").split(" "); c = " translate(" + cc[0] + " " + cc[1] + ") scale(" + sc + ") translate(" + (-cc[0]) + " " + (-cc[1]) + ")"; }
     return "translate(" + (o.dx || 0) + " " + (o.dy || 0) + ")" + c + " " + t0;
@@ -1694,7 +1707,11 @@
   app.addEventListener("pointerdown", function (e) {
     if (!EDIT || e.button !== 0) return;
     var pc = e.target.closest && e.target.closest("[data-scene] [data-lk]");
-    if (!pc && e.target.closest) { var sc0 = e.target.closest("[data-scene]"); if (sc0 && !e.target.closest("a[href], button, input, textarea, .lib-shelf, .dv-screen, iframe")) pc = pieceAt(sc0, e.clientX, e.clientY); }
+    if (!pc && e.target.closest) {
+      var sc0 = e.target.closest("[data-scene]"), fz = e.target.closest("[data-follow]");
+      if (sc0 && fz) pc = sc0.querySelector('[data-part="' + fz.getAttribute("data-follow") + '"]');
+      else if (sc0 && !e.target.closest("a[href], button, input, textarea, .lib-shelf, .dv-screen, iframe")) pc = pieceAt(sc0, e.clientX, e.clientY);
+    }
     if (pc && !e.target.closest(".dbl-menu")) { startLay(pc, e); LAY.soft = true; }
   });
   app.addEventListener("pointerdown", function (e) {
@@ -1976,8 +1993,10 @@
         // one scene: a phone on its stand (tall videos), a low console with a TV, an iPad and a laptop (anything you watch
         // sideways), and next door a little theatre with its lit sign (long films). Tap any of them to go in.
         var zone = function (k, l, t, w, h) { return '<a class="vz vz-' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>' + (EDIT ? '<button type="button" class="room-plus" style="left:' + (l + w) + "%;top:" + t + '%;right:auto" data-act="new" data-kind="media" data-shelf="watch" data-room="' + k + '" aria-label="Add to ' + ROOM_NAME[k] + '">+</button>' : ""); };
-        var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-add-shelf="watch" data-add-room="' + k + '" href="#' + k + '" title="' + (tip || ROOM_NAME[k]) + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
-        var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
+        // the tap zones and the little screens go wherever their device is dragged (data-follow names its piece)
+        var FOL = { tv: "tv", ipad: "ipad", laptop: "laptop", phone: "phone", cinema: "stage", "vw-tv": "tv", "vw-ipad": "ipad", "vw-laptop": "laptop", "vw-phone": "phone", "vw-stage": "stage" };
+        var Z = function (k, l, t, w, h, tip) { return '<a class="vz vz-' + k + '" data-follow="' + FOL[k] + '" data-add-shelf="watch" data-add-room="' + k + '" href="#' + k + '" aria-label="' + (tip || ROOM_NAME[k]) + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%"></a>'; };
+        var S = function (cls, l, t, w, h, inner) { return '<span class="scr vws ' + cls + '" data-follow="' + FOL[cls] + '" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + '%">' + inner + "</span>"; };
         return pageHead("watch") + '<div class="vw" data-scene="watch">' + VIDEO_ROOM +
           S("vw-tv", 4.5, 28, 15.67, 27.2, screenThumbs("tv", rooms.tv)) + S("vw-ipad", 24.83, 68.8, 8.67, 12.8, screenThumbs("ipad", rooms.tv)) +
           S("vw-laptop", 66.5, 67.2, 8.67, 12, '<span class="scr-empty"></span>') + S("vw-phone", 83.92, 11.6, 5.33, 22.4, screenThumbs("phone", rooms.phone)) +
@@ -2047,7 +2066,7 @@
       }
       if (!rooms[r]) {
         return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic"].map(function (k) {
-          return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" data-add-shelf="listen" data-add-room="' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '" title="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
+          return '<div class="room-wrap room-' + k + '" data-scene="' + k + '"><a class="room" data-add-shelf="listen" data-add-room="' + k + '" href="#' + k + '" aria-label="' + ROOM_NAME[k] + '">' + device(k) + "</a>" + roomPlus("listen", k) + "</div>";
         }).join("") + "</div>";
       }
       return '<p class="reader-back"><a href="#">← ' + esc(title("listen")) + "</a></p>" +

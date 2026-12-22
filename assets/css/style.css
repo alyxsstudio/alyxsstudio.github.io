@@ -2636,3 +2636,4 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .au-ep b { font-weight: 400; font-size: 14px; }
 .au-dev-big { width: 100% !important; }
 .au-dev-big svg { max-width: 100%; }
+.vz::after, .rooms-audio .room::after { display: none !important; content: none !important; }
