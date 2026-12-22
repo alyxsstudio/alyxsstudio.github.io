@@ -1712,6 +1712,7 @@
           field("Author (optional)", input("author", it.author)) +
           field("One line (optional)", input("note", it.note)) + '<div data-slot="img"></div>' +
           field("About the book (optional, shown on its page)", area("about", it.about, 5)) +
+          field("A look inside (optional) — the first page or two, shown when someone opens the book; the rest stays for buyers", area("preview", it.preview, 8)) +
           '<div class="ed-field"><span class="ed-label">The book itself as a PDF (optional, up to 95 MB)</span><div class="ed-pdf"></div>' +
             '<div class="ed-row"><label class="pill">Choose a PDF<input type="file" accept="application/pdf" data-pdf hidden></label><button type="button" class="pill" data-pdf-rm>Remove PDF</button></div></div>' +
           field("Who can read the PDF", select("pdf_access", it.pdf_access || "public", [["public", "Everyone"], ["private", "Only me"]])) +

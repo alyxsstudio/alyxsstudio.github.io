@@ -568,13 +568,13 @@
     var year = m.year || (p.updated ? new Date(p.updated).getFullYear() : "");
     var line = function (k, v, ph) { return '<p class="rd-' + k + '" contenteditable="true" spellcheck="false" data-meta="' + k + '" data-ph="' + esc(ph) + '">' + esc(v || "") + "</p>"; };
     el.innerHTML = '<div class="rd" data-scene="read">' +
-      '<div class="rd-laptop" title="Double-click to write"><div class="dv-laptop"><div class="dv-lid"><span class="dv-notch"></span><div class="dv-glass"><div class="rd-card">' +
+      '<button type="button" class="rd-go-edit" hidden></button><div class="rd-laptop lay-txt" data-pk="laptop"><div class="dv-laptop"><div class="dv-lid"><span class="dv-notch"></span><div class="dv-glass"><div class="rd-card">' +
         '<p class="rd-state' + (m.ready ? " ready" : "") + '" data-w="ready">' + (m.ready ? "Ready" : "Draft") + "</p>" +
         '<p class="rd-title">' + esc(p.title || "Untitled") + "</p>" + line("author", m.author, "Author") +
         '<p class="rd-row">' + line("year", year, "Year").replace("<p ", "<span ").replace("</p>", "</span>") + " · " + line("venue", m.venue, "Journal / publisher").replace("<p ", "<span ").replace("</p>", "</span>") + "</p>" +
         line("doi", m.doi, "DOI") + line("abstract", m.abstract, "A few lines about it") +
       '</div></div></div><div class="dv-base"><span></span></div></div></div>' +
-      '<article class="rd-text" title="Double-click to write">' + (body || '<p class="empty">Nothing written yet.</p>') + "</article></div>" +
+      '<article class="rd-text lay-txt" data-pk="text">' + (body || '<p class="empty">Nothing written yet.</p>') + "</article></div>" +
       (function () {
         var L = (W.list || []).filter(function (x) { return x && x.id; }), i = -1; L.forEach(function (x, k) { if (x.id === p.id) i = k; });
         return window.AlyxNbr && i > -1 ? window.AlyxNbr(L[i - 1] ? "#p=" + L[i - 1].id : "", L[i + 1] ? "#p=" + L[i + 1].id : "") : "";
@@ -585,8 +585,8 @@
     });
     el.querySelector(".rd-state").addEventListener("click", function () { m.ready = !m.ready; save(); renderRead(el); });
     var toEdit = function (e) { if (e.target.closest("[data-meta], .rd-state")) return; e.preventDefault(); e.stopPropagation(); W.mode = "edit"; render(); };
-    el.querySelector(".rd-text").addEventListener("dblclick", toEdit);
-    el.querySelector(".rd-laptop").addEventListener("dblclick", toEdit);
+    // double-click gives the menu (its first button opens the workbench); this hidden button is what it presses
+    el.querySelector(".rd-go-edit").addEventListener("click", function () { W.mode = "edit"; render(); });
     el.onclick = null;
     if (window.AlyxDoodle) window.AlyxDoodle(el); if (window.AlyxLayout) window.AlyxLayout(el); if (window.AlyxFit) window.AlyxFit();
   }

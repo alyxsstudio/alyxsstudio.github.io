@@ -1213,7 +1213,7 @@
   }, true);
   // for you: one click opens (as for everyone); two clicks change. Double-click anything in a picture for a small menu;
   // double-click the menu or a page's words to rename them. Everything in a picture can be dragged where you like.
-  var MENU_ICON = {"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 10 Q12 18 21 10\"/><path d=\"M6.5 13.5 L5 16 M12 15.5 V18.5 M17.5 13.5 L19 16\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Put words, a link, a picture or a player here": "<path d=\"M12 5 V19 M5 12 H19\"/><path d=\"M4 4 H8 M4 4 V8 M20 20 H16 M20 20 V16\" stroke-width=\"1.2\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
+  var MENU_ICON = { "Make this bigger": '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 L20 20 M8.5 11 H13.5 M11 8.5 V13.5"/>', "Make this smaller": '<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 L20 20 M8.5 11 H13.5"/>', "Open the workbench": '<path d="M5 4 H15 V20 H5 Z"/><path d="M8 8 H12 M8 11 H12"/><path d="M19 6 L20.5 7.5 L14 14 L12 14.5 L12.5 12.5 Z"/>',"Edit": "<path d=\"M4 20 L5 15 L15 5 L19 9 L9 19 Z M13 7 L17 11\"/>", "Add here": "<path d=\"M12 5 V19 M5 12 H19\"/>", "Hide this": "<path d=\"M3 10 Q12 18 21 10\"/><path d=\"M6.5 13.5 L5 16 M12 15.5 V18.5 M17.5 13.5 L19 16\"/>", "Add a link here": "<path d=\"M10 14 L14 10 M9 7 L11 5 Q14 2 17 5 L19 7 Q22 10 19 13 L17 15 M15 17 L13 19 Q10 22 7 19 L5 17 Q2 14 5 11 L7 9\"/>", "Hide the whole picture": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 20 L20 4\"/>", "Put this picture back as it was": "<path d=\"M5 12 A7 7 0 1 0 8 6 M8 2 V6 H4\"/>", "Delete": "<path d=\"M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10.5 11 V16 M13.5 11 V16\"/>", "Show this again": "<path d=\"M3 12 Q12 4 21 12 Q12 20 3 12 Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "Move or resize": "<path d=\"M4 9 V4 H9 M15 4 H20 V9 M20 15 V20 H15 M9 20 H4 V15 M9 12 H15 M12 9 V15\"/>", "Put words, a link, a picture or a player here": "<path d=\"M12 5 V19 M5 12 H19\"/><path d=\"M4 4 H8 M4 4 V8 M20 20 H16 M20 20 V16\" stroke-width=\"1.2\"/>", "Make this bigger or smaller": "<path d=\"M14 4 H20 V10 M20 4 L13 11 M10 20 H4 V14 M4 20 L11 13\"/>", "Done": "<path d=\"M5 12 L10 17 L19 7\"/>", "Text, fonts and sizes": "<path d=\"M4 19 L9 6 L14 19 M6 14 H12 M15 19 V11 M13 11 H19 M17 11 V19\"/>", "Move up": "<path d=\"M12 19 V5 M6 11 L12 5 L18 11\"/>", "Move down": "<path d=\"M12 5 V19 M6 13 L12 19 L18 13\"/>", "Download": "<path d=\"M12 4 V15 M7 10 L12 15 L17 10 M5 20 H19\"/>", "More": "<circle cx=\"6\" cy=\"12\" r=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/><circle cx=\"18\" cy=\"12\" r=\"1.5\"/>", "Undo": "<path d=\"M9 7 L4 12 L9 17 M4 12 H14 Q20 12 20 17\"/>", "Redo": "<path d=\"M15 7 L20 12 L15 17 M20 12 H10 Q4 12 4 17\"/>"};
   function ownerMenu(x, y, items) {
     var old = document.querySelector(".dbl-menu"); if (old) old.remove();
     var m = document.createElement("div"); m.className = "dbl-menu";
@@ -1230,10 +1230,10 @@
   app.addEventListener("dblclick", function (e) {
     if (!EDIT) return;
     if (!e.target.closest || e.target.closest(".dbl-menu, .ed-sheet, input, textarea, [contenteditable]")) return;
-    // the words of a piece of writing: double-click opens its workbench (the Library's writer handles its own)
-    if (e.target.closest(".rd-text, .rd-laptop")) return;
-    var rdt = e.target.closest(".rdv-read .rdv-text");
-    if (rdt) { var eb = rdt.querySelector('[data-act="edit"][data-kind="entry"]'); if (eb) { e.preventDefault(); eb.click(); return; } }
+    // a piece of writing: the menu's first button opens its workbench; the others move, resize or hide the box as usual
+    var wbBtn = null, rdt = e.target.closest(".rdv-read");
+    if (rdt) wbBtn = rdt.querySelector('[data-act="edit"][data-kind="entry"]');
+    if (!wbBtn && e.target.closest(".rd")) wbBtn = document.querySelector("#main .rd-go-edit");
     var X = e.clientX + 6, Y = e.clientY + 6, look = ["Text, fonts and sizes", function () { openEditor({ mode: "sheet", sheet: "look" }); }];
     if (e.target.closest(".brand")) { e.preventDefault(); ownerMenu(X, Y, [["Edit", function () { openEditor({ mode: "sheet", sheet: "site" }); }], look]); return; }
     if (e.target.closest(".site-nav")) { e.preventDefault(); ownerMenu(X, Y, [["Edit", function () { openEditor({ mode: "sheet", sheet: "menu" }); }], look]); return; }
@@ -1278,6 +1278,7 @@
     var px = Math.round((e.clientX - r.left) / r.width * 1000) / 10, py = Math.round((e.clientY - r.top) / r.height * 1000) / 10;
     var L = function () { return Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {}); };
     var items = [];
+    if (wbBtn) items.push(["Open the workbench", function () { wbBtn.click(); }]);
     // the thing's own edit, where it has one
     var ed = e.target.closest("[data-edit-spec]");
     if (ed) items.push(["Edit", function () { openEditor(JSON.parse(ed.getAttribute("data-edit-spec"))); }]);
@@ -1525,7 +1526,8 @@
   document.addEventListener("keydown", function (e) {
     if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || (e.target.closest && e.target.closest("input, textarea, [contenteditable]"))) return;
     var b = document.querySelector('.vr-step[data-dir="' + (e.key === "ArrowLeft" ? -1 : 1) + '"]'); if (b) b.click();
-    if (document.querySelector(".rdv > .rdv-dev")) rdvTurn(e.key === "ArrowLeft" ? -1 : 1);
+    var pstep = document.querySelector('#main .rdv-pic-step[data-d="' + (e.key === "ArrowLeft" ? -1 : 1) + '"]');
+    if (pstep) pstep.click(); else if (document.querySelector(".rdv > .rdv-dev")) rdvTurn(e.key === "ArrowLeft" ? -1 : 1);
   });
   // the wobble that makes outlines drawn by the page look drawn by hand (used through CSS: filter: url(#wob))
   (function () {
@@ -1753,12 +1755,12 @@
     var p = layPend(), cur = p[key];
     if (!cur || cur.sent) p[key] = { L: L, t: Date.now(), base: before, prevSent: cur && cur.sent ? cur.L : null };
     else { cur.L = L; cur.t = Date.now(); }
-    layPendSet(p); saveBar();
+    layPendSet(p); saveBar.touched = true; saveBar();
   }
   function saveBar() {
     var p = layPend(), keys = Object.keys(p).filter(function (k) { return !p[k].sent; });
     var bar = document.querySelector(".lay-save");
-    if (!EDIT || !keys.length) { if (bar) bar.remove(); return; }
+    if (!EDIT || !keys.length || !saveBar.touched) { if (bar) bar.remove(); return; }
     if (!bar) {
       bar = document.createElement("div"); bar.className = "lay-save";
       bar.innerHTML = '<span class="lay-save-n"></span>' +
@@ -2217,7 +2219,14 @@
         return '<p class="reader-back"><a href="' + esc(href("store", "books")) + '">← ' + esc(title("books")) + "</a></p>" + savedLine("data/books.json") +
           // like a book shop's page: the cover stands on a little hand-drawn shelf; beside it the title, the words about it, and where to buy, with prices
           '<article class="bk2" data-scene="book-' + bi + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(bi) })) + '"' : "") + ">" +
-          '<div class="bk2-stage lay-txt" data-pk="cover"><div class="bk2-book">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>" +
+          // tap the cover and the book lies open at the same size: two pages of its beginning (its preview), then "buy to read on"
+          (function () {
+            var pv = book.preview || book.about || "", open = STATE.bkOpen === bi && pv;
+            var cover = '<div class="bk2-book' + (pv ? " can-open" : "") + '"' + (pv ? ' data-act="bk-open" data-i="' + bi + '" title="Look inside"' : "") + ">" + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>";
+            var spread = '<div class="bk2-spread" data-act="bk-open" data-i="-1" title="Close the book"><div class="bk2-pages"><div class="bk2-flow prose">' + md(pv) + "</div></div>" +
+              '<p class="bk2-more">To read on, choose where to buy it →</p></div>';
+            return '<div class="bk2-stage lay-txt" data-pk="cover">' + (open ? spread : cover) + (open ? "" : "");
+          })() +
             '<svg class="doodle bk2-shelf" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 6 L294 6"/><path d="M14 6 L22 22 L278 22 L286 6"/></g></svg></div>' +
           '<div class="bk2-info">' + (book.category ? '<p class="series-meta lay-txt" data-pk="cat">' + esc(book.category) + "</p>" : "") +
             '<h1 class="lay-txt" data-pk="title">' + esc(book.title || "") + "</h1>" +
@@ -2260,8 +2269,9 @@
           return { href: "#s-" + s.id, cover: s.cover || (imgs[0] || {}).image, title: s.title + (s.hidden ? " · hidden" : ""), year: String(s.date || "").slice(0, 4), note: s.note || "", id: s.id };
         });
         if (EDIT) fr.push({ href: "#inspiration", cover: "", title: "Inspiration · only you", cork: true });
-        var frame = function (x, big, side) {
-          var spec = x.id ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: x.id })) + '"' : "";
+        var frame = function (x, big, side, n) {
+          // each frame keeps its place by where it hangs (the middle, or left/right wall, 1st, 2nd…), not by which series it shows
+          var spec = ' data-pk="' + (big ? "main" : (side || "w") + (n || 0)) + '"' + (x.id ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: x.id })) + '"' : "");
           var open = big ? '<a class="frame big' + (x.cork ? " frame-cork" : "") + (STATE.lvFrom ? " lv-in-" + STATE.lvFrom : "") + '"' + spec + ' href="' + x.href + '">'
             : '<button type="button" class="frame' + (x.cork ? " frame-cork" : "") + '"' + spec + ' data-act="lv-pick" data-key="' + esc(x.href) + '" data-from="' + (side || "back") + '" title="' + esc(x.title) + '">';
           return open + '<span class="frame-in">' +
@@ -2270,7 +2280,7 @@
         // the little card beside a picture, as in a museum: its name, who made it and when, and a few lines of its story
         // (you write these in the series' settings: name, date, a line about it)
         var wallLabel = function (x) {
-          return '<div class="lv-card"' + (x.id ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: x.id })) + '"' : "") + '><p class="lv-t">' + esc(x.title) + '</p><p class="lv-a">' + esc(((D.settings || {}).author || "Alyx") + (x.year ? ", " + x.year : "")) + "</p>" +
+          return '<div class="lv-card" data-pk="card"' + (x.id ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: x.id })) + '"' : "") + '><p class="lv-t">' + esc(x.title) + '</p><p class="lv-a">' + esc(((D.settings || {}).author || "Alyx") + (x.year ? ", " + x.year : "")) + "</p>" +
             (x.note ? '<p class="lv-n">' + esc(x.note) + "</p>" : (EDIT && x.id ? '<p class="lv-n"><button type="button" class="mini-btn" data-act="sheet" data-sheet="series" data-id="' + esc(x.id) + '">Write its story</button></p>' : "")) + "</div>";
         };
         // the picture you tapped comes to the middle; the others take their places round the walls
@@ -2282,7 +2292,7 @@
         // a long hall seen from its middle, like the Raphael court at the V&A: the main picture under the far arch with its
         // card beside it, the others hung along the two side walls running away from you, half-moon windows high up, a door
         // at the back, two curved benches on the floor. Only lines, nothing touching
-        var side = function (arr, k) { return '<div class="lv-wall2 lv-' + k + '"><div class="lv-run">' + arr.map(function (x) { return frame(x, false, k); }).join("") + (k === "right" ? add : "") + "</div></div>"; };
+        var side = function (arr, k) { return '<div class="lv-wall2 lv-' + k + '"><div class="lv-run">' + arr.map(function (x, n) { return frame(x, false, k, n); }).join("") + (k === "right" ? add : "") + "</div></div>"; };
         return pageHead("visual") + '<div class="lv lv2" data-scene="hall">' + LV_HALL +
           side(L.concat(B.slice(0, 1)), "left") + side(R.concat(B.slice(1)), "right") +
           '<div class="lv-center">' + (main ? frame(main, true) : "") + "</div>" + (main ? '<div class="lv-cardwrap">' + wallLabel(main) + "</div>" : "") +
@@ -2387,12 +2397,6 @@
           (function () { var n = Math.min(3, bk.length), w = 4.2, g = 3, x0 = 59.17 - (n * w + (n - 1) * g) / 2; return bk.slice(0, 3).map(function (x, k) { return onTable(x, (x0 + k * (w + g)).toFixed(2), k === 0); }).join(""); })() +
           thing(clothes[0], 86.5, 25, 5) + thing(clothes[1], 92.7, 25, 3) + thing(bags[0], 87.2, 82, 5) + thing(charms[0], 96, 70, 3) +
           (EDIT ? '<button type="button" class="room-plus gs-plus" data-act="item" data-file="store" aria-label="Add a thing to sell">+</button>' : "") +
-          '</div><div class="gs-grid">' +
-            sc("tote", GS.tote, bk.slice(0, 3).map(function (x, n) { return put(x, [40, 52, 63][n], [44, 40, 45][n], 12, [-10, 2, 12][n]); }).join("")) +
-            sc("train", GS.train, put(bk[0], 46, 69, 9, -4, true) + put(bk[1], 62, 70, 9, 6)) +
-            sc("airport", GS.airport, put(bk[1] || bk[0], 41, 71, 8, -8)) +
-            sc("station", GS.station, put(bk[2] || bk[0], 38, 62, 9, -6) + put(bk[0], 64, 62, 8, 5, true)) +
-            sc("tube", GS.tube, put(bk[1] || bk[0], 35, 56, 7, -12)) +
           '</div><p class="gs-more"><a class="mini-btn" href="#things">Everything in the shop</a> <a class="mini-btn" href="#books">' + esc(title("books")) + "</a></p>";
       }
       if (r === "books") {
@@ -2576,7 +2580,7 @@
   window.AlyxNbr = nbr;
   var NB = { acc: 0, last: 0, lock: 0, x: 0, y: 0 };
   function nbrGo(d) {
-    var b = document.querySelector('#main [data-nbr="' + d + '"]'); if (!b) return false;
+    var b = document.querySelector('#main .rdv-pic-step[data-d="' + d + '"]') || document.querySelector('#main [data-nbr="' + d + '"]'); if (!b) return false;
     NB.lock = Date.now() + 900; NB.acc = 0; b.click(); return true;
   }
   // can something under the pointer still scroll this way? then the scroll is its own
@@ -2625,10 +2629,40 @@
     var b = document.createElement("button"); b.type = "button"; b.className = "go-back"; b.setAttribute("aria-label", "Back");
     b.innerHTML = '<svg class="doodle" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M34 23 Q35 9 20 9 L7 9"/><path d="M13 3 L6 9 L13 15"/></g></svg>';
-    b.addEventListener("click", function () {
-      var a = document.querySelector("#main .reader-back a, #main .rdv-back");
-      if (a) a.click(); else location.hash = "";
+    var goBack = function () { var a = document.querySelector("#main .reader-back a, #main .rdv-back"); if (a) a.click(); else location.hash = ""; };
+    // where you put it and how big (yours: drag it; double-click for bigger, smaller or back to where it was)
+    var BK = "site/back", lo = function () { return Object.assign({}, (((D.layout || {}).scenes || {})[BK]) || {}); };
+    var put = function (o) { b.style.translate = (o.dx || 0) + "px " + (o.dy || 0) + "px"; b.style.scale = o.s ? String(o.s) : ""; };
+    put(lo());
+    var drag = null, moved = 0, tm = 0;
+    b.addEventListener("click", function (e) {
+      if (Date.now() - moved < 400) return;
+      if (!EDIT) return goBack();
+      if (e.detail > 1) { clearTimeout(tm); return; }
+      tm = setTimeout(goBack, 280);
     });
+    if (EDIT) {
+      b.addEventListener("pointerdown", function (e) { var o = lo(); drag = { x: e.clientX, y: e.clientY, dx: o.dx || 0, dy: o.dy || 0, s: o.s, go: false }; b.setPointerCapture(e.pointerId); });
+      b.addEventListener("pointermove", function (e) {
+        if (!drag) return; var mx = e.clientX - drag.x, my = e.clientY - drag.y;
+        if (!drag.go && Math.abs(mx) + Math.abs(my) < 6) return; drag.go = true;
+        put({ dx: drag.dx + mx, dy: drag.dy + my, s: drag.s });
+      });
+      b.addEventListener("pointerup", function (e) {
+        if (!drag) return; var d = drag; drag = null; if (!d.go) return;
+        moved = Date.now();
+        saveLayout(BK, { dx: Math.round(d.dx + e.clientX - d.x), dy: Math.round(d.dy + e.clientY - d.y), s: d.s });
+      });
+      b.addEventListener("dblclick", function (e) {
+        e.preventDefault(); e.stopPropagation(); clearTimeout(tm);
+        var o = lo();
+        ownerMenu(e.clientX + 6, e.clientY + 6, [
+          ["Make this bigger", function () { o.s = Math.min(3, Math.round(((o.s || 1) * 1.2) * 100) / 100); saveLayout(BK, o); put(o); }],
+          ["Make this smaller", function () { o.s = Math.max(0.5, Math.round(((o.s || 1) / 1.2) * 100) / 100); saveLayout(BK, o); put(o); }],
+          ["Put this picture back as it was", function () { saveLayout(BK, {}); put({}); }]
+        ]);
+      });
+    }
     var brand = document.querySelector(".brand");
     if (!brand) return;
     brand.parentElement.appendChild(b);
@@ -2671,6 +2705,18 @@
         var swap = '<p class="rdv-swap"><button type="button" class="rdv-b' + (dvk === "kindle" ? " on" : "") + '" data-act="read-dev" data-dev="kindle">Kindle</button><button type="button" class="rdv-b' + (dvk === "ipad" ? " on" : "") + '" data-act="read-dev" data-dev="ipad">iPad</button></p>';
         // left: the Kindle or iPad as a picture whose screen really scrolls — cover, title page, then the whole collection
         // right: this chapter, to read straight away
+        var pics = list(e.images);
+        if (kind === "image" && pics.length) {
+          // a picture book: on the right one picture at a time, turned left and right (‹ › at its sides, arrow keys, a sideways swipe)
+          var pk = STATE.rpic && STATE.rpic.id === e.id ? Math.min(STATE.rpic.i, pics.length - 1) : 0;
+          var step = function (d, ch) { return '<button type="button" class="rdv-pic-step" data-act="rpic" data-id="' + esc(e.id) + '" data-n="' + pics.length + '" data-at="' + pk + '" data-d="' + d + '" aria-label="' + (d < 0 ? "Previous" : "Next") + '">' + ch + "</button>"; };
+          return '<div class="rdv rdv-' + dvk + '" data-scene="reader">' + rdvDevice(p, es, dvk, "dev") +
+            '<div class="rdv-read rdv-pics lay-txt" data-pk="text"><div class="rdv-top"><a class="rdv-back" href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a>" + swap + "</div>" +
+            '<div class="rdv-stage">' + step(-1, "‹") + '<figure class="rdv-pic">' + pic(pics[pk], e.title) + "</figure>" + step(1, "›") + "</div>" +
+            '<p class="rdv-pic-cap">' + esc([entryLabel(e, idx), e.title || "", pics.length > 1 ? (pk + 1) + " / " + pics.length : ""].filter(Boolean).join(" · ")) + "</p>" +
+            (e.text ? '<div class="prose rdv-pic-note">' + md(e.text) + "</div>" : "") + readerTools(e) + "</div></div>" +
+            nbr(es[idx - 1] ? "#" + p.id + "/" + es[idx - 1].id : "", es[idx + 1] ? "#" + p.id + "/" + es[idx + 1].id : "");
+        }
         return '<div class="rdv rdv-' + dvk + '" data-scene="reader">' + rdvDevice(p, es, dvk, "dev") +
           '<div class="rdv-read lay-txt" data-pk="text"><div class="rdv-top"><a class="rdv-back" href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a>" + swap + "</div>" +
           '<article class="reader rdv-text"><header class="reader-head"><p class="reader-kicker">' + esc(entryLabel(e, idx)) + "</p><h1>" + esc(e.title || "") + "</h1>" +
@@ -2978,6 +3024,12 @@
     }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
+    if (act === "bk-open") { e.preventDefault(); var bo = +t.getAttribute("data-i"); STATE.bkOpen = bo < 0 ? null : bo; draw(true); return; }
+    if (act === "rpic") {
+      var pn = +t.getAttribute("data-n"), pi = +t.getAttribute("data-at") + +t.getAttribute("data-d");
+      if (pi < 0 || pi >= pn) { var nb = document.querySelector('#main [data-nbr="' + (pi < 0 ? -1 : 1) + '"]'); if (nb) { STATE.rpic = null; nb.click(); } return; }
+      STATE.rpic = { id: t.getAttribute("data-id"), i: pi }; draw(true); return;
+    }
     if (act === "rdv-turn") { rdvTurn(+t.getAttribute("data-d")); return; }
     if (act === "read-in") STATE.readDev = t.getAttribute("data-dev");
     if (act === "read-dev") { STATE.readDev = t.getAttribute("data-dev"); draw(true); return; }
@@ -3077,7 +3129,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=37").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=38").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -3095,7 +3147,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=40")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=41")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
@@ -3312,6 +3364,7 @@
     if (OWNER) {
       // arrangements you made that the published site doesn't show yet (saved less than a minute ago, or not saved at all)
       try {
+        if (!localStorage.getItem("alyx-lay-clean-147")) { localStorage.removeItem("alyx-lay-pending"); localStorage.setItem("alyx-lay-clean-147", "1"); }
         var pend = layPend(), sc0 = ((D.layout = D.layout || {}).scenes = D.layout.scenes || {});
         Object.keys(pend).forEach(function (k) {
           var mine = JSON.stringify(pend[k].L || {}), there = JSON.stringify(sc0[k] || {});
