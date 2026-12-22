@@ -1469,13 +1469,13 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 2, "deep"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 2, "deep"],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 2, "deep"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 2, "deep"], [".bk2-open", 0, 4], [".bkm-pages", 0, 6],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
     var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
     HAND.forEach(function (h) {
-      Array.prototype.forEach.call(document.querySelectorAll("#main " + h[0]), function (el) {
+      Array.prototype.forEach.call(document.querySelectorAll("#main " + h[0] + ", .bk-modal " + h[0]), function (el) {
         var key = "hb" + HAND.indexOf(h), old = el.querySelector(":scope > svg." + key); if (old) old.remove();
         var w = el.offsetWidth, ht = el.offsetHeight; if (!w || !ht) return;
         var cw = (el.closest(".lv2") || el).offsetWidth, pad = h[1] < 0 ? -h[1] * cw : h[1], r = h[2], x = -pad, y = -pad, W2 = w + 2 * pad, H2 = ht + 2 * pad;
@@ -2284,11 +2284,14 @@
           '<article class="bk2" data-scene="book-' + bi + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(bi) })) + '"' : "") + ">" +
           // tap the cover and the book lies open at the same size: two pages of its beginning (its preview), then "buy to read on"
           (function () {
-            var pv = book.preview || book.about || "", open = STATE.bkOpen === bi && pv;
-            var cover = '<div class="bk2-book' + (pv ? " can-open" : "") + '"' + (pv ? ' data-act="bk-open" data-i="' + bi + '" title="Look inside"' : "") + ">" + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>";
-            var spread = '<div class="bk2-spread" data-act="bk-open" data-i="-1" title="Close the book"><div class="bk2-pages"><div class="bk2-flow prose">' + md(pv) + "</div></div>" +
-              '<p class="bk2-more">To read on, choose where to buy it →</p></div>';
-            return '<div class="bk2-stage lay-txt" data-pk="cover">' + (open ? spread : cover) + (open ? "" : "");
+            // the book lies open on its little shelf: the cover on the left page, its first lines on the right. Tap it and a
+            // window opens with two full pages to read, like a store's "look inside"; turning on past them asks to buy it
+            var pv = book.preview || book.about || "";
+            var lines = function (n) { var o = ""; for (var k = 0; k < n; k++) o += '<span class="bk2-ln" style="width:' + [92, 86, 95, 78, 90, 60, 0, 88, 94, 82, 91, 70][k % 12] + '%"></span>'; return o; };
+            var open = '<div class="bk2-open" data-act="bk-look" data-i="' + bi + '" role="button" tabindex="0" aria-label="Look inside">' +
+              '<div class="bk2-pl">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>" +
+              '<div class="bk2-pr"><div class="bk2-flow prose">' + (pv ? md(pv) : '<div class="bk2-lines">' + lines(14) + "</div>") + "</div></div></div>";
+            return '<div class="bk2-stage lay-txt" data-pk="cover">' + open;
           })() +
             '<svg class="doodle bk2-shelf" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 6 L294 6"/><path d="M14 6 L22 22 L278 22 L286 6"/></g></svg></div>' +
           '<div class="bk2-info">' + (book.category ? '<p class="series-meta lay-txt" data-pk="cat">' + esc(book.category) + "</p>" : "") +
@@ -2310,11 +2313,17 @@
       var cats = []; its.forEach(function (i) { if (i.category && cats.indexOf(i.category) < 0) cats.push(i.category); });
       var cur = STATE.bookCat || "All";
       var shown = its.filter(function (i) { return cur === "All" || i.category === cur; });
-      return pageHead("books") + chips(cats, cur, "book-cat", "books") + addButton("+ New book", 'data-act="item" data-file="books"') +
-        (shown.length ? tiles(shown.map(function (it) { return Object.assign({}, it, { url: href("books", "b-" + its.indexOf(it)), _i: its.indexOf(it) }); }), "books", cols("books", 4), function (it) {
-          var pdf = it.pdf && (it.pdf_access !== "private" || OWNER) ? '<a class="pill" href="' + esc(asset(it.pdf)) + '" target="_blank" rel="noopener">PDF</a>' : "";
-          return (pdf ? '<p class="links">' + pdf + "</p>" : "") + linkPills(it.links) + listTools("books", it._i, its.length);
-        }) : emptyNote());
+      // the books stand on simple shelves, five to a shelf, with room round them; more books, more shelves (they scroll)
+      var rows = []; shown.forEach(function (it, k) { (rows[Math.floor(k / 5)] = rows[Math.floor(k / 5)] || []).push(it); });
+      var SHELF = '<svg class="doodle bks-shelf" viewBox="0 0 600 20" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M4 4 L596 4"/><path d="M16 4 L20 16 M584 4 L580 16"/></g></svg>';
+      return pageHead("books") + (cats.length > 1 ? chips(cats, cur, "book-cat", "books") : "") + addButton("+ New book", 'data-act="item" data-file="books"') +
+        (shown.length ? '<div class="bks" data-scene="shelves">' + rows.map(function (row) {
+          return '<div class="bks-row"><div class="bks-books">' + row.map(function (it) {
+            var i = its.indexOf(it);
+            return '<a class="bks-book lay-txt" data-pk="b' + i + '" href="' + esc(href("books", "b-" + i)) + '" aria-label="' + esc(it.title || "Book") + '">' +
+              (it.image ? '<img src="' + esc(asset(it.image)) + '" alt="">' : '<span class="bks-blank">' + esc(it.title || "") + "</span>") + "</a>";
+          }).join("") + "</div>" + SHELF + "</div>";
+        }).join("") + "</div>" : emptyNote());
     },
 
     visual: function () {
@@ -2731,6 +2740,36 @@
     brand.parentElement.appendChild(b);
     doodle(b);
   }
+  // "Look inside" a book: a window with the book open on two pages of its preview; › turns the page, and after the sample a
+  // page asks the reader to buy it (with the shops); ‹ goes back; ✕, Esc or a tap outside closes it
+  function bookLook(bi, pg) {
+    var book = (((D.books || {}).items) || [])[bi]; if (!book) return;
+    var old = document.querySelector(".bk-modal"); if (old) old.remove();
+    var pv = book.preview || book.about || "", shops = list(book.links).filter(function (l) { return l && l.label && l.url; });
+    var lines = function (n) { var o = ""; for (var k = 0; k < n; k++) o += '<span class="bk2-ln" style="width:' + [92, 86, 95, 78, 90, 60, 0, 88, 94, 82, 91, 70][k % 12] + '%"></span>'; return o; };
+    var inner = pg === 0
+      ? '<div class="bkm-flow prose">' + (pv ? md(pv) : '<div class="bk2-lines">' + lines(52) + "</div>") + "</div>"
+      : '<div class="bkm-two"><div class="bkm-pg"><p>That is where the sample ends.</p></div><div class="bkm-pg"><p>To keep reading, choose where to buy it.</p>' +
+          (shops.length ? '<p class="bkm-shops">' + shops.map(function (l) { return a(l.url, esc(l.label) + arrow(l.url), "pill"); }).join(" ") + "</p>" : '<p class="bkm-soon">Coming soon.</p>') + "</div></div>";
+    var m = document.createElement("div"); m.className = "bk-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Look inside");
+    m.innerHTML = '<button type="button" class="bkm-x" aria-label="Close">✕</button>' +
+      '<button type="button" class="bkm-turn" data-d="-1" aria-label="Turn back"' + (pg === 0 ? " disabled" : "") + '>‹</button>' +
+      '<div class="bkm-book"><div class="bkm-pages">' + inner + "</div></div>" +
+      '<button type="button" class="bkm-turn" data-d="1" aria-label="Turn the page"' + (pg > 0 ? " disabled" : "") + '>›</button>';
+    document.body.appendChild(m);
+    var close = function () { m.remove(); document.removeEventListener("keydown", key); };
+    var key = function (e) { if (e.key === "Escape") close(); if (e.key === "ArrowRight" && pg === 0) { close(); bookLook(bi, 1); } if (e.key === "ArrowLeft" && pg > 0) { close(); bookLook(bi, 0); } };
+    document.addEventListener("keydown", key);
+    m.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      var tb = e.target.closest(".bkm-turn"); if (tb) { if (tb.disabled) return; close(); bookLook(bi, pg + +tb.getAttribute("data-d")); return; }
+      if (e.target.closest(".bkm-x") || e.target === m) { close(); return; }
+      if (e.target.closest(".bkm-pages") && pg === 0) { close(); bookLook(bi, 1); }
+    });
+    var sx = 0; m.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    m.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) < 50) return; if (dx < 0 && pg === 0) { close(); bookLook(bi, 1); } else if (dx > 0 && pg > 0) { close(); bookLook(bi, 0); } }, { passive: true });
+    handBox();
+  }
   function rdvDevice(p, es, dev, pk, door) {
     var who = (D.settings || {}).name || "";
     var inner = '<div class="rdv-cover">' + (p.cover ? '<img src="' + esc(asset(p.cover)) + '" alt="">' : '<p class="rdv-ct">' + esc(p.title) + "</p>") + "</div>" +
@@ -3087,7 +3126,14 @@
     }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
-    if (act === "bk-open") { e.preventDefault(); var bo = +t.getAttribute("data-i"); STATE.bkOpen = bo < 0 ? null : bo; draw(true); return; }
+    if (act === "bk-look") { e.preventDefault(); bookLook(+t.getAttribute("data-i"), 0); return; }
+    if (act === "bk-open") { e.preventDefault(); var bo = +t.getAttribute("data-i"); STATE.bkOpen = bo < 0 ? null : bo; STATE.bkPage = 0; draw(true); return; }
+    if (act === "bk-turn") {
+      if (e.target.closest("a")) return;
+      e.preventDefault(); var bd = +t.getAttribute("data-d"), bp = STATE.bkPage || 0;
+      if (bd < 0) { if (bp > 0) STATE.bkPage = 0; else STATE.bkOpen = null; } else if (bp === 0) STATE.bkPage = 1; else return;
+      draw(true); return;
+    }
     if (act === "rpic") {
       var pn = +t.getAttribute("data-n"), pi = +t.getAttribute("data-at") + +t.getAttribute("data-d");
       if (pi < 0 || pi >= pn) { var nb = document.querySelector('#main [data-nbr="' + (pi < 0 ? -1 : 1) + '"]'); if (nb) { STATE.rpic = null; nb.click(); } return; }

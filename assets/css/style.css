@@ -2950,3 +2950,94 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .vr-pic-in { position: relative; display: inline-flex; padding: 14px; box-sizing: border-box; max-width: 100%; max-height: 100%; }
 .vr-pic-in img { max-height: calc(100vh - 318px) !important; max-width: 100% !important; }
 .lv.lv2.lv3 .frame.big .frame-in { padding: 1.5cqw !important; }
+
+/* the open book: two pages; ‹ › at its sides; past the sample, a page asking to buy */
+.bk2-spread { flex-direction: row !important; align-items: center !important; gap: 10px; }
+.bk2-turn { width: 26px; height: 44px; border: 0; background: none; font: inherit; font-size: 28px; color: var(--mute); cursor: pointer; padding: 0; }
+.bk2-turn:hover { color: var(--ink); }
+.bk2-pages { cursor: pointer; }
+.bk2-lines { display: flex; flex-direction: column; gap: 9px; }
+.bk2-ln { display: block; height: 3px; border-radius: 3px; background: rgba(0,0,0,.09); }
+.bk2-ln[style*="width:0%"] { background: none; }
+.bk2-hint { font-size: 11px; color: var(--mute); margin-top: 10px; text-indent: 0 !important; }
+.bk2-two { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+.bk2-pg { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; gap: 10px; }
+.bk2-end { font-size: 13px; color: var(--ink); margin: 0; }
+.bk2-soon { color: var(--mute); }
+.bk2-buyl { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 0; }
+.bk2-buyl .pill { font-size: 12px; padding: 4px 10px; }
+.bk2-two + *, .bk2-pages:has(.bk2-two)::after { display: none; }
+.bk2:has(.bk2-spread) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+.bk2:has(.bk2-spread) .bk2-stage { justify-self: center; }
+.bk2-spread + .bk2-shelf, .bk2-stage:has(.bk2-spread) .bk2-shelf { width: 108%; }
+.bk2 { margin-top: 46px; }
+/* the hall, hung the way galleries hang a feature wall: one anchor work in the middle, smaller works gathered close
+   beside it in two little columns whose tops and bottoms meet the anchor's, the whole group on one eye-level centre with
+   wide calm wall around it. Frames are warm wooden frames with a white mat — a real thing, simply drawn */
+.lv.lv2.lv3 { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important; align-items: stretch !important; padding: 3cqw 2cqw 4cqw !important; }
+.lv3-main { align-self: center; }
+.lv3-side { flex-direction: column !important; justify-content: space-between; align-items: center; gap: 3cqw !important; align-self: center; height: auto; }
+.lv3-left { margin-right: 3.2cqw !important; align-items: flex-end; }
+.lv3-right { margin-left: 3.2cqw !important; align-items: flex-start; }
+.lv3-h0, .lv3-h1, .lv3-h2 { transform: none !important; }
+.lv.lv2.lv3 .frame-in { background: #efe4cf !important; padding: .9cqw !important; }
+.lv.lv2.lv3 .frame.big .frame-in { width: 19cqw !important; padding: 1.25cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in, .lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { width: 8.6cqw !important; padding: .7cqw !important; }
+.lv.lv2.lv3 .frame-in img, .lv.lv2.lv3 .frame-in .frame-blank { border: .8cqw solid #fff; box-sizing: border-box; background: #f3f2ee; }
+.lv.lv2.lv3 .frame.big .frame-in img { border-width: 1.3cqw; }
+.lv.lv2.lv3 .lv3-main .lv-card { left: 0 !important; top: calc(100% + 1.6cqw); bottom: auto !important; width: 100% !important; text-align: left; }
+.vr-pic-in { background: #efe4cf; padding: 12px !important; }
+.vr-pic-in img { border: 14px solid #fff; box-sizing: border-box; }
+.lv.lv2.lv3 .frame.big .frame-in { width: 23cqw !important; padding: 1.4cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in, .lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { width: 10.5cqw !important; padding: .8cqw !important; }
+.lv3-left { margin-right: 3.6cqw !important; } .lv3-right { margin-left: 3.6cqw !important; } .lv3-side { gap: 3.6cqw !important; }
+/* gift shop: the shop picture sits in the page with air all round, never out to the edges */
+.gs-first.gs-store { width: 86% !important; margin-left: auto !important; margin-right: auto !important; }
+
+/* no colour on the gallery frames: white mat, one line, a little depth */
+.lv.lv2.lv3 .frame-in { background: var(--paper, #fff) !important; }
+.lv.lv2.lv3 .frame-in img, .lv.lv2.lv3 .frame-in .frame-blank { border: 0 !important; }
+.lv.lv2.lv3 .frame.big .frame-in { padding: 2cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in, .lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { padding: 1.1cqw !important; }
+.vr-pic-in { background: none !important; padding: 22px !important; }
+.vr-pic-in img { border: 0 !important; }
+/* the book open on its shelf: cover on the left page, first lines on the right; tap to look inside */
+.bk2-open { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: min(300px, calc(100vh - 320px)); aspect-ratio: 4 / 3; cursor: pointer; transition: transform .25s ease; }
+.bk2-open:hover { transform: translateY(-4px); }
+.bk2-open::after { content: ""; position: absolute; left: 50%; top: 4%; bottom: 4%; width: 0; border-left: 1px solid var(--line); }
+.bk2-pl { display: flex; align-items: center; justify-content: center; padding: 8%; overflow: hidden; }
+.bk2-pl img { max-width: 100%; max-height: 100%; display: block; }
+.bk2-pr { position: relative; overflow: hidden; padding: 9% 9% 0; }
+.bk2-pr::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(180deg, rgba(255,255,255,0), var(--paper, #fff)); }
+.bk2-pr .bk2-flow { column-count: 1 !important; padding: 0 !important; height: auto !important; font-size: 10.5px; }
+.bk2-stage:has(.bk2-open) .bk2-shelf { width: 112%; }
+.bk2:has(.bk2-open) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.bk2:has(.bk2-open) .bk2-stage { justify-self: center; }
+/* the look-inside window */
+.bk-modal { position: fixed; inset: 0; z-index: 9000; background: rgba(255,255,255,.96); display: flex; align-items: center; justify-content: center; gap: 18px; animation: bkm-in .25s ease both; }
+@keyframes bkm-in { from { opacity: 0; } to { opacity: 1; } }
+.bkm-book { --h: min(78vh, 600px); height: var(--h); width: calc(var(--h) * 1.35); max-width: 82vw; }
+.bkm-pages { position: relative; height: 100%; width: 100%; background: var(--paper, #fff); cursor: pointer; }
+.bkm-pages::after { content: ""; position: absolute; left: 50%; top: 3%; bottom: 3%; border-left: 1px solid var(--line); pointer-events: none; }
+.bkm-flow { height: 100%; box-sizing: border-box; padding: 6% 5%; column-count: 2; column-gap: 10%; column-fill: auto; overflow: hidden; font-size: 15px; line-height: 1.8; }
+.bkm-flow p { margin: 0 0 12px; text-indent: 1.5em; } .bkm-flow p:first-child { text-indent: 0; }
+.bkm-flow .bk2-lines { gap: 14px; break-inside: avoid; } .bkm-flow .bk2-lines + .bk2-lines { break-before: column; }
+.bkm-two { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+.bkm-pg { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 10%; gap: 14px; font-size: 16px; }
+.bkm-pg p { margin: 0; } .bkm-soon { color: var(--mute); }
+.bkm-shops { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.bkm-turn { width: 40px; height: 64px; border: 0; background: none; font: inherit; font-size: 36px; color: var(--ink); cursor: pointer; }
+.bkm-turn[disabled] { opacity: .15; cursor: default; }
+.bkm-x { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--ink); }
+/* the book list: books standing on simple shelves, air all round */
+.bks { max-width: 760px; margin: 40px auto 0; max-height: calc(100vh - 260px); overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 46px; padding: 6px 0 10px; }
+.bks::-webkit-scrollbar { display: none; }
+.bks-row { display: flex; flex-direction: column; align-items: center; }
+.bks-books { display: flex; align-items: flex-end; justify-content: center; gap: 44px; padding: 0 40px; }
+.bks-book { display: block; height: min(190px, calc(100vh - 380px)); aspect-ratio: 2 / 3; display: flex; align-items: flex-end; transition: transform .25s ease; }
+.bks-book:hover { transform: translateY(-6px); }
+.bks-book img { max-height: 100%; max-width: 100%; display: block; box-shadow: 4px 6px 12px -6px rgba(0,0,0,.25); border-radius: 1px 4px 4px 1px; }
+.bks-blank { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; border: 1.3px solid var(--draw); border-radius: 1px 5px 5px 1px; font-size: 13px; color: var(--ink); box-sizing: border-box; }
+.bks-shelf { width: 100%; height: 16px; color: var(--draw); margin-top: -1px; }
+.page-books .chips { justify-content: center; }
+.bkm-flow .bk2-lines { break-inside: auto !important; display: block; } .bkm-flow .bk2-ln { margin: 0 0 14px; }
