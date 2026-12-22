@@ -2949,3 +2949,4 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .lv.lv2.lv3 .lv-card .lv-t { font-size: 1.25cqw; margin: 0 0 .2cqw; } .lv.lv2.lv3 .lv-card .lv-a { font-size: 1cqw; color: var(--mute); margin: 0; }
 .vr-pic-in { position: relative; display: inline-flex; padding: 14px; box-sizing: border-box; max-width: 100%; max-height: 100%; }
 .vr-pic-in img { max-height: calc(100vh - 318px) !important; max-width: 100% !important; }
+.lv.lv2.lv3 .frame.big .frame-in { padding: 1.5cqw !important; }

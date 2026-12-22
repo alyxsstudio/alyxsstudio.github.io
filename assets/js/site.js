@@ -1469,7 +1469,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 0, "sketch"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 0, "sketch"],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 2, "deep"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 2, "deep"],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
@@ -1483,6 +1483,12 @@
         var d = "M" + (x + r) + " " + y + " H" + (x + W2 - r) + " Q" + (x + W2) + " " + y + " " + (x + W2) + " " + (y + r) + " V" + (y + H2 - r) + " Q" + (x + W2) + " " + (y + H2) + " " + (x + W2 - r) + " " + (y + H2) +
           " H" + (x + r) + " Q" + x + " " + (y + H2) + " " + x + " " + (y + H2 - r) + " V" + (y + r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Z";
         var paths = gen.toPaths(gen.path(d, o));
+        // a frame as a real thing on the wall, drawn like the mailbox and the calendar: its face, and a little of its depth
+        // showing along the right and the bottom
+        if (h[3] === "deep") {
+          var dp = Math.max(4, Math.min(w, ht) * 0.045), q2 = Object.assign({}, o, { roughness: 0.45, bowing: 0.6 });
+          paths = gen.toPaths(gen.path(d, q2)).concat(gen.toPaths(gen.path("M" + (w - 1) + " " + (r + 1) + " L" + (w + dp) + " " + (r + dp) + " L" + (w + dp) + " " + (ht + dp) + " L" + (r + dp) + " " + (ht + dp) + " L" + (r + 1) + " " + (ht - 1), Object.assign({}, q2, { strokeWidth: 1.2 }))));
+        }
         // a loosely sketched frame: four free lines that run a little past each other at the corners, like a quick drawing
         if (h[3] === "sketch") {
           var ov = Math.max(4, Math.min(w, ht) * 0.035), k = Object.assign({}, o, { roughness: 0.9, bowing: 1.4, strokeWidth: 1.4 });
