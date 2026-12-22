@@ -2324,18 +2324,18 @@
       var left = '<div class="vr-info" data-scene="info"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + '><div class="lay-txt" data-pk="info">' +
         '<p class="vr-name">' + esc(album.title || "") + "</p>" + (im && im.title ? '<p class="vr-sub">' + esc(im.title) + "</p>" : "") +
         '<dl class="vr-facts">' + (year ? "<dt>Year</dt><dd>" + esc(year) + "</dd>" : "") + (album.kind ? "<dt>Kind</dt><dd>" + esc(album.kind) + "</dd>" : "") + (added ? "<dt>Added</dt><dd>" + esc(added) + "</dd>" : "") +
-          (imgs.length > 1 ? "<dt>Picture</dt><dd>" + (at + 1) + " of " + imgs.length + "</dd>" : "") + "</dl>" +
+          "</dl>" +
         (album.note ? '<p class="vr-note">' + esc(album.note) + "</p>" : "") +
         (can && imgs.length ? '<p class="vr-dl"><button type="button" class="linkish" data-act="export" data-col="visual:' + esc(album.id) + '" data-fmt="zip">Download the series</button></p>' : "") + "</div></div>";
       var mid = '<div class="vr-mid">' + (im ? '<button type="button" class="vr-pic" data-act="lightbox" data-src="visual:' + esc(album.id) + '" data-i="' + at + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "vimage", id: album.id, i: String(at) })) + '"' : "") + '><img src="' + esc(asset(im.image)) + '" alt="' + esc(im.title || album.title || "") + '"></button>'
           : '<div class="vr-pic vr-empty"></div>') +
-        (imgs.length > 1 ? '<div class="vr-nav"><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="-1" aria-label="Previous">‹</button><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="1" aria-label="Next">›</button></div>' : "") + "</div>";
+        "</div>";
       var right = '<div class="vr-story" data-scene="story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story || (im && im.note) ? '<div class="lay-txt" data-pk="story">' + (album.story ? md(album.story) : "<p>" + esc(im.note) + "</p>") + "</div>" : "") + "</div>";
       var tools = EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="visual" data-id="' + esc(album.id) + '">+ Add images</button>' + hiddenBtn(vp.replace("#", ""), album) + "</p>" : "";
       var vis = series.filter(function (x) { return !x.hidden || OWNER; }), si = vis.indexOf(album);
       var vstep = function (d) { return 'data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="' + d + '"'; };
-      return '<div class="vroom">' + left + mid + right + "</div>" + tools +
-        nbr(at > 0 ? vstep(-1) : si > 0 ? "#s-" + vis[si - 1].id : "", at < imgs.length - 1 ? vstep(1) : si > -1 && si < vis.length - 1 ? "#s-" + vis[si + 1].id : "");
+      // one picture only: no turning, no sliding (it stuttered); tap it to see it large
+      return '<div class="vroom">' + left + mid + right + "</div>" + tools;
     },
 
     design: function () {
