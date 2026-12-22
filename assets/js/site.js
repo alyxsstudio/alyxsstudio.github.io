@@ -1469,7 +1469,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 2], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 2],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 0, "notch"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv5-main .frame-in", 0, 0, "notch"], [".lv5-h0 .frame-in", 0, 0, "soft"], [".lv5-h1 .frame-in", 0, 0, "soft"], [".lv2:not(.lv5) .frame-in", 0, 0, "notch"],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
@@ -1488,6 +1488,25 @@
         if (h[3] === "deep") {
           var dp = Math.max(4, Math.min(w, ht) * 0.045), q2 = Object.assign({}, o, { roughness: 0.45, bowing: 0.6 });
           paths = gen.toPaths(gen.path(d, q2)).concat(gen.toPaths(gen.path("M" + (w - 1) + " " + (r + 1) + " L" + (w + dp) + " " + (r + dp) + " L" + (w + dp) + " " + (ht + dp) + " L" + (r + dp) + " " + (ht + dp) + " L" + (r + 1) + " " + (ht - 1), Object.assign({}, q2, { strokeWidth: 1.2 }))));
+        }
+        // playful frame shapes, each one easy line: a classic frame with its corners cut in, an arched frame, an oval cameo
+        if (h[3] === "notch" || h[3] === "arch" || h[3] === "oval") {
+          var po = Object.assign({}, o, { roughness: 0.7, bowing: 1.2, strokeWidth: 1.9 }), m2 = Math.min(w, ht);
+          if (h[3] === "oval") paths = gen.toPaths(gen.ellipse(w / 2, ht / 2, w, ht, po));
+          else if (h[3] === "arch") paths = gen.toPaths(gen.path("M0 " + ht + " L0 " + (w * 0.5) + " C0 " + (-w * 0.16) + " " + w + " " + (-w * 0.16) + " " + w + " " + (w * 0.5) + " L" + w + " " + ht + " Z", po));
+          else { var rn = Math.max(6, m2 * 0.085);
+            paths = gen.toPaths(gen.path("M" + rn + " 0 L" + (w - rn) + " 0 Q" + (w - rn) + " " + rn + " " + w + " " + rn + " L" + w + " " + (ht - rn) + " Q" + (w - rn) + " " + (ht - rn) + " " + (w - rn) + " " + ht +
+              " L" + rn + " " + ht + " Q" + rn + " " + (ht - rn) + " 0 " + (ht - rn) + " L0 " + rn + " Q" + rn + " " + rn + " " + rn + " 0 Z", po)); }
+        }
+        // a friendly hand-drawn frame, like the Gaegu letters: soft round corners, each side gently bellied, one easy line
+        if (h[3] === "soft") {
+          var rr = Math.max(5, Math.min(w, ht) * 0.07), sd = o.seed, bz = function (k) { var v = Math.sin(sd * 12.9898 + k * 78.233) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
+          var bu = Math.max(1.5, Math.min(w, ht) * 0.012);
+          var sp = "M" + rr + " 0 Q" + (w / 2) + " " + (bz(1) * bu) + " " + (w - rr) + " " + (bz(2) * bu * 0.4) +
+            " Q" + w + " 0 " + w + " " + rr + " Q" + (w + bz(3) * bu) + " " + (ht / 2) + " " + w + " " + (ht - rr) +
+            " Q" + w + " " + ht + " " + (w - rr) + " " + ht + " Q" + (w / 2) + " " + (ht + bz(4) * bu) + " " + rr + " " + ht +
+            " Q0 " + ht + " 0 " + (ht - rr) + " Q" + (bz(5) * bu) + " " + (ht / 2) + " 0 " + rr + " Q0 0 " + rr + " 0 Z";
+          paths = gen.toPaths(gen.path(sp, Object.assign({}, o, { roughness: 0.75, bowing: 1.3, strokeWidth: 1.9 })));
         }
         // a loosely sketched frame: four free lines that run a little past each other at the corners, like a quick drawing
         if (h[3] === "sketch") {
@@ -2367,16 +2386,17 @@
         // at the back, two curved benches on the floor. Only lines, nothing touching
         // a gallery wall: the chosen work large in the middle with its label, two works either side, all on one eye line
         // with easy space between; below, a visitor stands looking up at it (tap them and they lean in for a closer look)
-        var side = function (arr, k) { return '<div class="lv5-side lv5-' + k + '">' + arr.slice(0, 2).map(function (x, n) { return '<div class="lv5-h lv5-h' + n + '">' + frame(x, false, k, n) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
-        var visitor = '<svg class="doodle lv5-people" viewBox="0 0 120 150" data-act="lv-look" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-          OB("visitor", '<g class="lv5-head"><circle cx="60" cy="24" r="13"/><path d="M50 18 Q60 10 70 18"/></g>' +
-            '<path d="M47 40 Q60 35 73 40 L80 98 Q60 104 40 98 Z"/>' +          // coat, seen from behind
-            '<path d="M48 46 Q42 70 54 82 M72 46 Q78 70 66 82"/>' +            // arms, hands clasped behind
-            '<path d="M53 100 L51 138 M67 100 L69 138"/><path d="M45 139 L54 139 M66 139 L75 139"/>') + "</g></svg>";
+        // like the V&A: large works hung on one line with wall between, and beside each a small label — that's all
+        var label = function (x) { return x.title ? '<p class="lv5-lab"><span>' + esc(x.title) + "</span>" + (x.year ? "<br>" + esc(String(x.year)) : "") + "</p>" : ""; };
+        var side = function (arr, k) { return '<div class="lv5-side lv5-' + k + '">' + arr.slice(0, 2).map(function (x, n) { return '<div class="lv5-h lv5-h' + n + '">' + frame(x, false, k, n) + label(x) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
         var Ls = L.concat(B.filter(function (x, n) { return n % 2 === 0; })), Rs = R.concat(B.filter(function (x, n) { return n % 2 === 1; }));
         return pageHead("visual") + '<div class="lv lv2 lv5" data-scene="hall"><div class="lv5-row">' +
-          side(Ls, "left") + '<div class="lv5-main">' + (main ? frame(main, true) + wallLabel(main) : "") + "</div>" + side(Rs, "right") +
-          "</div>" + (main ? visitor : "") + "</div>";
+          side(Ls, "left") + '<div class="lv5-main">' +
+            // the V&A's great arch at the end of the hall, in one easy line, with the chosen work hung under it
+            (main ? '<svg class="doodle lv5-arch" viewBox="0 0 280 360" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">' +
+              OB("arch", '<path d="M14 358 L14 140 C14 -22 266 -22 266 140 L266 358"/><path d="M4 140 L28 140 M252 140 L276 140"/>') + "</g></svg>" : "") +
+            (main ? frame(main, true) + wallLabel(main) : "") + "</div>" + side(Rs, "right") +
+          "</div></div>";
       }
       // one series, as in a museum room: the picture in the middle in its frame; on the left, plainly, its name, year, when it
       // was added and a few words; on the right, its story. ‹ › (or the arrow keys) move through the series. No scrolling

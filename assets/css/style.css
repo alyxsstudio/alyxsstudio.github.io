@@ -3109,3 +3109,52 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .lv.lv2.lv5 .frame.big .frame-in { width: 20cqw !important; }
 .lv5-people { width: 8cqw; margin-top: 1.8cqw; }
 .lv.lv2.lv5 { padding-top: .5cqw; }
+
+.lv5-people { width: 100% !important; max-width: 1000px; margin-top: 1.4cqw !important; }
+.lv5-people .lv5-phone, .lv5-people .lv5-arm { transform-box: fill-box; transition: transform .35s ease; }
+.lv5-people .lv5-arm { transform-origin: 0% 100%; }
+.lv5-people g[data-obj="photographer"]:hover .lv5-phone { transform: translateY(-3px); }
+.lv5-people g[data-obj="child"]:hover .lv5-arm { animation: lv5-wave .6s ease 2; }
+@keyframes lv5-wave { 0%, 100% { transform: none; } 50% { transform: rotate(-14deg); } }
+.lv5-people g[data-obj="visitor"]:hover .lv5-head { transform: rotate(-8deg); }
+.lv5-people:hover .lv5-head { transform: none; }
+.lv5-people g[data-obj] { pointer-events: bounding-box; }
+
+/* no people. Works larger, on one line; each side work has a small museum label under its lower left corner */
+.lv.lv2.lv5 { justify-content: center; padding: 0 2cqw 2cqw !important; }
+.lv5-row { gap: 4.6cqw; align-items: center; }
+.lv5-side { gap: 4.2cqw; }
+.lv5-h { display: flex; flex-direction: column; align-items: flex-start; }
+.lv5-lab { margin: 1cqw 0 0; font-size: .95cqw; line-height: 1.35; color: var(--mute); }
+.lv5-lab span { color: var(--ink); }
+.lv.lv2.lv5 .frame.big .frame-in { width: 23cqw !important; padding: 1.7cqw !important; }
+.lv.lv2.lv5 .lv5-h0 .frame-in { width: 12cqw !important; padding: 1.1cqw !important; }
+.lv.lv2.lv5 .lv5-h1 .frame-in { width: 10cqw !important; padding: 1cqw !important; }
+
+/* the pictures sit inside their frame's shape: under an arch, in an oval like a cameo, or in the classic cut-corner frame */
+.lv.lv2.lv5 .lv5-h0 .frame-in { padding: 1.6cqw 1.1cqw 1.1cqw !important; }
+.lv.lv2.lv5 .lv5-h0 .frame-in img, .lv.lv2.lv5 .lv5-h0 .frame-in .frame-blank { border-radius: 50% 50% 0 0 / 28% 28% 0 0 !important; }
+.lv.lv2.lv5 .lv5-h1 .frame-in { padding: 1.5cqw !important; }
+.lv.lv2.lv5 .lv5-h1 .frame-in img, .lv.lv2.lv5 .lv5-h1 .frame-in .frame-blank { border-radius: 50% !important; aspect-ratio: 3 / 4; object-fit: cover; height: auto; }
+.lv.lv2.lv5 .frame.big .frame-in { padding: 2.1cqw !important; }
+
+/* fusing the V&A: the great arch behind the chosen work, the classic cut-corner frame on it, the side works in friendly
+   hand-drawn frames hung a touch off-true, as real hands hang them; no ovals, no rigid boxes */
+.lv.lv2.lv5 .lv5-h0 .frame-in img, .lv.lv2.lv5 .lv5-h0 .frame-in .frame-blank, .lv.lv2.lv5 .lv5-h1 .frame-in img, .lv.lv2.lv5 .lv5-h1 .frame-in .frame-blank { border-radius: 0 !important; aspect-ratio: auto; }
+.lv.lv2.lv5 .lv5-h1 .frame-in .frame-blank, .lv.lv2.lv5 .lv5-h0 .frame-in .frame-blank { aspect-ratio: 3 / 4; }
+.lv.lv2.lv5 .lv5-h0 .frame-in, .lv.lv2.lv5 .lv5-h1 .frame-in { padding: 1.1cqw !important; }
+.lv5-left .lv5-h0 .frame { transform: rotate(-1.4deg); } .lv5-left .lv5-h1 .frame { transform: rotate(1.1deg); }
+.lv5-right .lv5-h0 .frame { transform: rotate(1.4deg); } .lv5-right .lv5-h1 .frame { transform: rotate(-1.1deg); }
+.lv.lv2.lv5 .frame.big .frame-in { width: 20.5cqw !important; }
+.lv5-main { display: flex; justify-content: center; padding: 0 3.2cqw; }
+.lv5-arch { position: absolute; left: 50%; bottom: -1.6cqw; width: 27cqw; height: auto; transform: translateX(-50%); color: var(--draw); overflow: visible; z-index: 0; pointer-events: none; }
+.lv5-arch g[data-obj] { pointer-events: stroke; }
+.lv5-main .frame { z-index: 1; }
+.lv.lv2.lv5 .lv5-main .lv-card { left: calc(100% + .4cqw) !important; }
+.lv.lv2.lv5 { padding-top: 4cqw !important; }
+.lv5-main { padding: 0 6.2cqw !important; }
+.lv5-arch { width: 31cqw !important; bottom: -2cqw !important; }
+.lv.lv2.lv5 .lv5-main .lv-card { left: calc(100% - 5.6cqw) !important; bottom: 1% !important; }
+.lv5-row { gap: 3.6cqw !important; }
+.lv.lv2.lv5 .lv5-main .lv-card { left: 0 !important; right: 0 !important; width: auto !important; top: calc(100% + 2.8cqw) !important; bottom: auto !important; text-align: center; }
+.lv.lv2.lv5 { padding-top: 3cqw !important; }
