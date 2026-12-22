@@ -2934,3 +2934,18 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in { padding: 1.35cqw !important; }
 .lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { padding: 1.1cqw !important; }
 .lv.lv2.lv3 .frame-in img, .lv.lv2.lv3 .frame-blank { border-radius: 0 !important; }
+
+/* freer frames: each takes its picture's own shape, a slim pale margin, a loose sketched line; the works hang at easy,
+   slightly different heights, mirrored left and right so nothing leans */
+.lv.lv2.lv3 .frame-in { aspect-ratio: auto !important; height: auto !important; }
+.lv.lv2.lv3 .frame-in img { width: 100% !important; height: auto !important; object-fit: contain !important; }
+.lv.lv2.lv3 .frame-in .frame-blank { display: block; aspect-ratio: 3 / 4; width: 100%; }
+.lv.lv2.lv3 .frame.big .frame-in { padding: 1.3cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h0 .frame-in { padding: .85cqw !important; }
+.lv.lv2.lv3 .lv3-side .lv3-h1 .frame-in { padding: .7cqw !important; }
+.lv3-h1 { transform: translateY(-26%) !important; }
+.lv3-h0 { transform: translateY(8%) !important; }
+.lv.lv2.lv3 .lv-card { border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important; }
+.lv.lv2.lv3 .lv-card .lv-t { font-size: 1.25cqw; margin: 0 0 .2cqw; } .lv.lv2.lv3 .lv-card .lv-a { font-size: 1cqw; color: var(--mute); margin: 0; }
+.vr-pic-in { position: relative; display: inline-flex; padding: 14px; box-sizing: border-box; max-width: 100%; max-height: 100%; }
+.vr-pic-in img { max-height: calc(100vh - 318px) !important; max-width: 100% !important; }

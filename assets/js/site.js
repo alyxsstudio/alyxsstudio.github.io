@@ -1469,7 +1469,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 1.5, "frame"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 0, "sketch"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 0, "sketch"],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
@@ -1483,6 +1483,13 @@
         var d = "M" + (x + r) + " " + y + " H" + (x + W2 - r) + " Q" + (x + W2) + " " + y + " " + (x + W2) + " " + (y + r) + " V" + (y + H2 - r) + " Q" + (x + W2) + " " + (y + H2) + " " + (x + W2 - r) + " " + (y + H2) +
           " H" + (x + r) + " Q" + x + " " + (y + H2) + " " + x + " " + (y + H2 - r) + " V" + (y + r) + " Q" + x + " " + y + " " + (x + r) + " " + y + " Z";
         var paths = gen.toPaths(gen.path(d, o));
+        // a loosely sketched frame: four free lines that run a little past each other at the corners, like a quick drawing
+        if (h[3] === "sketch") {
+          var ov = Math.max(4, Math.min(w, ht) * 0.035), k = Object.assign({}, o, { roughness: 0.9, bowing: 1.4, strokeWidth: 1.4 });
+          paths = [];
+          [["M" + (-ov) + " 0 L" + (w + ov * 0.6) + " " + (ov * 0.15)], ["M" + w + " " + (-ov * 0.7) + " L" + (w - ov * 0.1) + " " + (ht + ov)], ["M" + (w + ov * 0.8) + " " + ht + " L" + (-ov * 0.5) + " " + (ht - ov * 0.1)], ["M" + (ov * 0.1) + " " + (ht + ov * 0.6) + " L0 " + (-ov * 0.8)]]
+            .forEach(function (q, i) { k.seed = o.seed + i * 7; paths = paths.concat(gen.toPaths(gen.path(q[0], k))); });
+        }
         // a picture frame: the moulding's outer and inner edge, joined at the corners by the mitre cuts
         if (h[3] === "frame") {
           var m = Math.max(5, Math.min(W2, H2) * 0.05), t = Object.assign({}, o, { strokeWidth: 1.05 });
@@ -2359,7 +2366,7 @@
           "</dl>" +
         (album.note ? '<p class="vr-note">' + esc(album.note) + "</p>" : "") +
         (can && imgs.length ? '<p class="vr-dl"><button type="button" class="linkish" data-act="export" data-col="visual:' + esc(album.id) + '" data-fmt="zip">Download the series</button></p>' : "") + "</div></div>";
-      var mid = '<div class="vr-mid">' + (im ? '<button type="button" class="vr-pic" data-act="lightbox" data-src="visual:' + esc(album.id) + '" data-i="' + at + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "vimage", id: album.id, i: String(at) })) + '"' : "") + '><img src="' + esc(asset(im.image)) + '" alt="' + esc(im.title || album.title || "") + '"></button>'
+      var mid = '<div class="vr-mid">' + (im ? '<button type="button" class="vr-pic" data-act="lightbox" data-src="visual:' + esc(album.id) + '" data-i="' + at + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "vimage", id: album.id, i: String(at) })) + '"' : "") + '><span class="vr-pic-in"><img src="' + esc(asset(im.image)) + '" alt="' + esc(im.title || album.title || "") + '"></span></button>'
           : '<div class="vr-pic vr-empty"></div>') +
         "</div>";
       var right = '<div class="vr-story" data-scene="story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story || (im && im.note) ? '<div class="lay-txt" data-pk="story">' + (album.story ? md(album.story) : "<p>" + esc(im.note) + "</p>") + "</div>" : "") + "</div>";
