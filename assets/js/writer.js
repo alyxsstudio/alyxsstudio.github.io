@@ -623,7 +623,7 @@
   function libHall(list) {
     var arts = list.map(function (x, i) {
       var w = Math.max(34, Math.min(66, 26 + Math.round(Math.log((x.words || 100) + 1) * 3.4))) * 0.9, h = [86, 92, 82, 90, 95, 84][i % 6];
-      return { u: Math.round(w), html: '<li class="lib-book" style="--w:' + (w / 12).toFixed(2) + "cqw;--h:" + h + '%"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
+      return { u: Math.round(w), html: '<li class="lib-book" data-pk="' + esc(x.id) + '" style="--w:' + (w / 12).toFixed(2) + "cqw;--h:" + h + '%"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '">' +
         '<span class="lib-spine-t">' + esc(x.title || "Untitled") + '</span><span class="lib-spine-n">' + (x.ready ? "" : "draft · ") + fmtN(x.words || 0) + "</span></a></li>" };
     });
     var press = String(W.ctx.moreBooks ? W.ctx.moreBooks() : "").split(/(?=<li )/).filter(Boolean).map(function (li) {
@@ -638,8 +638,8 @@
     var shelf = function (items, y, h, cls) { return '<ul class="lib-shelf ' + cls + '" style="left:' + (430 / 12).toFixed(3) + "%;top:" + (y / 4.7).toFixed(3) + "%;width:" + (340 / 12).toFixed(3) + "%;height:" + (h / 4.7).toFixed(3) + '%">' + items.join("") + "</ul>"; };
     // the drafts: lying in a stack on the reading table — a click opens the workbench; finished papers stand on the shelf
     var stacks = []; drafts.forEach(function (x, k) { (stacks[Math.floor(k / 3)] = stacks[Math.floor(k / 3)] || []).push(x); });
-    var desk = '<div class="lib-drafts" style="left:' + (492 / 12).toFixed(3) + "%;top:" + (372 / 4.7).toFixed(3) + "%;width:" + (216 / 12).toFixed(3) + "%;height:" + (48 / 4.7).toFixed(3) + '%">' +
-      stacks.map(function (st) { return '<ul class="lib-stack">' + st.map(function (x) { return '<li class="lib-draft"><a href="#e=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '"><span>' + esc(x.title || "Untitled") + "</span></a></li>"; }).join("") + "</ul>"; }).join("") + "</div>";
+    var desk = '<div class="lib-drafts" data-follow="table" style="left:' + (492 / 12).toFixed(3) + "%;top:" + (372 / 4.7).toFixed(3) + "%;width:" + (216 / 12).toFixed(3) + "%;height:" + (48 / 4.7).toFixed(3) + '%">' +
+      stacks.map(function (st) { return '<ul class="lib-stack">' + st.map(function (x) { return '<li class="lib-draft" data-pk="' + esc(x.id) + '"><a href="#e=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '"><span>' + esc(x.title || "Untitled") + "</span></a></li>"; }).join("") + "</ul>"; }).join("") + "</div>";
     return '<div class="lib lib-hall lib-room2" data-scene="lib">' + LIB_ROOM2 + shelf(top.concat([plus]), 84, 170, "lib-top") + shelf(low, 262, 76, "lib-low") + desk + "</div>";
   }
   function renderList(el) {

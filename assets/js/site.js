@@ -1535,6 +1535,7 @@
   function pieceKey(el, sc) {
     if (el.getAttribute("data-part")) return el.getAttribute("data-part");
     if (el.getAttribute("data-k")) return el.getAttribute("data-k");
+    if (el.getAttribute("data-pk")) return "k-" + el.getAttribute("data-pk");
     return "h" + Array.prototype.indexOf.call(sc.querySelectorAll(".gs-item, .sc-book, .kn-hero, .spot, .frame, .lv-card, .lib-book, .kt, .lay-txt, .lib-draft"), el);
   }
   // a piece's place and size inside its drawing: moved by dx/dy, scaled about its own middle
@@ -2091,13 +2092,13 @@
       if (book) {
         var bi = +bm[1], canPdf = book.pdf && (book.pdf_access !== "private" || OWNER);
         return '<p class="reader-back"><a href="' + esc(href("store", "books")) + '">← ' + esc(title("books")) + "</a></p>" + savedLine("data/books.json") +
-          '<article class="book-page"><div class="book-cover">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="blank"></span>') + "</div>" +
-          '<div class="book-info"><p class="series-meta">' + esc(book.category || "") + "</p><h1>" + esc(book.title || "") + "</h1>" +
-            (book.note ? '<p class="intro">' + esc(book.note) + "</p>" : "") +
-            (book.about ? '<div class="prose">' + md(book.about) + "</div>" : "") +
+          '<article class="book-page" data-scene="book-' + bi + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(bi) })) + '"' : "") + '><div class="book-cover lay-txt" data-pk="cover">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="blank"></span>') + "</div>" +
+          '<div class="book-info"><p class="series-meta lay-txt" data-pk="cat">' + esc(book.category || "") + '</p><h1 class="lay-txt" data-pk="title">' + esc(book.title || "") + "</h1>" +
+            (book.note ? '<p class="intro lay-txt" data-pk="note">' + esc(book.note) + "</p>" : "") +
+            (book.about ? '<div class="prose lay-txt" data-pk="about">' + md(book.about) + "</div>" : "") +
             (canPdf ? '<p class="links"><a class="pill solid" href="' + esc(asset(book.pdf)) + '" target="_blank" rel="noopener">Read the PDF</a><a class="pill" href="' + esc(asset(book.pdf)) + '" download>Download PDF</a>' +
               (book.pdf_access === "private" ? ' <span class="mini-btn hid">only you</span>' : "") + "</p>" : "") +
-            linkPills(book.links) + listTools("books", bi, its.length) + "</div></article>";
+            '<div class="lay-txt" data-pk="links">' + linkPills(book.links) + "</div>" + listTools("books", bi, its.length) + "</div></article>";
       }
       var cats = []; its.forEach(function (i) { if (i.category && cats.indexOf(i.category) < 0) cats.push(i.category); });
       var cur = STATE.bookCat || "All";
@@ -2294,7 +2295,7 @@
       // it lights up, the handset lifts; tap it and it's dialling, with the ways to keep in touch beside it: follow,
       // subscribe, find the books. All on one screen.
       var s = D.settings || {}, r = hash(), all = [];
-      var T = function (key, def, cls, ph) { var v = key in s ? s[key] : def; if (!v && !EDIT) return ""; return '<p class="' + cls + ' lay-txt"' + ed("data/settings.json#" + key, s, key, ph || def) + ">" + esc(v || "") + "</p>"; };
+      var T = function (key, def, cls, ph) { var v = key in s ? s[key] : def; if (!v && !EDIT) return ""; return '<p class="' + cls + ' lay-txt" data-pk="' + key + '"' + ed("data/settings.json#" + key, s, key, ph || def) + ">" + esc(v || "") + "</p>"; };
       ((D.follow || {}).groups || []).forEach(function (g, gi) { (g.links || []).forEach(function (l) { if (l && l.label && (l.url || EDIT)) all.push({ l: l, gi: gi }); }); });
       var tile = function (x) {
         var inner = '<span class="kt-ic">' + platformIcon(x.l.label) + '</span><span class="kt-t"><b>' + esc(x.l.label) + "</b><i>" + esc(x.l.handle || (x.l.url ? hostOf(x.l.url).replace(/^www\./, "") : "add a link")) + "</i></span>";
@@ -2829,7 +2830,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=38")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=39")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
