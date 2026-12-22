@@ -1469,7 +1469,7 @@
 
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
-  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 2, "deep"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 2, "deep"], [".bk2-open", 0, 4], [".bkm-pages", 0, 6],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic-in", 0, 2], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", 0, 2],  [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
   var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
@@ -2284,14 +2284,15 @@
           '<article class="bk2" data-scene="book-' + bi + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(bi) })) + '"' : "") + ">" +
           // tap the cover and the book lies open at the same size: two pages of its beginning (its preview), then "buy to read on"
           (function () {
-            // the book lies open on its little shelf: the cover on the left page, its first lines on the right. Tap it and a
-            // window opens with two full pages to read, like a store's "look inside"; turning on past them asks to buy it
-            var pv = book.preview || book.about || "";
+            // first the closed book standing on its shelf; tap it and it lies open there (two pages of its beginning);
+            // tap the open pages and a "look inside" window opens to read them large; ‹ closes the book again
+            var pv = book.preview || book.about || "", isOpen = STATE.bkOpen === bi;
             var lines = function (n) { var o = ""; for (var k = 0; k < n; k++) o += '<span class="bk2-ln" style="width:' + [92, 86, 95, 78, 90, 60, 0, 88, 94, 82, 91, 70][k % 12] + '%"></span>'; return o; };
-            var open = '<div class="bk2-open" data-act="bk-look" data-i="' + bi + '" role="button" tabindex="0" aria-label="Look inside">' +
-              '<div class="bk2-pl">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>" +
-              '<div class="bk2-pr"><div class="bk2-flow prose">' + (pv ? md(pv) : '<div class="bk2-lines">' + lines(14) + "</div>") + "</div></div></div>";
-            return '<div class="bk2-stage lay-txt" data-pk="cover">' + open;
+            var cover = '<div class="bk2-book can-open" data-act="bk-open" data-i="' + bi + '" title="Open the book">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>";
+            var spread = '<div class="bk2-spread"><button type="button" class="bk2-turn bk2-back" data-act="bk-open" data-i="-1" aria-label="Close the book">‹</button>' +
+              '<div class="bk2-pages" data-act="bk-look" data-i="' + bi + '" title="Look inside">' + OPEN_BOOK + '<div class="bk-text"><div class="bk2-flow prose">' + (pv ? md(pv) : '<div class="bk2-lines">' + lines(30) + "</div>") + "</div></div></div>" +
+              '<button type="button" class="bk2-turn bk2-fwd" data-act="bk-look" data-i="' + bi + '" aria-label="Look inside">›</button></div>';
+            return '<div class="bk2-stage lay-txt" data-pk="cover">' + (isOpen ? spread : cover);
           })() +
             '<svg class="doodle bk2-shelf" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 6 L294 6"/><path d="M14 6 L22 22 L278 22 L286 6"/></g></svg></div>' +
           '<div class="bk2-info">' + (book.category ? '<p class="series-meta lay-txt" data-pk="cat">' + esc(book.category) + "</p>" : "") +
@@ -2364,11 +2365,18 @@
         // a long hall seen from its middle, like the Raphael court at the V&A: the main picture under the far arch with its
         // card beside it, the others hung along the two side walls running away from you, half-moon windows high up, a door
         // at the back, two curved benches on the floor. Only lines, nothing touching
-        var side = function (arr, k) { return '<div class="lv3-side lv3-' + k + '">' + arr.slice(0, 2).map(function (x, n) { return '<div class="lv3-hang lv3-h' + n + '">' + frame(x, false, k, n) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
+        // a gallery wall: the chosen work large in the middle with its label, two works either side, all on one eye line
+        // with easy space between; below, a visitor stands looking up at it (tap them and they lean in for a closer look)
+        var side = function (arr, k) { return '<div class="lv5-side lv5-' + k + '">' + arr.slice(0, 2).map(function (x, n) { return '<div class="lv5-h lv5-h' + n + '">' + frame(x, false, k, n) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
+        var visitor = '<svg class="doodle lv5-people" viewBox="0 0 120 150" data-act="lv-look" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          OB("visitor", '<g class="lv5-head"><circle cx="60" cy="24" r="13"/><path d="M50 18 Q60 10 70 18"/></g>' +
+            '<path d="M47 40 Q60 35 73 40 L80 98 Q60 104 40 98 Z"/>' +          // coat, seen from behind
+            '<path d="M48 46 Q42 70 54 82 M72 46 Q78 70 66 82"/>' +            // arms, hands clasped behind
+            '<path d="M53 100 L51 138 M67 100 L69 138"/><path d="M45 139 L54 139 M66 139 L75 139"/>') + "</g></svg>";
         var Ls = L.concat(B.filter(function (x, n) { return n % 2 === 0; })), Rs = R.concat(B.filter(function (x, n) { return n % 2 === 1; }));
-        return pageHead("visual") + '<div class="lv lv2 lv3" data-scene="hall">' +
-          side(Ls, "left") + '<div class="lv3-main">' + (main ? frame(main, true) : "") + (main ? wallLabel(main) : "") + "</div>" + side(Rs, "right") +
-          "</div>";
+        return pageHead("visual") + '<div class="lv lv2 lv5" data-scene="hall"><div class="lv5-row">' +
+          side(Ls, "left") + '<div class="lv5-main">' + (main ? frame(main, true) + wallLabel(main) : "") + "</div>" + side(Rs, "right") +
+          "</div>" + (main ? visitor : "") + "</div>";
       }
       // one series, as in a museum room: the picture in the middle in its frame; on the left, plainly, its name, year, when it
       // was added and a few words; on the right, its story. ‹ › (or the arrow keys) move through the series. No scrolling
@@ -2742,6 +2750,15 @@
   }
   // "Look inside" a book: a window with the book open on two pages of its preview; › turns the page, and after the sample a
   // page asks the reader to buy it (with the shops); ‹ goes back; ✕, Esc or a tap outside closes it
+  var OPEN_BOOK = '<svg class="doodle bk-art" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M20 46 L20 280 L194 290 Q200 296 206 290 L380 280 L380 46"/>' +                     // the cover boards behind
+    '<path d="M28 40 L28 272 Q112 264 196 284"/><path d="M372 40 L372 272 Q288 264 204 284"/>' +   // the page block's outer edge
+    '<path d="M34 36 L34 268"/><path d="M366 36 L366 268"/>' +                                      // a few page edges
+    '<path d="M40 30 Q120 8 200 42 Q280 8 360 30"/>' +                                              // the top of the pages, dipping to the spine
+    '<path d="M40 30 L40 262"/><path d="M360 30 L360 262"/>' +
+    '<path d="M40 262 Q120 252 200 276 Q280 252 360 262"/>' +                                      // the bottom of the pages
+    '<path d="M200 42 L200 276"/></g></svg>';
+  window.AlyxOpenBook = OPEN_BOOK;
   function bookLook(bi, pg) {
     var book = (((D.books || {}).items) || [])[bi]; if (!book) return;
     var old = document.querySelector(".bk-modal"); if (old) old.remove();
@@ -2754,9 +2771,9 @@
     var m = document.createElement("div"); m.className = "bk-modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "Look inside");
     m.innerHTML = '<button type="button" class="bkm-x" aria-label="Close">✕</button>' +
       '<button type="button" class="bkm-turn" data-d="-1" aria-label="Turn back"' + (pg === 0 ? " disabled" : "") + '>‹</button>' +
-      '<div class="bkm-book"><div class="bkm-pages">' + inner + "</div></div>" +
+      '<div class="bkm-book"><div class="bkm-pages">' + OPEN_BOOK + '<div class="bk-text">' + inner + "</div></div></div>" +
       '<button type="button" class="bkm-turn" data-d="1" aria-label="Turn the page"' + (pg > 0 ? " disabled" : "") + '>›</button>';
-    document.body.appendChild(m);
+    document.body.appendChild(m); doodle(m);
     var close = function () { m.remove(); document.removeEventListener("keydown", key); };
     var key = function (e) { if (e.key === "Escape") close(); if (e.key === "ArrowRight" && pg === 0) { close(); bookLook(bi, 1); } if (e.key === "ArrowLeft" && pg > 0) { close(); bookLook(bi, 0); } };
     document.addEventListener("keydown", key);
@@ -3134,6 +3151,7 @@
       if (bd < 0) { if (bp > 0) STATE.bkPage = 0; else STATE.bkOpen = null; } else if (bp === 0) STATE.bkPage = 1; else return;
       draw(true); return;
     }
+    if (act === "lv-look") { var vv = document.querySelector(".lv5-people"); if (vv) { vv.classList.remove("look"); void vv.offsetWidth; vv.classList.add("look"); } return; }
     if (act === "rpic") {
       var pn = +t.getAttribute("data-n"), pi = +t.getAttribute("data-at") + +t.getAttribute("data-d");
       if (pi < 0 || pi >= pn) { var nb = document.querySelector('#main [data-nbr="' + (pi < 0 ? -1 : 1) + '"]'); if (nb) { STATE.rpic = null; nb.click(); } return; }

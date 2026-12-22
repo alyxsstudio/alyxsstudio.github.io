@@ -3041,3 +3041,71 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .bks-shelf { width: 100%; height: 16px; color: var(--draw); margin-top: -1px; }
 .page-books .chips { justify-content: center; }
 .bkm-flow .bk2-lines { break-inside: auto !important; display: block; } .bkm-flow .bk2-ln { margin: 0 0 14px; }
+.bk2-pages { border: 0 !important; }
+.bk2-flow .bk2-lines { display: block; } .bk2-flow .bk2-ln { margin: 0 0 9px; }
+
+/* the hall in depth (lv4): wide and airy — side walls recede, two works each with plenty of wall between, the far wall's
+   work large and centred, its label as plain words beside it; every frame one simple line round a white margin */
+.lv.lv2.lv4 { aspect-ratio: 1000 / 400 !important; margin-top: 10px; }
+.lv4 .lv-wall2 { width: 27% !important; }
+.lv4 .lv-left { left: 1% !important; } .lv4 .lv-right { right: 1% !important; }
+.lv4 .lv-run { width: 100%; justify-content: space-around !important; gap: 0 !important; padding: 0 6%; box-sizing: border-box; }
+.lv4 .lv-wall2 .frame { max-width: 34% !important; }
+.lv4 .frame-in { background: var(--paper, #fff) !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: .8cqw !important; }
+.lv4 .lv-wall2 .frame-in { width: 7.2cqw !important; }
+.lv.lv2.lv4 .lv-center .frame.big .frame-in { width: 17cqw !important; padding: 1.4cqw !important; }
+.lv4 .frame-in img { outline: 0 !important; border: 0 !important; }
+.lv4 .frame-label { display: none !important; }
+.lv4 .lv-cardwrap { left: calc(50% + 11.5cqw) !important; bottom: 26% !important; }
+.lv4 .lv-card { border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; width: 10cqw; }
+.lv4 .lv-card .lv-t { font-size: 1.25cqw; margin: 0 0 .2cqw; } .lv4 .lv-card .lv-a { font-size: 1cqw; color: var(--mute); margin: 0; }
+.vr-pic-in { padding: 18px !important; }
+.lv.lv2.lv4 .frame .frame-in img, .lv.lv2.lv4 .frame.big .frame-in img { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+.lv.lv2.lv4 .lv-wall2 .frame-in { width: 10cqw !important; padding: 1cqw !important; }
+.lv.lv2.lv4 .lv-center .frame.big .frame-in { width: 19cqw !important; padding: 1.6cqw !important; }
+.lv.lv2.lv4 { aspect-ratio: 1000 / 360 !important; margin-top: 0; }
+.lv4 .lv-cardwrap { left: calc(50% + 12.6cqw) !important; }
+
+/* the open book is drawn (pages curving into the spine, page edges, the cover behind); the words sit on its two pages */
+.bk2-pages, .bkm-pages { background: none !important; box-shadow: none !important; border: 0 !important; overflow: visible !important; aspect-ratio: 4 / 3; }
+.bk2-pages::after, .bkm-pages::after, .bk2-pages::before { display: none !important; }
+.bk2-pages { width: auto !important; height: var(--h) !important; }
+.bk-art { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--draw); overflow: visible; pointer-events: none; }
+.bk-text { position: absolute; left: 13%; right: 13%; top: 16%; bottom: 17%; overflow: hidden; }
+.bk-text::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: linear-gradient(180deg, rgba(255,255,255,0), var(--paper, #fff)); pointer-events: none; }
+.bk-text .bk2-flow, .bk-text .bkm-flow { height: 100% !important; padding: 0 !important; column-count: 2 !important; column-gap: 16% !important; column-fill: auto; overflow: hidden; }
+.bk-text .bk2-flow { font-size: 9.5px !important; line-height: 1.7; }
+.bk-text .bkm-two { position: absolute; inset: 0; column-gap: 0; }
+.bkm-book { --h: min(74vh, 560px); width: auto !important; height: var(--h); aspect-ratio: 4 / 3; max-width: 84vw; }
+.bkm-pages { width: 100% !important; height: 100% !important; }
+.bk2-spread { --h: min(300px, calc(100vh - 320px)); }
+/* gallery depth hall: no leftover inner lines — one line per frame */
+.lv.lv2.lv4 .frame-in::before, .lv.lv2.lv4 .frame-in::after { display: none !important; }
+.lv.lv2.lv4 .frame-in { box-shadow: none !important; outline: 0 !important; }
+
+/* the gallery wall (lv5): big enough to enjoy, one eye line, easy space between; a visitor below looking up at the work */
+.lv.lv2.lv5 { aspect-ratio: auto !important; display: flex; flex-direction: column; align-items: center; padding: 1.5cqw 2cqw 0; min-height: calc(100vh - 200px); box-sizing: border-box; }
+.lv5-row { display: flex; align-items: center; justify-content: center; gap: 5cqw; width: 100%; }
+.lv5-side { display: flex; align-items: center; gap: 4cqw; }
+.lv5-left { flex-direction: row-reverse; }
+.lv5-main { position: relative; }
+.lv.lv2.lv5 .frame { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: none !important; }
+.lv.lv2.lv5 .frame-in { position: relative; display: block; box-sizing: border-box; background: var(--paper, #fff) !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; transition: transform .25s ease; }
+.lv.lv2.lv5 .frame-in::before, .lv.lv2.lv5 .frame-in::after { display: none !important; }
+.lv.lv2.lv5 .frame-in img { width: 100% !important; height: auto !important; display: block; border: 0 !important; outline: 0 !important; }
+.lv.lv2.lv5 .frame-in .frame-blank { display: block; aspect-ratio: 3 / 4; width: 100%; }
+.lv.lv2.lv5 .frame.big .frame-in { width: 22cqw !important; padding: 1.6cqw !important; }
+.lv.lv2.lv5 .lv5-h0 .frame-in { width: 11cqw !important; padding: 1cqw !important; }
+.lv.lv2.lv5 .lv5-h1 .frame-in { width: 9cqw !important; padding: .9cqw !important; }
+.lv.lv2.lv5 .frame:hover .frame-in { transform: translateY(-.5cqw); }
+.lv.lv2.lv5 .frame-label { display: none !important; }
+.lv.lv2.lv5 .lv-card { position: absolute; left: calc(100% + 1.8cqw); bottom: 4%; width: 10cqw; border: 0 !important; background: none !important; box-shadow: none !important; padding: 0 !important; margin: 0; }
+.lv.lv2.lv5 .lv-card .lv-t { font-size: 1.3cqw; margin: 0 0 .2cqw; } .lv.lv2.lv5 .lv-card .lv-a { font-size: 1cqw; color: var(--mute); margin: 0; }
+.lv5-people { width: 6.5cqw; height: auto; margin-top: 2.2cqw; color: var(--draw); overflow: visible; cursor: pointer; }
+.lv5-people .lv5-head { transform-box: fill-box; transform-origin: 50% 100%; transition: transform .4s ease; }
+.lv5-people:hover .lv5-head { transform: rotate(-8deg); }
+.lv5-people.look g[data-obj="visitor"] { animation: lv5-lean 1.4s ease; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes lv5-lean { 0%, 100% { transform: none; } 40%, 60% { transform: translateY(-4%) scale(1.03); } }
+.lv.lv2.lv5 .frame.big .frame-in { width: 20cqw !important; }
+.lv5-people { width: 8cqw; margin-top: 1.8cqw; }
+.lv.lv2.lv5 { padding-top: .5cqw; }
