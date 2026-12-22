@@ -2869,3 +2869,12 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 @keyframes au-knob-step { 0% { transform: rotate(0deg); } 25% { transform: rotate(45deg); } 50% { transform: rotate(90deg); } 75% { transform: rotate(135deg); } 100% { transform: rotate(180deg); } }
 .au-live .fx-knob, g[data-obj="radio"]:hover .fx-knob { animation: au-knob-step 3.2s steps(4, jump-none) infinite !important; }
 .au-live .fx-waves, .au-dev:hover .fx-waves { animation: au-wave 1.4s ease-in-out infinite; }
+
+/* the drafts on the reading table: bigger books with readable titles in one stack; more than fit scroll up and down */
+.lib-drafts { display: block !important; overflow: visible; }
+.lib-drafts .lib-stack { position: absolute; inset: 0; display: flex !important; flex-direction: column-reverse !important; justify-content: flex-start; align-items: center; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; gap: 0; padding: 0 2%; margin: 0; list-style: none; }
+.lib-drafts .lib-stack::-webkit-scrollbar { display: none; }
+.lib-drafts .lib-draft { flex: 0 0 auto; width: 100%; display: flex; justify-content: center; }
+.lib-drafts .lib-draft a { width: var(--bw, 90%) !important; height: 2.5cqw !important; margin-left: var(--sh, 0) !important; }
+.lib-drafts .lib-draft a span { font-size: 1.25cqw !important; left: 7%; right: 7%; }
+.lib-drafts .lib-stack { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%); mask-image: linear-gradient(180deg, transparent 0, #000 14%); }
