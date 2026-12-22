@@ -1709,6 +1709,7 @@
         if (isNew) it.links = [{ label: "Kindle", url: "" }, { label: "Apple Books", url: "" }, { label: "Amazon", url: "" }];
         body = field("Title", input("title", it.title)) +
           field("Category (pick one or type a new one)", input("category", it.category, "text", ' list="cats-books"')) + datalist("cats-books", categoriesOf("books", "category")) +
+          field("Author (optional)", input("author", it.author)) +
           field("One line (optional)", input("note", it.note)) + '<div data-slot="img"></div>' +
           field("About the book (optional, shown on its page)", area("about", it.about, 5)) +
           '<div class="ed-field"><span class="ed-label">The book itself as a PDF (optional, up to 95 MB)</span><div class="ed-pdf"></div>' +
@@ -1745,7 +1746,7 @@
       }
       var wrap = sheet((isNew ? "New " : "Edit ") + L.name, body);
       if (file === "books" || file === "store" || file === "spots") { pic = imagePicker(it.image ? [it.image] : [], file === "books" ? "Cover" : file === "spots" ? "A picture (for a picture, or a link shown as a picture)" : "Picture"); $("[data-slot=img]", wrap).appendChild(pic.el); wrap.addEventListener("paste", pic.onPaste); }
-      if (file === "books") { rows = rowsEditor(it.links, [{ key: "label", label: "Kindle" }, { key: "url", label: "https://…", wide: true }], "+ Add a link"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
+      if (file === "books") { rows = rowsEditor(it.links, [{ key: "label", label: "Kindle" }, { key: "url", label: "https://…", wide: true }, { key: "price", label: "$9.99" }], "+ Add a link"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
       if (file === "follow") { rows = rowsEditor(it.links, [{ key: "label", label: "Platform" }, { key: "url", label: "https://…", wide: true }, { key: "handle", label: "@name (optional)" }], "+ Add a platform"); $("[data-slot=rows]", wrap).appendChild(rows.el); }
       var pdf = { blob: null, path: it.pdf || "" };
       if (file === "books") {

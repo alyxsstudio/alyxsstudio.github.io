@@ -2718,3 +2718,85 @@ g[data-obj="sign"]:hover .au-rings { animation: au-pulse 1.2s ease-in-out infini
 .rdv-mini.rdv-ipad .rdv-glass { aspect-ratio: 1488 / 2266; border-radius: 12px; }
 .rdv-mini.rdv-ipad .dv-cam { left: 50%; top: 7px; transform: translateX(-50%); }
 .rdv-mini .rdv-brand { bottom: 11px; }
+
+/* reading a collection: the device on the left is a picture with a screen that scrolls; the chapter to read is on the right */
+.rdv { grid-template-columns: auto minmax(0, 560px); justify-content: center; align-items: start; gap: clamp(28px, 4vw, 60px); margin-top: 18px; }
+.rdv > .rdv-dev { grid-column: 1; }
+.rdv-glass { height: calc(100vh - 225px); }
+.rdv-glass img { display: block; width: 100%; height: auto; }
+.rdv-cover { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rdv-cover img { width: 100%; height: 100%; object-fit: cover; }
+.rdv-ct { font-size: 20px; text-align: center; padding: 0 16px; }
+.rdv-tp { min-height: 70%; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: 24px 16px; gap: 8px; }
+.rdv-tp p { margin: 0; }
+.rdv-tp-t { font-size: 18px; }
+.rdv-tp-n, .rdv-tp-a { font-size: 12px; color: var(--mute); }
+.rdv-ch { padding: 14px 16px; font-size: 12px; line-height: 1.7; }
+.rdv-ch-t { font-size: 15px; margin: 2px 0 8px; }
+.rdv-ch-x p { margin: 0 0 8px; }
+.rdv-read { grid-column: 2; height: calc(100vh - 160px); overflow: auto; padding-right: 8px; }
+.rdv-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.rdv-back { color: var(--ink); text-decoration: none; font-size: 14px; }
+.rdv-read .rdv-text { padding: 0; }
+.rdv-read .pager { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 8px; border: 0; padding: 0; }
+.rdv-read .saved-line { font-size: 12px; }
+a.rdv-dev { display: block; text-decoration: none; color: var(--draw); cursor: pointer; transition: transform .2s; }
+a.rdv-dev:hover { transform: translateY(-4px); }
+.rdv-mini .rdv-glass { padding: 0; overflow: hidden; }
+.rdv-mini .rdv-cover { height: 100%; aspect-ratio: auto; }
+.rdv > .rdv-dev .rdv-glass { height: calc(100vh - 250px); }
+.rdv-read { height: calc(100vh - 175px); }
+.rdv-read .reader-fig { margin: 0 0 14px; }
+.rdv-read .reader-fig img { width: auto; max-width: 100%; max-height: calc(100vh - 260px); display: block; margin: 0 auto; }
+.rdv-kindle .rdv-glass img { filter: grayscale(1); }
+
+/* a book's own page, like a book shop: cover standing on a little shelf, the title and where to buy beside it */
+.bk2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 72px); align-items: center; max-width: 900px; margin: 18px auto 0; }
+.bk2-stage { justify-self: end; display: flex; flex-direction: column; align-items: center; }
+.bk2-book { position: relative; height: calc(100vh - 290px); max-height: 360px; aspect-ratio: 2 / 3; display: flex; align-items: flex-end; justify-content: center; }
+.bk2-book img { max-height: 100%; max-width: 100%; width: auto; height: auto; display: block; border-radius: 2px 6px 6px 2px; box-shadow: 6px 8px 18px rgba(0,0,0,.14); border: 0 !important; }
+.bk2-book::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 7%; background: linear-gradient(90deg, rgba(0,0,0,.18), rgba(255,255,255,.25) 45%, rgba(0,0,0,0)); pointer-events: none; }
+.bk2-book:has(img)::after { left: auto; }
+.bk2-blank { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 18px; border: 1.4px solid var(--draw); border-radius: 2px 8px 8px 2px; font-size: 18px; }
+.bk2-shelf { width: 130%; height: 22px; margin-top: -2px; color: var(--draw); overflow: visible; }
+.bk2-info { justify-self: start; max-width: 420px; }
+.bk2-info h1 { font-size: 28px; font-weight: 400; margin: 4px 0 6px; line-height: 1.25; }
+.bk2-by { margin: 0 0 10px; color: var(--mute); font-size: 14px; }
+.bk2-info .intro { margin: 0 0 10px; font-size: 15px; }
+.bk2-about { font-size: 14px; max-height: calc(100vh - 470px); min-height: 3em; overflow: auto; margin-bottom: 14px; }
+.bk2-buy { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
+.bk2-opt { display: flex; flex-direction: column; gap: 3px; min-width: 112px; padding: 9px 14px; border: 1.2px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
+.bk2-opt.nolink { opacity: .55; }
+.bk2-f { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.bk2-f svg, .bk2-f img { width: 16px; height: 16px; }
+.bk2-p { font-size: 13px; color: var(--mute); min-height: 1em; }
+
+/* the device's screen turns left and right as well as scrolling: arrows at its sides, arrow keys, or a sideways swipe */
+.rdv-turn { position: absolute; top: 50%; transform: translateY(-50%); width: 26px; height: 40px; border: 0; background: none; font: inherit; font-size: 26px; line-height: 1; color: var(--mute); cursor: pointer; padding: 0; }
+.rdv-turn:hover { color: var(--ink); }
+.rdv-prev { left: -34px; }
+.rdv-next { right: -34px; }
+.rdv-glass { scroll-behavior: smooth; }
+/* pictures in a picture book are each one page of the screen */
+.rdv-ch img { width: auto; max-width: 100%; max-height: calc(100vh - 280px); margin: 0 auto 12px; object-fit: contain; }
+
+/* gallery room: the plain info and the story sit close to the picture, not out at the page edges */
+.vr-info { justify-self: end; max-width: 250px; }
+.vr-story { justify-self: start; max-width: 280px; }
+.vroom { margin-top: 30px; }
+/* book page: the shine of the spine sits on the cover itself */
+.bk2 { margin-top: 34px; }
+.bk2-book { height: calc(100vh - 300px); max-height: 330px; aspect-ratio: auto; display: inline-flex; }
+.bk2-book img { height: 100%; width: auto; max-width: none; }
+.bk2-book::after, .bk2-book:has(img)::after { left: 0; width: 6%; border-radius: 2px 0 0 2px; }
+.bk2-blank { aspect-ratio: 2 / 3; width: auto; height: 100%; }
+
+.go-back { position: absolute; z-index: 20; width: 40px; height: 30px; padding: 0; border: 0; background: none; color: var(--draw); cursor: pointer; transition: transform .2s; }
+.go-back svg { width: 100%; height: 100%; overflow: visible; }
+.go-back:hover { transform: translateX(-3px); }
+
+.site-head { position: relative; }
+.go-back { left: 0; top: calc(100% + 4px); }
+.rdv-back { display: none; }
+.rdv-top { justify-content: flex-end; }

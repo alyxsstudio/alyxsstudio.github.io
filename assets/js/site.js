@@ -1230,6 +1230,10 @@
   app.addEventListener("dblclick", function (e) {
     if (!EDIT) return;
     if (!e.target.closest || e.target.closest(".dbl-menu, .ed-sheet, input, textarea, [contenteditable]")) return;
+    // the words of a piece of writing: double-click opens its workbench (the Library's writer handles its own)
+    if (e.target.closest(".rd-text, .rd-laptop")) return;
+    var rdt = e.target.closest(".rdv-read .rdv-text");
+    if (rdt) { var eb = rdt.querySelector('[data-act="edit"][data-kind="entry"]'); if (eb) { e.preventDefault(); eb.click(); return; } }
     var X = e.clientX + 6, Y = e.clientY + 6, look = ["Text, fonts and sizes", function () { openEditor({ mode: "sheet", sheet: "look" }); }];
     if (e.target.closest(".brand")) { e.preventDefault(); ownerMenu(X, Y, [["Edit", function () { openEditor({ mode: "sheet", sheet: "site" }); }], look]); return; }
     if (e.target.closest(".site-nav")) { e.preventDefault(); ownerMenu(X, Y, [["Edit", function () { openEditor({ mode: "sheet", sheet: "menu" }); }], look]); return; }
@@ -1464,6 +1468,7 @@
   // outlines the page draws itself (calendar page, book spines, picture frames, the museum card) are drawn with the same
   // pen as the pictures: one continuous, slightly clumsy line — never a ruler edge, never a shaky one
   var HAND = [[".desk-sheet", 0, 9, "page"], [".vr-pic", 0, 3], [".vr-pic", -10, 2, "thin"], [".lib-room2 .lib-book > a", 0, 4], [".lib-room2 .lib-book > .lib-spine", 0, 4], [".lv2 .frame-in", -.009, 3], [".lv2 .frame-in", -.0025, 2, "thin"], [".lv2 .lv-card", 0, 3, "thin"], [".kt", 0, 14, "thin"], [".lib-draft a", 0, 3]];
+  var HB_T = 0, HB_RO = window.ResizeObserver ? new ResizeObserver(function () { clearTimeout(HB_T); HB_T = setTimeout(handBox, 60); }) : null;
   function handBox() {
     if (!window.rough) return;
     var gen = window.rough.generator(), NS = "http://www.w3.org/2000/svg", n = 0;
@@ -1478,7 +1483,8 @@
         var paths = gen.toPaths(gen.path(d, o));
         if (h[3] === "page") paths = paths.concat(gen.toPaths(gen.path("M" + 3 + " " + (ht - 4) + " V" + (ht + 9) + " H" + (w - 3) + " V" + (ht - 4), o)));
         var svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "hand-box " + key); svg.setAttribute("aria-hidden", "true");
-        svg.setAttribute("viewBox", "0 0 " + w + " " + ht);
+        svg.setAttribute("viewBox", "0 0 " + w + " " + ht); svg.style.width = w + "px"; svg.style.height = ht + "px";
+        if (HB_RO && !el.__hb) { el.__hb = 1; HB_RO.observe(el); }
         paths.forEach(function (p) { var e = document.createElementNS(NS, "path"); e.setAttribute("d", p.d); e.setAttribute("fill", "none"); e.setAttribute("stroke", "currentColor"); e.setAttribute("stroke-width", o.strokeWidth); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round"); svg.appendChild(e); });
         el.appendChild(svg);
       });
@@ -1519,6 +1525,7 @@
   document.addEventListener("keydown", function (e) {
     if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || (e.target.closest && e.target.closest("input, textarea, [contenteditable]"))) return;
     var b = document.querySelector('.vr-step[data-dir="' + (e.key === "ArrowLeft" ? -1 : 1) + '"]'); if (b) b.click();
+    if (document.querySelector(".rdv > .rdv-dev")) rdvTurn(e.key === "ArrowLeft" ? -1 : 1);
   });
   // the wobble that makes outlines drawn by the page look drawn by hand (used through CSS: filter: url(#wob))
   (function () {
@@ -1587,6 +1594,7 @@
     return best;
   }
   function applyLayout(root) {
+    tidySoon(1200);
     var all = ((D.layout || {}).scenes) || {};
     Array.prototype.forEach.call(root.querySelectorAll("[data-scene]"), function (sc) {
       var L = all[layKey(sc)] || {};
@@ -1623,6 +1631,80 @@
       }
     });
   }
+  function placePiece(el, sc, o) {
+    if (el.namespaceURI === "http://www.w3.org/2000/svg") { if (!el.hasAttribute("data-t0")) el.setAttribute("data-t0", el.getAttribute("transform") || ""); el.setAttribute("transform", pieceT(el, o)); }
+    else { var sw = sc.getBoundingClientRect().width; el.style.translate = ((o.dx || 0) * sw / 100) + "px " + ((o.dy || 0) * sw / 100) + "px"; el.style.scale = o.s ? String(o.s) : ""; }
+  }
+  function tidyScene(sc) {
+    var key = layKey(sc), L0 = (((D.layout || {}).scenes || {})[key]); if (!L0) return false;
+    var L = JSON.parse(JSON.stringify(L0)), S = sc.getBoundingClientRect(); if (!S.width || !S.height) return false;
+    var ps = layPieces(sc).filter(function (el) { return !el.classList.contains("lay-deleted") && !el.classList.contains("lay-hidden") && el.getClientRects().length; });
+    ps = ps.filter(function (el) { return !ps.some(function (o) { return o !== el && o.contains(el); }); });
+    if (ps.length < 1) return false;
+    var px = function (el) {   // screen px per stored unit
+      if (el.namespaceURI === "http://www.w3.org/2000/svg") { var sv = el.ownerSVGElement, vb = sv.viewBox.baseVal, r = sv.getBoundingClientRect(); return vb && vb.width ? [r.width / vb.width, r.height / vb.height] : [1, 1]; }
+      return [S.width / 100, S.width / 100];
+    };
+    var info = ps.map(function (el) {
+      var o = L[el.getAttribute("data-lk")] || {}, r = el.getBoundingClientRect(), k = px(el), s = o.s || 1;
+      var cx = (r.left + r.right) / 2 - (o.dx || 0) * k[0], cy = (r.top + r.bottom) / 2 - (o.dy || 0) * k[1], w = r.width / s, h = r.height / s;
+      return { el: el, o: o, k: k, moved: !!(o.dx || o.dy || (o.s && o.s !== 1)), r: { l: r.left, t: r.top, r: r.right, b: r.bottom }, r0: { l: cx - w / 2, t: cy - h / 2, r: cx + w / 2, b: cy + h / 2 } };
+    });
+    var hit = function (a, b, g) { return a.l < b.r + g && b.l < a.r + g && a.t < b.b + g && b.t < a.b + g; };
+    var shift = function (p, x, y) { p.r.l += x; p.r.r += x; p.r.t += y; p.r.b += y; p.o.dx = Math.round(((p.o.dx || 0) + x / p.k[0]) * 10) / 10; p.o.dy = Math.round(((p.o.dy || 0) + y / p.k[1]) * 10) / 10; p.fixed = true; };
+    // the room a picture has: its own box, or as far as its pieces reached as drawn (some drawings run past their box on purpose)
+    var U0 = info.reduce(function (u, p) { return { l: Math.min(u.l, p.r0.l), r: Math.max(u.r, p.r0.r), t: Math.min(u.t, p.r0.t), b: Math.max(u.b, p.r0.b) }; }, { l: 1e9, r: -1e9, t: 1e9, b: -1e9 });
+    var B = { l: Math.min(S.left, U0.l), r: Math.max(S.right, U0.r), t: Math.min(S.top, U0.t), b: Math.max(S.bottom, U0.b) }, BW = B.r - B.l, BH = B.b - B.t;
+    var G = 8, changed = false;
+    for (var round = 0; round < 6; round++) {
+      var any = false;
+      info.forEach(function (p) {
+        if (!p.moved) return;
+        // too big for its picture: smaller, about its middle
+        var W = p.r.r - p.r.l, H = p.r.b - p.r.t;
+        if (W > BW * 0.98 || H > BH * 1.02) {
+          var f = Math.min(BW * 0.9 / W, BH * 0.95 / H), cx = (p.r.l + p.r.r) / 2, cy = (p.r.t + p.r.b) / 2;
+          p.o.s = Math.max(0.3, Math.round((p.o.s || 1) * f * 100) / 100); W *= f; H *= f;
+          p.r = { l: cx - W / 2, r: cx + W / 2, t: cy - H / 2, b: cy + H / 2 }; p.fixed = true; any = true;
+        }
+        // run out of its picture: back inside
+        var ox = p.r.l < B.l ? B.l - p.r.l : p.r.r > B.r ? B.r - p.r.r : 0;
+        var oy = p.r.t < B.t - 4 ? B.t - p.r.t : p.r.b > B.b + 4 ? B.b - p.r.b : 0;
+        if (Math.abs(ox) > 1 || Math.abs(oy) > 1) { shift(p, ox, oy); any = true; }
+        // now covering (or crowding) something it was clear of where it was drawn: step aside the shorter way
+        info.forEach(function (q) {
+          if (q === p || !hit(p.r, q.r, 0) || hit(p.r0, q.r0, G + 4)) return;
+          if (q.moved && q.fixed && info.indexOf(q) < info.indexOf(p)) return;
+          var right = q.r.r + G - p.r.l, left = p.r.r + G - q.r.l, down = q.r.b + G - p.r.t, up = p.r.b + G - q.r.t;
+          var m = Math.min(right, left, down, up);
+          if (m > BW * 0.3) return;
+          if (m === right) shift(p, right, 0); else if (m === left) shift(p, -left, 0); else if (m === down) shift(p, 0, down); else shift(p, 0, -up);
+          any = true;
+        });
+      });
+      if (!any) break; changed = true;
+    }
+    // the whole picture leaning left or right more than it did as drawn: bring it back to the middle
+    var U = info.reduce(function (u, p) { return { l: Math.min(u.l, p.r.l), r: Math.max(u.r, p.r.r) }; }, { l: 1e9, r: -1e9 });
+    var mid = (S.left + S.right) / 2, dNow = (U.l + U.r) / 2 - mid, d0 = (U0.l + U0.r) / 2 - mid;
+    if (Object.keys(L).some(function (k) { return k.indexOf("__") !== 0; }) && Math.abs(dNow) > S.width * 0.06 && Math.abs(dNow) > Math.abs(d0) + S.width * 0.03) {
+      info.forEach(function (p) { shift(p, -dNow, 0); });
+      changed = true;
+    }
+    if (!changed) return false;
+    info.forEach(function (p) { if (p.fixed) { L[p.el.getAttribute("data-lk")] = { dx: p.o.dx || 0, dy: p.o.dy || 0, s: p.o.s && p.o.s !== 1 ? p.o.s : undefined }; placePiece(p.el, sc, p.o); } });
+    if (JSON.stringify(L) === JSON.stringify(L0)) return false;
+    (window.__tidied = window.__tidied || []).push(key);
+    if (OWNER && EDIT) saveLayout(key, L); else { D.layout.scenes[key] = L; }
+    return true;
+  }
+  function tidyAll() {
+    if (LAY || document.querySelector(".lay-box, .lay-size")) return;
+    Array.prototype.forEach.call(document.querySelectorAll("#main [data-scene]"), function (sc) { try { if (tidyScene(sc)) follow && Array.prototype.forEach.call(sc.querySelectorAll("[data-lk]"), function () {}); } catch (e) {} });
+  }
+  var TIDY_T = 0;
+  function tidySoon(ms) { clearTimeout(TIDY_T); TIDY_T = setTimeout(tidyAll, ms || 900); }
+  setInterval(function () { if (EDIT) tidyAll(); }, 60000);
   // move or resize a whole picture (or a block on the home page): drag inside the dashed box to move it, drag its corner
   // to make it bigger or smaller; ✓ or a click outside to finish. Kept in layout.json as __box
   function boxMode(sc) {
@@ -1664,6 +1746,7 @@
   function saveLayout(key, L, noHist) {
     if (!noHist) { UNDO.push([key, JSON.stringify((((D.layout || {}).scenes || {})[key]) || {})]); REDO = []; }
     D.layout = D.layout || { scenes: {} }; D.layout.scenes = D.layout.scenes || {}; D.layout.scenes[key] = L;
+    try { var pend = JSON.parse(localStorage.getItem("alyx-lay-pending") || "{}"); pend[key] = { L: L, t: Date.now() }; localStorage.setItem("alyx-lay-pending", JSON.stringify(pend)); } catch (e) {}
     clearTimeout(saveLayout.t);
     saveLayout.t = setTimeout(function () { withEditor(function () { window.AlyxEditor.saveLayout(key, L, editorCtx()); }); }, 600);
   }
@@ -1748,6 +1831,7 @@
     var key = layKey(d.sc), L = Object.assign({}, (((D.layout || {}).scenes || {})[key]) || {});
     L[d.el.getAttribute("data-lk")] = { dx: Math.round(d.dx * 10) / 10, dy: Math.round(d.dy * 10) / 10, s: d.s || undefined };
     saveLayout(key, L);
+    tidySoon(1500);
   });
   // a small bar by the piece you picked: hide it, or put everything in this picture back
   function layBar(el, sc) {
@@ -2032,11 +2116,12 @@
       }[r];
       return '<p class="reader-back"><a href="#">← ' + esc(title("watch")) + "</a></p>" +
         '<div class="in-room in-dv in-' + r + '"><div class="dv" data-scene="in-' + r + '" data-add-shelf="watch" data-add-room="' + r + '">' + dev + roomPlus("watch", r) + "</div>" +
-          '<aside class="dv-aside" data-scene="aside">' + (cur ? '<div class="in-cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — double-click to add a video." : "Nothing here yet.")) +
-          (list.length > 1 ? '<div class="room-strip">' + list.map(function (i, k) {
+          '<aside class="dv-aside" data-scene="aside">' + (cur ? '<div class="in-cap lay-txt" data-pk="cap">' + mediaCaption(cur, true) + "</div>" : emptyNote(EDIT ? "Nothing here yet — double-click to add a video." : "Nothing here yet.")) +
+          (list.length > 1 ? '<div class="room-strip lay-txt" data-pk="strip">' + list.map(function (i, k) {
             return '<button type="button" class="room-pick' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + r + '" data-i="' + k + '" aria-label="' + esc(i.title || "Video " + (k + 1)) + '">' +
               (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="" loading="lazy">' : "<span></span>") + "</button>";
-          }).join("") + "</div>" : "") + "</aside></div>";
+          }).join("") + "</div>" : "") + "</aside></div>" +
+        nbr(at > 0 ? 'data-act="room-pick" data-room="' + r + '" data-i="' + (at - 1) + '"' : "", at < list.length - 1 ? 'data-act="room-pick" data-room="' + r + '" data-i="' + (at + 1) + '"' : "");
     },
 
     watch_old: function () {
@@ -2061,11 +2146,12 @@
         var dk = am[1], room = AU[dk][0], lst = rooms[room], at = Math.min(STATE["room_" + room] || 0, Math.max(0, lst.length - 1)), cur = lst[at];
         var art = device(room).replace('viewBox="0 0 300 300"', 'viewBox="' + AU[dk][1] + '"');
         var side = '<aside class="au-aside" data-scene="au-side">' + (cur ?
-            '<div class="au-head">' + (cur.cover ? '<img class="au-cover" src="' + esc(asset(cur.cover)) + '" alt="">' : "") + '<div class="au-ht"><p class="au-t">' + esc(cur.title || "") + '</p><p class="au-m">' + esc([cur.platform, cur.date ? String(cur.date).slice(0, 10) : ""].filter(Boolean).join(" · ")) + "</p></div></div>" +
-            '<div class="au-play">' + player(cur, { auto: false }) + "</div>" + (cur.note ? '<p class="au-note">' + esc(cur.note) + "</p>" : "") +
-            (lst.length > 1 ? '<ol class="au-list">' + lst.map(function (i, k) { return '<li><button type="button" class="au-ep' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + room + '" data-i="' + k + '">' + (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="">' : "<span></span>") + "<b>" + esc(i.title || "Untitled") + "</b></button></li>"; }).join("") + "</ol>" : "")
+            '<div class="au-head lay-txt" data-pk="head">' + (cur.cover ? '<img class="au-cover" src="' + esc(asset(cur.cover)) + '" alt="">' : "") + '<div class="au-ht"><p class="au-t">' + esc(cur.title || "") + '</p><p class="au-m">' + esc([cur.platform, cur.date ? String(cur.date).slice(0, 10) : ""].filter(Boolean).join(" · ")) + "</p></div></div>" +
+            '<div class="au-play lay-txt" data-pk="play">' + player(cur, { auto: false }) + "</div>" + (cur.note ? '<p class="au-note lay-txt" data-pk="note">' + esc(cur.note) + "</p>" : "") +
+            (lst.length > 1 ? '<ol class="au-list lay-txt" data-pk="list">' + lst.map(function (i, k) { return '<li><button type="button" class="au-ep' + (k === at ? " on" : "") + '" data-act="room-pick" data-room="' + room + '" data-i="' + k + '">' + (i.cover ? '<img src="' + esc(asset(i.cover)) + '" alt="">' : "<span></span>") + "<b>" + esc(i.title || "Untitled") + "</b></button></li>"; }).join("") + "</ol>" : "")
           : emptyNote(EDIT ? "Nothing here yet — double-click to add a song, an episode or a link." : "Nothing here yet.")) + "</aside>";
-        return '<div class="au-room"><div class="au-dev-big au-live au-only-' + dk + '" data-scene="au-' + dk + '" data-add-shelf="listen" data-add-room="' + room + '">' + art + roomPlus("listen", room) + "</div>" + side + "</div>";
+        return '<div class="au-room"><div class="au-dev-big au-live au-only-' + dk + '" data-scene="au-' + dk + '" data-add-shelf="listen" data-add-room="' + room + '">' + art + roomPlus("listen", room) + "</div>" + side + "</div>" +
+          nbr(at > 0 ? 'data-act="room-pick" data-room="' + room + '" data-i="' + (at - 1) + '"' : "", at < lst.length - 1 ? 'data-act="room-pick" data-room="' + room + '" data-i="' + (at + 1) + '"' : "");
       }
       if (!rooms[r]) {
         return pageHead("listen") + '<div class="rooms rooms-audio">' + ["stage", "mic"].map(function (k) {
@@ -2092,13 +2178,25 @@
       if (book) {
         var bi = +bm[1], canPdf = book.pdf && (book.pdf_access !== "private" || OWNER);
         return '<p class="reader-back"><a href="' + esc(href("store", "books")) + '">← ' + esc(title("books")) + "</a></p>" + savedLine("data/books.json") +
-          '<article class="book-page" data-scene="book-' + bi + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(bi) })) + '"' : "") + '><div class="book-cover lay-txt" data-pk="cover">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="blank"></span>') + "</div>" +
-          '<div class="book-info"><p class="series-meta lay-txt" data-pk="cat">' + esc(book.category || "") + '</p><h1 class="lay-txt" data-pk="title">' + esc(book.title || "") + "</h1>" +
+          // like a book shop's page: the cover stands on a little hand-drawn shelf; beside it the title, the words about it, and where to buy, with prices
+          '<article class="bk2" data-scene="book-' + bi + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "item", file: "books", i: String(bi) })) + '"' : "") + ">" +
+          '<div class="bk2-stage lay-txt" data-pk="cover"><div class="bk2-book">' + (book.image ? '<img src="' + esc(asset(book.image)) + '" alt="' + esc(book.title) + '">' : '<span class="bk2-blank">' + esc(book.title || "") + "</span>") + "</div>" +
+            '<svg class="doodle bk2-shelf" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M6 6 L294 6"/><path d="M14 6 L22 22 L278 22 L286 6"/></g></svg></div>' +
+          '<div class="bk2-info">' + (book.category ? '<p class="series-meta lay-txt" data-pk="cat">' + esc(book.category) + "</p>" : "") +
+            '<h1 class="lay-txt" data-pk="title">' + esc(book.title || "") + "</h1>" +
+            (book.author ? '<p class="bk2-by lay-txt" data-pk="by">by ' + esc(book.author) + "</p>" : "") +
             (book.note ? '<p class="intro lay-txt" data-pk="note">' + esc(book.note) + "</p>" : "") +
-            (book.about ? '<div class="prose lay-txt" data-pk="about">' + md(book.about) + "</div>" : "") +
-            (canPdf ? '<p class="links"><a class="pill solid" href="' + esc(asset(book.pdf)) + '" target="_blank" rel="noopener">Read the PDF</a><a class="pill" href="' + esc(asset(book.pdf)) + '" download>Download PDF</a>' +
-              (book.pdf_access === "private" ? ' <span class="mini-btn hid">only you</span>' : "") + "</p>" : "") +
-            '<div class="lay-txt" data-pk="links">' + linkPills(book.links) + "</div>" + listTools("books", bi, its.length) + "</div></article>";
+            (book.about ? '<div class="prose bk2-about lay-txt" data-pk="about">' + md(book.about) + "</div>" : "") +
+            (function () {
+              var opts = list(book.links).filter(function (l) { return l && l.label && (l.url || OWNER); });
+              if (canPdf) opts.push({ label: "PDF", url: asset(book.pdf), price: book.pdf_access === "private" ? "only you" : "Read free" });
+              if (!opts.length) return "";
+              return '<div class="bk2-buy lay-txt" data-pk="buy">' + opts.map(function (l) {
+                var inner = '<span class="bk2-f">' + platformIcon(l.label) + esc(l.label) + '</span><span class="bk2-p">' + esc(l.price || (l.url ? "" : "Soon")) + "</span>";
+                return a(l.url, inner, "bk2-opt");
+              }).join("") + "</div>";
+            })() +
+            listTools("books", bi, its.length) + "</div></article>" + nbr(bi > 0 ? "#b-" + (bi - 1) : "", bi < its.length - 1 ? "#b-" + (bi + 1) : "");
       }
       var cats = []; its.forEach(function (i) { if (i.category && cats.indexOf(i.category) < 0) cats.push(i.category); });
       var cur = STATE.bookCat || "All";
@@ -2158,18 +2256,21 @@
       var imgs = list(album.images), at = Math.min(STATE.vimg && STATE.vimg.id === album.id ? STATE.vimg.i : 0, Math.max(0, imgs.length - 1)), im = imgs[at] || null;
       var can = album.download === "public" || OWNER, vp = "content/visual/" + album.id + ".json#";
       var year = String(album.date || "").slice(0, 4), added = im && im.date ? fmtDay(String(im.date).slice(0, 10)) : album.date ? fmtDay(String(album.date).slice(0, 10)) : "";
-      var left = '<div class="vr-info" data-scene="info"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" +
+      var left = '<div class="vr-info" data-scene="info"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + '><div class="lay-txt" data-pk="info">' +
         '<p class="vr-name">' + esc(album.title || "") + "</p>" + (im && im.title ? '<p class="vr-sub">' + esc(im.title) + "</p>" : "") +
         '<dl class="vr-facts">' + (year ? "<dt>Year</dt><dd>" + esc(year) + "</dd>" : "") + (album.kind ? "<dt>Kind</dt><dd>" + esc(album.kind) + "</dd>" : "") + (added ? "<dt>Added</dt><dd>" + esc(added) + "</dd>" : "") +
           (imgs.length > 1 ? "<dt>Picture</dt><dd>" + (at + 1) + " of " + imgs.length + "</dd>" : "") + "</dl>" +
         (album.note ? '<p class="vr-note">' + esc(album.note) + "</p>" : "") +
-        (can && imgs.length ? '<p class="vr-dl"><button type="button" class="linkish" data-act="export" data-col="visual:' + esc(album.id) + '" data-fmt="zip">Download the series</button></p>' : "") + "</div>";
+        (can && imgs.length ? '<p class="vr-dl"><button type="button" class="linkish" data-act="export" data-col="visual:' + esc(album.id) + '" data-fmt="zip">Download the series</button></p>' : "") + "</div></div>";
       var mid = '<div class="vr-mid">' + (im ? '<button type="button" class="vr-pic" data-act="lightbox" data-src="visual:' + esc(album.id) + '" data-i="' + at + '"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "vimage", id: album.id, i: String(at) })) + '"' : "") + '><img src="' + esc(asset(im.image)) + '" alt="' + esc(im.title || album.title || "") + '"></button>'
           : '<div class="vr-pic vr-empty"></div>') +
         (imgs.length > 1 ? '<div class="vr-nav"><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="-1" aria-label="Previous">‹</button><button type="button" class="vr-step" data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="1" aria-label="Next">›</button></div>' : "") + "</div>";
-      var right = '<div class="vr-story" data-scene="story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story ? md(album.story) : im && im.note ? "<p>" + esc(im.note) + "</p>" : "") + "</div>";
+      var right = '<div class="vr-story" data-scene="story"' + (EDIT ? ' data-edit-spec="' + esc(JSON.stringify({ mode: "sheet", sheet: "series", id: album.id })) + '"' : "") + ">" + (album.story || (im && im.note) ? '<div class="lay-txt" data-pk="story">' + (album.story ? md(album.story) : "<p>" + esc(im.note) + "</p>") + "</div>" : "") + "</div>";
       var tools = EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="visual" data-id="' + esc(album.id) + '">+ Add images</button>' + hiddenBtn(vp.replace("#", ""), album) + "</p>" : "";
-      return '<div class="vroom">' + left + mid + right + "</div>" + tools;
+      var vis = series.filter(function (x) { return !x.hidden || OWNER; }), si = vis.indexOf(album);
+      var vstep = function (d) { return 'data-act="v-step" data-id="' + esc(album.id) + '" data-n="' + imgs.length + '" data-dir="' + d + '"'; };
+      return '<div class="vroom">' + left + mid + right + "</div>" + tools +
+        nbr(at > 0 ? vstep(-1) : si > 0 ? "#s-" + vis[si - 1].id : "", at < imgs.length - 1 ? vstep(1) : si > -1 && si < vis.length - 1 ? "#s-" + vis[si + 1].id : "");
     },
 
     design: function () {
@@ -2193,7 +2294,8 @@
         var im = list(x.images)[0];
         return '<button type="button" class="kn-pick' + (n === at ? " on" : "") + '" data-act="kn-pick" data-i="' + n + '" title="' + esc(x.title || "") + '">' + (im ? '<img src="' + esc(asset(im)) + '" alt="">' : "<span></span>") + "</button>";
       }).join("") + (EDIT ? '<button type="button" class="kn-pick kn-add" data-act="new" data-kind="design" aria-label="New">+</button>' : "");
-      return pageHead("design") + '<div class="kn-wrap"><div class="kn" data-scene="stage">' + KEYNOTE + screen + hero + "</div>" + chat + "</div>" +
+      var knn = nbr(at > 0 ? 'data-act="kn-pick" data-i="' + (at - 1) + '"' : "", at < its.length - 1 ? 'data-act="kn-pick" data-i="' + (at + 1) + '"' : "");
+      return knn + pageHead("design") + '<div class="kn-wrap"><div class="kn" data-scene="stage">' + KEYNOTE + screen + hero + "</div>" + chat + "</div>" +
         (it ? '<div class="kn-talk"><p class="kn-title">' + esc(it.title || "") + "</p>" + (it.note ? '<p class="kn-note kn-say-now">' + esc(paras.length > 1 ? paras[0] : it.note) + "</p>" : "") +
           (EDIT ? '<p class="owner-tools"><button type="button" class="mini-btn" data-act="edit" data-kind="design" data-id="' + esc(it.id) + '">Edit</button></p>' : "") + "</div>" : "") +
         '<div class="kn-lineup">' + lineup + "</div>";
@@ -2399,6 +2501,116 @@
     }
     return '<div class="prose">' + md(e.text) + "</div>";
   }
+  // a Kindle or an iPad drawn as a picture; its screen holds the cover, the title page and every chapter, and scrolls.
+  // On a collection's front page the whole device is the way in: tap it to read in it.
+  // turn the device's screen a page left or right (it also scrolls up and down): the next page is the next picture or
+  // chapter start, or one screenful further inside a long chapter
+  function rdvTurn(d) {
+    var g = document.querySelector(".rdv > .rdv-dev .rdv-glass"); if (!g) return;
+    var top = g.scrollTop, h = g.clientHeight, gt = g.getBoundingClientRect().top - top, stops = [];
+    Array.prototype.forEach.call(g.querySelectorAll(".rdv-cover, .rdv-tp, .rdv-ch, .rdv-ch img"), function (el) { stops.push(Math.round(el.getBoundingClientRect().top - gt)); });
+    stops.sort(function (x, y) { return x - y; });
+    var to;
+    if (d > 0) { to = top + h; stops.forEach(function (y) { if (y > top + 4 && y < to) to = y; }); }
+    else { to = Math.max(0, top - h); stops.forEach(function (y) { if (y < top - 4 && y > to) to = y; }); }
+    g.scrollTo({ top: to, behavior: "smooth" });
+  }
+  var RDV_SW = { x: 0, t: 0 };
+  document.addEventListener("wheel", function (e) {
+    var g = e.target.closest && e.target.closest(".rdv > .rdv-dev .rdv-glass");
+    if (!g || Math.abs(e.deltaX) < 30 || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 1.5 || Date.now() - RDV_SW.t < 600) return;
+    e.preventDefault(); RDV_SW.t = Date.now(); rdvTurn(e.deltaX > 0 ? 1 : -1);
+  }, { passive: false });
+  document.addEventListener("touchstart", function (e) { if (e.target.closest && e.target.closest(".rdv-glass")) RDV_SW.x = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!(e.target.closest && e.target.closest(".rdv > .rdv-dev .rdv-glass")) || !RDV_SW.x) return;
+    var dx = e.changedTouches[0].clientX - RDV_SW.x; RDV_SW.x = 0;
+    if (Math.abs(dx) > 50) rdvTurn(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  // the next and the previous work on an inner page, for scrolling or swiping past the end (see the gestures below).
+  // Each is a hash ("#s-x") or the attributes of a button that already does it ('data-act="room-pick" …')
+  function nbr(prev, next) {
+    var one = function (x, d) {
+      if (!x) return "";
+      return x.charAt(0) === "#" ? '<a hidden data-nbr="' + d + '" href="' + esc(x) + '"></a>' : '<button type="button" hidden data-nbr="' + d + '" ' + x + "></button>";
+    };
+    return '<span class="nbr" hidden>' + one(prev, -1) + one(next, 1) + "</span>";
+  }
+  window.AlyxNbr = nbr;
+  var NB = { acc: 0, last: 0, lock: 0, x: 0, y: 0 };
+  function nbrGo(d) {
+    var b = document.querySelector('#main [data-nbr="' + d + '"]'); if (!b) return false;
+    NB.lock = Date.now() + 900; NB.acc = 0; b.click(); return true;
+  }
+  // can something under the pointer still scroll this way? then the scroll is its own
+  function canScroll(el, dx, dy) {
+    for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+      var cs = getComputedStyle(el);
+      if (dy && /(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 2) {
+        if (dy > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2) return true;
+      }
+      if (dx && /(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 2) {
+        if (dx > 0 ? el.scrollLeft + el.clientWidth < el.scrollWidth - 2 : el.scrollLeft > 2) return true;
+      }
+    }
+    var de = document.scrollingElement || document.documentElement;
+    if (dy && (dy > 0 ? window.scrollY + window.innerHeight < de.scrollHeight - 2 : window.scrollY > 2)) return true;
+    return false;
+  }
+  document.addEventListener("wheel", function (e) {
+    if (e.defaultPrevented || e.ctrlKey || !document.querySelector("#main .nbr") || (e.target.closest && e.target.closest(".dbl-menu, .ed-sheet, .lightbox"))) return;
+    var now = Date.now(), dx = e.deltaX, dy = e.deltaY, hor = Math.abs(dx) > Math.abs(dy);
+    if (now < NB.lock) { NB.lock = Math.max(NB.lock, now + 250); return; }   // let a fling die out before the next turn
+    if (canScroll(e.target, hor ? dx : 0, hor ? 0 : dy)) { NB.acc = 0; return; }
+    if (now - NB.last > 300) NB.acc = 0;
+    NB.last = now; NB.acc += hor ? dx : dy;
+    if (Math.abs(NB.acc) > 140) nbrGo(NB.acc > 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener("touchstart", function (e) { NB.x = e.touches[0].clientX; NB.y = e.touches[0].clientY; NB.t0 = e.target; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (!document.querySelector("#main .nbr") || !NB.t0 || (NB.t0.closest && NB.t0.closest(".rdv-glass, .dbl-menu, .ed-sheet, .lightbox"))) return;
+    var dx = e.changedTouches[0].clientX - NB.x, dy = e.changedTouches[0].clientY - NB.y, hor = Math.abs(dx) > Math.abs(dy);
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 60 || Date.now() < NB.lock) return;
+    if (!hor && canScroll(NB.t0, 0, -dy)) return;
+    nbrGo((hor ? dx : dy) < 0 ? 1 : -1);
+  }, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    if (!document.querySelector("#main .nbr") || (e.target.closest && e.target.closest("input, textarea, select, [contenteditable], .ed-sheet, .lightbox"))) return;
+    var k = e.key, d = k === "ArrowDown" || k === "PageDown" ? 1 : k === "ArrowUp" || k === "PageUp" ? -1 : 0;
+    if (!d && (k === "ArrowRight" || k === "ArrowLeft") && !document.querySelector("#main .vr-step, .rdv > .rdv-dev")) d = k === "ArrowRight" ? 1 : -1;
+    if (!d || (k.indexOf("Arrow") < 0 ? false : canScroll(document.activeElement && document.activeElement !== document.body ? document.activeElement : document.querySelector("#main"), 0, d))) return;
+    if (nbrGo(d)) e.preventDefault();
+  });
+  // inside any section (a device, a series, a chapter, a book): a little curled arrow under the logo goes back up one step
+  function backArrow(page) {
+    var old = document.querySelector(".go-back"); if (old) old.remove();
+    if (!hash() || page === "home") return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "go-back"; b.setAttribute("aria-label", "Back");
+    b.innerHTML = '<svg class="doodle" viewBox="0 0 40 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' +
+      '<path d="M34 23 Q35 9 20 9 L7 9"/><path d="M13 3 L6 9 L13 15"/></g></svg>';
+    b.addEventListener("click", function () {
+      var a = document.querySelector("#main .reader-back a, #main .rdv-back");
+      if (a) a.click(); else location.hash = "";
+    });
+    var brand = document.querySelector(".brand");
+    if (!brand) return;
+    brand.parentElement.appendChild(b);
+    doodle(b);
+  }
+  function rdvDevice(p, es, dev, pk, door) {
+    var who = (D.settings || {}).name || "";
+    var inner = '<div class="rdv-cover">' + (p.cover ? '<img src="' + esc(asset(p.cover)) + '" alt="">' : '<p class="rdv-ct">' + esc(p.title) + "</p>") + "</div>" +
+      '<div class="rdv-tp"><p class="rdv-tp-t">' + esc(p.title) + "</p>" + (p.note ? '<p class="rdv-tp-n">' + esc(p.note) + "</p>" : "") + (who ? '<p class="rdv-tp-a">' + esc(who) + "</p>" : "") + "</div>" +
+      (door ? "" : es.map(function (e, i) {
+        return '<section class="rdv-ch"><p class="rdv-no">' + esc(entryLabel(e, i)) + "</p>" + (e.title ? '<p class="rdv-ch-t">' + esc(e.title) + "</p>" : "") +
+          list(e.images).map(function (src) { return pic(src, ""); }).join("") + (e.text ? '<div class="rdv-ch-x">' + md(e.text) + "</div>" : "") + "</section>";
+      }).join(""));
+    var body = '<div class="rdv-glass">' + inner + "</div>" + (dev === "kindle" ? '<span class="rdv-brand">kindle</span>' : '<span class="dv-cam"></span>');
+    if (!door) body += '<button type="button" class="rdv-turn rdv-prev" data-act="rdv-turn" data-d="-1" aria-label="Page back">‹</button><button type="button" class="rdv-turn rdv-next" data-act="rdv-turn" data-d="1" aria-label="Next page">›</button>';
+    var cls = "rdv-dev rdv-" + dev + (door ? " rdv-mini" : "") + " lay-txt";
+    if (door && es.length) return '<a class="' + cls + '" data-pk="' + pk + '" href="#' + esc(p.id + "/" + es[0].id) + '" data-act="read-in" data-dev="' + dev + '" aria-label="Read in ' + (dev === "kindle" ? "Kindle" : "iPad") + '">' + body + "</a>";
+    return '<div class="' + cls + '" data-pk="' + pk + '">' + body + "</div>";
+  }
   function projectView(data, entryId) {
     var p = data.project, es = data.entries || [];
     var can = p.download === "public" || OWNER;
@@ -2420,25 +2632,21 @@
         var next = es[idx + 1] ? '<a href="#' + esc(p.id + "/" + es[idx + 1].id) + '">' + esc(es[idx + 1].title || entryLabel(es[idx + 1], idx + 1)) + " →</a>" : "<span></span>";
         var dvk = STATE.readDev === "ipad" ? "ipad" : "kindle";
         var swap = '<p class="rdv-swap"><button type="button" class="rdv-b' + (dvk === "kindle" ? " on" : "") + '" data-act="read-dev" data-dev="kindle">Kindle</button><button type="button" class="rdv-b' + (dvk === "ipad" ? " on" : "") + '" data-act="read-dev" data-dev="ipad">iPad</button></p>';
-        return '<div class="rdv rdv-' + dvk + '" data-scene="reader"><div class="rdv-dev lay-txt" data-pk="dev"><div class="rdv-glass"><article class="reader rdv-text">' +
-          '<header class="reader-head"><p class="reader-kicker">' + esc(entryLabel(e, idx)) + "</p><h1>" + esc(e.title || "") + "</h1>" +
+        // left: the Kindle or iPad as a picture whose screen really scrolls — cover, title page, then the whole collection
+        // right: this chapter, to read straight away
+        return '<div class="rdv rdv-' + dvk + '" data-scene="reader">' + rdvDevice(p, es, dvk, "dev") +
+          '<div class="rdv-read lay-txt" data-pk="text"><div class="rdv-top"><a class="rdv-back" href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a>" + swap + "</div>" +
+          '<article class="reader rdv-text"><header class="reader-head"><p class="reader-kicker">' + esc(entryLabel(e, idx)) + "</p><h1>" + esc(e.title || "") + "</h1>" +
           (STATE.readMode === "both" && e.title_zh && e.title_zh !== e.title ? '<p class="reader-alt">' + esc(LANG === "zh" ? e.title_en || "" : e.title_zh) + "</p>" : "") +
           '<p class="reader-meta">' + esc(fmtDay(e.date)) + "</p>" + readerTools(e) + "</header>" +
           list(e.images).map(function (src) { return '<figure class="reader-fig">' + pic(src, e.title) + "</figure>"; }).join("") +
           (e.audio ? '<audio class="player" controls preload="none" src="' + esc(asset(e.audio)) + '"></audio>' : "") +
-          readerBody(e) + "</article></div>" + (dvk === "kindle" ? '<span class="rdv-brand">kindle</span>' : '<span class="dv-cam"></span>') + "</div>" +
-          '<div class="rdv-side lay-txt" data-pk="side"><p class="reader-back"><a href="#' + esc(p.id) + '">← ' + esc(p.title) + "</a></p>" +
-          '<nav class="pager" aria-label="Entries">' + prev + next + "</nav>" + swap + savedLine("content/entries/" + e.id + ".json") + "</div></div>";
+          readerBody(e) + '<nav class="pager" aria-label="Entries">' + prev + next + "</nav>" + savedLine("content/entries/" + e.id + ".json") + "</article></div></div>" +
+          nbr(es[idx - 1] ? "#" + p.id + "/" + es[idx - 1].id : "", es[idx + 1] ? "#" + p.id + "/" + es[idx + 1].id : "");
       }
     }
     if (!es.length) return head + emptyNote("First entry soon.");
-    if (kind !== "image") {
-      var toc = function (dev) {
-        return '<div class="rdv-dev rdv-mini rdv-' + dev + ' lay-txt" data-pk="' + dev + '"><div class="rdv-glass"><p class="rdv-toc-h">' + esc(p.title) + "</p>" +
-          '<ol class="rdv-toc">' + es.map(function (e, i) {
-            return '<li><a href="#' + esc(p.id + "/" + e.id) + '" data-act="read-in" data-dev="' + dev + '"><span class="rdv-no">' + esc(entryLabel(e, i)) + "</span>" + esc(e.title || "") + "</a></li>";
-          }).join("") + "</ol></div>" + (dev === "kindle" ? '<span class="rdv-brand">kindle</span>' : '<span class="dv-cam"></span>') + "</div>";
-      };
+    {
       return '<div class="rdv-pick" data-scene="contents">' +
         '<div class="rdv-info lay-txt" data-pk="info"><p class="reader-back"><a href="' + esc(href("ongoing")) + '">← ' + esc(title("ongoing")) + "</a></p>" +
           "<h1" + ed("content/projects/" + p.id + ".json#title", p, "title", "Collection name") + ">" + esc(p.title) + "</h1>" +
@@ -2446,7 +2654,7 @@
           '<p class="series-meta">' + esc([es.length + (es.length === 1 ? " entry" : " entries"), p.status === "finished" ? "Finished" : "Ongoing"].join(" · ")) + "</p>" +
           (EDIT ? '<p class="owner-tools"><button type="button" class="pill solid" data-act="new" data-kind="entry" data-project="' + esc(p.id) + '">+ New entry</button> ' +
             '<button type="button" class="mini-btn" data-act="sheet" data-sheet="project" data-id="' + esc(p.id) + '">Collection settings</button>' + deskBtn("content/projects/" + p.id + ".json", p) + hiddenBtn("content/projects/" + p.id + ".json", p) + "</p>" : "") + "</div>" +
-        '<div class="rdv-pair">' + toc("kindle") + toc("ipad") + "</div>" +
+        '<div class="rdv-pair">' + rdvDevice(p, es, "kindle", "kindle", true) + rdvDevice(p, es, "ipad", "ipad", true) + "</div>" +
         '<div class="rdv-dl lay-txt" data-pk="dl">' + (can ? downloadBar("project:" + p.id, formats, "Download") : "") + savedLine("content/projects/" + p.id + ".json") + "</div></div>";
     }
     if (kind === "text") {
@@ -2733,6 +2941,7 @@
     }
     if (act === "arrange") { STATE.arrange = !STATE.arrange; draw(true); return; }
     if (act === "kn-pick") { STATE.conceptI = +t.getAttribute("data-i"); draw(true); }
+    if (act === "rdv-turn") { rdvTurn(+t.getAttribute("data-d")); return; }
     if (act === "read-in") STATE.readDev = t.getAttribute("data-dev");
     if (act === "read-dev") { STATE.readDev = t.getAttribute("data-dev"); draw(true); return; }
     if (act === "v-step") { var vid = t.getAttribute("data-id"), vn = +t.getAttribute("data-n"), vc = STATE.vimg && STATE.vimg.id === vid ? STATE.vimg.i : 0; STATE.vimg = { id: vid, i: (vc + +t.getAttribute("data-dir") + vn) % vn }; draw(true); return; }
@@ -2831,7 +3040,7 @@
   }
   function withEditor(fn) {
     if (window.AlyxEditor) return fn();
-    loadScript(ROOT + "assets/js/editor.js?v=35").then(function () { if (window.AlyxEditor) fn(); });
+    loadScript(ROOT + "assets/js/editor.js?v=36").then(function () { if (window.AlyxEditor) fn(); });
   }
   function withJournal(fn) {
     withEditor(function () {
@@ -2849,7 +3058,7 @@
   function withWriter(fn) {
     withEditor(function () {
       if (window.AlyxWriter && window.AlyxAnalyze) return fn();
-      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=39")]).then(function () { if (window.AlyxWriter) fn(); });
+      Promise.all([loadScript(ROOT + "assets/js/analyze.js?v=6"), loadScript(ROOT + "assets/js/writer.js?v=40")]).then(function () { if (window.AlyxWriter) fn(); });
     });
   }
   function withInspo(fn) {
@@ -2889,7 +3098,7 @@
       btn.textContent = open ? "Menu" : "Close";
       nav.classList.toggle("open", !open);
     });
-    wireMedia(); markTracks();
+    wireMedia(); markTracks(); backArrow(page);
     // for you: the page's own tools (name, downloads, "+ New …") gathered in one ⋯ menu beside the page name
     var main = app.querySelector("#main"), headRow = main && main.querySelector(".page-head .head-row");
     if (EDIT && headRow && !headRow.querySelector(".page-tools")) {
@@ -3063,6 +3272,19 @@
       .concat([loadScript(ROOT + "assets/js/vendor/marked.min.js"), loadScript(ROOT + "assets/js/media.js?v=5")])
   ).then(function () {
     mergeDraftsInto("all");
+    if (OWNER) {
+      // arrangements you made that the published site doesn't show yet (saved less than a minute ago, or not saved at all)
+      try {
+        var pend = JSON.parse(localStorage.getItem("alyx-lay-pending") || "{}"), sc0 = ((D.layout = D.layout || {}).scenes = D.layout.scenes || {}), resend = [];
+        Object.keys(pend).forEach(function (k) {
+          var mine = JSON.stringify(pend[k].L || {}), there = JSON.stringify(sc0[k] || {});
+          if (mine === there || Date.now() - pend[k].t > 3 * 864e5) { delete pend[k]; return; }
+          sc0[k] = pend[k].L; if (Date.now() - pend[k].t > 120000) resend.push(k);
+        });
+        localStorage.setItem("alyx-lay-pending", JSON.stringify(pend));
+        if (resend.length) setTimeout(function () { resend.forEach(function (k) { withEditor(function () { window.AlyxEditor.saveLayout(k, sc0[k], editorCtx()); }); }); }, 3000);
+      } catch (e) {}
+    }
     if (!OWNER && !OFFLINE) dropHidden();
     if (EDIT) { try { RAW = JSON.parse(JSON.stringify(D)); } catch (e) { RAW = {}; } }
     localize(D);

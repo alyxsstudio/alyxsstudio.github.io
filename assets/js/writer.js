@@ -574,7 +574,11 @@
         '<p class="rd-row">' + line("year", year, "Year").replace("<p ", "<span ").replace("</p>", "</span>") + " · " + line("venue", m.venue, "Journal / publisher").replace("<p ", "<span ").replace("</p>", "</span>") + "</p>" +
         line("doi", m.doi, "DOI") + line("abstract", m.abstract, "A few lines about it") +
       '</div></div></div><div class="dv-base"><span></span></div></div></div>' +
-      '<article class="rd-text" title="Double-click to write">' + (body || '<p class="empty">Nothing written yet.</p>') + "</article></div>";
+      '<article class="rd-text" title="Double-click to write">' + (body || '<p class="empty">Nothing written yet.</p>') + "</article></div>" +
+      (function () {
+        var L = (W.list || []).filter(function (x) { return x && x.id; }), i = -1; L.forEach(function (x, k) { if (x.id === p.id) i = k; });
+        return window.AlyxNbr && i > -1 ? window.AlyxNbr(L[i - 1] ? "#p=" + L[i - 1].id : "", L[i + 1] ? "#p=" + L[i + 1].id : "") : "";
+      })();
     Array.prototype.forEach.call(el.querySelectorAll("[data-meta]"), function (n) {
       n.addEventListener("input", function () { m[n.getAttribute("data-meta")] = n.textContent.trim(); save(); });
       n.addEventListener("dblclick", function (e) { e.stopPropagation(); });
@@ -639,7 +643,7 @@
     // the drafts: lying in a stack on the reading table — a click opens the workbench; finished papers stand on the shelf
     var stacks = []; drafts.forEach(function (x, k) { (stacks[Math.floor(k / 3)] = stacks[Math.floor(k / 3)] || []).push(x); });
     var desk = '<div class="lib-drafts" data-follow="table" style="left:' + (492 / 12).toFixed(3) + "%;top:" + (372 / 4.7).toFixed(3) + "%;width:" + (216 / 12).toFixed(3) + "%;height:" + (48 / 4.7).toFixed(3) + '%">' +
-      stacks.map(function (st) { return '<ul class="lib-stack">' + st.map(function (x) { return '<li class="lib-draft" data-pk="' + esc(x.id) + '"><a href="#e=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '"><span>' + esc(x.title || "Untitled") + "</span></a></li>"; }).join("") + "</ul>"; }).join("") + "</div>";
+      stacks.map(function (st) { return '<ul class="lib-stack">' + st.map(function (x) { return '<li class="lib-draft" data-pk="' + esc(x.id) + '"><a href="#p=' + esc(x.id) + '" title="' + esc(x.title || "Untitled") + '"><span>' + esc(x.title || "Untitled") + "</span></a></li>"; }).join("") + "</ul>"; }).join("") + "</div>";
     return '<div class="lib lib-hall lib-room2" data-scene="lib">' + LIB_ROOM2 + shelf(top.concat([plus]), 84, 170, "lib-top") + shelf(low, 262, 76, "lib-low") + desk + "</div>";
   }
   function renderList(el) {
