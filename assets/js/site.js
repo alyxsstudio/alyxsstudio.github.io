@@ -2292,10 +2292,10 @@
         // a long hall seen from its middle, like the Raphael court at the V&A: the main picture under the far arch with its
         // card beside it, the others hung along the two side walls running away from you, half-moon windows high up, a door
         // at the back, two curved benches on the floor. Only lines, nothing touching
-        var side = function (arr, k) { return '<div class="lv-wall2 lv-' + k + '"><div class="lv-run">' + arr.map(function (x, n) { return frame(x, false, k, n); }).join("") + (k === "right" ? add : "") + "</div></div>"; };
-        return pageHead("visual") + '<div class="lv lv2" data-scene="hall">' + LV_HALL +
-          side(L.concat(B.slice(0, 1)), "left") + side(R.concat(B.slice(1)), "right") +
-          '<div class="lv-center">' + (main ? frame(main, true) : "") + "</div>" + (main ? '<div class="lv-cardwrap">' + wallLabel(main) + "</div>" : "") +
+        var side = function (arr, k) { return '<div class="lv3-side lv3-' + k + '">' + arr.slice(0, 3).map(function (x, n) { return '<div class="lv3-hang lv3-h' + n + '">' + frame(x, false, k, n) + "</div>"; }).join("") + (k === "right" ? add : "") + "</div>"; };
+        var Ls = L.concat(B.filter(function (x, n) { return n % 2 === 0; })), Rs = R.concat(B.filter(function (x, n) { return n % 2 === 1; }));
+        return pageHead("visual") + '<div class="lv lv2 lv3" data-scene="hall">' +
+          side(Ls, "left") + '<div class="lv3-main">' + (main ? frame(main, true) : "") + (main ? wallLabel(main) : "") + "</div>" + side(Rs, "right") +
           "</div>";
       }
       // one series, as in a museum room: the picture in the middle in its frame; on the left, plainly, its name, year, when it
@@ -3033,7 +3033,24 @@
     if (act === "rdv-turn") { rdvTurn(+t.getAttribute("data-d")); return; }
     if (act === "read-in") STATE.readDev = t.getAttribute("data-dev");
     if (act === "read-dev") { STATE.readDev = t.getAttribute("data-dev"); draw(true); return; }
-    if (act === "v-step") { var vid = t.getAttribute("data-id"), vn = +t.getAttribute("data-n"), vc = STATE.vimg && STATE.vimg.id === vid ? STATE.vimg.i : 0; STATE.vimg = { id: vid, i: (vc + +t.getAttribute("data-dir") + vn) % vn }; draw(true); return; }
+    if (act === "v-step") {
+      var vid = t.getAttribute("data-id"), vn = +t.getAttribute("data-n"), vc = STATE.vimg && STATE.vimg.id === vid ? STATE.vimg.i : 0;
+      STATE.vimg = { id: vid, i: (vc + +t.getAttribute("data-dir") + vn) % vn };
+      var room = document.querySelector("#main .vroom"), pic0 = room && room.querySelector(".vr-pic img");
+      if (!room || !pic0) { draw(true); return; }
+      var tmp = document.createElement("div"); tmp.innerHTML = render.visual();
+      var nuImg = tmp.querySelector(".vr-pic img"), nuPic = tmp.querySelector(".vr-pic");
+      ["vr-info", "vr-story"].forEach(function (c) { var a = room.querySelector("." + c), b = tmp.querySelector("." + c); if (a && b) a.replaceWith(b); });
+      var oldN = document.querySelector("#main .nbr"), nuN = tmp.querySelector(".nbr"); if (oldN && nuN) oldN.replaceWith(nuN);
+      var pb = room.querySelector(".vr-pic"); if (pb && nuPic) { pb.setAttribute("data-i", nuPic.getAttribute("data-i") || "0"); if (nuPic.hasAttribute("data-edit-spec")) pb.setAttribute("data-edit-spec", nuPic.getAttribute("data-edit-spec")); }
+      if (nuImg) {
+        var pre = new Image();
+        pre.onload = pre.onerror = function () { pic0.classList.add("swap"); setTimeout(function () { pic0.src = nuImg.getAttribute("src"); pic0.alt = nuImg.alt; pic0.classList.remove("swap"); }, 160); };
+        pre.src = nuImg.getAttribute("src");
+      }
+      applyLayout(document.getElementById("main"));
+      return;
+    }
     if (act === "room-pick") { STATE["room_" + t.getAttribute("data-room")] = +t.getAttribute("data-i"); draw(true); }
     if (act === "watch-plat") { STATE.watchPlat = t.getAttribute("data-val"); draw(true); }
     if (act === "listen-cat") { STATE.listenCat = t.getAttribute("data-val"); draw(true); }

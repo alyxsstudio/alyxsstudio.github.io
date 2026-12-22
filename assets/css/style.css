@@ -2883,3 +2883,27 @@ a.bk2-opt:hover { border-color: var(--ink); transform: translateY(-2px); }
 .room:hover .au-notes, .rooms-audio .room:hover .au-notes { animation: none !important; transform: none !important; opacity: .35; }
 .room:hover .au-rings { animation: none !important; transform: none !important; }
 .au-dev, .au-dev:hover { transform: none !important; }
+/* the gallery hall: one museum wall. The chosen picture in the middle with its card, the others hung to its left and right
+   at a few heights and sizes, always with clear wall between them; each in a frame with a pale mat */
+.lv.lv2.lv3 { display: flex; align-items: center; justify-content: center; gap: 6cqw; aspect-ratio: auto !important; height: auto; min-height: calc(100vh - 230px); padding: 3cqw 2cqw; box-sizing: border-box; }
+.lv3-side { display: flex; align-items: center; gap: 4cqw; }
+.lv3-left { flex-direction: row-reverse; }
+.lv3-hang { display: flex; align-items: center; }
+.lv3-h1 { transform: translateY(-22%); }
+.lv3-h2 { transform: translateY(20%); }
+.lv3-main { display: flex; align-items: flex-end; gap: 2.6cqw; }
+.lv.lv2.lv3 .frame { position: relative; display: block; padding: 0; border: 0; background: none; cursor: pointer; animation: none !important; }
+.lv.lv2.lv3 .frame-in { position: relative; display: block; box-sizing: border-box; aspect-ratio: 3 / 4; padding: .75cqw !important; background: var(--paper, #fff); box-shadow: 0 12px 20px -16px rgba(0,0,0,.35) !important; border: 0 !important; animation: none !important; transform: none; transition: transform .25s ease; }
+.lv.lv2.lv3 .frame-in img { width: 100%; height: 100%; object-fit: cover; display: block; outline: 1px solid var(--line); }
+.lv.lv2.lv3 .frame.big .frame-in { width: 16cqw !important; padding: 1cqw !important; }
+.lv.lv2.lv3 .lv3-side .frame-in { width: 8cqw !important; }
+.lv.lv2.lv3 .lv3-h1 .frame-in { width: 6.4cqw !important; }
+.lv.lv2.lv3 .lv3-h2 .frame-in { width: 7cqw !important; }
+.lv.lv2.lv3 .frame:hover .frame-in { transform: translateY(-.4cqw); }
+.lv.lv2.lv3 .frame-label { display: none !important; }
+.lv.lv2.lv3 .lv-card { position: relative; width: 11cqw; margin-bottom: .4cqw; }
+.lv.lv2.lv3 .frame-new .frame-in { display: grid; place-items: center; font-size: 2cqw; color: var(--mute); }
+/* a series' room: the frame keeps one size whichever picture is in it; the picture changes with a soft fade */
+.vr-pic { width: min(46vw, calc((100vh - 290px) * .8)); height: calc(100vh - 290px); box-sizing: content-box; display: flex !important; align-items: center; justify-content: center; }
+.vr-pic img { max-width: 100% !important; max-height: 100% !important; width: auto; height: auto; object-fit: contain; transition: opacity .16s ease; }
+.vr-pic img.swap { opacity: 0; }
